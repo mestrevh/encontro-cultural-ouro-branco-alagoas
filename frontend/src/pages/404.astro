@@ -1,0 +1,50 @@
+---
+import Layout from '@/layouts/Layout.astro';
+---
+
+<Layout title="Página não encontrada | Encontro Cultural Ouro Branco">
+  <main
+    class="flex flex-1 flex-col items-center justify-center overflow-x-clip px-4 py-12 sm:px-6 sm:py-16"
+  >
+    <section
+      aria-labelledby="not-found-title"
+      class="w-full max-w-xl rounded-2xl border border-stone-800 bg-stone-950/70 p-6 text-center sm:p-10"
+    >
+      <p
+        class="inline-flex items-center justify-center rounded-full border border-amber-400/40 bg-amber-400/10 px-3 py-1 font-mono text-xs font-bold tracking-widest text-amber-300 uppercase"
+      >
+        Erro 404
+      </p>
+
+      <h1
+        id="not-found-title"
+        class="mt-5 text-3xl font-extrabold tracking-tight text-stone-100 sm:text-5xl"
+      >
+        Página não encontrada
+      </h1>
+
+      <p class="mt-4 text-base leading-relaxed text-stone-300 sm:text-lg">
+        O endereço que você procurou não está disponível ou foi movido. Volte
+        para o início ou explore o acervo histórico do Encontro Cultural de Ouro
+        Branco - AL.
+      </p>
+
+      <div
+        class="mt-8 flex w-full flex-col gap-3 sm:flex-row sm:items-center sm:justify-center sm:gap-4"
+      >
+        <a
+          href="/"
+          class="inline-flex min-h-12 w-full items-center justify-center rounded-xl bg-amber-400 px-6 py-3 text-base font-bold text-stone-950 transition-colors hover:bg-amber-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400 sm:w-auto"
+        >
+          Voltar ao início
+        </a>
+        <a
+          href="/acervo"
+          class="inline-flex min-h-12 w-full items-center justify-center rounded-xl border border-stone-600 bg-stone-900 px-6 py-3 text-base font-semibold text-stone-100 transition-colors hover:border-amber-400 hover:bg-stone-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400 sm:w-auto"
+        >
+          Explorar o acervo
+        </a>
+      </div>
+    </section>
+  </main>
+</Layout>

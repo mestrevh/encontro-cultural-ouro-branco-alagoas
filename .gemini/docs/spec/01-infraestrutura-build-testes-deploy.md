@@ -3,7 +3,7 @@
 | Campo | Valor |
 | --- | --- |
 | **ID / Arquivo** | `01-infraestrutura-build-testes-deploy.md` |
-| **Status** | `Pronta para TDD` |
+| **Status** | `Concluída` |
 | **Onda / Prioridade** | `Onda 1 (Fundação — Crítica / Bloqueante)` |
 | **Dependências** | `Nenhuma` |
 | **Branch sugerida** | `chore/spec-01-infra-build-tdd` |
@@ -44,12 +44,12 @@ I3: O `wrangler.jsonc` NUNCA deve referenciar `@astrojs/cloudflare/entrypoints/s
 I4: O `tsconfig.json` DEVE estender `astro/tsconfigs/strict` e resolver imports `@/*` sem erro no `astro check` / TypeScript.
 
 ## Plano TDD & Critérios de Aceite
-- [ ] **T1 (Ref: R1, R2, I3):** Teste de contrato em `frontend/src/test/infra.spec.ts` lendo `package.json` e `wrangler.jsonc` validando ausência de `overrides.vite`, ausência de `@astrojs/cloudflare`, ausência de `main` SSR / `kv_namespaces` e presença de `assets.directory === './dist'`, `not_found_handling === '404-page'` e `html_handling === 'auto-trailing-slash'`.
-- [ ] **T2 (Ref: R4, I4):** Teste em `frontend/src/test/infra.spec.ts` validando `tsconfig.json` com `@/*` mapeado para `src/*` e um import via `@/` resolvendo normalmente no Vitest.
-- [ ] **T3 (Ref: R5):** Teste em `frontend/src/test/infra.spec.ts` validando que `public/_headers` existe e define cache imutável para `/_astro/*` e headers mínimos de segurança para `/*`.
-- [ ] **T4 (Ref: R6, R7, E2):** Teste em `frontend/src/pages/__tests__/404.spec.ts` utilizando `renderAstro(NotFoundPage)` + `@testing-library/dom` garantindo `getByRole('heading', { level: 1 })` e link de retorno para `/`.
-- [ ] **T5 (Ref: R3, E1, I2):** Execução de `cd frontend && npm run build` confirmando geração de `dist/404.html`, `dist/sitemap-index.xml` e ausência de erros Vite/Astro.
-- [ ] **Gate de Build:** `cd frontend && npm run test` (100% verde) e `cd frontend && npm run build` (0 erros).
+- [x] **T1 (Ref: R1, R2, I3):** Teste de contrato em `frontend/src/test/infra.spec.ts` lendo `package.json` e `wrangler.jsonc` validando ausência de `overrides.vite`, ausência de `@astrojs/cloudflare`, ausência de `main` SSR / `kv_namespaces` e presença de `assets.directory === './dist'`, `not_found_handling === '404-page'` e `html_handling === 'auto-trailing-slash'`.
+- [x] **T2 (Ref: R4, I4):** Teste em `frontend/src/test/infra.spec.ts` validando `tsconfig.json` com `@/*` mapeado para `src/*` e um import via `@/` resolvendo normalmente no Vitest.
+- [x] **T3 (Ref: R5):** Teste em `frontend/src/test/infra.spec.ts` validando que `public/_headers` existe e define cache imutável para `/_astro/*` e headers mínimos de segurança para `/*`.
+- [x] **T4 (Ref: R6, R7, E2):** Teste em `frontend/src/pages/__tests__/404.spec.ts` utilizando `renderAstro(NotFoundPage)` + `@testing-library/dom` garantindo `getByRole('heading', { level: 1 })` e link de retorno para `/`.
+- [x] **T5 (Ref: R3, E1, I2):** Execução de `cd frontend && npm run build` confirmando geração de `dist/404.html`, `dist/sitemap-index.xml` e ausência de erros Vite/Astro.
+- [x] **Gate de Build:** `cd frontend && npm run test` (100% verde) e `cd frontend && npm run build` (0 erros).
 
 ## Fora do escopo
 - Alterar o design visual, cores ou tipografia das páginas existentes (responsabilidade da `SPEC 02`).
