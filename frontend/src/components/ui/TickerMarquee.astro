@@ -1,0 +1,83 @@
+---
+export type TickerSurface = 'ouro' | 'terracota' | 'pedra';
+export type TickerSpeed = 'normal' | 'slow';
+
+export interface Props {
+  items: string[];
+  surface?: TickerSurface;
+  speed?: TickerSpeed;
+  ariaLabel?: string;
+  class?: string;
+}
+
+const {
+  items,
+  surface = 'ouro',
+  speed = 'normal',
+  ariaLabel,
+  class: className,
+} = Astro.props;
+
+const surfaceStyles: Record<TickerSurface, string> = {
+  ouro: 'bg-ouro text-tinta border-y border-tinta/20',
+  terracota: 'bg-terracota text-tinta border-y border-tinta/20',
+  pedra: 'bg-pedra text-algodao border-y border-grafite',
+};
+
+const speedStyles: Record<TickerSpeed, string> = {
+  normal: 'animate-marquee',
+  slow: 'animate-marquee-slow',
+};
+
+const trackSpeedClass = speedStyles[speed] ?? speedStyles.normal;
+const validItems = Array.isArray(items)
+  ? items.filter((item) => item.trim().length > 0)
+  : [];
+---
+
+{
+  validItems.length > 0 && (
+    <div
+      class:list={[
+        'relative w-full overflow-x-clip py-3 sm:py-3.5',
+        surfaceStyles[surface] ?? surfaceStyles.ouro,
+        className,
+      ]}
+      role={ariaLabel ? 'region' : undefined}
+      aria-label={ariaLabel}
+    >
+      <div class="flex w-full overflow-hidden">
+        <ul
+          class:list={[
+            'ecob-marquee-track ecob-marquee-primary flex shrink-0 list-none items-center gap-6 pr-6 sm:gap-8 sm:pr-8',
+            trackSpeedClass,
+          ]}
+        >
+          {validItems.map((item) => (
+            <li class="inline-flex shrink-0 items-center gap-6 font-display text-lg font-black tracking-wider uppercase sm:gap-8 sm:text-xl">
+              <span>{item}</span>
+              <span aria-hidden="true" class="text-xs opacity-60">
+                ◆
+              </span>
+            </li>
+          ))}
+        </ul>
+
+        <div
+          aria-hidden="true"
+          class:list={[
+            'ecob-marquee-track ecob-marquee-duplicate flex shrink-0 items-center gap-6 pr-6 sm:gap-8 sm:pr-8',
+            trackSpeedClass,
+          ]}
+        >
+          {validItems.map((item) => (
+            <span class="inline-flex shrink-0 items-center gap-6 font-display text-lg font-black tracking-wider uppercase sm:gap-8 sm:text-xl">
+              <span>{item}</span>
+              <span class="text-xs opacity-60">◆</span>
+            </span>
+          ))}
+        </div>
+      </div>
+    </div>
+  )
+}

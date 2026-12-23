@@ -1,0 +1,54 @@
+---
+export type BadgeTone = 'ouro' | 'terracota' | 'mandacaru' | 'neutro' | 'lambe';
+
+export interface Props {
+  tone?: BadgeTone;
+  pulse?: boolean;
+  class?: string;
+}
+
+const { tone = 'neutro', pulse, class: className } = Astro.props;
+
+const toneStyles: Record<BadgeTone, string> = {
+  ouro: 'bg-ouro/15 text-ouro border-ouro/40',
+  terracota: 'bg-terracota/15 text-terracota border-terracota/40',
+  mandacaru: 'bg-mandacaru/15 text-mandacaru border-mandacaru/40',
+  neutro: 'bg-pedra text-poeira border-grafite',
+  lambe: 'bg-lambe text-barro-escuro border-tinta/20',
+};
+
+const dotStyles: Record<BadgeTone, string> = {
+  ouro: 'bg-ouro',
+  terracota: 'bg-terracota',
+  mandacaru: 'bg-mandacaru',
+  neutro: 'bg-poeira',
+  lambe: 'bg-barro-escuro',
+};
+
+const showPulse = pulse ?? tone === 'mandacaru';
+const dotClass = dotStyles[tone] ?? dotStyles.neutro;
+---
+
+<span
+  class:list={[
+    'inline-flex max-w-full items-center gap-2 rounded-sm border px-2.5 py-1 font-mono text-xs font-bold tracking-wider uppercase sm:px-3',
+    toneStyles[tone] ?? toneStyles.neutro,
+    className,
+  ]}
+>
+  {
+    showPulse && (
+      <span class="relative inline-flex h-2 w-2 shrink-0" aria-hidden="true">
+        <span
+          class:list={[
+            'ecob-badge-pulse absolute inline-flex h-full w-full rounded-full opacity-75 motion-safe:animate-ping motion-reduce:animate-none',
+            dotClass,
+          ]}
+        />
+        <span
+          class:list={['relative inline-flex h-2 w-2 rounded-full', dotClass]}
+        />
+      </span>
+    )
+  }<slot />
+</span>

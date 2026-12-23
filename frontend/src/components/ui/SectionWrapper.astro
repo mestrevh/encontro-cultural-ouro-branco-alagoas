@@ -1,0 +1,59 @@
+---
+export type SectionSurface = 'asfalto' | 'pedra' | 'lambe';
+
+export interface Props {
+  id?: string;
+  surface?: SectionSurface;
+  bordered?: boolean;
+  grain?: boolean;
+  ariaLabel?: string;
+  ariaLabelledby?: string;
+  class?: string;
+}
+
+const {
+  id,
+  surface = 'asfalto',
+  bordered = false,
+  grain = false,
+  ariaLabel,
+  ariaLabelledby,
+  class: className,
+} = Astro.props;
+
+const surfaceStyles: Record<SectionSurface, string> = {
+  asfalto: 'bg-asfalto text-algodao',
+  pedra: 'bg-pedra text-algodao',
+  lambe: 'bg-lambe text-tinta',
+};
+
+const borderStyles = bordered
+  ? surface === 'lambe'
+    ? 'border-y border-tinta/20'
+    : 'border-y border-grafite'
+  : '';
+---
+
+<section
+  id={id}
+  aria-label={ariaLabel}
+  aria-labelledby={ariaLabelledby}
+  class:list={[
+    'relative overflow-x-clip px-4 py-12 sm:px-6 sm:py-16 lg:py-20',
+    surfaceStyles[surface] ?? surfaceStyles.asfalto,
+    borderStyles,
+    className,
+  ]}
+>
+  {
+    grain && (
+      <div
+        aria-hidden="true"
+        class="bg-grain pointer-events-none absolute inset-0"
+      />
+    )
+  }
+  <div class="relative z-10 mx-auto w-full max-w-6xl">
+    <slot />
+  </div>
+</section>
