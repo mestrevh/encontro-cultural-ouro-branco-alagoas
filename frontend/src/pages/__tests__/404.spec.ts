@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { within } from '@testing-library/dom';
 import { renderAstro } from '@/test/render-astro';
 import NotFoundPage from '@/pages/404.astro';
 
@@ -20,13 +21,15 @@ describe('SPEC 01 — Página 404 (T4: R6, R7, E2 & Mobile-First)', () => {
       const main = getByRole('main');
       expect(main).toBeTruthy();
 
-      const heading = getByRole('heading', { level: 1 });
+      const mainQueries = within(main);
+
+      const heading = mainQueries.getByRole('heading', { level: 1 });
       expect(heading.textContent).toMatch(/página não encontrada|não encontrada/i);
 
-      const homeLink = getByRole('link', { name: /início|voltar/i });
+      const homeLink = mainQueries.getByRole('link', { name: /início|voltar/i });
       expect(homeLink.getAttribute('href')).toBe('/');
 
-      const acervoLink = getByRole('link', { name: /acervo/i });
+      const acervoLink = mainQueries.getByRole('link', { name: /acervo/i });
       expect(acervoLink.getAttribute('href')).toBe('/acervo');
     } finally {
       await cleanup();
@@ -38,9 +41,10 @@ describe('SPEC 01 — Página 404 (T4: R6, R7, E2 & Mobile-First)', () => {
 
     try {
       const main = getByRole('main');
+      const mainQueries = within(main);
 
-      const homeLink = getByRole('link', { name: /início|voltar/i });
-      const acervoLink = getByRole('link', { name: /acervo/i });
+      const homeLink = mainQueries.getByRole('link', { name: /início|voltar/i });
+      const acervoLink = mainQueries.getByRole('link', { name: /acervo/i });
 
       for (const link of [homeLink, acervoLink]) {
         const classes = link.getAttribute('class') ?? '';

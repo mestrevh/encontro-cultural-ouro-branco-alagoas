@@ -1,0 +1,88 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import '@/styles/global.css';
+import SeoHead, {
+  type Props as SeoProps,
+} from '@/components/layout/SeoHead.astro';
+import Header from '@/components/layout/Header.astro';
+import Footer from '@/components/layout/Footer.astro';
+import BottomNav from '@/components/layout/BottomNav.astro';
+import { SITE_METADATA } from '@/data/site';
+
+export interface Props extends SeoProps {
+  title: string;
+  description?: string;
+  ogImage?: string;
+  canonicalPath?: string;
+  noindex?: boolean;
+  jsonLd?: Record<string, unknown>;
+  /**
+   * Uso interno para compatibilidade temporária de `Layout.astro` com páginas
+   * legadas que ainda declaram `<main>` próprio até as Specs 05–07.
+   */
+  wrapMain?: boolean;
+}
+
+const {
+  title,
+  description,
+  ogImage,
+  canonicalPath,
+  noindex,
+  jsonLd,
+  wrapMain = true,
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang={SITE_METADATA.language} class="overflow-x-clip">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <SeoHead
+      title={title}
+      description={description}
+      ogImage={ogImage}
+      canonicalPath={canonicalPath}
+      noindex={noindex}
+      jsonLd={jsonLd}
+    />
+    <ClientRouter />
+  </head>
+  <body
+    class="flex min-h-dvh flex-col overflow-x-clip bg-asfalto font-sans text-algodao antialiased selection:bg-ouro/30 selection:text-algodao"
+  >
+    <a
+      href="#conteudo-principal"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:inline-flex focus:min-h-12 focus:items-center focus:rounded-lg focus:border focus:border-ouro focus:bg-asfalto focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-ouro focus:outline-2 focus:outline-offset-2 focus:outline-ouro"
+    >
+      Pular para o conteúdo principal
+    </a>
+
+    <Header />
+
+    {
+      wrapMain ? (
+        <main
+          id="conteudo-principal"
+          tabindex="-1"
+          class="flex-1 overflow-x-clip focus:outline-none"
+        >
+          <slot />
+        </main>
+      ) : (
+        <div
+          id="conteudo-principal"
+          tabindex="-1"
+          class="flex flex-1 flex-col overflow-x-clip focus:outline-none"
+        >
+          <slot />
+        </div>
+      )
+    }
+
+    <Footer />
+    <BottomNav />
+  </body>
+</html>

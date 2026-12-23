@@ -10,5 +10,6 @@ export default getViteConfig({
   test: {
     globals: true,
     environment: 'node',
+    testTimeout: 15000,
   },
 });

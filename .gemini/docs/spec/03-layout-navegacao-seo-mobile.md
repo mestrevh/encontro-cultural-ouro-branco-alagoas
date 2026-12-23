@@ -3,7 +3,7 @@
 | Campo | Valor |
 | --- | --- |
 | **ID / Arquivo** | `03-layout-navegacao-seo-mobile.md` |
-| **Status** | `Pronta para TDD` |
+| **Status** | `Concluída` |
 | **Onda / Prioridade** | `Onda 1 (Fundação)` |
 | **Dependências** | `SPEC 01`, `SPEC 02` |
 | **Branch sugerida** | `feature/spec-03-layout-nav-seo` |
@@ -45,12 +45,12 @@ I3: Todo script client-side de navegação DEVE ser idempotente em transições 
 I4: O JSON-LD gerado por `SeoHead.astro` DEVE ser sempre JSON sintaticamente válido (`JSON.parse` sem erro) e declarar localização `Ouro Branco`, `AL`, `BR`.
 
 ## Plano TDD & Critérios de Aceite
-- [ ] **T1 (Ref: R1, R6):** Teste em `frontend/src/layouts/__tests__/BaseLayout.spec.ts` com `renderAstro()` verificando Skip Link (`getByRole('link', { name: /pular para o conteúdo/i })`), landmark `<main id="conteudo-principal">`, `<header>`, `<footer>` e `<nav>` mobile.
-- [ ] **T2 (Ref: R2, E4, I4):** Teste em `frontend/src/components/layout/__tests__/SeoHead.spec.ts` validando `<title>`, `canonical`, meta tags OpenGraph e parsing do `<script type="application/ld+json">` contendo `Ouro Branco`.
-- [ ] **T3 (Ref: R3, R4, R8, E3, I3):** Testes em `frontend/src/components/layout/__tests__/Header.spec.ts` e `frontend/src/lib/__tests__/mobile-drawer.spec.ts` validando abertura/fechamento do drawer, tecla `Escape`, restauração de foco, `aria-expanded`, idempotência em múltiplos `initMobileDrawer()` e `aria-current="page"`.
-- [ ] **T4 (Ref: R5, R8, E2):** Teste em `frontend/src/components/layout/__tests__/BottomNav.spec.ts` validando exatamente 4 links (`Início`, `Batalhas`, `Acervo`, `Info`), rotas corretas e marcação `aria-current="page"` inclusive em subrota `/acervo/2019`.
-- [ ] **T5 (Ref: R7, I1, I2):** Teste em `frontend/src/components/layout/__tests__/Footer.spec.ts` garantindo ausência de `/termos`, `/privacidade` e `href="#"`, e presença dos links reais das 5 rotas principais.
-- [ ] **Gate de Build:** `cd frontend && npm run test` (100% verde) e `cd frontend && npm run build` (0 erros).
+- [x] **T1 (Ref: R1, R6):** Teste em `frontend/src/layouts/__tests__/BaseLayout.spec.ts` com `renderAstro()` verificando Skip Link (`getByRole('link', { name: /pular para o conteúdo/i })`), landmark `<main id="conteudo-principal">`, `<header>`, `<footer>` e `<nav>` mobile.
+- [x] **T2 (Ref: R2, E4, I4):** Teste em `frontend/src/components/layout/__tests__/SeoHead.spec.ts` validando `<title>`, `canonical`, meta tags OpenGraph e parsing do `<script type="application/ld+json">` contendo `Ouro Branco`.
+- [x] **T3 (Ref: R3, R4, R8, E3, I3):** Testes em `frontend/src/components/layout/__tests__/Header.spec.ts` e `frontend/src/lib/__tests__/mobile-drawer.spec.ts` validando abertura/fechamento do drawer, tecla `Escape`, restauração de foco, `aria-expanded`, idempotência em múltiplos `initMobileDrawer()` e `aria-current="page"`.
+- [x] **T4 (Ref: R5, R8, E2):** Teste em `frontend/src/components/layout/__tests__/BottomNav.spec.ts` validando exatamente 4 links (`Início`, `Batalhas`, `Acervo`, `Info`), rotas corretas e marcação `aria-current="page"` inclusive em subrota `/acervo/2019`.
+- [x] **T5 (Ref: R7, I1, I2):** Teste em `frontend/src/components/layout/__tests__/Footer.spec.ts` garantindo ausência de `/termos`, `/privacidade` e `href="#"`, e presença dos links reais das 5 rotas principais.
+- [x] **Gate de Build:** `cd frontend && npm run test` (100% verde) e `cd frontend && npm run build` (0 erros).
 
 ## Fora do escopo
 - Implementar o conteúdo interno das páginas `/`, `/acervo`, `/batalhas`, `/programacao` e `/sobre` (Specs `05`, `06` e `07`).
