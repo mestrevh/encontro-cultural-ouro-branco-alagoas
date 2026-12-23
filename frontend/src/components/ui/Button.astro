@@ -1,23 +1,121 @@
 ---
 import type { HTMLAttributes } from 'astro/types';
 
-export interface Props extends HTMLAttributes<'button'> {
-  variant?: 'primary' | 'secondary' | 'outline';
+export type ButtonVariant =
+  | 'primary'
+  | 'secondary'
+  | 'ghost'
+  | 'lambe'
+  | 'outline';
+export type ButtonSize = 'sm' | 'md' | 'lg';
+
+type SharedAttributes = Omit<
+  HTMLAttributes<'button'>,
+  'type' | 'disabled' | 'class' | 'style'
+>;
+
+export interface Props extends SharedAttributes {
+  variant?: ButtonVariant;
+  size?: ButtonSize;
+  href?: string;
+  target?: '_blank' | '_self';
+  rel?: string;
+  type?: 'button' | 'submit' | 'reset';
+  disabled?: boolean;
+  ariaLabel?: string;
+  class?: string;
 }
 
-const { variant = 'primary', class: className, ...rest } = Astro.props;
+const {
+  variant = 'primary',
+  size = 'md',
+  href,
+  target,
+  rel,
+  type = 'button',
+  disabled = false,
+  ariaLabel,
+  'aria-label': ariaLabelAttr,
+  class: className,
+  ...rest
+} = Astro.props;
 
-const baseStyles = "inline-flex items-center justify-center rounded-lg font-medium transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none active:scale-95";
+const baseStyles =
+  'inline-flex max-w-full cursor-pointer items-center justify-center gap-2 rounded-lg border font-sans font-bold tracking-wide transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro disabled:pointer-events-none disabled:opacity-50';
 
-const variants = {
-  primary: "bg-blue-600 text-white hover:bg-blue-700 shadow-md hover:shadow-lg",
-  secondary: "bg-slate-800 text-slate-100 hover:bg-slate-700 shadow-sm",
-  outline: "border-2 border-slate-700 text-slate-300 hover:bg-slate-800"
+const variantStyles: Record<ButtonVariant, string> = {
+  primary: 'bg-ouro text-tinta border-ouro hover:bg-ouro/90 active:bg-ouro/80',
+  secondary:
+    'bg-pedra text-algodao border-grafite hover:border-ouro hover:bg-grafite active:bg-grafite/80',
+  ghost:
+    'bg-transparent text-algodao border-transparent hover:bg-pedra hover:border-grafite active:bg-grafite/60',
+  lambe:
+    'bg-tinta text-lambe border-tinta hover:bg-barro-escuro hover:border-barro-escuro hover:text-algodao active:bg-barro-escuro/90',
+  outline:
+    'bg-transparent text-algodao border-grafite hover:border-ouro hover:bg-pedra active:bg-grafite/80',
 };
 
-const paddingStyles = "px-6 py-2.5 text-sm";
+const sizeStyles: Record<ButtonSize, string> = {
+  sm: 'min-h-11 px-4 py-2 text-sm',
+  md: 'min-h-12 px-5 py-3 text-sm sm:px-6 sm:text-base',
+  lg: 'min-h-12 px-6 py-3.5 text-base sm:min-h-14 sm:px-8 sm:text-lg',
+};
+
+const resolvedAriaLabel = ariaLabel ?? ariaLabelAttr;
+
+const computeRel = (
+  targetAttr: '_blank' | '_self' | undefined,
+  relAttr: string | undefined
+): string | undefined => {
+  if (targetAttr !== '_blank') {
+    return relAttr;
+  }
+
+  const tokens = new Set(
+    (relAttr ?? '')
+      .split(/\s+/)
+      .map((token) => token.trim())
+      .filter(Boolean)
+  );
+  tokens.add('noopener');
+  tokens.add('noreferrer');
+  return Array.from(tokens).join(' ');
+};
+
+const computedRel = computeRel(target, rel);
+const isLink = typeof href === 'string' && href.length > 0;
+const classes = [
+  baseStyles,
+  sizeStyles[size] ?? sizeStyles.md,
+  variantStyles[variant] ?? variantStyles.primary,
+  isLink && disabled ? 'pointer-events-none opacity-50' : '',
+  className,
+];
 ---
 
-<button class:list={[baseStyles, paddingStyles, variants[variant], variant, className]} {...rest}>
-  <slot />
-</button>
+{
+  isLink ? (
+    <a
+      href={disabled ? undefined : href}
+      target={target}
+      rel={computedRel}
+      aria-label={resolvedAriaLabel}
+      aria-disabled={disabled ? 'true' : undefined}
+      tabindex={disabled ? -1 : undefined}
+      class:list={classes}
+      {...(rest as HTMLAttributes<'a'>)}
+    >
+      <slot />
+    </a>
+  ) : (
+    <button
+      type={type}
+      disabled={disabled}
+      aria-label={resolvedAriaLabel}
+      class:list={classes}
+      {...rest}
+    >
+      <slot />
+    </button>
+  )
+}

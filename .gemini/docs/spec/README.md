@@ -28,7 +28,7 @@
 | # | Spec | Onda | Dependências | Branch Sugerida | Status |
 | --- | --- | --- | --- | --- | --- |
 | **01** | [01-infraestrutura-build-testes-deploy.md](./01-infraestrutura-build-testes-deploy.md) | Onda 1 — Fundação | Nenhuma | `chore/spec-01-infra-build-tdd` | `Concluída` |
-| **02** | [02-design-system-sertao-rua.md](./02-design-system-sertao-rua.md) | Onda 1 — Fundação | `SPEC 01` | `feature/spec-02-design-system` | `Pronta para TDD` |
+| **02** | [02-design-system-sertao-rua.md](./02-design-system-sertao-rua.md) | Onda 1 — Fundação | `SPEC 01` | `feature/spec-02-design-system` | `Concluída` |
 | **03** | [03-layout-navegacao-seo-mobile.md](./03-layout-navegacao-seo-mobile.md) | Onda 1 — Fundação | `SPEC 01`, `SPEC 02` | `feature/spec-03-layout-nav-seo` | `Pronta para TDD` |
 | **04** | [04-camada-dados-reais-e-pipeline-midia.md](./04-camada-dados-reais-e-pipeline-midia.md) | Onda 2 — Core & Conteúdo | `SPEC 01` | `feature/spec-04-dados-reais-midia` | `Pronta para TDD` |
 | **05** | [05-landing-page-home-ecob.md](./05-landing-page-home-ecob.md) | Onda 2 — Core & Conteúdo | `SPEC 02`, `SPEC 03`, `SPEC 04` | `feature/spec-05-landing-home` | `Pronta para TDD` |

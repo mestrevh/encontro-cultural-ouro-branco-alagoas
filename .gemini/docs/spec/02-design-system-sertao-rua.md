@@ -3,7 +3,7 @@
 | Campo | Valor |
 | --- | --- |
 | **ID / Arquivo** | `02-design-system-sertao-rua.md` |
-| **Status** | `Pronta para TDD` |
+| **Status** | `Concluída` |
 | **Onda / Prioridade** | `Onda 1 (Fundação)` |
 | **Dependências** | `SPEC 01` |
 | **Branch sugerida** | `feature/spec-02-design-system` |
@@ -59,12 +59,12 @@ I3: Todo contraste texto/fundo dos tokens oficiais DEVE atingir no mínimo WCAG 
 I4: Nenhum conteúdo pode ficar permanentemente invisível (`opacity: 0`) caso animações CSS sejam desativadas por `prefers-reduced-motion: reduce`.
 
 ## Plano TDD & Critérios de Aceite
-- [ ] **T1 (Ref: R1, R3, I2, I4):** Teste em `frontend/src/styles/__tests__/design-tokens.spec.ts` validando a presença dos 11 tokens HSL "Sertão Encontra a Rua" e da media query `@media (prefers-reduced-motion: reduce)` em `global.css`, além da ausência de `#3b82f6` e `#0f172a`.
-- [ ] **T2 (Ref: R4, R5, E1, E2):** Reescrever `frontend/src/components/ui/__tests__/Button.spec.ts` usando `renderAstro()` + `@testing-library/dom` cobrindo: render como `<button type="button">` sem `href`, render como `<a href="...">` com `href`, `rel="noopener noreferrer"` automático com `target="_blank"`, estado `disabled` e variantes (`primary`, `secondary`, `ghost`, `lambe`).
-- [ ] **T3 (Ref: R8):** Teste em `frontend/src/components/ui/__tests__/Badge.spec.ts` validando renderização do texto do slot, tons disponíveis e marcação `aria-hidden="true"` no ponto pulsante decorativo.
-- [ ] **T4 (Ref: R6, E3, I1):** Teste em `frontend/src/components/ui/__tests__/SectionWrapper.spec.ts` validando `<section>`, `id`, superfícies `asfalto`/`pedra`/`lambe`, slot e ausência de atributo `style` inline.
-- [ ] **T5 (Ref: R7, E4):** Teste em `frontend/src/components/ui/__tests__/TickerMarquee.spec.ts` validando itens visíveis, `aria-hidden="true"` na duplicata do loop e ausência de `<script>`.
-- [ ] **Gate de Build:** `cd frontend && npm run test` (100% verde) e `cd frontend && npm run build` (0 erros, fontes empacotadas sem erro).
+- [x] **T1 (Ref: R1, R3, I2, I4):** Teste em `frontend/src/styles/__tests__/design-tokens.spec.ts` validando a presença dos 11 tokens HSL "Sertão Encontra a Rua" e da media query `@media (prefers-reduced-motion: reduce)` em `global.css`, além da ausência de `#3b82f6` e `#0f172a`.
+- [x] **T2 (Ref: R4, R5, E1, E2):** Reescrever `frontend/src/components/ui/__tests__/Button.spec.ts` usando `renderAstro()` + `@testing-library/dom` cobrindo: render como `<button type="button">` sem `href`, render como `<a href="...">` com `href`, `rel="noopener noreferrer"` automático com `target="_blank"`, estado `disabled` e variantes (`primary`, `secondary`, `ghost`, `lambe`).
+- [x] **T3 (Ref: R8):** Teste em `frontend/src/components/ui/__tests__/Badge.spec.ts` validando renderização do texto do slot, tons disponíveis e marcação `aria-hidden="true"` no ponto pulsante decorativo.
+- [x] **T4 (Ref: R6, E3, I1):** Teste em `frontend/src/components/ui/__tests__/SectionWrapper.spec.ts` validando `<section>`, `id`, superfícies `asfalto`/`pedra`/`lambe`, slot e ausência de atributo `style` inline.
+- [x] **T5 (Ref: R7, E4):** Teste em `frontend/src/components/ui/__tests__/TickerMarquee.spec.ts` validando itens visíveis, `aria-hidden="true"` na duplicata do loop e ausência de `<script>`.
+- [x] **Gate de Build:** `cd frontend && npm run test` (100% verde) e `cd frontend && npm run build` (0 erros, fontes empacotadas sem erro).
 
 ## Fora do escopo
 - Alterar as rotas/conteúdo de `index.astro`, `programacao.astro`, `sobre.astro` ou criar `/acervo` (responsabilidade das Specs `05`, `06` e `07`).
