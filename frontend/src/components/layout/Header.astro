@@ -1,58 +1,173 @@
 ---
-import Button from '../ui/Button.astro';
+import { HEADER_NAV_ITEMS, isActiveNavPath } from '@/data/navigation';
+import { SITE_METADATA } from '@/data/site';
+
+export interface Props {
+  currentPath?: string;
+}
+
+const currentPath = Astro.props.currentPath ?? Astro.url.pathname;
 ---
-<header class="sticky top-0 z-50 w-full border-b border-slate-800 bg-slate-900/80 backdrop-blur-md">
-  <div class="container mx-auto px-4 h-16 flex items-center justify-between">
-    <!-- Brand -->
-    <a href="/" class="text-xl font-bold bg-gradient-to-r from-blue-400 to-blue-600 bg-clip-text text-transparent hover:opacity-80 transition-opacity">
-      Ouro Branco
-    </a>
 
-    <!-- Desktop Nav -->
-    <nav class="hidden md:flex items-center gap-8" aria-label="Main Navigation">
-      <a href="/programacao" class="text-sm font-medium text-slate-300 hover:text-white transition-colors">Programação</a>
-      <a href="/artistas" class="text-sm font-medium text-slate-300 hover:text-white transition-colors">Artistas</a>
-      <a href="/sobre" class="text-sm font-medium text-slate-300 hover:text-white transition-colors">Sobre</a>
-      <Button variant="primary">Comprar Ingressos</Button>
-    </nav>
-
-    <!-- Mobile Nav Toggle -->
-    <button 
-      class="md:hidden p-2 -mr-2 text-slate-300 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded-md" 
-      aria-label="Menu" 
-      aria-expanded="false"
-      id="mobile-menu-btn"
+<header class="sticky top-0 z-40 w-full">
+  <div
+    class="w-full overflow-x-clip border-b border-grafite bg-asfalto/95 backdrop-blur-md"
+  >
+    <div
+      class="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-3 px-4 sm:px-6"
     >
-      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <line x1="4" x2="20" y1="12" y2="12"></line>
-        <line x1="4" x2="20" y1="6" y2="6"></line>
-        <line x1="4" x2="20" y1="18" y2="18"></line>
-      </svg>
-    </button>
+      <a
+        href="/"
+        class="inline-flex min-h-12 items-center gap-2 rounded-md py-1 transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro"
+      >
+        <span
+          class="font-display text-2xl font-black tracking-wide text-ouro uppercase sm:text-3xl"
+        >
+          {SITE_METADATA.shortName}
+        </span>
+        <span class="font-mono text-xs text-poeira">—</span>
+        <span
+          class="font-mono text-xs font-medium tracking-wider text-poeira uppercase"
+        >
+          {SITE_METADATA.city}/{SITE_METADATA.state}
+        </span>
+      </a>
+
+      <nav
+        aria-label="Navegação principal"
+        class="hidden md:flex md:items-center md:gap-1 lg:gap-2"
+      >
+        {
+          HEADER_NAV_ITEMS.map((item) => {
+            const isActive = isActiveNavPath(currentPath, item.href);
+            return (
+              <a
+                href={item.href}
+                aria-current={isActive ? 'page' : undefined}
+                class:list={[
+                  'inline-flex min-h-12 items-center rounded-md border px-3 py-2 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro',
+                  isActive
+                    ? 'border-ouro/40 bg-pedra text-ouro'
+                    : 'border-transparent text-algodao/85 hover:border-grafite hover:bg-pedra/70 hover:text-ouro',
+                ]}
+              >
+                {item.label}
+              </a>
+            );
+          })
+        }
+      </nav>
+
+      <button
+        type="button"
+        id="mobile-menu-btn"
+        data-mobile-menu-trigger
+        aria-controls="mobile-menu"
+        aria-expanded="false"
+        aria-label="Abrir menu"
+        class="inline-flex min-h-12 min-w-12 cursor-pointer items-center justify-center rounded-lg border border-grafite bg-pedra text-algodao transition-colors hover:border-ouro hover:text-ouro focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro md:hidden"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="22"
+          height="22"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <line x1="4" x2="20" y1="6" y2="6"></line>
+          <line x1="4" x2="20" y1="12" y2="12"></line>
+          <line x1="4" x2="20" y1="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
   </div>
 
-  <!-- Mobile Nav Menu (hidden by default) -->
-  <div id="mobile-menu" class="hidden md:hidden border-t border-slate-800 bg-slate-900/95 backdrop-blur-xl">
-    <nav class="flex flex-col p-4 space-y-2">
-      <a href="/programacao" class="text-base font-medium text-slate-300 hover:text-white transition-colors p-4 min-h-[44px] flex items-center rounded-lg hover:bg-slate-800/50">Programação</a>
-      <a href="/artistas" class="text-base font-medium text-slate-300 hover:text-white transition-colors p-4 min-h-[44px] flex items-center rounded-lg hover:bg-slate-800/50">Artistas</a>
-      <a href="/sobre" class="text-base font-medium text-slate-300 hover:text-white transition-colors p-4 min-h-[44px] flex items-center rounded-lg hover:bg-slate-800/50">Sobre</a>
-      <div class="pt-4 pb-2">
-        <Button variant="primary" class="w-full justify-center min-h-[44px]">Comprar Ingressos</Button>
+  <div
+    id="mobile-menu"
+    data-mobile-menu-drawer
+    hidden
+    aria-hidden="true"
+    class="fixed inset-x-0 top-16 bottom-[calc(4rem+env(safe-area-inset-bottom))] z-40 hidden overflow-y-auto border-t border-grafite bg-pedra/98 px-4 py-5 backdrop-blur-md md:hidden"
+  >
+    <div class="mx-auto flex w-full max-w-md flex-col gap-4">
+      <div class="flex items-center justify-between border-b border-grafite pb-3">
+        <span
+          class="font-mono text-xs font-bold tracking-widest text-poeira uppercase"
+        >
+          Navegação • {SITE_METADATA.shortName}
+        </span>
+        <button
+          type="button"
+          data-mobile-menu-close
+          aria-label="Fechar menu"
+          class="inline-flex min-h-12 min-w-12 cursor-pointer items-center justify-center rounded-lg border border-grafite bg-asfalto text-algodao transition-colors hover:border-ouro hover:text-ouro focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <line x1="18" x2="6" y1="6" y2="18"></line>
+            <line x1="6" x2="18" y1="6" y2="18"></line>
+          </svg>
+        </button>
       </div>
-    </nav>
+
+      <nav aria-label="Menu mobile" class="flex flex-col gap-2">
+        {
+          HEADER_NAV_ITEMS.map((item) => {
+            const isActive = isActiveNavPath(currentPath, item.href);
+            return (
+              <a
+                href={item.href}
+                aria-current={isActive ? 'page' : undefined}
+                class:list={[
+                  'flex min-h-12 items-center justify-between rounded-lg border px-4 py-3 text-base font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro',
+                  isActive
+                    ? 'border-ouro bg-asfalto text-ouro'
+                    : 'border-grafite bg-asfalto/60 text-algodao hover:border-ouro/60 hover:text-ouro',
+                ]}
+              >
+                <span>{item.label}</span>
+                <span
+                  aria-hidden="true"
+                  class="font-mono text-xs tracking-wider text-poeira uppercase"
+                >
+                  →
+                </span>
+              </a>
+            );
+          })
+        }
+      </nav>
+
+      <p
+        class="border-t border-grafite pt-4 font-mono text-xs tracking-wider text-poeira uppercase"
+      >
+        {SITE_METADATA.city} - {SITE_METADATA.state} • {SITE_METADATA.region}
+      </p>
+    </div>
   </div>
 </header>
 
 <script>
-  const btn = document.getElementById('mobile-menu-btn');
-  const menu = document.getElementById('mobile-menu');
-  
-  if (btn && menu) {
-    btn.addEventListener('click', () => {
-      const isExpanded = btn.getAttribute('aria-expanded') === 'true';
-      btn.setAttribute('aria-expanded', String(!isExpanded));
-      menu.classList.toggle('hidden');
-    });
-  }
+  import {
+    initMobileDrawer,
+    registerMobileDrawerLifecycle,
+  } from '@/lib/mobile-drawer';
+
+  registerMobileDrawerLifecycle();
+  initMobileDrawer();
 </script>

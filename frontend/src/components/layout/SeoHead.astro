@@ -1,0 +1,93 @@
+---
+import { SITE_METADATA } from '@/data/site';
+
+export interface Props {
+  title: string;
+  description?: string;
+  ogImage?: string;
+  canonicalPath?: string;
+  noindex?: boolean;
+  jsonLd?: Record<string, unknown>;
+}
+
+const { title, description, ogImage, canonicalPath, noindex = false, jsonLd } =
+  Astro.props;
+
+const siteBase = Astro.site?.toString() ?? SITE_METADATA.url;
+const resolvedTitle = title?.trim() ? title : SITE_METADATA.defaultTitle;
+const resolvedDescription = description?.trim()
+  ? description
+  : SITE_METADATA.defaultDescription;
+
+const canonicalUrl = new URL(
+  canonicalPath ?? Astro.url.pathname,
+  siteBase
+).toString();
+
+const ogImageUrl = new URL(
+  ogImage ?? SITE_METADATA.defaultOgImage,
+  siteBase
+).toString();
+
+const defaultLocation = {
+  '@type': 'Place',
+  name: `${SITE_METADATA.city} - ${SITE_METADATA.state}`,
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: SITE_METADATA.city,
+    addressRegion: SITE_METADATA.state,
+    addressCountry: SITE_METADATA.country,
+  },
+};
+
+const sameAs = [SITE_METADATA.instagramUrl, SITE_METADATA.whatsappUrl].filter(
+  (value): value is string => typeof value === 'string' && value.length > 0
+);
+
+const baseJsonLd: Record<string, unknown> = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: SITE_METADATA.name,
+  alternateName: SITE_METADATA.shortName,
+  url: canonicalUrl,
+  description: resolvedDescription,
+  image: ogImageUrl,
+  location: defaultLocation,
+  areaServed: {
+    '@type': 'AdministrativeArea',
+    name: SITE_METADATA.region,
+  },
+  ...(sameAs.length > 0 ? { sameAs } : {}),
+};
+
+const resolvedJsonLd: Record<string, unknown> = jsonLd
+  ? {
+      ...baseJsonLd,
+      ...jsonLd,
+      '@context': 'https://schema.org',
+      location: jsonLd.location ?? defaultLocation,
+    }
+  : baseJsonLd;
+
+const serializedJsonLd = JSON.stringify(resolvedJsonLd).replace(/</g, '\\u003c');
+---
+
+<title>{resolvedTitle}</title>
+<meta name="description" content={resolvedDescription} />
+<link rel="canonical" href={canonicalUrl} />
+{noindex && <meta name="robots" content="noindex, nofollow" />}
+
+<meta property="og:title" content={resolvedTitle} />
+<meta property="og:description" content={resolvedDescription} />
+<meta property="og:type" content="website" />
+<meta property="og:url" content={canonicalUrl} />
+<meta property="og:image" content={ogImageUrl} />
+<meta property="og:locale" content={SITE_METADATA.locale} />
+<meta property="og:site_name" content={SITE_METADATA.name} />
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={resolvedTitle} />
+<meta name="twitter:description" content={resolvedDescription} />
+<meta name="twitter:image" content={ogImageUrl} />
+
+<script type="application/ld+json" is:inline set:html={serializedJsonLd} />
