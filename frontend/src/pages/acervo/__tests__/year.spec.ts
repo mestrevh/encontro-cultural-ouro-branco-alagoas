@@ -140,7 +140,7 @@ describe('SPEC 06 — T5: Rotas dinâmicas estáticas /acervo/[year] (R2, R4, R7
     }
   });
 
-  it('SPEC 08: renderiza /acervo/2020 com 19 fotos reais, zero bg-lambe e fotografia limpa sem gradiente escuro', async () => {
+  it('SPEC 08 & SPEC 10 — T5: renderiza /acervo/2020 com narrativa de capítulo, nota expansível, link Próxima Edição no rodapé, 19 fotos reais e zero bg-lambe', async () => {
     const paths = await getStaticPaths();
     const path2020 = paths.find((entry) => String(entry.params.year) === '2020');
     expect(path2020).toBeDefined();
@@ -157,6 +157,63 @@ describe('SPEC 06 — T5: Rotas dinâmicas estáticas /acervo/[year] (R2, R4, R7
       expect(items).toHaveLength(19);
       expect(html).not.toContain('bg-lambe');
       expect(html).not.toContain('from-asfalto/95');
+
+      // SPEC 10 (R5): exibe chapterLabel, storyParagraphs e nota editorial de narrativa expansível
+      expect(main.textContent).toContain('Capítulo 04 • União das Crews');
+      const storyNote = main.querySelector('[data-story-status="rascunho_base"]');
+      expect(storyNote).not.toBeNull();
+      expect(storyNote?.textContent).toMatch(/História em construção/i);
+
+      // SPEC 10 (R5): rodapé do ano mais recente (2020) conecta para Próxima Edição
+      const bottomNav = within(main).getByRole('navigation', {
+        name: /Navega[cç][aã]o entre edi[cç][oõ]es/i,
+      });
+      const upcomingLink = within(bottomNav).getByRole('link', {
+        name: /Pr[oó]xima Edi[cç][aã]o/i,
+      });
+      expect(upcomingLink.getAttribute('href')).toBe(
+        '/acervo#capitulo-proxima-edicao'
+      );
+      expect(bottomNav.textContent).not.toContain('Edição mais recente do acervo');
+    } finally {
+      await cleanup();
+    }
+  });
+
+  it('SPEC 10 — T5 (E2): oculta nota editorial quando storyStatus é historia_completa e renderiza todos os parágrafos expandidos', async () => {
+    const paths = await getStaticPaths();
+    const path2017 = paths.find((entry) => String(entry.params.year) === '2017');
+    expect(path2017).toBeDefined();
+
+    const expandedProps = {
+      ...path2017!.props,
+      edition: {
+        ...path2017!.props.edition,
+        chapterLabel: 'Capítulo 01 • A Semente no Sertão',
+        storyStatus: 'historia_completa' as const,
+        storyParagraphs: [
+          'Primeiro parágrafo definitivo da memória de 2017 em Ouro Branco - AL.',
+          'Segundo parágrafo definitivo registrando os bastidores coletivos da quadra.',
+        ],
+      },
+    };
+
+    const { getByRole, cleanup } = await renderAstro(YearPage, {
+      params: path2017!.params,
+      props: expandedProps,
+      request: new Request('https://encontroculturalob.com.br/acervo/2017'),
+    });
+
+    try {
+      const main = getByRole('main');
+      expect(main.textContent).toContain('Capítulo 01 • A Semente no Sertão');
+      expect(main.textContent).toContain(
+        'Primeiro parágrafo definitivo da memória de 2017 em Ouro Branco - AL.'
+      );
+      expect(main.textContent).toContain(
+        'Segundo parágrafo definitivo registrando os bastidores coletivos da quadra.'
+      );
+      expect(main.querySelector('[data-story-status="rascunho_base"]')).toBeNull();
     } finally {
       await cleanup();
     }

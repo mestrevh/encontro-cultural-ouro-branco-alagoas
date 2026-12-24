@@ -22,7 +22,53 @@ describe('SPEC 06 & SPEC 08 — T4 & T5: Página /acervo (Arquivo Vivo Completo)
       const main = getByRole('main');
       const h1s = getAllByRole('heading', { level: 1 });
       expect(h1s).toHaveLength(1);
+      expect(h1s[0].textContent).toMatch(/Hist[oó]ria/i);
       expect(h1s[0].textContent).toMatch(/Arquivo Vivo/i);
+
+      // SPEC 10 (R3): Barra sticky de salto rápido com os 5 marcos cronológicos (>= 48px)
+      const timelineNav = within(main).getByRole('navigation', {
+        name: /Linha do tempo das edi[cç][oõ]es do ECOB/i,
+      });
+      expect(timelineNav.className).toContain('overflow-x-auto');
+      expect(timelineNav.className).toContain('snap-x');
+      expect(timelineNav.className).toContain('snap-mandatory');
+
+      const timelineAnchorLinks = within(timelineNav).getAllByRole('link');
+      expect(timelineAnchorLinks).toHaveLength(5);
+      expect(timelineAnchorLinks.map((a) => a.getAttribute('href'))).toEqual([
+        '#capitulo-2017',
+        '#capitulo-2018',
+        '#capitulo-2019',
+        '#capitulo-2020',
+        '#capitulo-proxima-edicao',
+      ]);
+      expect(timelineAnchorLinks.map((a) => a.textContent?.trim())).toEqual([
+        '2017',
+        '2018',
+        '2019',
+        '2020',
+        'Próxima Edição',
+      ]);
+      for (const anchor of timelineAnchorLinks) {
+        expect(anchor.className).toContain('min-h-12');
+      }
+
+      // SPEC 10 (R4, I2): Linha do tempo renderiza exatamente os 5 capítulos em ordem cronológica
+      const timelineChapters = Array.from(
+        main.querySelectorAll<HTMLElement>('[data-timeline-chapter]')
+      );
+      expect(timelineChapters).toHaveLength(5);
+      expect(timelineChapters.map((el) => el.dataset.timelineChapter)).toEqual([
+        '2017',
+        '2018',
+        '2019',
+        '2020',
+        'proxima-edicao',
+      ]);
+
+      // SPEC 10 (R5): Seção #galeria-completa preserva 100% intactos os 59 registros
+      const gallerySection = main.querySelector('#galeria-completa');
+      expect(gallerySection).not.toBeNull();
 
       // I4: Exatamente 59 registros (45 fotos + 14 vídeos)
       const items = Array.from(main.querySelectorAll<HTMLElement>('[data-archive-item]'));
@@ -151,6 +197,7 @@ describe('SPEC 06 & SPEC 08 — T4 & T5: Página /acervo (Arquivo Vivo Completo)
       path.join(acervoPagesDir, '[year].astro'),
       path.join(mediaComponentsDir, 'ArchiveFilters.astro'),
       path.join(mediaComponentsDir, 'ArchiveGrid.astro'),
+      path.join(mediaComponentsDir, 'HistoryTimeline.astro'),
       path.join(mediaComponentsDir, 'MediaLightbox.astro'),
     ];
 
@@ -160,6 +207,7 @@ describe('SPEC 06 & SPEC 08 — T4 & T5: Página /acervo (Arquivo Vivo Completo)
       const name = path.basename(filePath);
       expect(source, `Cor hex hardcoded em ${name}`).not.toMatch(/#[0-9a-fA-F]{3,8}\b/);
       expect(source, `Atributo style inline em ${name}`).not.toMatch(/\bstyle\s*=/i);
+      expect(source, `Uso proibido de bg-lambe em ${name}`).not.toContain('bg-lambe');
     }
   });
 });

@@ -80,6 +80,12 @@ export const publicVideoSrcSchema = z
     'videoSrc deve apontar para /media/<ano>/<arquivo>.mp4.'
   );
 
+export const EDITION_STORY_STATUSES = [
+  'rascunho_base',
+  'historia_completa',
+] as const;
+export type EditionStoryStatus = (typeof EDITION_STORY_STATUSES)[number];
+
 export function createEditionSchema<TImage extends z.ZodTypeAny>(imageField: TImage) {
   return z
     .object({
@@ -94,6 +100,9 @@ export function createEditionSchema<TImage extends z.ZodTypeAny>(imageField: TIm
       highlights: z.array(cleanTextSchema(5)).min(1),
       photoCount: z.number().int().nonnegative(),
       videoCount: z.number().int().nonnegative(),
+      chapterLabel: cleanTextSchema(5).optional(),
+      storyParagraphs: z.array(cleanTextSchema(15)).min(1).optional(),
+      storyStatus: z.enum(EDITION_STORY_STATUSES).default('rascunho_base'),
     })
     .superRefine((data, ctx) => {
       if (data.photoCount + data.videoCount === 0) {

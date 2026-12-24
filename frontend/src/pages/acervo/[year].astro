@@ -11,7 +11,11 @@ import ArchiveGrid, {
 import MediaLightbox from '@/components/media/MediaLightbox.astro';
 import SectionWrapper from '@/components/ui/SectionWrapper.astro';
 import { SITE_METADATA } from '@/data/site';
-import { countMediaByType, sortGalleryItems } from '@/lib/media-catalog';
+import {
+  countMediaByType,
+  sortGalleryItems,
+  type EditionStoryStatus,
+} from '@/lib/media-catalog';
 import {
   IMAGE_PRESETS,
   getObjectPositionForImage,
@@ -28,6 +32,9 @@ export interface EditionSummary {
   highlights: readonly string[];
   photoCount: number;
   videoCount: number;
+  chapterLabel?: string;
+  storyParagraphs?: readonly string[];
+  storyStatus?: EditionStoryStatus;
 }
 
 export interface Props {
@@ -93,6 +100,11 @@ const pageTitle = `${edition.title} (${edition.year}) | Arquivo Vivo ${SITE_META
 const pageDescription = `${edition.subtitle}. ${edition.description}`;
 const photoLabel = mediaCounts.photos === 1 ? 'foto' : 'fotos';
 const videoLabel = mediaCounts.videos === 1 ? 'vídeo' : 'vídeos';
+const storyParagraphs =
+  edition.storyParagraphs && edition.storyParagraphs.length > 0
+    ? edition.storyParagraphs
+    : [edition.description];
+const storyStatus: EditionStoryStatus = edition.storyStatus ?? 'rascunho_base';
 ---
 
 <BaseLayout
@@ -161,6 +173,14 @@ const videoLabel = mediaCounts.videos === 1 ? 'vídeo' : 'vídeos';
             </Badge>
           </div>
 
+          {
+            edition.chapterLabel && (
+              <p class="font-mono text-xs font-bold tracking-widest text-ouro uppercase">
+                {edition.chapterLabel}
+              </p>
+            )
+          }
+
           <h1
             id="edition-hero-heading"
             class="font-display text-4xl leading-[0.94] font-black tracking-tight text-balance text-algodao uppercase sm:text-5xl lg:text-6xl"
@@ -172,9 +192,21 @@ const videoLabel = mediaCounts.videos === 1 ? 'vídeo' : 'vídeos';
             {edition.subtitle}
           </p>
 
-          <p class="text-sm leading-relaxed text-poeira sm:text-base">
-            {edition.description}
-          </p>
+          <div class="space-y-3 text-sm leading-relaxed text-algodao/90 sm:text-base">
+            {storyParagraphs.map((paragraph) => <p>{paragraph}</p>)}
+          </div>
+
+          {
+            storyStatus === 'rascunho_base' && (
+              <p
+                data-story-status="rascunho_base"
+                class="rounded-sm border border-dashed border-grafite bg-pedra px-3.5 py-2.5 font-mono text-xs leading-relaxed text-poeira"
+              >
+                História em construção • Este capítulo receberá o relato
+                completo da organização.
+              </p>
+            )
+          }
 
           <ul class="space-y-2 border-y border-grafite py-4">
             {
@@ -327,9 +359,17 @@ const videoLabel = mediaCounts.videos === 1 ? 'vídeo' : 'vídeos';
               </span>
             </a>
           ) : (
-            <span class="flex min-h-14 items-center justify-end font-mono text-xs tracking-wider text-poeira uppercase">
-              Edição mais recente do acervo
-            </span>
+            <a
+              href="/acervo#capitulo-proxima-edicao"
+              class="flex min-h-14 flex-col justify-center text-right transition-colors hover:text-mandacaru focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mandacaru"
+            >
+              <span class="font-mono text-xs tracking-wider text-mandacaru uppercase">
+                Capítulo 05 • Em preparação
+              </span>
+              <span class="font-display text-2xl font-black text-algodao uppercase">
+                Próxima Edição →
+              </span>
+            </a>
           )
         }
       </div>
