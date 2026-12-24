@@ -9,6 +9,7 @@ import {
 
 interface CarouselFixture {
   root: HTMLElement;
+  controls: HTMLElement;
   slides: HTMLElement[];
   status: HTMLElement;
   counter: HTMLElement;
@@ -118,7 +119,7 @@ function createPointerLikeEvent(
   return event;
 }
 
-function mountCarouselFixture(autoplayMs = 6000): CarouselFixture {
+function mountCarouselFixture(autoplayMs = 4500): CarouselFixture {
   const slidesHtml = SLIDE_CAPTIONS.map((caption, index) => {
     const isFirst = index === 0;
     return `
@@ -209,6 +210,7 @@ function mountCarouselFixture(autoplayMs = 6000): CarouselFixture {
   const root = document.querySelector<HTMLElement>('[data-hero-carousel]')!;
   return {
     root,
+    controls: root.querySelector<HTMLElement>('[data-carousel-controls]')!,
     slides: Array.from(root.querySelectorAll<HTMLElement>('[data-carousel-slide]')),
     status: root.querySelector<HTMLElement>('[data-carousel-status]')!,
     counter: root.querySelector<HTMLElement>('[data-carousel-counter]')!,
@@ -239,8 +241,8 @@ describe('SPEC 09 — T3: Controlador Vanilla TS hero-carousel.ts (R4, R5, E2, E
     document.body.innerHTML = '';
   });
 
-  it('avança automaticamente a cada 6000ms em loop circular mantendo aria-live="polite" sem escrever texto no auto e atualizando contador/legenda/atributos (R3, R4, R5, SPEC 12 R5)', () => {
-    const fixture = mountCarouselFixture(6000);
+  it('avança automaticamente a cada 4500ms em loop circular mantendo aria-live="polite" sem escrever texto no auto e atualizando contador/legenda/atributos (R3, R4, R5, SPEC 12 R5)', () => {
+    const fixture = mountCarouselFixture(4500);
     const controller = initHeroCarousel(fixture.root);
 
     expect(controller.isAutoplayActive()).toBe(true);
@@ -249,7 +251,7 @@ describe('SPEC 09 — T3: Controlador Vanilla TS hero-carousel.ts (R4, R5, E2, E
     expect(fixture.counter.textContent?.trim()).toBe('01 / 05');
 
     // Avanço automático 0 -> 1
-    vi.advanceTimersByTime(6000);
+    vi.advanceTimersByTime(4500);
     expect(fixture.slides[1].getAttribute('data-active')).toBe('true');
     expect(fixture.slides[1].hasAttribute('hidden')).toBe(false);
     expect(fixture.slides[1].hasAttribute('inert')).toBe(false);
@@ -273,7 +275,7 @@ describe('SPEC 09 — T3: Controlador Vanilla TS hero-carousel.ts (R4, R5, E2, E
     expect(fixture.status.textContent).toBe('');
 
     // Loop circular completo: 1 -> 2 -> 3 -> 4 -> 0
-    vi.advanceTimersByTime(6000 * 4);
+    vi.advanceTimersByTime(4500 * 4);
     expect(fixture.slides[0].getAttribute('data-active')).toBe('true');
     expect(fixture.slides[0].hasAttribute('hidden')).toBe(false);
     expect(fixture.counter.textContent?.trim()).toBe('01 / 05');
@@ -326,8 +328,8 @@ describe('SPEC 09 — T3: Controlador Vanilla TS hero-carousel.ts (R4, R5, E2, E
     expect(fixture.counter.textContent?.trim()).toBe('05 / 05');
   });
 
-  it('mantém pausa manual (userPaused) prevalecendo sobre pointerleave, focusout e visibilitychange (R5, E3)', () => {
-    const fixture = mountCarouselFixture(6000);
+  it('mantém pausa manual (userPaused) prevalecendo sobre pointerleave, focusout e visibilitychange, e retoma imediatamente ao clicar Reproduzir mesmo sob hover/foco (R5, E3)', () => {
+    const fixture = mountCarouselFixture(4500);
     const controller = initHeroCarousel(fixture.root);
 
     // Usuário clica em pausar — aria-label permanece fixo coerente com aria-pressed="true" (SPEC 12 R5)
@@ -338,15 +340,16 @@ describe('SPEC 09 — T3: Controlador Vanilla TS hero-carousel.ts (R4, R5, E2, E
       'Pausar apresentação automática de fotos'
     );
 
-    // Hover mouse entra e sai
-    fixture.root.dispatchEvent(
+    // Hover mouse entra e sai nos controles
+    fixture.controls.dispatchEvent(
       createPointerLikeEvent('pointerenter', { pointerType: 'mouse' })
     );
-    fixture.root.dispatchEvent(
+    fixture.controls.dispatchEvent(
       createPointerLikeEvent('pointerleave', { pointerType: 'mouse' })
     );
 
-    // Foco entra e sai
+    // Foco por teclado entra e sai
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Tab', bubbles: true }));
     fixture.nextBtn.dispatchEvent(new FocusEvent('focusin', { bubbles: true }));
     fixture.nextBtn.dispatchEvent(
       new FocusEvent('focusout', { bubbles: true, relatedTarget: document.body })
@@ -361,38 +364,65 @@ describe('SPEC 09 — T3: Controlador Vanilla TS hero-carousel.ts (R4, R5, E2, E
     vi.advanceTimersByTime(18000);
     expect(fixture.slides[0].getAttribute('data-active')).toBe('true');
 
-    // Usuário retoma manualmente
+    // Mesmo com mouse sobre os controles, clicar em Reproduzir retoma imediatamente
+    fixture.controls.dispatchEvent(
+      createPointerLikeEvent('pointerenter', { pointerType: 'mouse' })
+    );
+    fixture.toggleBtn.dispatchEvent(
+      createPointerLikeEvent('pointerdown', { pointerType: 'mouse' })
+    );
+    fixture.toggleBtn.dispatchEvent(new FocusEvent('focusin', { bubbles: true }));
     fixture.toggleBtn.click();
     expect(controller.isAutoplayActive()).toBe(true);
     expect(fixture.toggleBtn.getAttribute('aria-pressed')).toBe('false');
     expect(fixture.toggleBtn.getAttribute('aria-label')).toBe(
       'Pausar apresentação automática de fotos'
     );
-    vi.advanceTimersByTime(6000);
+    vi.advanceTimersByTime(4500);
     expect(fixture.slides[1].getAttribute('data-active')).toBe('true');
   });
 
-  it('pausa contextualmente no hover de mouse, foco e aba oculta, ignorando pointerenter de toque mobile (R5)', () => {
-    const fixture = mountCarouselFixture(6000);
+  it('NÃO congela autoplay quando o mouse repousa sobre a foto do Hero nem ao clicar botões com mouse, mas pausa ao passar o mouse nos controles, ao navegar por teclado (Tab) ou ocultar aba (R5)', () => {
+    const fixture = mountCarouselFixture(4500);
     const controller = initHeroCarousel(fixture.root);
 
-    // Touch pointerenter NÃO pausa autoplay
+    // Mouse sobre a área da foto/hero (root fora de [data-carousel-controls]) NÃO congela autoplay!
     fixture.root.dispatchEvent(
+      createPointerLikeEvent('pointerenter', { pointerType: 'mouse' })
+    );
+    expect(controller.isAutoplayActive()).toBe(true);
+    vi.advanceTimersByTime(4500);
+    expect(fixture.slides[1].getAttribute('data-active')).toBe('true');
+
+    // Clique de mouse em Próxima foto (pointerdown + focusin + click) NÃO congela autoplay!
+    fixture.nextBtn.dispatchEvent(
+      createPointerLikeEvent('pointerdown', { pointerType: 'mouse' })
+    );
+    fixture.nextBtn.dispatchEvent(new FocusEvent('focusin', { bubbles: true }));
+    fixture.nextBtn.click();
+    expect(fixture.slides[2].getAttribute('data-active')).toBe('true');
+    expect(controller.isAutoplayActive()).toBe(true);
+    vi.advanceTimersByTime(4500);
+    expect(fixture.slides[3].getAttribute('data-active')).toBe('true');
+
+    // Touch pointerenter nos controles NÃO pausa autoplay
+    fixture.controls.dispatchEvent(
       createPointerLikeEvent('pointerenter', { pointerType: 'touch' })
     );
     expect(controller.isAutoplayActive()).toBe(true);
 
-    // Mouse pointerenter pausa e pointerleave retoma
-    fixture.root.dispatchEvent(
+    // Mouse pointerenter nos controles pausa e pointerleave retoma
+    fixture.controls.dispatchEvent(
       createPointerLikeEvent('pointerenter', { pointerType: 'mouse' })
     );
     expect(controller.isAutoplayActive()).toBe(false);
-    fixture.root.dispatchEvent(
+    fixture.controls.dispatchEvent(
       createPointerLikeEvent('pointerleave', { pointerType: 'mouse' })
     );
     expect(controller.isAutoplayActive()).toBe(true);
 
-    // Focusin pausa e focusout externo retoma
+    // Foco por teclado (Tab -> focusin) pausa e focusout externo retoma
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Tab', bubbles: true }));
     fixture.prevBtn.dispatchEvent(new FocusEvent('focusin', { bubbles: true }));
     expect(controller.isAutoplayActive()).toBe(false);
     fixture.prevBtn.dispatchEvent(
@@ -505,34 +535,38 @@ describe('SPEC 09 — T3: Controlador Vanilla TS hero-carousel.ts (R4, R5, E2, E
     expect(fixture.slides[0].getAttribute('data-active')).toBe('true');
   });
 
-  it('é idempotente e limpa timers/listeners integralmente no astro:before-swap do ClientRouter (R5, E5)', () => {
+  it('é idempotente, preserva timer ativo em astro:page-load subsequente no mesmo DOM e limpa integralmente no astro:before-swap do ClientRouter (R5, E5)', () => {
     registerHeroCarouselLifecycle(document);
     registerHeroCarouselLifecycle(document);
 
-    const fixture = mountCarouselFixture(6000);
+    const fixture = mountCarouselFixture(4500);
 
-    // Múltiplos astro:page-load não duplicam timers nem listeners
+    // Montagem inicial + astro:page-load no mesmo DOM conectado NÃO reseta o timer em andamento
+    mountHeroCarousels(document);
+    vi.advanceTimersByTime(2500);
     document.dispatchEvent(new Event('astro:page-load'));
-    document.dispatchEvent(new Event('astro:page-load'));
+    vi.advanceTimersByTime(2000);
+    // 2500 + 2000 = 4500ms -> já deve ter avançado para slide 1 sem reiniciar do zero!
+    expect(fixture.slides[1].getAttribute('data-active')).toBe('true');
 
     fixture.nextBtn.click();
     // Se houvesse listeners duplicados, teria avançado 2 vezes
-    expect(fixture.slides[1].getAttribute('data-active')).toBe('true');
+    expect(fixture.slides[2].getAttribute('data-active')).toBe('true');
 
     // astro:before-swap destrói timer e listeners
     document.dispatchEvent(new Event('astro:before-swap'));
 
     vi.advanceTimersByTime(18000);
-    expect(fixture.slides[1].getAttribute('data-active')).toBe('true');
+    expect(fixture.slides[2].getAttribute('data-active')).toBe('true');
 
     fixture.nextBtn.click();
-    expect(fixture.slides[1].getAttribute('data-active')).toBe('true');
+    expect(fixture.slides[2].getAttribute('data-active')).toBe('true');
 
     // Novo mountHeroCarousels() reativa normalmente
     const mounted = mountHeroCarousels(document);
     expect(mounted).toHaveLength(1);
     fixture.nextBtn.click();
-    expect(fixture.slides[2].getAttribute('data-active')).toBe('true');
+    expect(fixture.slides[3].getAttribute('data-active')).toBe('true');
   });
 
   it('aplica hidden via transitionend, cancela ocultação em troca rápida e mantém aria-live="polite" sem sobrescrever texto durante autoplay (R3, R4, SPEC 12 R5)', () => {
