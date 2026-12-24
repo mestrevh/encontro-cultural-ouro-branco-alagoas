@@ -18,7 +18,7 @@ export interface HeroCarouselController {
   destroy: () => void;
 }
 
-export const DEFAULT_AUTOPLAY_MS = 6000;
+export const DEFAULT_AUTOPLAY_MS = 4500;
 export const SWIPE_MIN_DISTANCE_PX = 40;
 export const SWIPE_AXIS_RATIO = 1.2;
 
@@ -26,7 +26,10 @@ const TRANSITION_FALLBACK_MS = 750;
 const PAUSE_LABEL = 'Pausar apresentação automática de fotos';
 
 const activeControllers = new WeakMap<HTMLElement, HeroCarouselController>();
-const mountedByDocument = new WeakMap<Document, HeroCarouselController[]>();
+const mountedByDocument = new WeakMap<
+  Document,
+  Array<{ root: HTMLElement; controller: HeroCarouselController }>
+>();
 const boundLifecycleTargets = new WeakSet<EventTarget>();
 
 function formatCounter(index: number, total: number): string {
@@ -84,6 +87,7 @@ export function initHeroCarousel(root: HTMLElement): HeroCarouselController {
   const autoplayMs =
     Number.isFinite(rawMs) && rawMs > 0 ? rawMs : DEFAULT_AUTOPLAY_MS;
 
+  const controlsEl = root.querySelector<HTMLElement>('[data-carousel-controls]');
   const statusEl = root.querySelector<HTMLElement>('[data-carousel-status]');
   const counterEl = root.querySelector<HTMLElement>('[data-carousel-counter]');
   const captionEl = root.querySelector<HTMLElement>('[data-carousel-caption]');
@@ -123,6 +127,7 @@ export function initHeroCarousel(root: HTMLElement): HeroCarouselController {
 
   let intervalId: ReturnType<typeof setInterval> | null = null;
   let destroyed = false;
+  let lastInteractionWasPointer = false;
   let activePointerId: number | null = null;
   let pointerStartX = 0;
   let pointerStartY = 0;
@@ -279,6 +284,10 @@ export function initHeroCarousel(root: HTMLElement): HeroCarouselController {
 
     // Revela slide alvo imediatamente sob o slide anterior em fade-out
     cancelPendingHide(nextSlide);
+    const nextImg = nextSlide.querySelector<HTMLImageElement>('img');
+    if (nextImg && nextImg.loading === 'lazy') {
+      nextImg.loading = 'eager';
+    }
     nextSlide.hidden = false;
     nextSlide.removeAttribute('hidden');
     nextSlide.inert = false;
@@ -316,6 +325,10 @@ export function initHeroCarousel(root: HTMLElement): HeroCarouselController {
   const toggleUserPause = (): void => {
     if (destroyed) return;
     state.userPaused = !state.userPaused;
+    if (!state.userPaused) {
+      state.hoverPaused = false;
+      state.focusPaused = false;
+    }
     syncToggleButton();
     syncAutoplayTimer();
   };
@@ -359,8 +372,25 @@ export function initHeroCarousel(root: HTMLElement): HeroCarouselController {
     { signal }
   );
 
-  // Pausa contextual no hover apenas para mouse (nunca trava em touch mobile)
-  root.addEventListener(
+  // Diferencia foco por teclado (WCAG APG) de clique/toque por ponteiro
+  doc.addEventListener(
+    'pointerdown',
+    () => {
+      lastInteractionWasPointer = true;
+    },
+    { capture: true, signal }
+  );
+
+  doc.addEventListener(
+    'keydown',
+    () => {
+      lastInteractionWasPointer = false;
+    },
+    { capture: true, signal }
+  );
+
+  // Pausa contextual no hover apenas sobre a barra de controles (nunca na foto full-viewport)
+  controlsEl?.addEventListener(
     'pointerenter',
     (event: PointerEvent) => {
       if (event.pointerType === 'mouse') {
@@ -371,7 +401,7 @@ export function initHeroCarousel(root: HTMLElement): HeroCarouselController {
     { signal }
   );
 
-  root.addEventListener(
+  controlsEl?.addEventListener(
     'pointerleave',
     (event: PointerEvent) => {
       if (event.pointerType === 'mouse') {
@@ -382,12 +412,14 @@ export function initHeroCarousel(root: HTMLElement): HeroCarouselController {
     { signal }
   );
 
-  // Pausa contextual no foco de teclado
+  // Pausa contextual apenas no foco de teclado (não congela após cliques de mouse/toque)
   root.addEventListener(
     'focusin',
     () => {
-      state.focusPaused = true;
-      syncAutoplayTimer();
+      if (!lastInteractionWasPointer) {
+        state.focusPaused = true;
+        syncAutoplayTimer();
+      }
     },
     { signal }
   );
@@ -518,9 +550,9 @@ export function initHeroCarousel(root: HTMLElement): HeroCarouselController {
 }
 
 export function destroyHeroCarousels(doc: Document = document): void {
-  const controllers = mountedByDocument.get(doc);
-  if (controllers) {
-    for (const controller of controllers) {
+  const entries = mountedByDocument.get(doc);
+  if (entries) {
+    for (const { controller } of entries) {
       controller.destroy();
     }
     mountedByDocument.delete(doc);
@@ -530,14 +562,26 @@ export function destroyHeroCarousels(doc: Document = document): void {
 export function mountHeroCarousels(
   doc: Document = document
 ): HeroCarouselController[] {
-  destroyHeroCarousels(doc);
-
   const roots = Array.from(
     doc.querySelectorAll<HTMLElement>('[data-hero-carousel]')
   );
-  const controllers = roots.map((root) => initHeroCarousel(root));
-  mountedByDocument.set(doc, controllers);
-  return controllers;
+  const currentRoots = new Set(roots);
+  const existingEntries = mountedByDocument.get(doc) ?? [];
+
+  for (const { root, controller } of existingEntries) {
+    if (!currentRoots.has(root) || !root.isConnected) {
+      controller.destroy();
+    }
+  }
+
+  const nextEntries = roots.map((root) => {
+    const existing = activeControllers.get(root);
+    const controller = existing ?? initHeroCarousel(root);
+    return { root, controller };
+  });
+
+  mountedByDocument.set(doc, nextEntries);
+  return nextEntries.map((entry) => entry.controller);
 }
 
 export function registerHeroCarouselLifecycle(

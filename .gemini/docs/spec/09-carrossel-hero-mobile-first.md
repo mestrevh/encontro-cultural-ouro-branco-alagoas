@@ -43,12 +43,12 @@ R4: **Acessibilidade WAI-ARIA APG & Ergonomia Mobile (`>= 48px`):**
   - Navegação por teclado (`ArrowLeft` / `ArrowRight`) nos controles e gesto **swipe horizontal** via Pointer Events (`|dx| >= 40px` e `|dx| > |dy| * 1.2`) com `touch-pan-y` para nunca bloquear scroll vertical.
 
 R5: **Autoplay Inteligente, `prefers-reduced-motion` & Lifecycle `ClientRouter`:**
-  - Intervalo padrão de `6000ms` (`data-autoplay-ms="6000"`).
-  - Autoplay **somente** roda quando `!userPaused && !hoverPaused && !focusPaused && !docHidden && !reducedMotion && totalSlides > 1`.
-  - Se `window.matchMedia('(prefers-reduced-motion: reduce)').matches === true`, autoplay nasce desativado (`aria-pressed="true"` no botão pausar) e transições respeitam `motion-reduce:transition-none`.
-  - Pausa contextual automática em `pointerenter` (`pointerType === 'mouse'` apenas, evitando trava em toque mobile), `focusin` e `document.visibilityState === 'hidden'`.
-  - Se o usuário clicou em Pausar (`userPaused = true`), sair do hover/foco ou voltar para a aba **NUNCA** retoma o autoplay.
-  - Limpeza completa via `AbortController` + `clearInterval` em `astro:before-swap` e inicialização idempotente em `astro:page-load`.
+  - Intervalo padrão de `4500ms` (`data-autoplay-ms="4500"`).
+  - Autoplay **somente** roda quando `!userPaused && !hoverPaused && !focusPaused && !docHidden && totalSlides > 1`.
+  - Se `window.matchMedia('(prefers-reduced-motion: reduce)').matches === true`, `userPaused` nasce `true` (`aria-pressed="true"` no botão pausar), transições respeitam `motion-reduce:transition-none`, e o usuário pode fazer opt-in manual clicando no botão toggle.
+  - Pausa contextual automática em `pointerenter` (`pointerType === 'mouse'` apenas) escopada à barra `[data-carousel-controls]` (nunca no container full-viewport `root`, para não congelar o carrossel quando o cursor descansa sobre a foto do Hero), em foco por teclado (`focusin` sem `pointerdown` prévio — nunca congelando em cliques de mouse/toque), e em `document.visibilityState === 'hidden'`.
+  - Se o usuário clicou em Pausar (`userPaused = true`), sair do hover/foco ou voltar para a aba **NUNCA** retoma o autoplay; se o usuário clicou em Reproduzir (`userPaused = false`), o autoplay retoma imediatamente limpando pausas contextuais transitórias.
+  - Limpeza completa via `AbortController` + `clearInterval` em `astro:before-swap` e inicialização idempotente em `astro:page-load` sem resetar o timer de instâncias já montadas no mesmo DOM.
 
 ## Exemplo (User stories)
 E1: Dado um visitante abrindo `/` no celular (390px, 4G) Quando o Hero carrega Então vê imediatamente a foto HD da 4ª Edição (`eager`, `fetchpriority="high"`) com título e CTAs legíveis, enquanto as demais 4 fotos permanecem `hidden` e `lazy` até a troca automática (6s) ou manual.
