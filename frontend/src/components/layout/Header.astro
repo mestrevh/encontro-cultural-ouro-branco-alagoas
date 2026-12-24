@@ -318,23 +318,38 @@ const currentPath = Astro.props.currentPath ?? Astro.url.pathname;
   initMobileDrawer();
 
   function setupHeaderDropdowns() {
-    const dropdowns = document.querySelectorAll<HTMLDetailsElement>(
-      '[data-header-dropdown]'
-    );
-    document.addEventListener('click', (event) => {
-      const target = event.target as Node | null;
-      for (const dd of dropdowns) {
-        if (dd.open && target && !dd.contains(target)) {
+    const doc = document;
+    const boundKey = '__ecobHeaderDropdownsBound';
+    if ((doc as unknown as Record<string, boolean>)[boundKey]) {
+      return;
+    }
+    (doc as unknown as Record<string, boolean>)[boundKey] = true;
+
+    const closeOpenDropdowns = (target?: Node | null) => {
+      for (const dd of doc.querySelectorAll<HTMLDetailsElement>(
+        '[data-header-dropdown][open]'
+      )) {
+        if (!target || !dd.contains(target)) {
           dd.open = false;
         }
+      }
+    };
+
+    doc.addEventListener('click', (event) => {
+      const target = event.target as Node | null;
+      if (target instanceof Element && target.closest('[data-header-dropdown] a[href]')) {
+        closeOpenDropdowns();
+        return;
+      }
+      closeOpenDropdowns(target);
+    });
+    doc.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        closeOpenDropdowns();
       }
     });
-    document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape') {
-        for (const dd of dropdowns) {
-          dd.open = false;
-        }
-      }
+    doc.addEventListener('astro:before-swap', () => {
+      closeOpenDropdowns();
     });
   }
 
