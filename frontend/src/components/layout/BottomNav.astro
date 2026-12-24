@@ -17,12 +17,12 @@ const currentPath = Astro.props.currentPath ?? Astro.url.pathname;
       BOTTOM_NAV_ITEMS.map((item) => {
         const isActive = isActiveNavPath(currentPath, item.href);
         return (
-          <li class="flex">
+          <li class="flex min-w-0">
             <a
               href={item.href}
               aria-current={isActive ? 'page' : undefined}
               class:list={[
-                'flex min-h-12 w-full flex-col items-center justify-center gap-1 border-t-2 px-1 py-2 font-mono text-xs font-medium tracking-wide transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro',
+                'flex min-h-12 w-full flex-col items-center justify-center gap-1 border-t-2 px-1 py-2 font-mono text-[11px] leading-none font-medium tracking-normal whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro sm:text-xs sm:tracking-wide',
                 isActive
                   ? 'border-ouro text-ouro'
                   : 'border-transparent text-poeira hover:text-algodao',

@@ -11,8 +11,8 @@ const EXPECTED_MODALITIES = [
   { name: 'Cyphers', slug: 'cyphers' },
 ] as const;
 
-describe('SPEC 05 — T4: ModalitiesBentoSection (R1, R3, I4)', () => {
-  it('exibe as 5 modalidades reais em Bento Grid mobile-first com links /batalhas#<slug> e imagens otimizadas', async () => {
+describe('SPEC 05 & SPEC 11 — T4/T2: ModalitiesBentoSection (R1, R3, R4, I2, I4, I5)', () => {
+  it('exibe H2 "Modalidades", CTA "Ver regras completas" -> /modalidades e as 5 modalidades reais em Bento Grid mobile-first com links /modalidades#<slug> e imagens otimizadas', async () => {
     const modalities = (await getCollection('modalities')).map(
       (entry) => entry.data
     );
@@ -26,13 +26,26 @@ describe('SPEC 05 — T4: ModalitiesBentoSection (R1, R3, I4)', () => {
 
     try {
       const heading = getByRole('heading', { level: 2 });
-      expect(heading.textContent).toMatch(/modalidades|batalhas/i);
+      expect(heading.textContent?.trim()).toBe('Modalidades');
+
+      const rulesCta = getByRole('link', { name: /ver regras completas/i });
+      expect(rulesCta.getAttribute('href')).toBe('/modalidades');
 
       for (const expected of EXPECTED_MODALITIES) {
         const cardLink = getByRole('link', {
           name: new RegExp(expected.name, 'i'),
         });
-        expect(cardLink.getAttribute('href')).toBe(`/batalhas#${expected.slug}`);
+        expect(cardLink.getAttribute('href')).toBe(
+          `/modalidades#${expected.slug}`
+        );
+      }
+
+      // SPEC 11 (I2): nenhum link interno pode apontar para /batalhas
+      const allLinks = Array.from(container.querySelectorAll('a'));
+      for (const link of allLinks) {
+        expect(link.getAttribute('href') ?? '').not.toMatch(
+          /^\/batalhas(?:#|\/|$)/
+        );
       }
 
       const grid = container.querySelector('[data-bento-grid]');

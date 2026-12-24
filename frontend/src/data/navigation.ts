@@ -24,8 +24,8 @@ export const NAV_ITEMS: readonly NavItem[] = [
     showInBottomNav: true,
   },
   {
-    label: 'Batalhas',
-    href: '/batalhas',
+    label: 'Modalidades',
+    href: '/modalidades',
     icon: 'battle',
     showInHeader: true,
     showInBottomNav: true,

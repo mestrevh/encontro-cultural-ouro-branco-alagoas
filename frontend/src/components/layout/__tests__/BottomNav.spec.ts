@@ -30,16 +30,20 @@ describe('SPEC 03 — T4: BottomNav Mobile Thumb-Zone (R5, R7b, R8, E2, I1, I2)'
 
       const expectedDestinations = [
         { label: 'Início', href: '/' },
-        { label: 'Batalhas', href: '/batalhas' },
+        { label: 'Modalidades', href: '/modalidades' },
         { label: 'Acervo', href: '/acervo' },
         { label: 'Info', href: '/programacao' },
       ];
 
       expectedDestinations.forEach(({ label, href }, index) => {
         const link = links[index];
+        const linkClasses = link.getAttribute('class') ?? '';
         expect(link.textContent?.trim()).toBe(label);
         expect(link.getAttribute('href')).toBe(href);
-        expect(link.getAttribute('class') ?? '').toMatch(/\bmin-h-12\b/);
+        expect(linkClasses).toMatch(/\bmin-h-12\b/);
+        expect(linkClasses).toContain('px-1');
+        expect(linkClasses).toContain('text-[11px]');
+        expect(linkClasses).toContain('sm:text-xs');
         expect(link.querySelector('button')).toBeNull();
       });
 
@@ -66,13 +70,38 @@ describe('SPEC 03 — T4: BottomNav Mobile Thumb-Zone (R5, R7b, R8, E2, I1, I2)'
       });
 
       const inicio = within(nav).getByRole('link', { name: 'Início' });
-      const batalhas = within(nav).getByRole('link', { name: 'Batalhas' });
+      const modalidades = within(nav).getByRole('link', { name: 'Modalidades' });
       const acervo = within(nav).getByRole('link', { name: 'Acervo' });
       const info = within(nav).getByRole('link', { name: 'Info' });
 
       expect(acervo.getAttribute('aria-current')).toBe('page');
       expect(inicio.getAttribute('aria-current')).toBeNull();
-      expect(batalhas.getAttribute('aria-current')).toBeNull();
+      expect(modalidades.getAttribute('aria-current')).toBeNull();
+      expect(info.getAttribute('aria-current')).toBeNull();
+    } finally {
+      await cleanup();
+    }
+  });
+
+  it('marca Modalidades (/modalidades) com aria-current="page" quando na rota /modalidades (SPEC 11: R2, E2)', async () => {
+    const { getByRole, cleanup } = await renderAstro(BottomNav, {
+      request: new Request('https://encontroculturalob.com.br/modalidades'),
+    });
+
+    try {
+      const nav = getByRole('navigation', {
+        name: 'Navegação rápida mobile',
+      });
+
+      const inicio = within(nav).getByRole('link', { name: 'Início' });
+      const modalidades = within(nav).getByRole('link', { name: 'Modalidades' });
+      const acervo = within(nav).getByRole('link', { name: 'Acervo' });
+      const info = within(nav).getByRole('link', { name: 'Info' });
+
+      expect(modalidades.getAttribute('href')).toBe('/modalidades');
+      expect(modalidades.getAttribute('aria-current')).toBe('page');
+      expect(inicio.getAttribute('aria-current')).toBeNull();
+      expect(acervo.getAttribute('aria-current')).toBeNull();
       expect(info.getAttribute('aria-current')).toBeNull();
     } finally {
       await cleanup();

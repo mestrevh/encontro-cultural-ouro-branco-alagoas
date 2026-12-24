@@ -28,7 +28,7 @@ describe('SPEC 03 — T3: Header (R3, R7b, R8, I1, I2)', () => {
       });
       const expectedLinks = [
         { name: 'Início', href: '/' },
-        { name: 'Batalhas', href: '/batalhas' },
+        { name: 'Modalidades', href: '/modalidades' },
         { name: 'Acervo', href: '/acervo' },
         { name: 'Programação', href: '/programacao' },
         { name: 'Sobre', href: '/sobre' },
@@ -102,9 +102,37 @@ describe('SPEC 03 — T3: Header (R3, R7b, R8, I1, I2)', () => {
     }
   });
 
-  it('garante invariantes: nenhum href inválido, zero <button> em <a>, zero style inline e zero cores hex/azul SaaS (I1, I2)', async () => {
+  it('marca aria-current="page" em /modalidades no Header desktop e no Drawer mobile (SPEC 11: R2, E2)', async () => {
+    const { getByRole, container, cleanup } = await renderAstro(Header, {
+      request: new Request('https://encontroculturalob.com.br/modalidades'),
+    });
+
+    try {
+      const desktopNav = getByRole('navigation', {
+        name: /navegação principal/i,
+      });
+
+      const modalidadesLink = within(desktopNav).getByRole('link', {
+        name: 'Modalidades',
+      });
+      expect(modalidadesLink.getAttribute('href')).toBe('/modalidades');
+      expect(modalidadesLink.getAttribute('aria-current')).toBe('page');
+
+      const drawerModalidades = container.querySelector(
+        '[data-mobile-menu-drawer] a[href="/modalidades"]'
+      );
+      expect(drawerModalidades?.getAttribute('aria-current')).toBe('page');
+      expect(
+        drawerModalidades?.querySelector('span')?.textContent?.trim()
+      ).toBe('Modalidades');
+    } finally {
+      await cleanup();
+    }
+  });
+
+  it('garante invariantes: nenhum href inválido ou /batalhas, zero <button> em <a>, zero style inline e zero cores hex/azul SaaS (I1, I2)', async () => {
     const { container, cleanup } = await renderAstro(Header, {
-      request: new Request('https://encontroculturalob.com.br/batalhas'),
+      request: new Request('https://encontroculturalob.com.br/modalidades'),
     });
 
     try {
@@ -117,6 +145,7 @@ describe('SPEC 03 — T3: Header (R3, R7b, R8, I1, I2)', () => {
         expect(href).not.toBe('#');
         expect(href).not.toBe('/termos');
         expect(href).not.toBe('/privacidade');
+        expect(href).not.toMatch(/^\/batalhas(?:#|\/|$)/);
         expect(link.querySelector('button')).toBeNull();
       }
 

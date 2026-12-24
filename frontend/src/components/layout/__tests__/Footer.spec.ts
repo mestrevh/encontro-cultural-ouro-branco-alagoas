@@ -35,7 +35,7 @@ describe('SPEC 03 — T5: Footer Real & Verdade Cultural (R6, R7, R7b, I1, I2)',
       const nav = within(footer).getByRole('navigation');
       const expectedRoutes = [
         { name: 'Início', href: '/' },
-        { name: 'Batalhas', href: '/batalhas' },
+        { name: 'Modalidades', href: '/modalidades' },
         { name: 'Acervo', href: '/acervo' },
         { name: 'Programação', href: '/programacao' },
         { name: 'Sobre', href: '/sobre' },
@@ -67,6 +67,7 @@ describe('SPEC 03 — T5: Footer Real & Verdade Cultural (R6, R7, R7b, I1, I2)',
         expect(href).not.toBe('#');
         expect(href).not.toBe('/termos');
         expect(href).not.toBe('/privacidade');
+        expect(href).not.toMatch(/^\/batalhas(?:#|\/|$)/);
         expect(href).not.toMatch(/instagram\.com|facebook\.com|wa\.me|whatsapp/i);
         expect(link.querySelector('button')).toBeNull();
       }
