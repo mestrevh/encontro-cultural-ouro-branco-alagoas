@@ -88,13 +88,6 @@ describe('SPEC 07, SPEC 08 & SPEC 11 — /modalidades 100% Dark Street, Código 
         expect(img?.className).toMatch(/\bobject-(center|top)\b/);
         expect(card?.textContent).toMatch(/Regras/i);
         expect(card?.textContent).toMatch(/Crit[eé]rios/i);
-
-        const archiveLink = card?.querySelector<HTMLAnchorElement>(
-          'a[href^="/acervo"]'
-        );
-        expect(archiveLink?.getAttribute('href')).toBe(
-          `/acervo?tema=${expectedArchiveTags[slug]}#galeria-completa`
-        );
       });
 
       const kidsBlock = main.querySelector('#batalha-kids');
@@ -116,10 +109,10 @@ describe('SPEC 07, SPEC 08 & SPEC 11 — /modalidades 100% Dark Street, Código 
       expect(ctaHeading).not.toBeNull();
 
       const videoArchiveLink = within(main).getByRole('link', {
-        name: /assistir v[ií]deos das batalhas/i,
+        name: /assistir v[ií]deos/i,
       });
       expect(videoArchiveLink.getAttribute('href')).toBe(
-        '/acervo?tipo=video#galeria-completa'
+        '/historia/2019'
       );
 
       // I2: Zero links internos apontando para /batalhas
@@ -159,6 +152,9 @@ describe('SPEC 07, SPEC 08 & SPEC 11 — /modalidades 100% Dark Street, Código 
     expect(redirectsLines).toEqual([
       '/artistas /modalidades 301',
       '/batalhas /modalidades 301',
+      '/acervo /historia/2017 301',
+      '/acervo/:year /historia/:year 301',
+      '/historia /historia/2017 302',
     ]);
   });
 

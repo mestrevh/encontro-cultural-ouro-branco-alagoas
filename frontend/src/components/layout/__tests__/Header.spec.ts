@@ -22,20 +22,38 @@ describe('SPEC 03 — T3: Header (R3, R7b, R8, I1, I2)', () => {
       expect(brandLink.getAttribute('href')).toBe('/');
       expect(brandLink.querySelector('svg[aria-hidden="true"]')).not.toBeNull();
 
-      // Navegação principal desktop com as 5 rotas reais
+      // Navegação principal desktop com rotas + dropdown História (2017–2020 e Próxima Edição)
       const desktopNav = getByRole('navigation', {
         name: /navegação principal/i,
       });
       const expectedLinks = [
         { name: 'Início', href: '/' },
         { name: 'Modalidades', href: '/modalidades' },
-        { name: 'Acervo', href: '/acervo' },
         { name: 'Programação', href: '/programacao' },
         { name: 'Sobre', href: '/sobre' },
       ];
+      const historyChildren = [
+        { name: '2017', href: '/historia/2017' },
+        { name: '2018', href: '/historia/2018' },
+        { name: '2019', href: '/historia/2019' },
+        { name: '2020', href: '/historia/2020' },
+        { name: 'Próxima Edição', href: '/historia/proxima-edicao' },
+      ];
+
+      const summary = desktopNav.querySelector('details summary');
+      expect(summary?.textContent?.trim()).toBe('História');
+      const dropdownLinks = Array.from(
+        desktopNav.querySelectorAll('details ul a')
+      ).map((a) => ({
+        name: a.textContent?.trim(),
+        href: a.getAttribute('href'),
+      }));
+      expect(dropdownLinks).toEqual(historyChildren);
 
       const navLinks = within(desktopNav).getAllByRole('link');
-      expect(navLinks).toHaveLength(expectedLinks.length);
+      expect(navLinks).toHaveLength(
+        expectedLinks.length + historyChildren.length
+      );
 
       for (const { name, href } of expectedLinks) {
         const link = within(desktopNav).getByRole('link', { name });
@@ -85,9 +103,9 @@ describe('SPEC 03 — T3: Header (R3, R7b, R8, I1, I2)', () => {
     }
   });
 
-  it('marca aria-current="page" na rota ativa inclusive em subrotas como /acervo/2019 (R8)', async () => {
+  it('marca aria-current="page" no menu História em subrotas como /historia/2019 (R8)', async () => {
     const { getByRole, container, cleanup } = await renderAstro(Header, {
-      request: new Request('https://encontroculturalob.com.br/acervo/2019'),
+      request: new Request('https://encontroculturalob.com.br/historia/2019'),
     });
 
     try {
@@ -95,16 +113,16 @@ describe('SPEC 03 — T3: Header (R3, R7b, R8, I1, I2)', () => {
         name: /navegação principal/i,
       });
 
-      const acervoLink = within(desktopNav).getByRole('link', {
-        name: 'Acervo',
-      });
-      expect(acervoLink.getAttribute('aria-current')).toBe('page');
-      // SPEC 08 (R6): indicador editorial limpo (borda inferior dourada) sem caixinha quadrada de formulário
-      expect(acervoLink.className).toContain('border-b-2');
-      expect(acervoLink.className).toContain('border-ouro');
-      expect(acervoLink.className).toContain('text-ouro');
-      expect(acervoLink.className).not.toContain('border-ouro/40');
-      expect(acervoLink.className).not.toContain('bg-pedra');
+      const historySummary = desktopNav.querySelector('details summary');
+      expect(historySummary?.getAttribute('aria-current')).toBe('page');
+      expect(historySummary?.className).toContain('border-b-2');
+      expect(historySummary?.className).toContain('border-ouro');
+      expect(historySummary?.className).toContain('text-ouro');
+
+      const yearLink = desktopNav.querySelector(
+        'details ul a[href="/historia/2019"]'
+      );
+      expect(yearLink?.getAttribute('aria-current')).toBe('page');
 
       const inicioLink = within(desktopNav).getByRole('link', {
         name: 'Início',
@@ -112,10 +130,10 @@ describe('SPEC 03 — T3: Header (R3, R7b, R8, I1, I2)', () => {
       expect(inicioLink.getAttribute('aria-current')).toBeNull();
 
       // Também marca no Drawer mobile
-      const drawerAcervo = container.querySelector(
-        '[data-mobile-menu-drawer] a[href="/acervo"]'
+      const drawerYear = container.querySelector(
+        '[data-mobile-menu-drawer] a[href="/historia/2019"]'
       );
-      expect(drawerAcervo?.getAttribute('aria-current')).toBe('page');
+      expect(drawerYear?.getAttribute('aria-current')).toBe('page');
     } finally {
       await cleanup();
     }

@@ -128,7 +128,7 @@ describe('SPEC 05 & SPEC 08 — T1 & T5: Landing Page / Home ECOB 100% Dark Stre
         (a) => a.getAttribute('href')
       );
       expect(communityLinks).toContain('/sobre');
-      expect(communityLinks).toContain('/acervo');
+      expect(communityLinks).toContain('/historia/2017');
 
       // I5: Verdade cultural — zero dados fictícios ou banco de imagens proibido
       expect(hasForbiddenContent(html)).toBe(false);

@@ -38,7 +38,7 @@ describe('SPEC 03 — T5: Footer Real & Verdade Cultural (R6, R7, R7b, I1, I2)',
       const expectedRoutes = [
         { name: 'Início', href: '/' },
         { name: 'Modalidades', href: '/modalidades' },
-        { name: 'Acervo', href: '/acervo' },
+        { name: 'História', href: '/historia/2017' },
         { name: 'Programação', href: '/programacao' },
         { name: 'Sobre', href: '/sobre' },
       ];

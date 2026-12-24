@@ -1,2 +1,5 @@
 /artistas /modalidades 301
 /batalhas /modalidades 301
+/acervo /historia/2017 301
+/acervo/:year /historia/:year 301
+/historia /historia/2017 302

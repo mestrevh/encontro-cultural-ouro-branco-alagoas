@@ -31,7 +31,7 @@ describe('SPEC 03 — T4: BottomNav Mobile Thumb-Zone (R5, R7b, R8, E2, I1, I2)'
       const expectedDestinations = [
         { label: 'Início', href: '/' },
         { label: 'Modalidades', href: '/modalidades' },
-        { label: 'Acervo', href: '/acervo' },
+        { label: 'História', href: '/historia/2017' },
         { label: 'Info', href: '/programacao' },
       ];
 
@@ -59,9 +59,9 @@ describe('SPEC 03 — T4: BottomNav Mobile Thumb-Zone (R5, R7b, R8, E2, I1, I2)'
     }
   });
 
-  it('marca aria-current="page" corretamente em subrotas como /acervo/2019 (R8, E2)', async () => {
+  it('marca aria-current="page" corretamente em subrotas como /historia/2019 (R8, E2)', async () => {
     const { getByRole, cleanup } = await renderAstro(BottomNav, {
-      request: new Request('https://encontroculturalob.com.br/acervo/2019'),
+      request: new Request('https://encontroculturalob.com.br/historia/2019'),
     });
 
     try {
@@ -71,10 +71,10 @@ describe('SPEC 03 — T4: BottomNav Mobile Thumb-Zone (R5, R7b, R8, E2, I1, I2)'
 
       const inicio = within(nav).getByRole('link', { name: 'Início' });
       const modalidades = within(nav).getByRole('link', { name: 'Modalidades' });
-      const acervo = within(nav).getByRole('link', { name: 'Acervo' });
+      const historia = within(nav).getByRole('link', { name: 'História' });
       const info = within(nav).getByRole('link', { name: 'Info' });
 
-      expect(acervo.getAttribute('aria-current')).toBe('page');
+      expect(historia.getAttribute('aria-current')).toBe('page');
       expect(inicio.getAttribute('aria-current')).toBeNull();
       expect(modalidades.getAttribute('aria-current')).toBeNull();
       expect(info.getAttribute('aria-current')).toBeNull();
@@ -95,13 +95,13 @@ describe('SPEC 03 — T4: BottomNav Mobile Thumb-Zone (R5, R7b, R8, E2, I1, I2)'
 
       const inicio = within(nav).getByRole('link', { name: 'Início' });
       const modalidades = within(nav).getByRole('link', { name: 'Modalidades' });
-      const acervo = within(nav).getByRole('link', { name: 'Acervo' });
+      const historia = within(nav).getByRole('link', { name: 'História' });
       const info = within(nav).getByRole('link', { name: 'Info' });
 
       expect(modalidades.getAttribute('href')).toBe('/modalidades');
       expect(modalidades.getAttribute('aria-current')).toBe('page');
       expect(inicio.getAttribute('aria-current')).toBeNull();
-      expect(acervo.getAttribute('aria-current')).toBeNull();
+      expect(historia.getAttribute('aria-current')).toBeNull();
       expect(info.getAttribute('aria-current')).toBeNull();
     } finally {
       await cleanup();
@@ -129,9 +129,9 @@ describe('SPEC 03 — T4: BottomNav Mobile Thumb-Zone (R5, R7b, R8, E2, I1, I2)'
     }
   });
 
-  it('suporta trailing slash (/acervo/) e evita falso positivo de prefixo parcial (/acervo-extra) (R8)', async () => {
+  it('suporta trailing slash (/historia/) e evita falso positivo de prefixo parcial (/historia-extra) (R8)', async () => {
     const trailingSlashRender = await renderAstro(BottomNav, {
-      request: new Request('https://encontroculturalob.com.br/acervo/'),
+      request: new Request('https://encontroculturalob.com.br/historia/'),
     });
 
     try {
@@ -139,14 +139,14 @@ describe('SPEC 03 — T4: BottomNav Mobile Thumb-Zone (R5, R7b, R8, E2, I1, I2)'
         name: 'Navegação rápida mobile',
       });
       expect(
-        within(nav).getByRole('link', { name: 'Acervo' }).getAttribute('aria-current')
+        within(nav).getByRole('link', { name: 'História' }).getAttribute('aria-current')
       ).toBe('page');
     } finally {
       await trailingSlashRender.cleanup();
     }
 
     const partialPrefixRender = await renderAstro(BottomNav, {
-      request: new Request('https://encontroculturalob.com.br/acervo-extra'),
+      request: new Request('https://encontroculturalob.com.br/historia-extra'),
     });
 
     try {
@@ -154,7 +154,7 @@ describe('SPEC 03 — T4: BottomNav Mobile Thumb-Zone (R5, R7b, R8, E2, I1, I2)'
         name: 'Navegação rápida mobile',
       });
       expect(
-        within(nav).getByRole('link', { name: 'Acervo' }).getAttribute('aria-current')
+        within(nav).getByRole('link', { name: 'História' }).getAttribute('aria-current')
       ).toBeNull();
     } finally {
       await partialPrefixRender.cleanup();
