@@ -1,0 +1,338 @@
+---
+import type { ImageMetadata } from 'astro';
+import { getCollection } from 'astro:content';
+import { Picture, getImage } from 'astro:assets';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Badge from '@/components/ui/Badge.astro';
+import ArchiveFilters from '@/components/media/ArchiveFilters.astro';
+import ArchiveGrid, {
+  type ArchiveGridItem,
+} from '@/components/media/ArchiveGrid.astro';
+import MediaLightbox from '@/components/media/MediaLightbox.astro';
+import SectionWrapper from '@/components/ui/SectionWrapper.astro';
+import { SITE_METADATA } from '@/data/site';
+import { countMediaByType, sortGalleryItems } from '@/lib/media-catalog';
+
+export interface EditionSummary {
+  year: number;
+  ordinal: string;
+  title: string;
+  subtitle: string;
+  description: string;
+  coverImage: ImageMetadata;
+  highlights: readonly string[];
+  photoCount: number;
+  videoCount: number;
+}
+
+export interface Props {
+  edition: EditionSummary;
+  items: readonly ArchiveGridItem[];
+  prevEdition?: { year: number; ordinal: string; title: string };
+  nextEdition?: { year: number; ordinal: string; title: string };
+  allYears: readonly number[];
+}
+
+export async function getStaticPaths() {
+  const editionsAsc = (await getCollection('editions'))
+    .map((entry) => entry.data)
+    .sort((a, b) => a.year - b.year);
+
+  const allGallery = sortGalleryItems(
+    (await getCollection('gallery')).map((entry) => entry.data)
+  );
+  const allYears = editionsAsc.map((edition) => edition.year);
+
+  return editionsAsc.map((edition, index) => {
+    const editionItems = allGallery.filter(
+      (item) => item.year === edition.year
+    );
+    const prev = index > 0 ? editionsAsc[index - 1] : undefined;
+    const next =
+      index < editionsAsc.length - 1 ? editionsAsc[index + 1] : undefined;
+
+    return {
+      params: { year: String(edition.year) },
+      props: {
+        edition,
+        items: editionItems,
+        prevEdition: prev
+          ? { year: prev.year, ordinal: prev.ordinal, title: prev.title }
+          : undefined,
+        nextEdition: next
+          ? { year: next.year, ordinal: next.ordinal, title: next.title }
+          : undefined,
+        allYears,
+      },
+    };
+  });
+}
+
+const { edition, items, prevEdition, nextEdition, allYears } = Astro.props;
+const mediaCounts = countMediaByType(items);
+
+const optimizedOg = await getImage({
+  src: edition.coverImage,
+  format: 'jpeg',
+  width: Math.min(edition.coverImage.width, 1200),
+  quality: 82,
+});
+
+const pageTitle = `${edition.title} (${edition.year}) | Arquivo Vivo ${SITE_METADATA.shortName}`;
+const pageDescription = `${edition.subtitle}. ${edition.description}`;
+const photoLabel = mediaCounts.photos === 1 ? 'foto' : 'fotos';
+const videoLabel = mediaCounts.videos === 1 ? 'vídeo' : 'vídeos';
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={pageDescription}
+  ogImage={optimizedOg.src}
+  canonicalPath={`/acervo/${edition.year}`}
+  jsonLd={{
+    '@type': 'CollectionPage',
+    name: pageTitle,
+    description: pageDescription,
+  }}
+>
+  <SectionWrapper
+    surface="asfalto"
+    grain
+    ariaLabelledby="edition-hero-heading"
+    class="pt-6 pb-10 sm:pt-10 sm:pb-12"
+  >
+    <div class="flex flex-col gap-6 lg:gap-8">
+      <div
+        class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"
+      >
+        <a
+          href="/acervo"
+          class="inline-flex min-h-12 w-fit items-center gap-2 rounded-lg border border-grafite bg-pedra px-4 py-2 font-mono text-xs font-bold tracking-wider text-algodao uppercase transition-colors hover:border-ouro hover:text-ouro focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro"
+        >
+          <span aria-hidden="true">←</span>
+          <span>Voltar para todo o Acervo</span>
+        </a>
+
+        <nav
+          aria-label="Alternar edição por ano"
+          class="flex items-center gap-2 overflow-x-auto snap-x snap-mandatory pb-1 sm:overflow-visible sm:pb-0"
+        >
+          {
+            allYears.map((yr) => {
+              const isCurrent = yr === edition.year;
+              return (
+                <a
+                  href={`/acervo/${yr}`}
+                  aria-current={isCurrent ? 'page' : undefined}
+                  class:list={[
+                    'inline-flex min-h-12 shrink-0 snap-start items-center justify-center rounded-lg border px-4 py-2 font-mono text-xs font-bold tracking-wider uppercase transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro',
+                    isCurrent
+                      ? 'border-ouro bg-ouro text-tinta'
+                      : 'border-grafite bg-pedra text-algodao hover:border-ouro hover:text-ouro',
+                  ]}
+                >
+                  {yr}
+                </a>
+              );
+            })
+          }
+        </nav>
+      </div>
+
+      <div class="grid grid-cols-1 items-start gap-6 lg:grid-cols-12 lg:gap-8">
+        <div class="flex flex-col gap-4 lg:col-span-7">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <Badge tone="ouro">
+              {`${edition.ordinal} • ${edition.year}`}
+            </Badge>
+            <Badge tone="neutro">
+              {`${mediaCounts.photos} ${photoLabel} • ${mediaCounts.videos} ${videoLabel}`}
+            </Badge>
+          </div>
+
+          <h1
+            id="edition-hero-heading"
+            class="font-display text-4xl leading-[0.95] font-black tracking-tight text-balance text-algodao uppercase sm:text-5xl lg:text-6xl"
+          >
+            {edition.title}
+          </h1>
+
+          <p class="font-sans text-base font-bold text-ouro sm:text-lg">
+            {edition.subtitle}
+          </p>
+
+          <p class="text-sm leading-relaxed text-poeira sm:text-base">
+            {edition.description}
+          </p>
+
+          <ul class="space-y-2 border-y border-grafite py-4">
+            {
+              edition.highlights.map((highlight) => (
+                <li class="flex items-start gap-2.5 text-sm leading-relaxed text-algodao">
+                  <span
+                    aria-hidden="true"
+                    class="mt-2 inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-ouro"
+                  />
+                  <span>{highlight}</span>
+                </li>
+              ))
+            }
+          </ul>
+
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <button
+              type="button"
+              data-share-trigger=""
+              data-share-title={`${edition.title} (${edition.year}) — Arquivo Vivo ECOB`}
+              data-share-text={edition.subtitle}
+              data-share-url={`/acervo/${edition.year}`}
+              class="inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-lg border border-ouro bg-ouro px-5 py-3 font-sans text-sm font-bold tracking-wide text-tinta transition-colors hover:bg-ouro/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <circle cx="18" cy="5" r="3"></circle>
+                <circle cx="6" cy="12" r="3"></circle>
+                <circle cx="18" cy="19" r="3"></circle>
+                <line x1="8.59" x2="15.42" y1="13.51" y2="17.49"></line>
+                <line x1="15.41" x2="8.59" y1="6.51" y2="10.49"></line>
+              </svg>
+              <span>Compartilhar edição</span>
+            </button>
+
+            <span
+              data-share-status=""
+              role="status"
+              aria-live="polite"
+              aria-atomic="true"
+              hidden
+              class="hidden rounded-lg border border-ouro/50 bg-pedra px-3.5 py-2 font-mono text-xs font-bold tracking-wider text-ouro uppercase"
+            >
+            </span>
+          </div>
+        </div>
+
+        <div
+          class="overflow-hidden rounded-2xl border border-grafite bg-pedra lg:col-span-5"
+        >
+          <div class="aspect-[4/3] w-full overflow-hidden">
+            <Picture
+              src={edition.coverImage}
+              formats={['avif', 'webp']}
+              widths={[400, 720, 1080]}
+              sizes="(max-width: 1024px) 100vw, 42vw"
+              alt={`Foto de capa histórica da ${edition.ordinal} (${edition.year}) — ${edition.title}`}
+              loading="eager"
+              fetchpriority="high"
+              decoding="sync"
+              class="h-full w-full object-cover object-top"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  </SectionWrapper>
+
+  <SectionWrapper
+    surface="pedra"
+    bordered
+    ariaLabel={`Registros históricos da edição ${edition.year}`}
+    class="pt-8 pb-12 sm:pt-10"
+  >
+    <div data-archive-root="" class="flex flex-col gap-6 sm:gap-8">
+      <ArchiveFilters
+        totalCount={items.length}
+        showYearFilter={false}
+        showTypeFilter={true}
+        showTagFilter={false}
+      />
+
+      <ArchiveGrid items={items} showYearBadge={false} />
+    </div>
+  </SectionWrapper>
+
+  <SectionWrapper
+    surface="asfalto"
+    ariaLabel="Navegação entre edições do ECOB"
+    class="pt-8 pb-24 sm:pt-10 md:pb-16"
+  >
+    <nav
+      aria-label="Navegação entre edições"
+      class="grid grid-cols-1 gap-3 sm:grid-cols-3"
+    >
+      <div>
+        {
+          prevEdition ? (
+            <a
+              href={`/acervo/${prevEdition.year}`}
+              class="flex min-h-14 flex-col justify-center rounded-xl border border-grafite bg-pedra px-4 py-3 text-left transition-colors hover:border-ouro focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro"
+            >
+              <span class="font-mono text-xs tracking-wider text-poeira uppercase">
+                ← Edição anterior
+              </span>
+              <span class="font-display text-2xl font-black text-algodao uppercase">
+                {`${prevEdition.ordinal} (${prevEdition.year})`}
+              </span>
+            </a>
+          ) : (
+            <span class="flex min-h-14 items-center rounded-xl border border-grafite/50 bg-pedra/40 px-4 py-3 font-mono text-xs tracking-wider text-poeira uppercase">
+              Primeira edição documentada
+            </span>
+          )
+        }
+      </div>
+
+      <div class="flex items-stretch">
+        <a
+          href="/acervo"
+          class="flex min-h-14 w-full items-center justify-center rounded-xl border border-grafite bg-pedra px-4 py-3 text-center font-mono text-xs font-bold tracking-wider text-ouro uppercase transition-colors hover:border-ouro focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro"
+        >
+          Ver todo o Arquivo Vivo
+        </a>
+      </div>
+
+      <div>
+        {
+          nextEdition ? (
+            <a
+              href={`/acervo/${nextEdition.year}`}
+              class="flex min-h-14 flex-col justify-center rounded-xl border border-grafite bg-pedra px-4 py-3 text-right transition-colors hover:border-ouro focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro"
+            >
+              <span class="font-mono text-xs tracking-wider text-poeira uppercase">
+                Próxima edição →
+              </span>
+              <span class="font-display text-2xl font-black text-algodao uppercase">
+                {`${nextEdition.ordinal} (${nextEdition.year})`}
+              </span>
+            </a>
+          ) : (
+            <span class="flex min-h-14 items-center justify-end rounded-xl border border-grafite/50 bg-pedra/40 px-4 py-3 font-mono text-xs tracking-wider text-poeira uppercase">
+              Edição mais recente do acervo
+            </span>
+          )
+        }
+      </div>
+    </nav>
+  </SectionWrapper>
+
+  <MediaLightbox />
+
+  <script>
+    import {
+      initShareTriggers,
+      registerShareTriggersLifecycle,
+    } from '@/lib/web-share';
+
+    registerShareTriggersLifecycle();
+    initShareTriggers();
+  </script>
+</BaseLayout>

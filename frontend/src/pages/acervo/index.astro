@@ -1,0 +1,138 @@
+---
+import { getCollection } from 'astro:content';
+import { getImage } from 'astro:assets';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Badge from '@/components/ui/Badge.astro';
+import SectionWrapper from '@/components/ui/SectionWrapper.astro';
+import ArchiveFilters from '@/components/media/ArchiveFilters.astro';
+import ArchiveGrid from '@/components/media/ArchiveGrid.astro';
+import MediaLightbox from '@/components/media/MediaLightbox.astro';
+import { SITE_METADATA } from '@/data/site';
+import {
+  countMediaByType,
+  sortEditionsDesc,
+  sortGalleryItems,
+} from '@/lib/media-catalog';
+
+const editions = sortEditionsDesc(
+  (await getCollection('editions')).map((entry) => entry.data)
+);
+const gallery = sortGalleryItems(
+  (await getCollection('gallery')).map((entry) => entry.data)
+);
+
+const mediaCounts = countMediaByType(gallery);
+const editionYearsDesc = editions.map((edition) => edition.year);
+const minYear = Math.min(...editionYearsDesc);
+const maxYear = Math.max(...editionYearsDesc);
+
+const leadEdition = editions[0];
+const optimizedOg = leadEdition?.coverImage
+  ? await getImage({
+      src: leadEdition.coverImage,
+      format: 'jpeg',
+      width: Math.min(leadEdition.coverImage.width, 1200),
+      quality: 82,
+    })
+  : undefined;
+
+const pageTitle = `Arquivo Vivo (${minYear}–${maxYear}) | ${SITE_METADATA.shortName} — ${SITE_METADATA.name}`;
+const pageDescription = `Explore os ${mediaCounts.total} registros históricos reais (${mediaCounts.photos} fotos e ${mediaCounts.videos} vídeos) das ${editions.length} edições do Encontro Cultural de Ouro Branco - AL (${minYear}–${maxYear}).`;
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={pageDescription}
+  ogImage={optimizedOg?.src}
+  canonicalPath="/acervo"
+  jsonLd={{
+    '@type': 'CollectionPage',
+    name: pageTitle,
+    description: pageDescription,
+  }}
+>
+  <SectionWrapper
+    surface="asfalto"
+    grain
+    ariaLabelledby="acervo-hero-heading"
+    class="pt-8 pb-10 sm:pt-12 sm:pb-12"
+  >
+    <div class="flex flex-col gap-6 lg:gap-8">
+      <div class="flex flex-wrap items-center gap-2.5">
+        <Badge tone="ouro">{`Memória Real ${minYear}–${maxYear}`}</Badge>
+        <Badge tone="neutro">
+          {`${mediaCounts.total} registros • ${mediaCounts.photos} fotos • ${mediaCounts.videos} vídeos`}
+        </Badge>
+      </div>
+
+      <div class="max-w-3xl space-y-3">
+        <h1
+          id="acervo-hero-heading"
+          class="font-display text-5xl leading-[0.94] font-black tracking-tight text-balance text-algodao uppercase sm:text-6xl lg:text-7xl"
+        >
+          Arquivo Vivo do <span class="text-ouro">ECOB</span>
+        </h1>
+        <p class="text-base leading-relaxed text-poeira sm:text-lg">
+          Cada foto e cada vídeo preserva a caminhada do Breaking, Free Step e
+          da Cultura Hip Hop em Ouro Branco - AL. Filtre por edição, tipo ou
+          modalidade — os vídeos só carregam quando você aperta o play.
+        </p>
+      </div>
+
+      <nav
+        aria-label="Acessar páginas dedicadas por edição"
+        class="grid grid-cols-2 gap-3 sm:grid-cols-4"
+      >
+        {
+          editions.map((edition) => (
+            <a
+              href={`/acervo/${edition.year}`}
+              class="group flex min-h-12 flex-col justify-between gap-1 rounded-xl border border-grafite bg-pedra p-3.5 transition-colors hover:border-ouro focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro sm:p-4"
+            >
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-mono text-xs font-bold tracking-wider text-ouro uppercase">
+                  {edition.ordinal}
+                </span>
+                <span
+                  aria-hidden="true"
+                  class="font-mono text-xs text-poeira transition-transform group-hover:translate-x-0.5 group-hover:text-ouro"
+                >
+                  →
+                </span>
+              </div>
+              <span class="font-display text-3xl leading-none font-black text-algodao group-hover:text-ouro sm:text-4xl">
+                {edition.year}
+              </span>
+              <span class="font-mono text-xs text-poeira">
+                {edition.videoCount > 0
+                  ? `${edition.photoCount} fotos • ${edition.videoCount} vídeos`
+                  : `${edition.photoCount} fotos`}
+              </span>
+            </a>
+          ))
+        }
+      </nav>
+    </div>
+  </SectionWrapper>
+
+  <SectionWrapper
+    surface="pedra"
+    bordered
+    ariaLabel="Galeria completa e filtros do Arquivo Vivo"
+    class="pt-8 pb-24 sm:pt-10 md:pb-16"
+  >
+    <div data-archive-root="" class="flex flex-col gap-6 sm:gap-8">
+      <ArchiveFilters
+        totalCount={gallery.length}
+        years={editionYearsDesc}
+        showYearFilter
+        showTypeFilter
+        showTagFilter
+      />
+
+      <ArchiveGrid items={gallery} showYearBadge />
+    </div>
+  </SectionWrapper>
+
+  <MediaLightbox />
+</BaseLayout>

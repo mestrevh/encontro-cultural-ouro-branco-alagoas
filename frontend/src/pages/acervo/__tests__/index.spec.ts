@@ -1,0 +1,152 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { describe, expect, it } from 'vitest';
+import { within } from '@testing-library/dom';
+import { renderAstro } from '@/test/render-astro';
+import { hasForbiddenContent } from '@/lib/media-catalog';
+import AcervoIndexPage from '../index.astro';
+
+const mediaComponentsDir = path.resolve(__dirname, '../../../components/media');
+const acervoPagesDir = path.resolve(__dirname, '..');
+
+describe('SPEC 06 — T4: Página /acervo (Arquivo Vivo Completo — R1, R3, R4, I1, I4)', () => {
+  it('renderiza todos os 57 registros (43 fotos + 14 vídeos) ordenados por edição descendente, filtros acessíveis, MediaLightbox e ZERO <video> no HTML inicial', async () => {
+    const { getAllByRole, getByRole, document, html, cleanup } =
+      await renderAstro(AcervoIndexPage, {
+        request: new Request('https://encontroculturalob.com.br/acervo'),
+      });
+
+    try {
+      // BaseLayout + pt-BR + único <h1>
+      expect(document.documentElement.lang).toBe('pt-BR');
+      const main = getByRole('main');
+      const h1s = getAllByRole('heading', { level: 1 });
+      expect(h1s).toHaveLength(1);
+      expect(h1s[0].textContent).toMatch(/Arquivo Vivo/i);
+
+      // I4: Exatamente 57 registros (43 fotos + 14 vídeos)
+      const items = Array.from(main.querySelectorAll<HTMLElement>('[data-archive-item]'));
+      expect(items).toHaveLength(57);
+
+      const photos = items.filter((el) => el.dataset.type === 'image');
+      const videos = items.filter((el) => el.dataset.type === 'video');
+      expect(photos).toHaveLength(43);
+      expect(videos).toHaveLength(14);
+
+      // R1: Ordenação decrescente por edição (2020 -> 2019 -> 2018 -> 2017)
+      const yearsSequence = items.map((el) => Number(el.dataset.year));
+      const sortedDesc = [...yearsSequence].sort((a, b) => b - a);
+      expect(yearsSequence).toEqual(sortedDesc);
+      expect(yearsSequence[0]).toBe(2020);
+      expect(yearsSequence[yearsSequence.length - 1]).toBe(2017);
+
+      // R1 & R3: ArchiveFilters com chips por Ano, Tipo e Tema/Modalidade em barra horizontal mobile-first (>= 48px)
+      const filtersRoot = main.querySelector('[data-archive-filters]');
+      expect(filtersRoot).not.toBeNull();
+
+      const chipStrips = Array.from(
+        filtersRoot?.querySelectorAll('[data-filter-strip]') ?? []
+      );
+      expect(chipStrips.length).toBeGreaterThanOrEqual(3);
+      for (const strip of chipStrips) {
+        expect(strip.className).toContain('overflow-x-auto');
+        expect(strip.className).toContain('snap-x');
+        expect(strip.className).toContain('snap-mandatory');
+      }
+
+      const yearValues = Array.from(
+        main.querySelectorAll<HTMLButtonElement>('[data-filter-group="year"]')
+      ).map((btn) => btn.dataset.filterValue);
+      expect(yearValues).toEqual(['all', '2020', '2019', '2018', '2017']);
+
+      const typeValues = Array.from(
+        main.querySelectorAll<HTMLButtonElement>('[data-filter-group="type"]')
+      ).map((btn) => btn.dataset.filterValue);
+      expect(typeValues).toEqual(['all', 'image', 'video']);
+
+      const tagValues = Array.from(
+        main.querySelectorAll<HTMLButtonElement>('[data-filter-group="tag"]')
+      ).map((btn) => btn.dataset.filterValue);
+      expect(tagValues).toEqual(['all', 'breaking', '1vs1', '2vs2', 'kids', 'cypher']);
+
+      const allFilterButtons = Array.from(
+        main.querySelectorAll<HTMLButtonElement>('[data-filter-group]')
+      );
+      for (const btn of allFilterButtons) {
+        expect(btn.className).toContain('min-h-12');
+        expect(['true', 'false']).toContain(btn.getAttribute('aria-pressed'));
+      }
+
+      // Contador acessível aria-live="polite" + estado vazio com botão "Limpar filtros"
+      const counter = main.querySelector('[data-archive-count]');
+      expect(counter?.getAttribute('aria-live')).toBe('polite');
+      expect(counter?.textContent?.trim()).toBe('Exibindo 57 de 57 registros');
+
+      const emptyState = main.querySelector('[data-archive-empty]');
+      expect(emptyState).not.toBeNull();
+      expect(emptyState?.textContent).toContain('Limpar filtros');
+
+      // R4: Fotos com <picture>, loading="lazy", decoding="async", object-cover object-top e data-lightbox-src
+      for (const photoCard of photos) {
+        expect(photoCard.querySelector('picture')).not.toBeNull();
+        const img = photoCard.querySelector('img');
+        expect(img).not.toBeNull();
+        expect(img?.getAttribute('loading')).toBe('lazy');
+        expect(img?.getAttribute('decoding')).toBe('async');
+        expect(img?.className).toContain('object-cover');
+        expect(img?.className).toContain('object-top');
+        expect(photoCard.dataset.lightboxSrc?.length).toBeGreaterThan(0);
+      }
+
+      // R4: Vídeos usam VideoFacade em modo botão (sem href) e ZERO <video> no HTML inicial
+      const videoFacadeButtons = main.querySelectorAll<HTMLButtonElement>(
+        'button[data-video-facade]'
+      );
+      expect(videoFacadeButtons).toHaveLength(14);
+
+      // I1: ZERO tags <video> ou <video src="..."> no HTML estático inicial
+      expect(document.querySelectorAll('video')).toHaveLength(0);
+      expect(html.toLowerCase()).not.toContain('<video');
+
+      // R5: MediaLightbox <dialog aria-modal="true" aria-labelledby="...">
+      const lightbox = document.querySelector<HTMLDialogElement>('[data-media-lightbox]');
+      expect(lightbox).not.toBeNull();
+      expect(lightbox?.tagName.toLowerCase()).toBe('dialog');
+      expect(lightbox?.getAttribute('aria-modal')).toBe('true');
+      expect(lightbox?.getAttribute('aria-labelledby')).toBeTruthy();
+
+      // Links para as 4 páginas dedicadas /acervo/[year]
+      const editionLinks = Array.from(within(main).getAllByRole('link')).map((a) =>
+        a.getAttribute('href')
+      );
+      expect(editionLinks).toContain('/acervo/2017');
+      expect(editionLinks).toContain('/acervo/2018');
+      expect(editionLinks).toContain('/acervo/2019');
+      expect(editionLinks).toContain('/acervo/2020');
+
+      // Zero style inline e zero dados fictícios
+      expect(document.querySelectorAll('[style]')).toHaveLength(0);
+      expect(hasForbiddenContent(html)).toBe(false);
+    } finally {
+      await cleanup();
+    }
+  });
+
+  it('mantém zero cores hex hardcoded e zero atributo style inline nos componentes de mídia e páginas /acervo', () => {
+    const astroFiles = [
+      path.join(acervoPagesDir, 'index.astro'),
+      path.join(acervoPagesDir, '[year].astro'),
+      path.join(mediaComponentsDir, 'ArchiveFilters.astro'),
+      path.join(mediaComponentsDir, 'ArchiveGrid.astro'),
+      path.join(mediaComponentsDir, 'MediaLightbox.astro'),
+    ];
+
+    for (const filePath of astroFiles) {
+      expect(fs.existsSync(filePath), `Arquivo ausente: ${filePath}`).toBe(true);
+      const source = fs.readFileSync(filePath, 'utf-8');
+      const name = path.basename(filePath);
+      expect(source, `Cor hex hardcoded em ${name}`).not.toMatch(/#[0-9a-fA-F]{3,8}\b/);
+      expect(source, `Atributo style inline em ${name}`).not.toMatch(/\bstyle\s*=/i);
+    }
+  });
+});
