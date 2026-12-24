@@ -11,5 +11,6 @@ export default getViteConfig({
     globals: true,
     environment: 'node',
     testTimeout: 15000,
+    globalSetup: ['./src/test/sync-content-layer.ts'],
   },
 });

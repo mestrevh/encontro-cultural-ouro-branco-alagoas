@@ -1,0 +1,19 @@
+{
+  "slug": "breaking-2vs2",
+  "name": "Breaking 2vs2",
+  "format": "2vs2",
+  "tagline": "Sintonia de dupla, rotinas combinadas e estratégia de crew no centro da roda.",
+  "description": "Categoria que consagrou disputas memoráveis em 2019 e 2020 em Ouro Branco - AL, reunindo duplas da mesma crew ou conexões entre cidades do Nordeste com rotinas sincronizadas e transições criativas.",
+  "rules": [
+    "Cada dupla realiza entradas alternadas podendo incluir comandos e rotinas sincronizadas entre os dois integrantes.",
+    "Respeito rigoroso ao espaço da dupla adversária durante a entrada no piso.",
+    "Em caso de empate técnico na avaliação, realiza-se um round extra decisivo (tie-break)."
+  ],
+  "judgingCriteria": [
+    "Conexão, química de dupla e execução de rotinas",
+    "Equilíbrio técnico entre os dois integrantes",
+    "Musicalidade coletiva e impacto das transições",
+    "Fundação de Breaking e criatividade estratégica"
+  ],
+  "coverImage": "../../assets/media/2020/local_IMG_20200105_093431_897.jpg"
+}

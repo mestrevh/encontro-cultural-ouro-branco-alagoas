@@ -4,15 +4,16 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 describe('Edicoes Culturais Data & Media Verification', () => {
-  const publicDir = path.resolve(__dirname, '../../public');
+  const frontendRoot = path.resolve(__dirname, '../..');
+  const publicDir = path.join(frontendRoot, 'public');
 
   it('should contain data for 2017, 2018, 2019, and 2020', () => {
-    const years = [2017, 2018, 2019, 2020];
-    years.forEach(year => {
+    const years = [2017, 2018, 2019, 2020] as const;
+    years.forEach((year) => {
       expect(EDICOES_CULTURAIS[year]).toBeDefined();
       expect(EDICOES_CULTURAIS[year].year).toBe(year);
       expect(EDICOES_CULTURAIS[year].items.length).toBeGreaterThan(0);
-      expect(EDICOES_CULTURAIS[year].coverImage).toBeTruthy();
+      expect(EDICOES_CULTURAIS[year].coverImage).toMatch(/^src\/assets\/media\//);
     });
   });
 
@@ -29,31 +30,39 @@ describe('Edicoes Culturais Data & Media Verification', () => {
     const edicao2019 = getEdicaoByYear(2019);
     expect(edicao2019).toBeDefined();
     expect(edicao2019?.year).toBe(2019);
-    expect(edicao2019?.title).toContain('2019');
+    expect(edicao2019?.editionName).toContain('2019');
   });
 
-  it('should verify every media item file exists in the public directory', () => {
+  it('should verify every photo/poster exists in src/assets/media and every video exists in public/media', () => {
     const allMedia = getAllMedia();
-    expect(allMedia.length).toBeGreaterThan(40);
+    expect(allMedia).toHaveLength(57);
 
     for (const media of allMedia) {
-      const relativePath = media.src.startsWith('/') ? media.src.slice(1) : media.src;
-      const fullPath = path.join(publicDir, relativePath);
-      
-      const fileExists = fs.existsSync(fullPath);
-      expect(fileExists).toBe(true);
-      
-      const stat = fs.statSync(fullPath);
-      expect(stat.size).toBeGreaterThan(0);
+      if (media.type === 'image') {
+        expect(media.assetPath).toBeTruthy();
+        const fullImagePath = path.join(frontendRoot, media.assetPath!);
+        expect(fs.existsSync(fullImagePath)).toBe(true);
+        expect(fs.statSync(fullImagePath).size).toBeGreaterThan(0);
+      } else {
+        const relativeVideoPath = media.src.startsWith('/') ? media.src.slice(1) : media.src;
+        const fullVideoPath = path.join(publicDir, relativeVideoPath);
+        expect(fs.existsSync(fullVideoPath)).toBe(true);
+        expect(fs.statSync(fullVideoPath).size).toBeGreaterThan(0);
+
+        expect(media.posterAssetPath).toBeTruthy();
+        const fullPosterPath = path.join(frontendRoot, media.posterAssetPath!);
+        expect(fs.existsSync(fullPosterPath)).toBe(true);
+        expect(fs.statSync(fullPosterPath).size).toBeGreaterThan(0);
+      }
     }
   });
 
-  it('should contain both image and video media types', () => {
+  it('should contain exact counts of 43 image items and 14 video items', () => {
     const allMedia = getAllMedia();
-    const images = allMedia.filter(m => m.type === 'image');
-    const videos = allMedia.filter(m => m.type === 'video');
+    const images = allMedia.filter((m) => m.type === 'image');
+    const videos = allMedia.filter((m) => m.type === 'video');
 
-    expect(images.length).toBeGreaterThanOrEqual(40);
-    expect(videos.length).toBeGreaterThanOrEqual(10);
+    expect(images).toHaveLength(43);
+    expect(videos).toHaveLength(14);
   });
 });
