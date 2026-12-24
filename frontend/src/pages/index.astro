@@ -1,5 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
+import { getImage } from 'astro:assets';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import TickerMarquee from '@/components/ui/TickerMarquee.astro';
 import HeroSection from '@/sections/HeroSection.astro';
@@ -12,6 +13,7 @@ import ScheduleHighlightSection from '@/sections/ScheduleHighlightSection.astro'
 import PracticalInfoSection from '@/sections/PracticalInfoSection.astro';
 import CommunityCtaSection from '@/sections/CommunityCtaSection.astro';
 import { EVENT_STATUS } from '@/data/event-status';
+import { resolveHeroSlides } from '@/data/hero-slides';
 import { SCHEDULE_SLOTS } from '@/data/schedule';
 import { SITE_METADATA } from '@/data/site';
 import {
@@ -58,20 +60,21 @@ const realMetrics: readonly RealMetric[] = [
   },
 ];
 
-// Foto noturna HD 4K (4032x2268) da celebração das crews na 4ª Edição (2020/rap4.jpg)
-const heroPhoto =
-  gallery.find(
-    (item) =>
-      item.id === '2020-rap-celebracao-noturna' &&
-      item.type === 'image' &&
-      item.image
-  ) ?? gallery.find((item) => item.type === 'image' && item.image);
+// Curadoria HD de 5 fotos reais (2017–2020) para o carrossel do Hero (SPEC 09)
+const heroSlides = resolveHeroSlides(gallery);
 
-if (!heroPhoto || !heroPhoto.image) {
+if (heroSlides.length === 0) {
   throw new Error(
     'Nenhuma foto real disponível na coleção gallery para o Hero.'
   );
 }
+
+const optimizedOg = await getImage({
+  src: heroSlides[0].image,
+  format: 'jpeg',
+  width: Math.min(heroSlides[0].image.width, 1200),
+  quality: 86,
+});
 
 // Prévia curada de 6 destaques mistos (4 fotos + 2 vídeos reais cobrindo 2017–2020)
 const CURATED_ARCHIVE_IDS = [
@@ -115,13 +118,10 @@ const TICKER_ITEMS = [
 <BaseLayout
   title={SITE_METADATA.defaultTitle}
   description={EVENT_STATUS.subheadline}
+  ogImage={optimizedOg.src}
   canonicalPath="/"
 >
-  <HeroSection
-    status={EVENT_STATUS}
-    heroImage={heroPhoto.image}
-    heroImageAlt={heroPhoto.alt}
-  />
+  <HeroSection status={EVENT_STATUS} slides={heroSlides} />
 
   <div data-home-section="ticker" class="overflow-x-clip">
     <TickerMarquee

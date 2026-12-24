@@ -4,6 +4,10 @@ import { Picture } from 'astro:assets';
 import Badge from '@/components/ui/Badge.astro';
 import Button from '@/components/ui/Button.astro';
 import { EVENT_STATUS, type EventStatus } from '@/data/event-status';
+import {
+  formatHeroSlideCaption,
+  type HeroSlide,
+} from '@/data/hero-slides';
 import { formatEventDatePtBr } from '@/lib/format-date';
 import {
   IMAGE_PRESETS,
@@ -13,8 +17,9 @@ import {
 
 export interface Props {
   status?: EventStatus;
-  heroImage: ImageMetadata;
-  heroImageAlt: string;
+  slides?: readonly HeroSlide[];
+  heroImage?: ImageMetadata;
+  heroImageAlt?: string;
   secondaryCta?: {
     label: string;
     href: string;
@@ -23,13 +28,41 @@ export interface Props {
 
 const {
   status = EVENT_STATUS,
+  slides,
   heroImage,
   heroImageAlt,
   secondaryCta = {
-    label: 'Conhecer as Batalhas',
-    href: '/batalhas',
+    label: 'Modalidades',
+    href: '/modalidades',
   },
 } = Astro.props;
+
+const resolvedSlides: readonly HeroSlide[] =
+  slides && slides.length > 0
+    ? slides
+    : heroImage
+      ? [
+          {
+            id: 'hero-static',
+            year: 2020,
+            editionLabel: 'Acervo ECOB',
+            caption: heroImageAlt ?? status.headline,
+            image: heroImage,
+            alt: heroImageAlt ?? status.headline,
+          },
+        ]
+      : [];
+
+if (resolvedSlides.length === 0) {
+  throw new Error(
+    'HeroSection requer ao menos um slide em `slides` ou a prop `heroImage`.'
+  );
+}
+
+const hasCarousel = resolvedSlides.length > 1;
+const firstSlide = resolvedSlides[0];
+const firstSlideCaption = formatHeroSlideCaption(firstSlide);
+const initialCounter = `01 / ${String(resolvedSlides.length).padStart(2, '0')}`;
 
 const isAnnounced = status.state === 'edicao_anunciada';
 const badgeTone = isAnnounced ? 'mandacaru' : 'ouro';
@@ -55,11 +88,14 @@ const headlineAfter = hasHighlight
   ? status.headline.slice(headlineIndex + highlightPhrase.length)
   : '';
 
-const heroWidths = getResponsiveWidths(heroImage.width, 'hero');
-const heroObjectPos = getObjectPositionForImage(
-  heroImage.width,
-  heroImage.height
-);
+const preparedSlides = resolvedSlides.map((slide, index) => ({
+  ...slide,
+  index,
+  isFirst: index === 0,
+  widths: getResponsiveWidths(slide.image.width, 'hero'),
+  objectPos: getObjectPositionForImage(slide.image.width, slide.image.height),
+  formattedCaption: formatHeroSlideCaption(slide),
+}));
 ---
 
 <section
@@ -69,109 +105,343 @@ const heroObjectPos = getObjectPositionForImage(
   class="relative flex min-h-[80dvh] items-end overflow-x-clip bg-asfalto text-algodao sm:min-h-[84dvh] lg:min-h-[88dvh]"
 >
   <div
-    class="pointer-events-none absolute inset-0 overflow-hidden select-none"
+    data-hero-carousel={hasCarousel ? '' : undefined}
+    data-autoplay-ms={hasCarousel ? '6000' : undefined}
+    role={hasCarousel ? 'region' : undefined}
+    aria-roledescription={hasCarousel ? 'carousel' : undefined}
+    aria-label={
+      hasCarousel
+        ? 'Fotos históricas do Encontro Cultural de Ouro Branco'
+        : undefined
+    }
+    class:list={[
+      'relative flex min-h-[80dvh] w-full items-end sm:min-h-[84dvh] lg:min-h-[88dvh]',
+      hasCarousel && 'touch-pan-y',
+    ]}
   >
-    <Picture
-      src={heroImage}
-      formats={[...IMAGE_PRESETS.hero.formats]}
-      widths={heroWidths}
-      quality={IMAGE_PRESETS.hero.quality}
-      sizes={IMAGE_PRESETS.hero.sizes}
-      alt={heroImageAlt}
-      loading="eager"
-      fetchpriority="high"
-      decoding="sync"
-      class:list={['h-full w-full object-cover', heroObjectPos]}
-    />
-    <div
-      aria-hidden="true"
-      class="absolute inset-0 bg-gradient-to-t from-asfalto via-asfalto/40 to-transparent"
-    />
-    <div aria-hidden="true" class="bg-grain absolute inset-0" />
-  </div>
+    {
+      hasCarousel && (
+        <p
+          data-carousel-status
+          aria-live="polite"
+          aria-atomic="true"
+          class="sr-only"
+        />
+      )
+    }
 
-  <div
-    class="relative z-10 mx-auto flex w-full max-w-6xl flex-col gap-5 px-4 pt-24 pb-10 sm:gap-6 sm:px-6 sm:pt-32 sm:pb-14 lg:pb-18"
-  >
-    <div class="flex flex-wrap items-center gap-3">
-      <Badge tone={badgeTone} pulse={isAnnounced}>
-        {status.badgeLabel}
-      </Badge>
+    <div
+      class="pointer-events-none absolute inset-0 isolate overflow-hidden select-none"
+    >
+      {
+        hasCarousel ? (
+          <div class="relative h-full w-full">
+            {preparedSlides.map((slide) => (
+              <div
+                role="group"
+                aria-roledescription="slide"
+                aria-label={`Foto ${slide.index + 1} de ${preparedSlides.length}`}
+                data-carousel-slide={slide.index}
+                data-active={slide.isFirst ? 'true' : 'false'}
+                data-slide-caption={slide.formattedCaption}
+                hidden={slide.isFirst ? undefined : true}
+                inert={slide.isFirst ? undefined : true}
+                aria-hidden={slide.isFirst ? undefined : 'true'}
+                class:list={[
+                  'absolute inset-0 transition-opacity duration-700 ease-out motion-reduce:transition-none',
+                  slide.isFirst ? 'z-[1] opacity-100' : 'z-0 opacity-0',
+                ]}
+              >
+                <Picture
+                  src={slide.image}
+                  formats={[...IMAGE_PRESETS.hero.formats]}
+                  widths={slide.widths}
+                  quality={IMAGE_PRESETS.hero.quality}
+                  sizes={IMAGE_PRESETS.hero.sizes}
+                  alt={slide.alt}
+                  loading={slide.isFirst ? 'eager' : 'lazy'}
+                  fetchpriority={slide.isFirst ? 'high' : 'low'}
+                  decoding={slide.isFirst ? 'sync' : 'async'}
+                  class:list={['h-full w-full object-cover', slide.objectPos]}
+                />
+              </div>
+            ))}
+          </div>
+        ) : (
+          <Picture
+            src={preparedSlides[0].image}
+            formats={[...IMAGE_PRESETS.hero.formats]}
+            widths={preparedSlides[0].widths}
+            quality={IMAGE_PRESETS.hero.quality}
+            sizes={IMAGE_PRESETS.hero.sizes}
+            alt={preparedSlides[0].alt}
+            loading="eager"
+            fetchpriority="high"
+            decoding="sync"
+            class:list={[
+              'h-full w-full object-cover',
+              preparedSlides[0].objectPos,
+            ]}
+          />
+        )
+      }
+      <div
+        aria-hidden="true"
+        class="absolute inset-0 z-10 bg-gradient-to-t from-asfalto via-asfalto/45 to-asfalto/15"
+      />
+      <div aria-hidden="true" class="bg-grain absolute inset-0 z-10" />
     </div>
 
-    <div class="max-w-4xl space-y-3 sm:space-y-4">
-      <h1
-        id="hero-heading"
-        class="font-display text-5xl leading-[0.92] font-black tracking-tight text-balance text-algodao uppercase sm:text-6xl md:text-7xl lg:text-8xl"
+    <div
+      class:list={[
+        'relative z-10 mx-auto flex w-full max-w-6xl flex-col gap-5 px-4 pt-24 sm:gap-6 sm:px-6 sm:pt-32',
+        hasCarousel
+          ? 'pb-8 sm:pb-12 lg:pb-16'
+          : 'pb-10 sm:pb-14 lg:pb-18',
+      ]}
+    >
+      <div class="flex flex-wrap items-center gap-3">
+        <Badge
+          tone={badgeTone}
+          pulse={isAnnounced}
+          class="bg-asfalto/85 backdrop-blur-xs"
+        >
+          {status.badgeLabel}
+        </Badge>
+      </div>
+
+      <div class="max-w-4xl space-y-3 sm:space-y-4">
+        <h1
+          id="hero-heading"
+          class="font-display text-5xl leading-[0.92] font-black tracking-tight text-balance text-algodao uppercase sm:text-6xl md:text-7xl lg:text-8xl"
+        >
+          {
+            hasHighlight ? (
+              <>
+                {headlineBefore}
+                <span class="text-ouro">{headlineMatch}</span>
+                {headlineAfter}
+              </>
+            ) : (
+              status.headline
+            )
+          }
+        </h1>
+
+        <p
+          class="max-w-xl text-base leading-relaxed font-medium text-algodao/95 sm:text-lg"
+        >
+          {status.subheadline}
+        </p>
+      </div>
+
+      <div
+        class="flex flex-wrap items-center gap-x-4 gap-y-1.5 border-t border-algodao/20 pt-3.5 font-mono text-xs font-medium tracking-wider text-poeira uppercase"
       >
+        <span class="inline-flex items-center gap-2 text-algodao">
+          <span
+            aria-hidden="true"
+            class="inline-block h-2 w-2 rounded-full bg-ouro"
+          />
+          {status.locationName}
+        </span>
+
         {
-          hasHighlight ? (
-            <>
-              {headlineBefore}
-              <span class="text-ouro">{headlineMatch}</span>
-              {headlineAfter}
-            </>
+          status.state === 'edicao_anunciada' && formattedConfirmedDate ? (
+            <span class="inline-flex items-center gap-2 text-mandacaru">
+              <span aria-hidden="true">•</span>
+              <span>{status.nextEditionNumber}ª Edição:</span>
+              <time datetime={status.confirmedDateIso} class="font-bold">
+                {formattedConfirmedDate}
+              </time>
+            </span>
           ) : (
-            status.headline
+            <span class="inline-flex items-center gap-2 text-algodao/80">
+              <span aria-hidden="true">•</span>
+              <span>Acesso gratuito • {status.cityState}</span>
+            </span>
           )
         }
-      </h1>
+      </div>
 
-      <p
-        class="max-w-xl text-base leading-relaxed font-medium text-algodao/95 sm:text-lg"
-      >
-        {status.subheadline}
-      </p>
-    </div>
+      <div class="flex w-full flex-col gap-3 pt-1 sm:w-auto sm:flex-row sm:gap-4">
+        <Button
+          variant="primary"
+          size="lg"
+          href={status.ctaPrimary.href}
+          target={isExternalPrimary ? '_blank' : undefined}
+          class="w-full sm:w-auto"
+        >
+          {status.ctaPrimary.label}
+        </Button>
 
-    <div
-      class="flex flex-wrap items-center gap-x-4 gap-y-1.5 border-t border-algodao/20 pt-3.5 font-mono text-xs font-medium tracking-wider text-poeira uppercase"
-    >
-      <span class="inline-flex items-center gap-2 text-algodao">
-        <span
-          aria-hidden="true"
-          class="inline-block h-2 w-2 rounded-full bg-ouro"
-        />
-        {status.locationName}
-      </span>
+        <Button
+          variant="secondary"
+          size="lg"
+          href={secondaryCta.href}
+          class="w-full sm:w-auto"
+        >
+          {secondaryCta.label}
+        </Button>
+      </div>
 
       {
-        status.state === 'edicao_anunciada' && formattedConfirmedDate ? (
-          <span class="inline-flex items-center gap-2 text-mandacaru">
-            <span aria-hidden="true">•</span>
-            <span>{status.nextEditionNumber}ª Edição:</span>
-            <time datetime={status.confirmedDateIso} class="font-bold">
-              {formattedConfirmedDate}
-            </time>
-          </span>
-        ) : (
-          <span class="inline-flex items-center gap-2 text-algodao/80">
-            <span aria-hidden="true">•</span>
-            <span>Acesso gratuito • {status.cityState}</span>
-          </span>
+        hasCarousel && (
+          <div
+            data-carousel-controls
+            class="mt-1 flex flex-col gap-2 border-t border-algodao/15 pt-3.5 sm:flex-row sm:items-center sm:justify-between sm:gap-4"
+          >
+            <div class="flex min-w-0 items-center gap-2.5">
+              <span
+                data-carousel-counter
+                class="shrink-0 rounded border border-ouro/35 bg-asfalto/75 px-2 py-0.5 font-mono text-xs font-bold tracking-widest text-ouro tabular-nums backdrop-blur-sm"
+              >
+                {initialCounter}
+              </span>
+              <span aria-hidden="true" class="shrink-0 text-poeira/60">
+                ·
+              </span>
+              <span
+                data-carousel-caption
+                class="truncate font-mono text-xs font-medium tracking-wide text-algodao/85"
+              >
+                {firstSlideCaption}
+              </span>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 sm:shrink-0 sm:justify-end sm:gap-3">
+              <div
+                class="flex items-center"
+                role="group"
+                aria-label="Selecionar foto do carrossel"
+              >
+                {preparedSlides.map((slide) => (
+                  <button
+                    type="button"
+                    data-hero-carousel-control=""
+                    data-carousel-dot={slide.index}
+                    data-active={slide.isFirst ? 'true' : 'false'}
+                    aria-current={slide.isFirst ? 'true' : undefined}
+                    aria-label={`Ir para foto ${slide.index + 1} de ${preparedSlides.length}: ${slide.editionLabel}`}
+                    class="group inline-flex min-h-12 min-w-12 cursor-pointer items-center justify-center rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro"
+                  >
+                    <span
+                      data-carousel-dot-bar
+                      aria-hidden="true"
+                      class:list={[
+                        'block h-1.5 rounded-full transition-all duration-300 motion-reduce:transition-none',
+                        slide.isFirst
+                          ? 'w-7 bg-ouro'
+                          : 'w-2.5 bg-algodao/40 group-hover:bg-algodao/75',
+                      ]}
+                    />
+                  </button>
+                ))}
+              </div>
+
+              <div class="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  data-hero-carousel-control=""
+                  data-carousel-toggle
+                  aria-pressed="false"
+                  aria-label="Pausar apresentação automática de fotos"
+                  class="inline-flex min-h-12 min-w-12 cursor-pointer items-center justify-center rounded-md border border-poeira/40 bg-pedra/85 text-algodao backdrop-blur-sm transition-colors hover:border-ouro hover:text-ouro focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro"
+                >
+                  <svg
+                    data-carousel-icon-pause
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <rect x="6" y="4" width="4" height="16" />
+                    <rect x="14" y="4" width="4" height="16" />
+                  </svg>
+                  <svg
+                    data-carousel-icon-play
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                    class="hidden"
+                  >
+                    <polygon points="6 4 20 12 6 20 6 4" />
+                  </svg>
+                </button>
+
+                <button
+                  type="button"
+                  data-hero-carousel-control=""
+                  data-carousel-prev
+                  aria-label="Foto anterior"
+                  class="inline-flex min-h-12 min-w-12 cursor-pointer items-center justify-center rounded-md border border-poeira/40 bg-pedra/85 text-algodao backdrop-blur-sm transition-colors hover:border-ouro hover:text-ouro focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="m15 18-6-6 6-6" />
+                  </svg>
+                </button>
+
+                <button
+                  type="button"
+                  data-hero-carousel-control=""
+                  data-carousel-next
+                  aria-label="Próxima foto"
+                  class="inline-flex min-h-12 min-w-12 cursor-pointer items-center justify-center rounded-md border border-poeira/40 bg-pedra/85 text-algodao backdrop-blur-sm transition-colors hover:border-ouro hover:text-ouro focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="m9 18 6-6-6-6" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
         )
       }
     </div>
-
-    <div class="flex w-full flex-col gap-3 pt-1 sm:w-auto sm:flex-row sm:gap-4">
-      <Button
-        variant="primary"
-        size="lg"
-        href={status.ctaPrimary.href}
-        target={isExternalPrimary ? '_blank' : undefined}
-        class="w-full sm:w-auto"
-      >
-        {status.ctaPrimary.label}
-      </Button>
-
-      <Button
-        variant="secondary"
-        size="lg"
-        href={secondaryCta.href}
-        class="w-full sm:w-auto"
-      >
-        {secondaryCta.label}
-      </Button>
-    </div>
   </div>
 </section>
+
+<script>
+  import {
+    mountHeroCarousels,
+    registerHeroCarouselLifecycle,
+  } from '@/lib/hero-carousel';
+
+  registerHeroCarouselLifecycle();
+  mountHeroCarousels();
+</script>

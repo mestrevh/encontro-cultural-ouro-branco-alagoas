@@ -29,9 +29,6 @@ export const scheduleSlotSchema = z.object({
 
 export type ScheduleSlot = z.infer<typeof scheduleSlotSchema>;
 
-export const SCHEDULE_REFERENCE_NOTE =
-  'Grade de Referência — Estrutura típica de um dia de ECOB. Datas, horários e local oficial da próxima edição serão anunciados em breve.';
-
 export const SCHEDULE_SLOTS: readonly ScheduleSlot[] = [
   {
     id: 'chegada-credenciamento',

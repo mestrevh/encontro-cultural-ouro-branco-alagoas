@@ -69,7 +69,7 @@ describe('SPEC 06 — T3: web-share.ts (R7, E4)', () => {
     expect(statusEl.hidden).toBe(true);
   });
 
-  it('faz fallback para navigator.clipboard.writeText em desktop sem navigator.share e anuncia "Link copiado!" em role="status" (R7, E4)', async () => {
+  it('faz fallback para navigator.clipboard.writeText em desktop sem navigator.share e anuncia "Link copiado!" em role="status" sem display:none (R7, E4, SPEC 12 R5)', async () => {
     const writeTextMock = vi.fn().mockResolvedValue(undefined);
     const fakeNav = {
       clipboard: { writeText: writeTextMock },
@@ -78,8 +78,7 @@ describe('SPEC 06 — T3: web-share.ts (R7, E4)', () => {
     const statusEl = document.createElement('div');
     statusEl.setAttribute('role', 'status');
     statusEl.setAttribute('aria-live', 'polite');
-    statusEl.hidden = true;
-    statusEl.classList.add('hidden');
+    statusEl.classList.add('opacity-0', 'pointer-events-none', 'sr-only');
     document.body.appendChild(statusEl);
 
     const result = await shareContent(
@@ -96,25 +95,42 @@ describe('SPEC 06 — T3: web-share.ts (R7, E4)', () => {
     expect(result).toEqual({ method: 'clipboard', success: true });
     expect(statusEl.hidden).toBe(false);
     expect(statusEl.classList.contains('hidden')).toBe(false);
+    expect(statusEl.classList.contains('opacity-100')).toBe(true);
+    expect(statusEl.classList.contains('opacity-0')).toBe(false);
+    expect(statusEl.classList.contains('sr-only')).toBe(false);
     expect(statusEl.textContent).toBe('Link copiado!');
 
     vi.advanceTimersByTime(3100);
-    expect(statusEl.hidden).toBe(true);
+    // SPEC 12 (R5): nunca oculta live region com hidden/display:none
+    expect(statusEl.hidden).toBe(false);
+    expect(statusEl.classList.contains('hidden')).toBe(false);
+    expect(statusEl.classList.contains('opacity-0')).toBe(true);
+    expect(statusEl.classList.contains('pointer-events-none')).toBe(true);
+    expect(statusEl.textContent).toBe('');
   });
 
-  it('retorna { method: "unsupported", success: false } quando share e clipboard estão ausentes', async () => {
+  it('SPEC 12 (R5): retorna { method: "unsupported", success: false } e anuncia mensagem amigável quando share e clipboard estão ausentes', async () => {
+    const statusEl = document.createElement('div');
+    statusEl.setAttribute('role', 'status');
+    statusEl.setAttribute('aria-live', 'polite');
+    statusEl.classList.add('opacity-0', 'pointer-events-none', 'sr-only');
+    document.body.appendChild(statusEl);
+
     const result = await shareContent(
       {
         title: 'ECOB',
         url: 'https://encontroculturalob.com.br/acervo',
       },
-      { navigatorObj: {} as Navigator }
+      { navigatorObj: {} as Navigator, statusElement: statusEl, hideDelayMs: 3000 }
     );
 
     expect(result).toEqual({ method: 'unsupported', success: false });
+    expect(statusEl.textContent).toBe('Copie o link na barra de endereço.');
+    expect(statusEl.hidden).toBe(false);
+    expect(statusEl.classList.contains('opacity-100')).toBe(true);
   });
 
-  it('conecta botões declarativos [data-share-trigger] de forma idempotente e limpa em astro:before-swap (R7)', async () => {
+  it('conecta botões declarativos [data-share-trigger] de forma idempotente e limpa listeners e setTimeout pendentes em astro:before-swap (R7, SPEC 12 R5)', async () => {
     const writeTextMock = vi.fn().mockResolvedValue(undefined);
     Object.defineProperty(navigator, 'share', {
       configurable: true,
@@ -136,7 +152,7 @@ describe('SPEC 06 — T3: web-share.ts (R7, E4)', () => {
         >
           Compartilhar
         </button>
-        <span data-share-status="" role="status" aria-live="polite" hidden class="hidden"></span>
+        <span data-share-status="" role="status" aria-live="polite" class="sr-only pointer-events-none opacity-0"></span>
       </div>
     `;
 
@@ -155,8 +171,14 @@ describe('SPEC 06 — T3: web-share.ts (R7, E4)', () => {
     expect(writeTextMock).toHaveBeenCalledWith(expect.stringContaining('/acervo/2019'));
     expect(statusEl.textContent).toBe('Link copiado!');
     expect(statusEl.hidden).toBe(false);
+    expect(statusEl.classList.contains('opacity-100')).toBe(true);
 
+    // Verifica que destroyShareTriggers limpa setTimeout pendentes sem disparar callback depois do swap
+    const clearTimeoutSpy = vi.spyOn(globalThis, 'clearTimeout');
     document.dispatchEvent(new Event('astro:before-swap'));
+    expect(clearTimeoutSpy).toHaveBeenCalled();
+    expect(vi.getTimerCount()).toBe(0);
+
     writeTextMock.mockClear();
 
     btn.click();

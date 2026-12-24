@@ -80,9 +80,12 @@ describe('SPEC 03 — T2: SeoHead (R2, E4, I4)', () => {
 
       const parsed = JSON.parse(jsonLdScript?.textContent ?? '{}');
       expect(parsed['@context']).toBe('https://schema.org');
+      expect(parsed['@type']).toBe('Organization');
+      expect(parsed.url).toMatch(/^https:\/\/encontroculturalob\.com\.br\/?$/);
       expect(parsed.location?.address?.addressLocality).toBe('Ouro Branco');
       expect(parsed.location?.address?.addressRegion).toBe('AL');
       expect(parsed.location?.address?.addressCountry).toBe('BR');
+      expect(parsed.areaServed?.name).toBe('Sertão de Alagoas');
 
       // Verdade cultural: não pode inventar startDate/endDate quando não anunciados
       expect(parsed.startDate).toBeUndefined();
@@ -92,7 +95,7 @@ describe('SPEC 03 — T2: SeoHead (R2, E4, I4)', () => {
     }
   });
 
-  it('usa metadados padrão reais de site.ts, emite robots noindex quando solicitado e mescla jsonLd preservando Ouro Branco/AL/BR (R2, I4)', async () => {
+  it('emite Schema.org limpo para WebPage/CollectionPage/AboutPage (contentLocation + publisher.location, sem vazar areaServed nem location no nó WebPage) e noindex quando solicitado (SPEC 12 R2)', async () => {
     const { container, cleanup } = await renderAstro(SeoHead, {
       props: {
         title: 'Página não encontrada | ECOB',
@@ -125,12 +128,52 @@ describe('SPEC 03 — T2: SeoHead (R2, E4, I4)', () => {
       const parsed = JSON.parse(jsonLdScript?.textContent ?? '{}');
       expect(parsed['@context']).toBe('https://schema.org');
       expect(parsed['@type']).toBe('WebPage');
-      expect(parsed.location?.address?.addressLocality).toBe('Ouro Branco');
-      expect(parsed.location?.address?.addressRegion).toBe('AL');
-      expect(parsed.location?.address?.addressCountry).toBe('BR');
+      expect(parsed.url).toBe('https://encontroculturalob.com.br/404');
+      expect(parsed.contentLocation?.address?.addressLocality).toBe('Ouro Branco');
+      expect(parsed.contentLocation?.address?.addressRegion).toBe('AL');
+      expect(parsed.contentLocation?.address?.addressCountry).toBe('BR');
+      expect(parsed.publisher?.['@type']).toBe('Organization');
+      expect(parsed.publisher?.location?.address?.addressLocality).toBe('Ouro Branco');
+      expect(parsed.publisher?.areaServed?.name).toBe('Sertão de Alagoas');
+
+      // SPEC 12 R2: NÃO pode vazar areaServed nem location diretamente no nó WebPage
+      expect(parsed.areaServed).toBeUndefined();
+      expect(parsed.location).toBeUndefined();
 
       const source = fs.readFileSync(seoHeadSourcePath, 'utf-8');
       expect(source).not.toMatch(/#[0-9a-fA-F]{3,8}\b/);
+    } finally {
+      await cleanup();
+    }
+  });
+
+  it('preserva location e organizer quando jsonLd declara @type Event (SPEC 12 R2)', async () => {
+    const { container, cleanup } = await renderAstro(SeoHead, {
+      props: {
+        title: 'Programação | ECOB',
+        canonicalPath: '/programacao',
+        jsonLd: {
+          '@type': 'Event',
+          name: '5º Encontro Cultural de Ouro Branco',
+          startDate: '2027-01-17',
+          isAccessibleForFree: true,
+        },
+      },
+      request: new Request('https://encontroculturalob.com.br/programacao'),
+    });
+
+    try {
+      const jsonLdScript = container.querySelector(
+        'script[type="application/ld+json"]'
+      );
+      const parsed = JSON.parse(jsonLdScript?.textContent ?? '{}');
+      expect(parsed['@context']).toBe('https://schema.org');
+      expect(parsed['@type']).toBe('Event');
+      expect(parsed.startDate).toBe('2027-01-17');
+      expect(parsed.isAccessibleForFree).toBe(true);
+      expect(parsed.location?.address?.addressLocality).toBe('Ouro Branco');
+      expect(parsed.organizer?.['@type']).toBe('Organization');
+      expect(parsed.areaServed).toBeUndefined();
     } finally {
       await cleanup();
     }

@@ -44,13 +44,12 @@ const sameAs = [SITE_METADATA.instagramUrl, SITE_METADATA.whatsappUrl].filter(
   (value): value is string => typeof value === 'string' && value.length > 0
 );
 
-const baseJsonLd: Record<string, unknown> = {
-  '@context': 'https://schema.org',
+const organizationJsonLd: Record<string, unknown> = {
   '@type': 'Organization',
   name: SITE_METADATA.name,
   alternateName: SITE_METADATA.shortName,
-  url: canonicalUrl,
-  description: resolvedDescription,
+  url: siteBase,
+  description: SITE_METADATA.defaultDescription,
   image: ogImageUrl,
   location: defaultLocation,
   areaServed: {
@@ -60,14 +59,56 @@ const baseJsonLd: Record<string, unknown> = {
   ...(sameAs.length > 0 ? { sameAs } : {}),
 };
 
-const resolvedJsonLd: Record<string, unknown> = jsonLd
+const PAGE_SCHEMA_TYPES = new Set([
+  'WebPage',
+  'CollectionPage',
+  'AboutPage',
+  'ContactPage',
+  'FAQPage',
+  'ProfilePage',
+  'SearchResultsPage',
+]);
+const EVENT_SCHEMA_TYPES = new Set(['Event', 'Festival']);
+
+const requestedType =
+  typeof jsonLd?.['@type'] === 'string' ? jsonLd['@type'] : undefined;
+
+const resolvedJsonLd: Record<string, unknown> = !jsonLd
   ? {
-      ...baseJsonLd,
-      ...jsonLd,
       '@context': 'https://schema.org',
-      location: jsonLd.location ?? defaultLocation,
+      ...organizationJsonLd,
+      description: resolvedDescription,
     }
-  : baseJsonLd;
+  : requestedType && PAGE_SCHEMA_TYPES.has(requestedType)
+    ? {
+        '@context': 'https://schema.org',
+        '@type': requestedType,
+        name: resolvedTitle,
+        description: resolvedDescription,
+        url: canonicalUrl,
+        image: ogImageUrl,
+        contentLocation: defaultLocation,
+        publisher: organizationJsonLd,
+        ...jsonLd,
+      }
+    : requestedType && EVENT_SCHEMA_TYPES.has(requestedType)
+      ? {
+          '@context': 'https://schema.org',
+          '@type': requestedType,
+          name: resolvedTitle,
+          description: resolvedDescription,
+          url: canonicalUrl,
+          image: ogImageUrl,
+          organizer: organizationJsonLd,
+          ...jsonLd,
+          location: jsonLd.location ?? defaultLocation,
+        }
+      : {
+          '@context': 'https://schema.org',
+          ...organizationJsonLd,
+          ...jsonLd,
+          location: jsonLd.location ?? defaultLocation,
+        };
 
 const serializedJsonLd = JSON.stringify(resolvedJsonLd).replace(/</g, '\\u003c');
 ---

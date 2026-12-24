@@ -27,7 +27,7 @@ const currentPath = Astro.props.currentPath ?? Astro.url.pathname;
           viewBox="0 0 40 40"
           fill="none"
           aria-hidden="true"
-          class="h-8 w-8 shrink-0 text-ouro transition-transform duration-200 group-hover:scale-105 sm:h-9 sm:w-9"
+          class="h-8 w-8 shrink-0 text-ouro transition-transform duration-200 motion-safe:group-hover:scale-105 sm:h-9 sm:w-9"
         >
           <circle
             cx="20"
@@ -61,7 +61,10 @@ const currentPath = Astro.props.currentPath ?? Astro.url.pathname;
           >
             {SITE_METADATA.shortName}
           </span>
-          <span class="hidden font-mono text-xs text-grafite sm:inline">/</span>
+          <span
+            aria-hidden="true"
+            class="hidden font-mono text-xs text-poeira/60 sm:inline"
+          >/</span>
           <span
             class="font-mono text-xs font-medium tracking-wider text-poeira uppercase"
           >
@@ -102,7 +105,7 @@ const currentPath = Astro.props.currentPath ?? Astro.url.pathname;
         aria-controls="mobile-menu"
         aria-expanded="false"
         aria-label="Abrir menu"
-        class="inline-flex min-h-12 min-w-12 cursor-pointer items-center justify-center rounded-md border border-grafite bg-pedra text-algodao transition-colors hover:border-ouro hover:text-ouro focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro md:hidden"
+        class="inline-flex min-h-12 min-w-12 cursor-pointer items-center justify-center rounded-md border border-poeira/35 bg-pedra text-algodao transition-colors hover:border-ouro hover:text-ouro focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro md:hidden"
       >
         <svg
           xmlns="http://www.w3.org/2000/svg"
@@ -127,9 +130,12 @@ const currentPath = Astro.props.currentPath ?? Astro.url.pathname;
   <div
     id="mobile-menu"
     data-mobile-menu-drawer
+    role="dialog"
+    aria-modal="true"
+    aria-label="Menu de navegação"
     hidden
     aria-hidden="true"
-    class="fixed inset-x-0 top-16 bottom-[calc(4rem+env(safe-area-inset-bottom))] z-40 hidden overflow-y-auto border-t border-grafite bg-asfalto/98 px-4 py-5 backdrop-blur-md md:hidden"
+    class="fixed inset-x-0 top-16 bottom-0 z-40 hidden overflow-y-auto border-t border-grafite bg-asfalto/98 px-4 pt-5 pb-[calc(5rem+env(safe-area-inset-bottom))] backdrop-blur-md md:hidden"
   >
     <div class="mx-auto flex w-full max-w-md flex-col gap-4">
       <div class="flex items-center justify-between border-b border-grafite pb-3">
@@ -142,7 +148,7 @@ const currentPath = Astro.props.currentPath ?? Astro.url.pathname;
           type="button"
           data-mobile-menu-close
           aria-label="Fechar menu"
-          class="inline-flex min-h-12 min-w-12 cursor-pointer items-center justify-center rounded-md border border-grafite bg-pedra text-algodao transition-colors hover:border-ouro hover:text-ouro focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro"
+          class="inline-flex min-h-12 min-w-12 cursor-pointer items-center justify-center rounded-md border border-poeira/35 bg-pedra text-algodao transition-colors hover:border-ouro hover:text-ouro focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro"
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"

@@ -93,4 +93,46 @@ describe('SPEC 02 — T4: SectionWrapper Superfícies 75/25, Bordas Zine & Grão
       await cleanup();
     }
   });
+
+  it('SPEC 12 (R4): aplica scroll-mt-20 automaticamente quando id é passado sem scroll-mt-* customizado em class', async () => {
+    const withId = await renderAstro(SectionWrapper, {
+      props: { id: 'modalidades', surface: 'asfalto' },
+      slots: { default: '<p>Modalidades</p>' },
+    });
+
+    try {
+      const section = withId.container.querySelector('section#modalidades');
+      expect(section?.getAttribute('class') ?? '').toMatch(/\bscroll-mt-20\b/);
+    } finally {
+      await withId.cleanup();
+    }
+
+    const withoutId = await renderAstro(SectionWrapper, {
+      props: { surface: 'asfalto' },
+      slots: { default: '<p>Sem âncora</p>' },
+    });
+
+    try {
+      const section = withoutId.container.querySelector('section');
+      expect(section?.getAttribute('class') ?? '').not.toMatch(/\bscroll-mt-/);
+    } finally {
+      await withoutId.cleanup();
+    }
+
+    const customScrollMt = await renderAstro(SectionWrapper, {
+      props: { id: 'galeria-completa', surface: 'asfalto', class: 'scroll-mt-40' },
+      slots: { default: '<p>Galeria</p>' },
+    });
+
+    try {
+      const section = customScrollMt.container.querySelector(
+        'section#galeria-completa'
+      );
+      const classes = section?.getAttribute('class') ?? '';
+      expect(classes).toContain('scroll-mt-40');
+      expect(classes).not.toContain('scroll-mt-20');
+    } finally {
+      await customScrollMt.cleanup();
+    }
+  });
 });

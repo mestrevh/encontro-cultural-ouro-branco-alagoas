@@ -21,13 +21,13 @@ const EXPECTED_HSL_TOKENS: Record<string, string> = {
 };
 
 const REQUIRED_FONTSOURCE_IMPORTS = [
-  '@fontsource/big-shoulders-display/800',
-  '@fontsource/big-shoulders-display/900',
-  '@fontsource/plus-jakarta-sans/400.css',
-  '@fontsource/plus-jakarta-sans/500.css',
-  '@fontsource/plus-jakarta-sans/700.css',
-  '@fontsource/jetbrains-mono/500.css',
-  '@fontsource/jetbrains-mono/700.css',
+  '@fontsource/big-shoulders-display/latin-800',
+  '@fontsource/big-shoulders-display/latin-900',
+  '@fontsource/plus-jakarta-sans/latin-400.css',
+  '@fontsource/plus-jakarta-sans/latin-500.css',
+  '@fontsource/plus-jakarta-sans/latin-700.css',
+  '@fontsource/jetbrains-mono/latin-500.css',
+  '@fontsource/jetbrains-mono/latin-700.css',
 ];
 
 describe('SPEC 02 — T1: Design Tokens "Sertão Encontra a Rua", Fontes & Reduced Motion', () => {
@@ -57,13 +57,23 @@ describe('SPEC 02 — T1: Design Tokens "Sertão Encontra a Rua", Fontes & Reduc
     expect(css).not.toContain('Outfit');
   });
 
-  it('carrega as 3 famílias tipográficas self-hosted via @fontsource sem CDN externa e mapeia --font-display/--font-sans/--font-mono (R2)', () => {
+  it('carrega as 3 famílias tipográficas self-hosted exclusivamente via subsets latin-*.css sem barris multi-script nem CDN externa (SPEC 02 R2, SPEC 12 R1/I2)', () => {
     for (const fontImport of REQUIRED_FONTSOURCE_IMPORTS) {
       expect(css, `Import de fonte ausente: ${fontImport}`).toContain(
         fontImport
       );
     }
 
+    const fontsourceImportLines =
+      css.match(/@import\s+["']@fontsource\/[^"']+["']\s*;/g) ?? [];
+    expect(fontsourceImportLines).toHaveLength(REQUIRED_FONTSOURCE_IMPORTS.length);
+    for (const importLine of fontsourceImportLines) {
+      expect(importLine, `Import @fontsource não-latin detectado: ${importLine}`).toMatch(
+        /\/latin-\d+(?:\.css)?["']\s*;$/
+      );
+    }
+
+    expect(css).not.toMatch(/cyrillic|greek|vietnamese|latin-ext/i);
     expect(css).not.toMatch(/fonts\.googleapis\.com|fonts\.gstatic\.com/i);
 
     const themeBlock = css.match(/@theme\s*\{([\s\S]*?)\}/)?.[1] ?? '';
@@ -74,6 +84,14 @@ describe('SPEC 02 — T1: Design Tokens "Sertão Encontra a Rua", Fontes & Reduc
       /--font-sans\s*:[^;]*["']Plus Jakarta Sans["']/
     );
     expect(themeBlock).toMatch(/--font-mono\s*:[^;]*["']JetBrains Mono["']/);
+  });
+
+  it('define scroll-padding-top e scroll-padding-bottom mobile (5rem) com reset desktop em @layer base (SPEC 12 R4)', () => {
+    expect(css).toMatch(/scroll-padding-top\s*:\s*5rem\s*;/);
+    expect(css).toMatch(/scroll-padding-bottom\s*:\s*5rem\s*;/);
+    expect(css).toMatch(
+      /@media\s*\(\s*min-width\s*:\s*768px\s*\)\s*\{[\s\S]*html\s*\{[\s\S]*scroll-padding-bottom\s*:\s*0\s*;/
+    );
   });
 
   it('define utilitário .bg-grain com SVG inline leve, opacity <= 0.05 e pointer-events: none (R6)', () => {

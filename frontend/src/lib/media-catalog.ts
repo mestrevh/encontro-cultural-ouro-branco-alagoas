@@ -1,20 +1,21 @@
 import { z } from 'astro/zod';
+import {
+  EDITION_STORY_STATUSES,
+  GALLERY_TAGS,
+  VALID_EDITION_YEARS,
+  type EditionStoryStatus,
+  type EditionYear,
+  type GalleryTag,
+} from './media-constants';
 
-export const VALID_EDITION_YEARS = [2017, 2018, 2019, 2020] as const;
-export type EditionYear = (typeof VALID_EDITION_YEARS)[number];
-
-export const GALLERY_TAGS = [
-  'breaking',
-  '1vs1',
-  '2vs2',
-  'kids',
-  'cypher',
-  'free-step',
-  'bastidores',
-  'comunidade',
-  'identidade',
-] as const;
-export type GalleryTag = (typeof GALLERY_TAGS)[number];
+export {
+  EDITION_STORY_STATUSES,
+  GALLERY_TAGS,
+  VALID_EDITION_YEARS,
+  type EditionStoryStatus,
+  type EditionYear,
+  type GalleryTag,
+};
 
 export const editionYearSchema = z.union([
   z.literal(2017),
@@ -94,6 +95,9 @@ export function createEditionSchema<TImage extends z.ZodTypeAny>(imageField: TIm
       highlights: z.array(cleanTextSchema(5)).min(1),
       photoCount: z.number().int().nonnegative(),
       videoCount: z.number().int().nonnegative(),
+      chapterLabel: cleanTextSchema(5).optional(),
+      storyParagraphs: z.array(cleanTextSchema(15)).min(1).optional(),
+      storyStatus: z.enum(EDITION_STORY_STATUSES).default('rascunho_base'),
     })
     .superRefine((data, ctx) => {
       if (data.photoCount + data.videoCount === 0) {

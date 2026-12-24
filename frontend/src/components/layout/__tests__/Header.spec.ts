@@ -28,7 +28,7 @@ describe('SPEC 03 — T3: Header (R3, R7b, R8, I1, I2)', () => {
       });
       const expectedLinks = [
         { name: 'Início', href: '/' },
-        { name: 'Batalhas', href: '/batalhas' },
+        { name: 'Modalidades', href: '/modalidades' },
         { name: 'Acervo', href: '/acervo' },
         { name: 'Programação', href: '/programacao' },
         { name: 'Sobre', href: '/sobre' },
@@ -42,7 +42,7 @@ describe('SPEC 03 — T3: Header (R3, R7b, R8, I1, I2)', () => {
         expect(link.getAttribute('href')).toBe(href);
       }
 
-      // Botão gatilho do drawer mobile com ARIA e alvo tátil >= 48px
+      // Botão gatilho do drawer mobile com ARIA, borda de alto contraste e alvo tátil >= 48px
       const menuButton = getByRole('button', { name: 'Abrir menu' });
       expect(menuButton.getAttribute('type')).toBe('button');
       expect(menuButton.getAttribute('aria-expanded')).toBe('false');
@@ -50,14 +50,33 @@ describe('SPEC 03 — T3: Header (R3, R7b, R8, I1, I2)', () => {
       expect(controlsId).toBeTruthy();
       expect(menuButton.className).toMatch(/\bmin-h-12\b/);
       expect(menuButton.className).toMatch(/\bmin-w-12\b/);
+      expect(menuButton.className).toContain('border-poeira/35');
 
-      // Drawer mobile existe, inicia fechado e não sobrepõe a BottomNav
+      // SPEC 12 (R5): separador decorativo "/" oculto de leitores de tela e ícone com motion-safe
+      const brandSvg = brandLink.querySelector('svg[aria-hidden="true"]');
+      expect(brandSvg?.getAttribute('class') ?? '').toContain(
+        'motion-safe:group-hover:scale-105'
+      );
+      const separatorSlash = Array.from(brandLink.querySelectorAll('span')).find(
+        (span) => span.textContent?.trim() === '/'
+      );
+      expect(separatorSlash).not.toBeUndefined();
+      expect(separatorSlash?.getAttribute('aria-hidden')).toBe('true');
+      expect(separatorSlash?.className).toContain('text-poeira/60');
+
+      // SPEC 12 (R5): Drawer mobile WCAG dialog inicia fechado e cobre até bottom-0 sem fresta sobre a BottomNav
       const drawer = container.querySelector(`#${controlsId}`);
       expect(drawer).not.toBeNull();
+      expect(drawer?.getAttribute('role')).toBe('dialog');
+      expect(drawer?.getAttribute('aria-modal')).toBe('true');
+      expect(drawer?.getAttribute('aria-label')).toBe('Menu de navegação');
       expect(drawer?.hasAttribute('hidden')).toBe(true);
       expect(drawer?.getAttribute('aria-hidden')).toBe('true');
       expect(drawer?.getAttribute('class') ?? '').toMatch(/\bmd:hidden\b/);
-      expect(drawer?.getAttribute('class') ?? '').toMatch(/\bbottom-/);
+      expect(drawer?.getAttribute('class') ?? '').toMatch(/\bbottom-0\b/);
+      expect(drawer?.getAttribute('class') ?? '').toContain(
+        'pb-[calc(5rem+env(safe-area-inset-bottom))]'
+      );
 
       // Verdade cultural: zero botão morto "Comprar Ingressos" ou links inválidos
       expect(container.textContent).not.toMatch(/comprar ingressos|15ª edição|forró/i);
@@ -102,9 +121,37 @@ describe('SPEC 03 — T3: Header (R3, R7b, R8, I1, I2)', () => {
     }
   });
 
-  it('garante invariantes: nenhum href inválido, zero <button> em <a>, zero style inline e zero cores hex/azul SaaS (I1, I2)', async () => {
+  it('marca aria-current="page" em /modalidades no Header desktop e no Drawer mobile (SPEC 11: R2, E2)', async () => {
+    const { getByRole, container, cleanup } = await renderAstro(Header, {
+      request: new Request('https://encontroculturalob.com.br/modalidades'),
+    });
+
+    try {
+      const desktopNav = getByRole('navigation', {
+        name: /navegação principal/i,
+      });
+
+      const modalidadesLink = within(desktopNav).getByRole('link', {
+        name: 'Modalidades',
+      });
+      expect(modalidadesLink.getAttribute('href')).toBe('/modalidades');
+      expect(modalidadesLink.getAttribute('aria-current')).toBe('page');
+
+      const drawerModalidades = container.querySelector(
+        '[data-mobile-menu-drawer] a[href="/modalidades"]'
+      );
+      expect(drawerModalidades?.getAttribute('aria-current')).toBe('page');
+      expect(
+        drawerModalidades?.querySelector('span')?.textContent?.trim()
+      ).toBe('Modalidades');
+    } finally {
+      await cleanup();
+    }
+  });
+
+  it('garante invariantes: nenhum href inválido ou /batalhas, zero <button> em <a>, zero style inline e zero cores hex/azul SaaS (I1, I2)', async () => {
     const { container, cleanup } = await renderAstro(Header, {
-      request: new Request('https://encontroculturalob.com.br/batalhas'),
+      request: new Request('https://encontroculturalob.com.br/modalidades'),
     });
 
     try {
@@ -117,6 +164,7 @@ describe('SPEC 03 — T3: Header (R3, R7b, R8, I1, I2)', () => {
         expect(href).not.toBe('#');
         expect(href).not.toBe('/termos');
         expect(href).not.toBe('/privacidade');
+        expect(href).not.toMatch(/^\/batalhas(?:#|\/|$)/);
         expect(link.querySelector('button')).toBeNull();
       }
 

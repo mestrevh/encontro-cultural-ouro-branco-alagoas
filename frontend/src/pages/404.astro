@@ -1,29 +1,45 @@
 ---
-import Layout from '@/layouts/Layout.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Badge from '@/components/ui/Badge.astro';
+import Button from '@/components/ui/Button.astro';
+import SectionWrapper from '@/components/ui/SectionWrapper.astro';
+
+const pageTitle =
+  'Página não encontrada | ECOB — Encontro Cultural de Ouro Branco - AL';
+const pageDescription =
+  'O endereço procurado não está disponível ou foi movido. Volte para o início ou explore o Arquivo Vivo do Encontro Cultural de Ouro Branco - AL.';
 ---
 
-<Layout title="Página não encontrada | Encontro Cultural Ouro Branco">
-  <main
-    class="flex flex-1 flex-col items-center justify-center overflow-x-clip px-4 py-12 sm:px-6 sm:py-16"
+<BaseLayout
+  title={pageTitle}
+  description={pageDescription}
+  canonicalPath="/404"
+  noindex={true}
+  jsonLd={{
+    '@type': 'WebPage',
+    name: pageTitle,
+    description: pageDescription,
+  }}
+>
+  <SectionWrapper
+    surface="asfalto"
+    grain
+    ariaLabelledby="not-found-title"
+    class="flex min-h-[65dvh] items-center justify-center py-12 sm:py-16"
   >
-    <section
-      aria-labelledby="not-found-title"
-      class="w-full max-w-xl rounded-2xl border border-stone-800 bg-stone-950/70 p-6 text-center sm:p-10"
+    <div
+      class="mx-auto flex w-full max-w-xl flex-col items-center rounded-2xl border border-grafite bg-pedra/80 p-6 text-center sm:p-10"
     >
-      <p
-        class="inline-flex items-center justify-center rounded-full border border-amber-400/40 bg-amber-400/10 px-3 py-1 font-mono text-xs font-bold tracking-widest text-amber-300 uppercase"
-      >
-        Erro 404
-      </p>
+      <Badge tone="ouro">Erro 404</Badge>
 
       <h1
         id="not-found-title"
-        class="mt-5 text-3xl font-extrabold tracking-tight text-stone-100 sm:text-5xl"
+        class="mt-5 font-display text-4xl leading-[0.94] font-black tracking-tight text-algodao uppercase sm:text-5xl lg:text-6xl"
       >
         Página não encontrada
       </h1>
 
-      <p class="mt-4 text-base leading-relaxed text-stone-300 sm:text-lg">
+      <p class="mt-4 text-base leading-relaxed text-poeira sm:text-lg">
         O endereço que você procurou não está disponível ou foi movido. Volte
         para o início ou explore o acervo histórico do Encontro Cultural de Ouro
         Branco - AL.
@@ -32,19 +48,18 @@ import Layout from '@/layouts/Layout.astro';
       <div
         class="mt-8 flex w-full flex-col gap-3 sm:flex-row sm:items-center sm:justify-center sm:gap-4"
       >
-        <a
-          href="/"
-          class="inline-flex min-h-12 w-full items-center justify-center rounded-xl bg-amber-400 px-6 py-3 text-base font-bold text-stone-950 transition-colors hover:bg-amber-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400 sm:w-auto"
-        >
+        <Button variant="primary" size="lg" href="/" class="w-full sm:w-auto">
           Voltar ao início
-        </a>
-        <a
+        </Button>
+        <Button
+          variant="secondary"
+          size="lg"
           href="/acervo"
-          class="inline-flex min-h-12 w-full items-center justify-center rounded-xl border border-stone-600 bg-stone-900 px-6 py-3 text-base font-semibold text-stone-100 transition-colors hover:border-amber-400 hover:bg-stone-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400 sm:w-auto"
+          class="w-full sm:w-auto"
         >
           Explorar o acervo
-        </a>
+        </Button>
       </div>
-    </section>
-  </main>
-</Layout>
+    </div>
+  </SectionWrapper>
+</BaseLayout>

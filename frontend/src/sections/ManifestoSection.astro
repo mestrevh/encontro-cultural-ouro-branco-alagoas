@@ -48,26 +48,24 @@ const { metrics } = Astro.props;
       </div>
 
       <dl
-        class="grid grid-cols-2 border-y border-grafite sm:divide-x sm:divide-grafite lg:grid-cols-4"
+        class="grid grid-cols-2 border-y border-grafite lg:grid-cols-4 lg:divide-x lg:divide-grafite"
       >
         {
           metrics.map((metric, index) => (
-            <div class="flex flex-col justify-between gap-2 border-b border-grafite/70 py-5 pr-4 sm:border-b-0 sm:px-5 sm:first:pl-0 sm:last:pr-0">
-              <span class="font-mono text-xs font-bold tracking-widest text-terracota uppercase">
-                0{index + 1} // {metric.label}
-              </span>
+            <div class="flex min-w-0 flex-col justify-between gap-2 border-b border-grafite/70 py-5 odd:pr-4 even:pl-4 nth-[n+3]:border-b-0 lg:border-b-0 lg:px-5 lg:first:pl-0 lg:last:pr-0">
+              <dt class="font-mono text-xs font-bold tracking-widest text-terracota uppercase">
+                <span aria-hidden="true">0{index + 1} // </span>
+                {metric.label}
+              </dt>
 
-              <div class="mt-1 flex flex-col-reverse gap-1">
-                <dt class="sr-only">{metric.label}</dt>
-                <dd class="font-display text-3xl leading-none font-black tracking-tight text-ouro uppercase sm:text-4xl">
-                  {metric.value}
-                </dd>
-              </div>
+              <dd class="mt-1 font-display text-3xl leading-none font-black tracking-tight text-ouro uppercase sm:text-4xl">
+                {metric.value}
+              </dd>
 
               {metric.detail && (
-                <p class="text-xs leading-relaxed text-poeira">
+                <dd class="text-xs leading-relaxed text-poeira">
                   {metric.detail}
-                </p>
+                </dd>
               )}
             </div>
           ))

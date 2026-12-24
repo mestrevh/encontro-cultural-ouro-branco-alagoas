@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { renderAstro } from '@/test/render-astro';
 import { hasForbiddenContent } from '@/lib/media-catalog';
 import { validateEventStatus } from '@/data/event-status';
+import type { ScheduleSlot } from '@/data/schedule';
 import ProgramacaoPage from '../programacao.astro';
 
 const programacaoPagePath = path.resolve(__dirname, '../programacao.astro');
@@ -40,6 +41,13 @@ describe('SPEC 08 — T5: Página /programacao 100% Dark Street e Radicalmente E
       expect(archiveLink).not.toBeNull();
       expect(archiveLink?.className).toContain('min-h-12');
 
+      // JSON-LD WebPage limpo no estado acervo_preparacao (sem startDate nem areaServed)
+      const jsonLdScript = document.querySelector('script[type="application/ld+json"]');
+      const parsedJsonLd = JSON.parse(jsonLdScript?.textContent ?? '{}');
+      expect(parsedJsonLd['@type']).toBe('WebPage');
+      expect(parsedJsonLd.startDate).toBeUndefined();
+      expect(parsedJsonLd.areaServed).toBeUndefined();
+
       // Invariantes de integridade e acessibilidade
       expect(html).not.toMatch(/Comprar Ingressos|Garantir Ingresso/i);
       expect(document.querySelectorAll('a button')).toHaveLength(0);
@@ -69,7 +77,7 @@ describe('SPEC 08 — T5: Página /programacao 100% Dark Street e Radicalmente E
       },
     });
 
-    const { getByRole, html, cleanup } = await renderAstro(ProgramacaoPage, {
+    const { getByRole, document, html, cleanup } = await renderAstro(ProgramacaoPage, {
       props: { status: announcedStatus },
     });
 
@@ -80,6 +88,21 @@ describe('SPEC 08 — T5: Página /programacao 100% Dark Street e Radicalmente E
       expect(main.textContent).toContain('17 de janeiro de 2027');
       expect(main.textContent).toContain('Quadra Coberta de Ouro Branco - AL');
 
+      // SPEC 12 R3: slots padrão têm confirmed: false -> exibe mensagem honesta sem vazar horários não confirmados
+      expect(main.querySelector('ol')).toBeNull();
+      expect(main.textContent).toContain(
+        'Horários detalhados serão publicados em breve.'
+      );
+
+      // SPEC 12 R2: JSON-LD Event válido com startDate e isAccessibleForFree
+      const jsonLdScript = document.querySelector('script[type="application/ld+json"]');
+      const parsedJsonLd = JSON.parse(jsonLdScript?.textContent ?? '{}');
+      expect(parsedJsonLd['@type']).toBe('Event');
+      expect(parsedJsonLd.startDate).toBe('2027-01-17');
+      expect(parsedJsonLd.isAccessibleForFree).toBe(true);
+      expect(parsedJsonLd.location?.address?.addressLocality).toBe('Ouro Branco');
+      expect(parsedJsonLd.organizer?.['@type']).toBe('Organization');
+
       const regLink = main.querySelector<HTMLAnchorElement>(
         'a[href="https://encontroculturalob.com.br/inscricoes"]'
       );
@@ -87,6 +110,61 @@ describe('SPEC 08 — T5: Página /programacao 100% Dark Street e Radicalmente E
       expect(regLink?.getAttribute('target')).toBe('_blank');
       expect(regLink?.getAttribute('rel')).toContain('noopener');
       expect(regLink?.getAttribute('rel')).toContain('noreferrer');
+    } finally {
+      await cleanup();
+    }
+  });
+
+  it('SPEC 12 — R3: em edicao_anunciada, renderiza somente slots com confirmed: true', async () => {
+    const announcedStatus = validateEventStatus({
+      state: 'edicao_anunciada',
+      nextEditionNumber: 5,
+      confirmedDateIso: '2027-01-17',
+      registrationUrl: 'https://encontroculturalob.com.br/inscricoes',
+      badgeLabel: '5ª Edição Confirmada • Ouro Branco - AL',
+      headline: '5º Encontro Cultural de Ouro Branco',
+      subheadline:
+        'Breaking 1vs1, 2vs2, Batalha Kids, Free Step e Cyphers no Sertão Alagoano.',
+      locationName: 'Quadra Coberta de Ouro Branco - AL',
+      cityState: 'Ouro Branco - AL',
+      ctaPrimary: {
+        label: 'Fazer inscrição gratuita',
+        href: 'https://encontroculturalob.com.br/inscricoes',
+      },
+    });
+
+    const mixedSlots: readonly ScheduleSlot[] = [
+      {
+        id: 'abertura-confirmada',
+        dayLabel: 'Dia Oficial',
+        startTime: '15:00',
+        endTime: '16:00',
+        title: 'Credenciamento Oficial Confirmado',
+        category: 'abertura',
+        description: 'Recepção oficial das crews e aquecimento na quadra.',
+        confirmed: true,
+      },
+      {
+        id: 'slot-rascunho',
+        dayLabel: 'Dia Oficial',
+        startTime: '18:00',
+        title: 'Horário Ainda Não Confirmado',
+        category: 'batalha',
+        description: 'Este item não confirmado não pode vazar para o HTML.',
+        confirmed: false,
+      },
+    ];
+
+    const { getByRole, cleanup } = await renderAstro(ProgramacaoPage, {
+      props: { status: announcedStatus, slots: mixedSlots },
+    });
+
+    try {
+      const main = getByRole('main');
+      const items = main.querySelectorAll('ol li');
+      expect(items).toHaveLength(1);
+      expect(main.textContent).toContain('Credenciamento Oficial Confirmado');
+      expect(main.textContent).not.toContain('Horário Ainda Não Confirmado');
     } finally {
       await cleanup();
     }

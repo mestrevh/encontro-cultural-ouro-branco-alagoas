@@ -99,8 +99,47 @@ describe('SPEC 05 — T2: VideoFacade Mobile-First (R2, I3, I4)', () => {
       expect(button.className).toContain('min-h-12');
       expect(queryByRole('link')).toBeNull();
 
+      // SPEC 12 (R4): texto compacto "Assistir →" com whitespace-nowrap para evitar seta órfã em 360px
+      expect(button.textContent).toContain('Assistir →');
+      expect(button.textContent).not.toContain('Reproduzir vídeo');
+      expect(button.innerHTML).toContain('whitespace-nowrap');
+
       expect(container.querySelector('video')).toBeNull();
       expect(html.toLowerCase()).not.toContain('<video');
+    } finally {
+      await cleanup();
+    }
+  });
+
+  it('SPEC 12 (R1, R5): aceita prop opcional sizes, usa fallbackFormat="webp" e motion-safe no hover zoom', async () => {
+    const gallery = await getCollection('gallery');
+    const videoEntry = gallery.find((entry) => entry.data.type === 'video');
+    expect(videoEntry).toBeDefined();
+    const item = videoEntry!.data;
+
+    const customSizes = '(max-width: 768px) 100vw, 560px';
+    const { container, cleanup } = await renderAstro(VideoFacade, {
+      props: {
+        id: item.id,
+        videoSrc: item.videoSrc!,
+        posterImage: item.posterImage!,
+        title: item.title,
+        alt: item.alt,
+        year: item.year,
+        sizes: customSizes,
+      },
+    });
+
+    try {
+      const img = container.querySelector('img');
+      expect(img).not.toBeNull();
+      expect(img?.getAttribute('sizes')).toBe(customSizes);
+
+      const source = fs.readFileSync(videoFacadeSourcePath, 'utf-8');
+      expect(source).toContain('fallbackFormat="webp"');
+      expect(source).toContain('motion-safe:group-hover:scale-[1.03]');
+      expect(source).toContain('motion-safe:group-hover:scale-105');
+      expect(source).not.toMatch(/(?<!motion-safe:)group-hover:scale-/);
     } finally {
       await cleanup();
     }

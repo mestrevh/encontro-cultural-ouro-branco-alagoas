@@ -9,12 +9,12 @@ import { formatEventDatePtBr } from '@/lib/format-date';
 export interface Props {
   status?: EventStatus;
   slots?: readonly ScheduleSlot[];
-  referenceNote?: string;
 }
 
 const { status = EVENT_STATUS, slots = SCHEDULE_SLOTS } = Astro.props;
 
 const isAnnounced = status.state === 'edicao_anunciada';
+const confirmedSlots = slots.filter((slot) => slot.confirmed);
 const formattedDate =
   status.state === 'edicao_anunciada'
     ? formatEventDatePtBr(status.confirmedDateIso)
@@ -87,29 +87,35 @@ const CATEGORY_LABELS: Record<ScheduleSlot['category'], string> = {
             </div>
           </div>
 
-          <ol class="divide-y divide-grafite border-y border-grafite">
-            {slots.slice(0, 4).map((slot) => (
-              <li class="flex flex-col gap-2 py-5 md:flex-row md:items-baseline md:gap-8">
-                <span class="w-36 shrink-0 font-mono text-sm font-bold tracking-wider text-ouro">
-                  {slot.startTime}
-                  {slot.endTime ? ` — ${slot.endTime}` : ''}
-                </span>
-                <div class="flex-1 space-y-1">
-                  <div class="flex flex-wrap items-center gap-2">
-                    <h3 class="font-display text-2xl leading-tight font-black tracking-tight text-algodao uppercase sm:text-3xl">
-                      {slot.title}
-                    </h3>
-                    <span class="font-mono text-xs font-bold tracking-wider text-poeira uppercase">
-                      • {CATEGORY_LABELS[slot.category]}
-                    </span>
+          {confirmedSlots.length > 0 ? (
+            <ol class="divide-y divide-grafite border-y border-grafite">
+              {confirmedSlots.slice(0, 4).map((slot) => (
+                <li class="flex flex-col gap-2 py-5 md:flex-row md:items-baseline md:gap-8">
+                  <span class="w-36 shrink-0 font-mono text-sm font-bold tracking-wider text-ouro">
+                    {slot.startTime}
+                    {slot.endTime ? ` — ${slot.endTime}` : ''}
+                  </span>
+                  <div class="flex-1 space-y-1">
+                    <div class="flex flex-wrap items-center gap-2">
+                      <h3 class="font-display text-2xl leading-tight font-black tracking-tight text-algodao uppercase sm:text-3xl">
+                        {slot.title}
+                      </h3>
+                      <span class="font-mono text-xs font-bold tracking-wider text-poeira uppercase">
+                        • {CATEGORY_LABELS[slot.category]}
+                      </span>
+                    </div>
+                    <p class="text-sm leading-relaxed text-poeira">
+                      {slot.description}
+                    </p>
                   </div>
-                  <p class="text-sm leading-relaxed text-poeira">
-                    {slot.description}
-                  </p>
-                </div>
-              </li>
-            ))}
-          </ol>
+                </li>
+              ))}
+            </ol>
+          ) : (
+            <p class="border-y border-grafite py-6 text-base font-medium text-poeira">
+              Horários detalhados serão publicados em breve.
+            </p>
+          )}
         </div>
       ) : (
         <div class="flex flex-col gap-6 border-t-2 border-ouro pt-8 md:flex-row md:items-end md:justify-between lg:gap-10">

@@ -1,9 +1,10 @@
-import { shareContent } from '@/lib/web-share';
+import { clearShareStatus, shareContent } from '@/lib/web-share';
 
 export interface LightboxPayload {
   id: string;
   type: 'image' | 'video';
   src: string;
+  srcset?: string;
   posterSrc?: string;
   title: string;
   alt: string;
@@ -57,6 +58,8 @@ function extractPayloadFromTrigger(
     return null;
   }
 
+  const srcset =
+    (tData.lightboxSrcset ?? cData?.lightboxSrcset ?? '').trim() || undefined;
   const posterSrc =
     (tData.lightboxPoster ?? cData?.lightboxPoster ?? '').trim() || undefined;
   const title =
@@ -76,6 +79,7 @@ function extractPayloadFromTrigger(
     id,
     type,
     src,
+    srcset,
     posterSrc,
     title,
     alt,
@@ -176,6 +180,7 @@ export function initMediaLightbox(
   const shareBtn = dialog.querySelector<HTMLButtonElement>(
     '[data-lightbox-share]'
   );
+  const liveEl = dialog.querySelector<HTMLElement>('[data-lightbox-live]');
   const toastEl = dialog.querySelector<HTMLElement>('[data-lightbox-toast]');
 
   let isOpen = false;
@@ -241,6 +246,10 @@ export function initMediaLightbox(
       const img = root.createElement('img');
       img.setAttribute('data-lightbox-image', '');
       img.setAttribute('src', payload.src);
+      if (payload.srcset) {
+        img.setAttribute('srcset', payload.srcset);
+        img.setAttribute('sizes', '(max-width: 1024px) 96vw, 960px');
+      }
       img.setAttribute('alt', payload.alt);
       img.setAttribute('decoding', 'async');
       img.className =
@@ -286,17 +295,17 @@ export function initMediaLightbox(
     }
 
     if (instagramEl) {
-      if (payload.instagramUrl) {
+      const hasUrl = Boolean(payload.instagramUrl);
+      if (hasUrl && payload.instagramUrl) {
         instagramEl.setAttribute('href', payload.instagramUrl);
         instagramEl.setAttribute('target', '_blank');
         instagramEl.setAttribute('rel', 'noopener noreferrer');
-        instagramEl.hidden = false;
-        instagramEl.classList.remove('hidden');
       } else {
         instagramEl.removeAttribute('href');
-        instagramEl.hidden = true;
-        instagramEl.classList.add('hidden');
       }
+      instagramEl.hidden = !hasUrl;
+      instagramEl.classList.toggle('hidden', !hasUrl);
+      instagramEl.classList.toggle('inline-flex', hasUrl);
     }
 
     const disableNav = visibleTriggers.length <= 1;
@@ -328,6 +337,9 @@ export function initMediaLightbox(
   };
 
   const closeLightbox = (restoreFocus: boolean): void => {
+    isOpen = false;
+    currentIndex = -1;
+    currentPayload = null;
     clearStage();
 
     if (typeof dialog.close === 'function' && dialog.open) {
@@ -342,14 +354,9 @@ export function initMediaLightbox(
       dialog.removeAttribute('open');
     }
 
-    isOpen = false;
-    currentIndex = -1;
-    currentPayload = null;
-
-    if (toastEl) {
-      toastEl.hidden = true;
-      toastEl.classList.add('hidden');
-      toastEl.textContent = '';
+    clearShareStatus(toastEl);
+    if (liveEl) {
+      liveEl.textContent = '';
     }
 
     const triggerToRestore = lastTrigger;
@@ -382,6 +389,12 @@ export function initMediaLightbox(
     const nextIndex =
       (currentIndex + delta + visibleTriggers.length) % visibleTriggers.length;
     renderItem(nextIndex);
+
+    if (liveEl && currentPayload) {
+      const typeLabel = currentPayload.type === 'video' ? 'Vídeo' : 'Foto';
+      const yearSuffix = currentPayload.year ? ` (${currentPayload.year})` : '';
+      liveEl.textContent = `${typeLabel} ${nextIndex + 1} de ${visibleTriggers.length}: ${currentPayload.title}${yearSuffix}`;
+    }
   };
 
   const trapFocus = (event: KeyboardEvent): void => {
@@ -495,8 +508,7 @@ export function initMediaLightbox(
     'close',
     () => {
       if (isOpen) {
-        clearStage();
-        isOpen = false;
+        closeLightbox(true);
       }
     },
     { signal }
@@ -512,12 +524,17 @@ export function initMediaLightbox(
       if (event.key === 'Escape') {
         event.preventDefault();
         closeLightbox(true);
-      } else if (event.key === 'ArrowRight') {
+      } else if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+        const targetEl =
+          event.target &&
+          typeof (event.target as Partial<HTMLElement>).closest === 'function'
+            ? (event.target as HTMLElement)
+            : null;
+        if (targetEl?.closest('video, audio, input, textarea, select')) {
+          return;
+        }
         event.preventDefault();
-        navigate(1);
-      } else if (event.key === 'ArrowLeft') {
-        event.preventDefault();
-        navigate(-1);
+        navigate(event.key === 'ArrowRight' ? 1 : -1);
       } else if (event.key === 'Tab') {
         trapFocus(event);
       }
@@ -579,6 +596,30 @@ export function initMediaLightbox(
   };
 
   activeCleanups.set(root, cleanup);
+
+  // Deep-link via hash (#<id>): abre automaticamente se o item estiver visível (sem autoplay em vídeo)
+  const rawHash = view.location.hash;
+  if (rawHash && rawHash.length > 1) {
+    let targetId = rawHash.slice(1);
+    try {
+      targetId = decodeURIComponent(targetId);
+    } catch {
+      // Mantém identificador bruto caso o hash tenha sequência inválida
+    }
+    const hashItem = root.getElementById(targetId);
+    if (
+      hashItem &&
+      hashItem.hasAttribute('data-archive-item') &&
+      !isElementHidden(hashItem)
+    ) {
+      const hashTrigger =
+        hashItem.querySelector<HTMLButtonElement>(TRIGGER_SELECTOR);
+      if (hashTrigger && !isElementHidden(hashTrigger)) {
+        openFromTrigger(hashTrigger);
+      }
+    }
+  }
+
   return cleanup;
 }
 

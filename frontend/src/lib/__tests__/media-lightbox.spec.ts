@@ -18,6 +18,7 @@ function mountLightboxFixture() {
           data-type="image"
           data-tags="breaking,2vs2"
           data-lightbox-src="/_astro/foto-2020.webp"
+          data-lightbox-srcset="/_astro/foto-2020-1080.webp 1080w, /_astro/foto-2020.webp 2048w"
           data-media-title="Campeões 1º Lugar Breaking 2vs2"
           data-media-alt="Dupla segurando quadro oficial de primeiro lugar"
           data-media-caption="Registro oficial na quadra"
@@ -109,8 +110,10 @@ function mountLightboxFixture() {
           <h2 id="media-lightbox-title" data-lightbox-title="">Registro do Arquivo Vivo</h2>
           <p data-lightbox-caption="" hidden class="hidden"></p>
           <p data-lightbox-credits="" hidden class="hidden"></p>
-          <a data-lightbox-instagram="" hidden class="hidden" target="_blank" rel="noopener noreferrer">
-            Ver post original no Instagram
+          <a data-lightbox-instagram="" hidden class="hidden items-center" target="_blank" rel="noopener noreferrer">
+            <span>Ver post original no Instagram</span>
+            <span aria-hidden="true">↗</span>
+            <span class="sr-only"> (abre em nova aba)</span>
           </a>
           <div>
             <button type="button" data-lightbox-prev="" aria-label="Registro anterior">Anterior</button>
@@ -118,7 +121,8 @@ function mountLightboxFixture() {
           </div>
         </div>
 
-        <div data-lightbox-toast="" role="status" aria-live="polite" aria-atomic="true" hidden class="hidden"></div>
+        <p data-lightbox-live="" role="status" aria-live="polite" aria-atomic="true" class="sr-only"></p>
+        <div data-lightbox-toast="" role="status" aria-live="polite" aria-atomic="true" class="sr-only pointer-events-none opacity-0"></div>
       </div>
     </dialog>
   `;
@@ -132,6 +136,7 @@ function mountLightboxFixture() {
     credits: document.querySelector<HTMLElement>('[data-lightbox-credits]')!,
     instagram: document.querySelector<HTMLAnchorElement>('[data-lightbox-instagram]')!,
     counter: document.querySelector<HTMLElement>('[data-lightbox-counter]')!,
+    live: document.querySelector<HTMLElement>('[data-lightbox-live]')!,
     prevBtn: document.querySelector<HTMLButtonElement>('[data-lightbox-prev]')!,
     nextBtn: document.querySelector<HTMLButtonElement>('[data-lightbox-next]')!,
     closeBtn: document.querySelector<HTMLButtonElement>('[data-lightbox-close]')!,
@@ -149,14 +154,16 @@ function mountLightboxFixture() {
   };
 }
 
-describe('SPEC 06 — T2: media-lightbox.ts (R5, R6, E3, I2)', () => {
+describe('SPEC 06 & SPEC 12 — T2: media-lightbox.ts (R1, R4, R5, R6, E3, I2)', () => {
   beforeEach(() => {
+    window.history.replaceState(null, '', '/acervo');
     document.body.innerHTML = '';
   });
 
   afterEach(() => {
     destroyMediaLightbox(document);
     vi.restoreAllMocks();
+    window.history.replaceState(null, '', '/acervo');
     document.body.innerHTML = '';
   });
 
@@ -352,5 +359,167 @@ describe('SPEC 06 — T2: media-lightbox.ts (R5, R6, E3, I2)', () => {
     expect(toast.getAttribute('role')).toBe('status');
     expect(toast.textContent).toBe('Link copiado!');
     expect(toast.hidden).toBe(false);
+    expect(toast.classList.contains('hidden')).toBe(false);
+    expect(toast.classList.contains('opacity-100')).toBe(true);
+    expect(toast.classList.contains('opacity-0')).toBe(false);
+  });
+
+  it('SPEC 12 (R1, R5): aplica srcset responsivo em fotos, alterna inline-flex no link Instagram e anuncia navegação na live region [data-lightbox-live]', () => {
+    const { stage, instagram, live, photoTrigger } = mountLightboxFixture();
+
+    initMediaLightbox(document, window);
+    photoTrigger.click();
+
+    const img2020 = stage.querySelector<HTMLImageElement>('img');
+    expect(img2020?.getAttribute('srcset')).toBe(
+      '/_astro/foto-2020-1080.webp 1080w, /_astro/foto-2020.webp 2048w'
+    );
+    expect(img2020?.getAttribute('sizes')).toBe('(max-width: 1024px) 96vw, 960px');
+
+    expect(instagram.hidden).toBe(false);
+    expect(instagram.classList.contains('hidden')).toBe(false);
+    expect(instagram.classList.contains('inline-flex')).toBe(true);
+
+    // Navega para o vídeo 2019 e depois para a foto 2017 (sem Instagram e sem srcset)
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
+    expect(live.textContent).toBe(
+      'Vídeo 2 de 3: Cypher de Breaking — 3º Encontro Cultural (2019)'
+    );
+
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
+    expect(live.textContent).toBe(
+      'Foto 3 de 3: Primeira Formação da Turma 2017 (2017)'
+    );
+
+    const img2017 = stage.querySelector<HTMLImageElement>('img');
+    expect(img2017?.hasAttribute('srcset')).toBe(false);
+
+    expect(instagram.hidden).toBe(true);
+    expect(instagram.classList.contains('hidden')).toBe(true);
+    expect(instagram.classList.contains('inline-flex')).toBe(false);
+  });
+
+  it('SPEC 12 (R5, E4): não sequestra ArrowLeft/ArrowRight quando foco/target está em <video controls>', () => {
+    const { stage, title, counter, videoTrigger } = mountLightboxFixture();
+
+    initMediaLightbox(document, window);
+    videoTrigger.click();
+
+    const video = stage.querySelector<HTMLVideoElement>('video')!;
+    expect(video).not.toBeNull();
+    video.focus();
+
+    const rightEvent = new KeyboardEvent('keydown', {
+      key: 'ArrowRight',
+      bubbles: true,
+      cancelable: true,
+    });
+    video.dispatchEvent(rightEvent);
+
+    expect(rightEvent.defaultPrevented).toBe(false);
+    expect(title.textContent).toBe('Cypher de Breaking — 3º Encontro Cultural');
+    expect(counter.textContent).toBe('2 / 3');
+
+    const leftEvent = new KeyboardEvent('keydown', {
+      key: 'ArrowLeft',
+      bubbles: true,
+      cancelable: true,
+    });
+    video.dispatchEvent(leftEvent);
+
+    expect(leftEvent.defaultPrevented).toBe(false);
+    expect(title.textContent).toBe('Cypher de Breaking — 3º Encontro Cultural');
+    expect(counter.textContent).toBe('2 / 3');
+  });
+
+  it('SPEC 12 (R5): mantém focus trap cíclico com Tab e Shift+Tab dentro do <dialog>', () => {
+    const { shareBtn, nextBtn, photoTrigger } = mountLightboxFixture();
+
+    initMediaLightbox(document, window);
+    photoTrigger.click();
+
+    // Do último botão (nextBtn) + Tab -> volta ao primeiro focável (shareBtn)
+    nextBtn.focus();
+    const tabForward = new KeyboardEvent('keydown', {
+      key: 'Tab',
+      bubbles: true,
+      cancelable: true,
+    });
+    document.dispatchEvent(tabForward);
+    expect(tabForward.defaultPrevented).toBe(true);
+    expect(document.activeElement).toBe(shareBtn);
+
+    // Do primeiro focável (shareBtn) + Shift+Tab -> volta ao último (nextBtn)
+    shareBtn.focus();
+    const tabBackward = new KeyboardEvent('keydown', {
+      key: 'Tab',
+      shiftKey: true,
+      bubbles: true,
+      cancelable: true,
+    });
+    document.dispatchEvent(tabBackward);
+    expect(tabBackward.defaultPrevented).toBe(true);
+    expect(document.activeElement).toBe(nextBtn);
+  });
+
+  it('SPEC 12 (R5): trata eventos nativos cancel e close do <dialog>, liberando vídeo e restaurando foco ao gatilho', () => {
+    const { dialog, stage, videoTrigger } = mountLightboxFixture();
+
+    initMediaLightbox(document, window);
+
+    // 1) Evento nativo cancel
+    videoTrigger.focus();
+    videoTrigger.click();
+    const video1 = stage.querySelector<HTMLVideoElement>('video')!;
+    const pauseSpy1 = vi.spyOn(video1, 'pause').mockImplementation(() => {});
+    const cancelEvent = new Event('cancel', { cancelable: true });
+    dialog.dispatchEvent(cancelEvent);
+
+    expect(cancelEvent.defaultPrevented).toBe(true);
+    expect(pauseSpy1).toHaveBeenCalledTimes(1);
+    expect(dialog.hasAttribute('open')).toBe(false);
+    expect(document.activeElement).toBe(videoTrigger);
+
+    // 2) Evento nativo close disparado diretamente no <dialog>
+    videoTrigger.focus();
+    videoTrigger.click();
+    const video2 = stage.querySelector<HTMLVideoElement>('video')!;
+    const pauseSpy2 = vi.spyOn(video2, 'pause').mockImplementation(() => {});
+    dialog.removeAttribute('open');
+    dialog.dispatchEvent(new Event('close'));
+
+    expect(pauseSpy2).toHaveBeenCalledTimes(1);
+    expect(stage.querySelector('video')).toBeNull();
+    expect(document.activeElement).toBe(videoTrigger);
+  });
+
+  it('SPEC 12 (R4): abre automaticamente item visível indicado por location.hash (mantendo vídeo sem autoplay) e ignora item oculto', () => {
+    // 1) Hash de foto visível
+    window.history.replaceState(null, '', '/acervo#2020-foto-01');
+    let fixture = mountLightboxFixture();
+    initMediaLightbox(document, window);
+
+    expect(fixture.dialog.hasAttribute('open')).toBe(true);
+    expect(fixture.title.textContent).toBe('Campeões 1º Lugar Breaking 2vs2');
+    destroyMediaLightbox(document);
+
+    // 2) Hash de vídeo visível: abre com preload="metadata" e SEM autoplay
+    window.history.replaceState(null, '', '/acervo#2019-vid-01');
+    fixture = mountLightboxFixture();
+    initMediaLightbox(document, window);
+
+    expect(fixture.dialog.hasAttribute('open')).toBe(true);
+    const video = fixture.stage.querySelector<HTMLVideoElement>('video');
+    expect(video).not.toBeNull();
+    expect(video?.getAttribute('preload')).toBe('metadata');
+    expect(video?.hasAttribute('autoplay')).toBe(false);
+    destroyMediaLightbox(document);
+
+    // 3) Hash de item oculto por filtro: NÃO abre
+    window.history.replaceState(null, '', '/acervo#2018-hidden-item');
+    fixture = mountLightboxFixture();
+    initMediaLightbox(document, window);
+
+    expect(fixture.dialog.hasAttribute('open')).toBe(false);
   });
 });

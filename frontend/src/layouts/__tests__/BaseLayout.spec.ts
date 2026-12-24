@@ -88,7 +88,9 @@ describe('SPEC 03 — T1: BaseLayout (R1, R6, R7b, E1, I1, I2)', () => {
       const footer = getByRole('contentinfo');
       const combinedClasses = `${main.getAttribute('class') ?? ''} ${footer.getAttribute('class') ?? ''}`;
 
-      expect(combinedClasses).toMatch(/\bpb-20\b/);
+      expect(combinedClasses).toMatch(
+        /\bpb-20\b|pb-\[calc\(5rem\+env\(safe-area-inset-bottom\)\)\]/
+      );
       expect(combinedClasses).toMatch(/\bmd:pb-0\b/);
     } finally {
       await cleanup();
@@ -108,6 +110,8 @@ describe('SPEC 03 — T1: BaseLayout (R1, R6, R7b, E1, I1, I2)', () => {
       const source = fs.readFileSync(baseLayoutSourcePath, 'utf-8');
       expect(source).not.toMatch(/#[0-9a-fA-F]{3,8}\b/);
       expect(source).not.toMatch(/\bstyle\s*=/i);
+      // SPEC 12 R3: remove prop temporário legado wrapMain
+      expect(source).not.toMatch(/\bwrapMain\b/);
     } finally {
       await cleanup();
     }

@@ -6,7 +6,10 @@ import Badge from '@/components/ui/Badge.astro';
 import SectionWrapper from '@/components/ui/SectionWrapper.astro';
 import ArchiveFilters from '@/components/media/ArchiveFilters.astro';
 import ArchiveGrid from '@/components/media/ArchiveGrid.astro';
+import HistoryTimeline from '@/components/media/HistoryTimeline.astro';
 import MediaLightbox from '@/components/media/MediaLightbox.astro';
+import { EVENT_STATUS } from '@/data/event-status';
+import { buildHistoryTimeline } from '@/data/history-timeline';
 import { SITE_METADATA } from '@/data/site';
 import {
   countMediaByType,
@@ -21,6 +24,7 @@ const gallery = sortGalleryItems(
   (await getCollection('gallery')).map((entry) => entry.data)
 );
 
+const timelineChapters = buildHistoryTimeline(editions, EVENT_STATUS);
 const mediaCounts = countMediaByType(gallery);
 const editionYearsDesc = editions.map((edition) => edition.year);
 const minYear = Math.min(...editionYearsDesc);
@@ -36,8 +40,8 @@ const optimizedOg = leadEdition?.coverImage
     })
   : undefined;
 
-const pageTitle = `Arquivo Vivo (${minYear}–${maxYear}) | ${SITE_METADATA.shortName} — ${SITE_METADATA.name}`;
-const pageDescription = `Explore os ${mediaCounts.total} registros históricos reais (${mediaCounts.photos} fotos e ${mediaCounts.videos} vídeos) das ${editions.length} edições do Encontro Cultural de Ouro Branco - AL (${minYear}–${maxYear}).`;
+const pageTitle = `História & Arquivo Vivo (${minYear}–${maxYear}) | ${SITE_METADATA.shortName} — ${SITE_METADATA.name}`;
+const pageDescription = `Percorra a linha do tempo histórica do Encontro Cultural de Ouro Branco - AL (${minYear}–${maxYear} + Próxima Edição) e explore os ${mediaCounts.total} registros reais (${mediaCounts.photos} fotos e ${mediaCounts.videos} vídeos).`;
 ---
 
 <BaseLayout
@@ -55,9 +59,9 @@ const pageDescription = `Explore os ${mediaCounts.total} registros históricos r
     surface="asfalto"
     grain
     ariaLabelledby="acervo-hero-heading"
-    class="pt-8 pb-10 sm:pt-12 sm:pb-12"
+    class="pt-8 pb-8 sm:pt-12 sm:pb-10"
   >
-    <div class="flex flex-col gap-6 lg:gap-8">
+    <div class="flex flex-col gap-6">
       <div class="flex flex-wrap items-center gap-2.5">
         <Badge tone="ouro">{`Memória Real ${minYear}–${maxYear}`}</Badge>
         <Badge tone="neutro">
@@ -65,71 +69,124 @@ const pageDescription = `Explore os ${mediaCounts.total} registros históricos r
         </Badge>
       </div>
 
-      <div class="max-w-3xl space-y-2.5">
+      <div class="max-w-3xl space-y-3">
         <h1
           id="acervo-hero-heading"
           class="font-display text-5xl leading-[0.92] font-black tracking-tight text-balance text-algodao uppercase sm:text-6xl lg:text-7xl"
         >
-          Arquivo Vivo do <span class="text-ouro">ECOB</span>
+          História & Arquivo Vivo do <span class="text-ouro">ECOB</span>
         </h1>
         <p class="text-base leading-relaxed text-poeira sm:text-lg">
-          Memória fotográfica e audiovisual do Breaking e Free Step em Ouro
-          Branco - AL. Vídeos sob demanda para respeitar seu 4G.
+          A trajetória cronológica do Breaking, Free Step e cultura Hip Hop em
+          Ouro Branco - AL — capítulo a capítulo de {minYear} a {maxYear}, rumo à
+          próxima edição, com todos os registros reais e vídeos sob demanda.
         </p>
       </div>
 
+      <div class="flex flex-wrap items-center gap-3">
+        <a
+          href="#galeria-completa"
+          class="inline-flex min-h-12 items-center gap-2 font-mono text-xs font-bold tracking-wider text-ouro uppercase transition-colors hover:text-algodao focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro"
+        >
+          <span>{`Ir direto para a galeria completa (${mediaCounts.total} registros)`}</span>
+          <span aria-hidden="true">↓</span>
+        </a>
+      </div>
+    </div>
+  </SectionWrapper>
+
+  <div
+    class="sticky top-16 z-30 border-y border-grafite bg-asfalto/95 backdrop-blur-md"
+  >
+    <div class="mx-auto w-full max-w-6xl px-4 py-2.5 sm:px-6">
       <nav
-        aria-label="Acessar páginas dedicadas por edição"
-        class="grid grid-cols-2 border-y border-grafite sm:grid-cols-4 sm:divide-x sm:divide-grafite"
+        aria-label="Linha do tempo das edições do ECOB"
+        class="flex items-center gap-2 overflow-x-auto snap-x snap-mandatory py-0.5 sm:gap-3"
       >
         {
-          editions.map((edition) => (
-            <a
-              href={`/acervo/${edition.year}`}
-              class="group flex min-h-12 flex-col justify-between gap-1 border-b border-grafite/70 py-4 pr-4 transition-colors hover:text-ouro focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro sm:border-b-0 sm:px-5 sm:first:pl-0 sm:last:pr-0"
-            >
-              <div class="flex items-center justify-between gap-2">
-                <span class="font-mono text-xs font-bold tracking-wider text-ouro uppercase">
-                  {edition.ordinal}
-                </span>
-                <span
-                  aria-hidden="true"
-                  class="font-mono text-xs text-poeira transition-transform group-hover:translate-x-0.5 group-hover:text-ouro"
-                >
-                  →
-                </span>
-              </div>
-              <span class="font-display text-3xl leading-none font-black text-algodao group-hover:text-ouro sm:text-4xl">
-                {edition.year}
-              </span>
-              <span class="font-mono text-xs text-poeira">
-                {edition.videoCount > 0
-                  ? `${edition.photoCount} fotos • ${edition.videoCount} vídeos`
-                  : `${edition.photoCount} fotos`}
-              </span>
-            </a>
-          ))
+          timelineChapters.map((chapter) => {
+            const isUpcoming = chapter.kind === 'upcoming';
+            return (
+              <a
+                href={`#${chapter.id}`}
+                class:list={[
+                  'inline-flex min-h-12 shrink-0 snap-start items-center justify-center rounded-sm border px-4 py-2 font-mono text-xs font-bold tracking-wider whitespace-nowrap uppercase transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro',
+                  isUpcoming
+                    ? 'border-dashed border-mandacaru/60 bg-mandacaru/10 text-mandacaru hover:border-mandacaru hover:bg-mandacaru/20'
+                    : 'border-grafite bg-pedra text-algodao hover:border-ouro hover:text-ouro',
+                ]}
+              >
+                {isUpcoming ? chapter.title : String(chapter.year)}
+              </a>
+            );
+          })
         }
       </nav>
+    </div>
+  </div>
+
+  <SectionWrapper
+    id="linha-do-tempo"
+    surface="asfalto"
+    ariaLabelledby="historia-timeline-heading"
+    class="pt-8 pb-12 sm:pt-12 sm:pb-16"
+  >
+    <div class="flex flex-col gap-8">
+      <div class="max-w-3xl space-y-2">
+        <span
+          class="font-mono text-xs font-bold tracking-widest text-ouro uppercase"
+        >
+          Linha do Tempo Cronológica
+        </span>
+        <h2
+          id="historia-timeline-heading"
+          class="font-display text-3xl leading-[0.94] font-black tracking-tight text-balance text-algodao uppercase sm:text-4xl lg:text-5xl"
+        >
+          {`De ${minYear} a ${maxYear} — e o próximo capítulo`}
+        </h2>
+      </div>
+
+      <HistoryTimeline chapters={timelineChapters} />
     </div>
   </SectionWrapper>
 
   <SectionWrapper
+    id="galeria-completa"
     surface="pedra"
     bordered
-    ariaLabel="Galeria completa e filtros do Arquivo Vivo"
-    class="pt-8 pb-24 sm:pt-10 md:pb-16"
+    ariaLabelledby="galeria-completa-heading"
+    class="scroll-mt-40 pt-10 pb-12 sm:pt-12 sm:pb-16"
   >
-    <div data-archive-root="" class="flex flex-col gap-6 sm:gap-8">
-      <ArchiveFilters
-        totalCount={gallery.length}
-        years={editionYearsDesc}
-        showYearFilter
-        showTypeFilter
-        showTagFilter
-      />
+    <div class="flex flex-col gap-6 sm:gap-8">
+      <div class="max-w-3xl space-y-2">
+        <span
+          class="font-mono text-xs font-bold tracking-widest text-ouro uppercase"
+        >
+          Catálogo Completo
+        </span>
+        <h2
+          id="galeria-completa-heading"
+          class="font-display text-3xl leading-[0.94] font-black tracking-tight text-balance text-algodao uppercase sm:text-4xl lg:text-5xl"
+        >
+          Galeria Completa do Arquivo Vivo
+        </h2>
+        <p class="text-sm leading-relaxed text-poeira sm:text-base">
+          Filtre por edição, tipo de mídia ou modalidade. Todos os vídeos
+          carregam apenas sob demanda para economizar seu 4G.
+        </p>
+      </div>
 
-      <ArchiveGrid items={gallery} showYearBadge />
+      <div data-archive-root="" class="flex flex-col gap-6 sm:gap-8">
+        <ArchiveFilters
+          totalCount={gallery.length}
+          years={editionYearsDesc}
+          showYearFilter
+          showTypeFilter
+          showTagFilter
+        />
+
+        <ArchiveGrid items={gallery} showYearBadge />
+      </div>
     </div>
   </SectionWrapper>
 

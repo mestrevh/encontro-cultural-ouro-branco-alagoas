@@ -35,6 +35,7 @@ const { items, showYearBadge = true, class: className } = Astro.props;
 
 interface PreparedArchiveItem extends ArchiveGridItem {
   lightboxSrc: string;
+  lightboxSrcset?: string;
   lightboxPosterSrc?: string;
   photoWidths: number[];
   photoObjectPos: 'object-center' | 'object-top';
@@ -64,16 +65,29 @@ const preparedItems: PreparedArchiveItem[] = await Promise.all(
     }
 
     if (item.image) {
+      const lightboxWidth = getLightboxWidth(item.image.width);
       const optimizedPhoto = await getImage({
         src: item.image,
         format: IMAGE_PRESETS.lightbox.format,
-        width: getLightboxWidth(item.image.width),
+        width: lightboxWidth,
         quality: IMAGE_PRESETS.lightbox.quality,
       });
+
+      let lightboxSrcset: string | undefined;
+      if (item.image.width > 1200) {
+        const optimizedMobilePhoto = await getImage({
+          src: item.image,
+          format: IMAGE_PRESETS.lightbox.format,
+          width: 1080,
+          quality: 88,
+        });
+        lightboxSrcset = `${optimizedMobilePhoto.src} 1080w, ${optimizedPhoto.src} ${lightboxWidth}w`;
+      }
 
       return {
         ...item,
         lightboxSrc: optimizedPhoto.src,
+        lightboxSrcset,
         photoWidths: getResponsiveWidths(item.image.width, 'card'),
         photoObjectPos: getObjectPositionForImage(
           item.image.width,
@@ -107,13 +121,14 @@ const preparedItems: PreparedArchiveItem[] = await Promise.all(
           data-type={item.type}
           data-tags={item.tags.join(',')}
           data-lightbox-src={item.lightboxSrc}
+          data-lightbox-srcset={item.lightboxSrcset}
           data-lightbox-poster={item.lightboxPosterSrc}
           data-media-title={item.title}
           data-media-alt={item.alt}
           data-media-caption={item.caption || undefined}
           data-media-credits={item.credits || undefined}
           data-media-instagram={item.instagramUrl || undefined}
-          class="flex scroll-mt-24 rounded-md target:ring-2 target:ring-ouro"
+          class="flex min-w-0 scroll-mt-40 rounded-md target:ring-2 target:ring-ouro"
         >
           {item.type === 'video' && item.posterImage && item.videoSrc ? (
             <VideoFacade
@@ -137,6 +152,7 @@ const preparedItems: PreparedArchiveItem[] = await Promise.all(
                 <Picture
                   src={item.image}
                   formats={[...IMAGE_PRESETS.card.formats]}
+                  fallbackFormat="webp"
                   widths={item.photoWidths}
                   quality={IMAGE_PRESETS.card.quality}
                   sizes={IMAGE_PRESETS.card.sizes}
@@ -144,7 +160,7 @@ const preparedItems: PreparedArchiveItem[] = await Promise.all(
                   loading="lazy"
                   decoding="async"
                   class:list={[
-                    'h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]',
+                    'h-full w-full object-cover transition-transform duration-300 motion-safe:group-hover:scale-[1.03]',
                     item.photoObjectPos,
                   ]}
                 />
@@ -173,7 +189,7 @@ const preparedItems: PreparedArchiveItem[] = await Promise.all(
   <div
     data-archive-empty=""
     hidden
-    class="hidden flex-col items-center justify-center gap-4 border border-dashed border-grafite bg-asfalto/80 px-6 py-12 text-center"
+    class="hidden flex-col items-center justify-center gap-4 border border-dashed border-grafite bg-asfalto/80 px-6 py-12 text-center [&:not([hidden])]:flex"
   >
     <p class="font-display text-3xl font-black tracking-tight text-algodao uppercase sm:text-4xl">
       Nenhum registro encontrado para este filtro

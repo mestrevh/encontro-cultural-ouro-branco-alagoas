@@ -29,7 +29,7 @@ const PRACTICAL_ITEMS = [
     description:
       'Respeito ao beat, ao oponente e às crianças da Batalha Kids. Quem entra na roda honra a cultura.',
     linkLabel: 'Ler o Código da Roda',
-    href: '/batalhas#codigo-da-roda',
+    href: '/modalidades#codigo-da-roda',
     external: false,
   },
 ] as const;
@@ -83,7 +83,12 @@ const PRACTICAL_ITEMS = [
                 rel={item.external ? 'noopener noreferrer' : undefined}
                 class="inline-flex min-h-12 items-center justify-between gap-2 border-t border-grafite/70 pt-3 font-mono text-xs font-bold tracking-wider text-ouro uppercase transition-colors hover:text-algodao focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro"
               >
-                <span>{item.linkLabel}</span>
+                <span>
+                  {item.linkLabel}
+                  {item.external && (
+                    <span class="sr-only"> (abre em nova aba)</span>
+                  )}
+                </span>
                 <span aria-hidden="true">{item.external ? '↗' : '→'}</span>
               </a>
             </article>

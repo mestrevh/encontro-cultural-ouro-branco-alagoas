@@ -47,6 +47,16 @@ describe('SPEC 08 — T3: Presets de Imagem HD, Anti-Upscaling e Auditoria de <P
     expect(IMAGE_PRESETS.lightbox.maxWidth).toBe(2048);
   });
 
+  it('SPEC 12 — R1: limita sizes de cover, card e poster ao teto real de max-w-6xl para economia de banda 4G', () => {
+    expect(IMAGE_PRESETS.cover.sizes).toBe('(max-width: 1023px) 100vw, 480px');
+    expect(IMAGE_PRESETS.card.sizes).toBe(
+      '(max-width: 639px) 50vw, (max-width: 1023px) 33vw, 272px'
+    );
+    expect(IMAGE_PRESETS.poster.sizes).toBe(
+      '(max-width: 639px) 50vw, (max-width: 1023px) 33vw, 272px'
+    );
+  });
+
   it('filtra widths contra upscaling — getResponsiveWidths nunca retorna largura acima de naturalWidth', () => {
     // Imagem 4K com preset card [400, 720, 1080]
     expect(getResponsiveWidths(4032, 'card')).toEqual([400, 720, 1080]);
@@ -101,12 +111,13 @@ describe('SPEC 08 — T3: Presets de Imagem HD, Anti-Upscaling e Auditoria de <P
     });
   });
 
-  it('auditoria estática (I3): TODO <Picture /> em frontend/src/ declara atributo quality explícito', () => {
+  it('auditoria estática (I3, SPEC 12 R1): TODO <Picture /> em frontend/src/ declara quality explícito e aceita fallbackFormat="webp"', () => {
     const astroFiles = walkAstroFiles(srcDir);
     expect(astroFiles.length).toBeGreaterThan(0);
 
     let totalPictureTags = 0;
     const missingQuality: string[] = [];
+    const invalidFallbackFormat: string[] = [];
 
     for (const filePath of astroFiles) {
       const content = fs.readFileSync(filePath, 'utf-8');
@@ -116,10 +127,20 @@ describe('SPEC 08 — T3: Presets de Imagem HD, Anti-Upscaling e Auditoria de <P
         if (!/\bquality\s*=/.test(tag)) {
           missingQuality.push(path.relative(srcDir, filePath).replace(/\\/g, '/'));
         }
+        const fallbackMatch = tag.match(/\bfallbackFormat\s*=\s*["']([^"']+)["']/);
+        if (
+          fallbackMatch &&
+          !['webp', 'jpeg', 'jpg', 'png', 'avif'].includes(fallbackMatch[1])
+        ) {
+          invalidFallbackFormat.push(
+            `${path.relative(srcDir, filePath).replace(/\\/g, '/')} (${fallbackMatch[1]})`
+          );
+        }
       }
     }
 
     expect(totalPictureTags).toBeGreaterThanOrEqual(7);
     expect(missingQuality).toEqual([]);
+    expect(invalidFallbackFormat).toEqual([]);
   });
 });

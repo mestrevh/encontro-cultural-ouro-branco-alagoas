@@ -60,7 +60,21 @@ describe('SPEC 05 & SPEC 08 — T1 & T5: Landing Page / Home ECOB 100% Dark Stre
       expect(ticker?.textContent).toContain('OURO BRANCO - AL');
       expect(ticker?.textContent).toContain('SERTÃO NA RUA');
 
-      // Dobra 3 — Manifesto + 4 métricas reais calculadas das coleções
+      // SPEC 12 (R2 / I3): Home emite og:image e twitter:image raster HTTPS (nunca favicon.svg)
+      const ogImage = document
+        .querySelector('meta[property="og:image"]')
+        ?.getAttribute('content');
+      const twitterImage = document
+        .querySelector('meta[name="twitter:image"]')
+        ?.getAttribute('content');
+      expect(ogImage).toMatch(
+        /^https:\/\/encontroculturalob\.com\.br\/.+(\.(jpeg|jpg|png|webp)|[?&]f=(jpeg|jpg|png|webp))(&|$|\?)/i
+      );
+      expect(ogImage).not.toContain('favicon.svg');
+      expect(ogImage).not.toMatch(/\.svg(\?|$)/i);
+      expect(twitterImage).toBe(ogImage);
+
+      // Dobra 3 — Manifesto + 4 métricas reais calculadas das coleções + <dl> HTML5 válido (SPEC 12 R5)
       const manifesto = main.querySelector('[data-home-section="manifesto"]');
       expect(manifesto?.textContent).toMatch(
         /Sol de barro, piso de rua, batida no sertão/i
@@ -69,6 +83,16 @@ describe('SPEC 05 & SPEC 08 — T1 & T5: Landing Page / Home ECOB 100% Dark Stre
       expect(manifesto?.textContent).toContain('2017–2020');
       expect(manifesto?.textContent).toContain('59 Registros');
       expect(manifesto?.textContent).toContain('Nordeste em Roda');
+      const manifestoDlGroups = Array.from(
+        manifesto?.querySelectorAll('dl > div') ?? []
+      );
+      expect(manifestoDlGroups).toHaveLength(4);
+      for (const group of manifestoDlGroups) {
+        const childTags = Array.from(group.children).map((el) =>
+          el.tagName.toLowerCase()
+        );
+        expect(childTags.every((tag) => tag === 'dt' || tag === 'dd')).toBe(true);
+      }
 
       // SPEC 08 (R6c / I7): 100% Dark Street — ZERO bg-lambe em toda a Home
       expect(main.querySelectorAll('.bg-lambe')).toHaveLength(0);
@@ -79,13 +103,23 @@ describe('SPEC 05 & SPEC 08 — T1 & T5: Landing Page / Home ECOB 100% Dark Stre
       expect(schedule?.textContent).toMatch(/em breve/i);
       expect(schedule?.textContent).not.toMatch(/Grade de Referência|14:00/i);
 
-      // Dobra 7 — Informações Práticas com links reais para /batalhas#codigo-da-roda e /sobre
+      // Dobra 1 — Hero Carousel (SPEC 09) + CTA Modalidades (SPEC 11)
+      const hero = main.querySelector('[data-home-section="hero"]');
+      const heroSlides = Array.from(hero?.querySelectorAll('[data-carousel-slide]') ?? []);
+      expect(heroSlides).toHaveLength(5);
+      const modalidadesCta = within(hero as HTMLElement).getByRole('link', {
+        name: /^Modalidades$/i,
+      });
+      expect(modalidadesCta.getAttribute('href')).toBe('/modalidades');
+      expect(html).not.toMatch(/Conhecer as Batalhas/i);
+
+      // Dobra 7 — Informações Práticas com links reais para /modalidades#codigo-da-roda e /sobre
       const practical = main.querySelector('[data-home-section="practical-info"]');
       expect(practical?.textContent).toMatch(/Ouro Branco/i);
       const practicalLinks = Array.from(practical?.querySelectorAll('a') ?? []).map(
         (a) => a.getAttribute('href')
       );
-      expect(practicalLinks).toContain('/batalhas#codigo-da-roda');
+      expect(practicalLinks).toContain('/modalidades#codigo-da-roda');
       expect(practicalLinks).toContain('/sobre');
 
       // Dobra 8 — CTA Comunitário com links para /sobre e /acervo
@@ -112,18 +146,31 @@ describe('SPEC 05 & SPEC 08 — T1 & T5: Landing Page / Home ECOB 100% Dark Stre
     try {
       const main = getByRole('main');
 
-      // I2: Zero botões mortos ou venda falsa de ingressos
+      // I2 (SPEC 05) & I4 (SPEC 09): Zero botões mortos fora dos controles semânticos do Hero Carousel
       expect(html).not.toMatch(/Garantir Ingresso|Comprar Ingressos/i);
-      expect(main.querySelectorAll('button')).toHaveLength(0);
+      expect(
+        main.querySelectorAll('button:not([data-hero-carousel-control])')
+      ).toHaveLength(0);
+      const carouselControls = Array.from(
+        main.querySelectorAll('button[data-hero-carousel-control]')
+      );
+      expect(carouselControls.length).toBeGreaterThanOrEqual(8);
+      for (const control of carouselControls) {
+        expect(control.getAttribute('type')).toBe('button');
+        expect(control.className).toContain('min-h-12');
+      }
       expect(document.querySelectorAll('a button')).toHaveLength(0);
 
-      // Todos os links dentro do main possuem href real, não-vazio e diferente de '#'
+      // Todos os links dentro do main possuem href real, não-vazio, diferente de '#' e sem /batalhas
       const mainLinks = within(main).getAllByRole('link');
       expect(mainLinks.length).toBeGreaterThanOrEqual(15);
       for (const link of mainLinks) {
         const href = link.getAttribute('href') ?? '';
         expect(href.trim().length, `Link sem href: ${link.textContent}`).toBeGreaterThan(0);
         expect(href.trim(), `Link âncora morta #: ${link.textContent}`).not.toBe('#');
+        expect(href.trim(), `Link legado /batalhas em ${link.textContent}`).not.toMatch(
+          /^\/batalhas(?:#|\/|$)/
+        );
       }
 
       // I3: Zero <video> no HTML inicial + presença de VideoFacade
@@ -134,12 +181,30 @@ describe('SPEC 05 & SPEC 08 — T1 & T5: Landing Page / Home ECOB 100% Dark Stre
       // I4: Zero style="..." inline em toda a página
       expect(document.querySelectorAll('[style]')).toHaveLength(0);
 
-      // R3: Hero com imagem eager/high e todas as demais imagens abaixo da dobra com lazy/async
+      // R3 (SPEC 09): Slide 0 eager/high visível; slides 1..4 hidden/inert/lazy; demais imagens abaixo da dobra lazy/async
       const heroSection = main.querySelector('[data-home-section="hero"]');
+      const heroSlideEls = Array.from(
+        heroSection?.querySelectorAll('[data-carousel-slide]') ?? []
+      );
+      expect(heroSlideEls).toHaveLength(5);
+      expect(heroSlideEls[0].hasAttribute('hidden')).toBe(false);
+      expect(heroSlideEls[0].hasAttribute('inert')).toBe(false);
+      for (const hiddenSlide of heroSlideEls.slice(1)) {
+        expect(hiddenSlide.hasAttribute('hidden')).toBe(true);
+        expect(hiddenSlide.hasAttribute('inert')).toBe(true);
+        expect(hiddenSlide.getAttribute('aria-hidden')).toBe('true');
+      }
+
       const heroImgs = Array.from(heroSection?.querySelectorAll('img') ?? []);
-      expect(heroImgs.length).toBeGreaterThanOrEqual(1);
+      expect(heroImgs).toHaveLength(5);
       expect(heroImgs[0].getAttribute('loading')).toBe('eager');
       expect(heroImgs[0].getAttribute('fetchpriority')).toBe('high');
+      expect(heroImgs[0].getAttribute('decoding')).toBe('sync');
+      for (const deferredHeroImg of heroImgs.slice(1)) {
+        expect(deferredHeroImg.getAttribute('loading')).toBe('lazy');
+        expect(deferredHeroImg.getAttribute('fetchpriority')).toBe('low');
+        expect(deferredHeroImg.getAttribute('decoding')).toBe('async');
+      }
 
       const allMainImgs = Array.from(main.querySelectorAll('img'));
       const belowFoldImgs = allMainImgs.filter((img) => !heroImgs.includes(img));

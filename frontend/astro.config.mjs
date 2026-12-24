@@ -7,6 +7,10 @@ import tailwindcss from '@tailwindcss/vite';
 export default defineConfig({
   site: process.env.SITE_URL || 'https://encontroculturalob.com.br',
   output: 'static',
+  trailingSlash: 'never',
+  build: {
+    format: 'file',
+  },
   devToolbar: {
     enabled: false,
   },
@@ -18,5 +22,9 @@ export default defineConfig({
 
   vite: {
     plugins: [tailwindcss()],
+    build: {
+      assetsInlineLimit: (filePath) =>
+        /\.(woff2?|ttf|otf)$/i.test(filePath) ? false : undefined,
+    },
   },
 });

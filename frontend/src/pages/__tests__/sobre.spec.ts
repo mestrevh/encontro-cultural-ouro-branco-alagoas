@@ -36,11 +36,32 @@ describe('SPEC 07 & SPEC 08 — T4 & T5: Página /sobre 100% Dark Street com Bra
       expect(main.textContent).toContain('Free Step');
       expect(main.textContent).toContain('Nordeste ECOB');
 
-      // SPEC 08 (R2): Brasão oficial Nordeste ECOB valorizado em /sobre
+      // SPEC 08 (R2) & SPEC 12 (R1): Brasão oficial Nordeste ECOB valorizado com widths calibrados [176, 352, 528]
       const emblemImg = main.querySelector<HTMLImageElement>(
         'img[alt*="brasão" i], img[alt*="Nordeste ECOB" i]'
       );
       expect(emblemImg).not.toBeNull();
+      const emblemPicture = emblemImg?.closest('picture');
+      const emblemSrcset =
+        emblemPicture?.querySelector('source')?.getAttribute('srcset') ??
+        emblemImg?.getAttribute('srcset') ??
+        '';
+      expect(emblemSrcset).toContain('176w');
+      expect(emblemSrcset).not.toContain('1080w');
+      expect(emblemSrcset).not.toContain('1440w');
+
+      // SPEC 12 (R5): <dl> estritamente válido em HTML5 (apenas <dt> e <dd> como filhos diretos de dl > div)
+      const dlGroups = Array.from(main.querySelectorAll('dl > div'));
+      expect(dlGroups).toHaveLength(4);
+      for (const group of dlGroups) {
+        const childTags = Array.from(group.children).map((el) => el.tagName);
+        expect(childTags.length).toBeGreaterThanOrEqual(2);
+        expect(childTags[0]).toBe('DT');
+        for (const tag of childTags) {
+          expect(['DT', 'DD']).toContain(tag);
+        }
+        expect(group.querySelector('p')).toBeNull();
+      }
 
       // R4: Linha do tempo visual das 4 edições com fotos reais HD e links clicáveis para /acervo/2017..2020
       const timeline = main.querySelector('section#linha-do-tempo');

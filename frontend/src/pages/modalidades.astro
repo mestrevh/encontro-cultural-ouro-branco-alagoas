@@ -96,7 +96,7 @@ const optimizedOg = leadModality?.coverImage
     })
   : undefined;
 
-const pageTitle = `Modalidades & Batalhas | ${SITE_METADATA.shortName} — ${SITE_METADATA.name}`;
+const pageTitle = `Modalidades | ${SITE_METADATA.shortName} — ${SITE_METADATA.name} - ${SITE_METADATA.state}`;
 const pageDescription =
   'Conheça as 5 modalidades reais do ECOB em Ouro Branco - AL: Breaking 1vs1, Breaking 2vs2, Batalha Kids, Free Step e Cyphers, além do Código da Roda.';
 ---
@@ -105,7 +105,7 @@ const pageDescription =
   title={pageTitle}
   description={pageDescription}
   ogImage={optimizedOg?.src}
-  canonicalPath="/batalhas"
+  canonicalPath="/modalidades"
   jsonLd={{
     '@type': 'CollectionPage',
     name: pageTitle,
@@ -115,7 +115,7 @@ const pageDescription =
   <SectionWrapper
     surface="asfalto"
     grain
-    ariaLabelledby="batalhas-hero-heading"
+    ariaLabelledby="modalidades-hero-heading"
     class="pt-8 pb-10 sm:pt-12 sm:pb-14"
   >
     <div class="flex flex-col gap-6 lg:gap-8">
@@ -126,10 +126,10 @@ const pageDescription =
 
       <div class="max-w-3xl space-y-3">
         <h1
-          id="batalhas-hero-heading"
+          id="modalidades-hero-heading"
           class="font-display text-5xl leading-[0.92] font-black tracking-tight text-balance text-algodao uppercase sm:text-6xl lg:text-7xl"
         >
-          Modalidades &amp; <span class="text-ouro">Batalhas</span>
+          Modalidades do <span class="text-ouro">ECOB</span>
         </h1>
         <p class="text-base leading-relaxed text-poeira sm:text-lg">
           Formato, regras objetivas, critérios de avaliação e o Código da Roda
@@ -171,8 +171,8 @@ const pageDescription =
         modalities.map((modality, index) => {
           const archiveTag = MODALITY_ARCHIVE_TAG[modality.slug];
           const archiveHref = archiveTag
-            ? `/acervo?tema=${archiveTag}`
-            : '/acervo';
+            ? `/acervo?tema=${archiveTag}#galeria-completa`
+            : '/acervo#galeria-completa';
           const isReversedOnDesktop = index % 2 === 1;
           const coverWidths = getResponsiveWidths(
             modality.coverImage.width,
@@ -203,7 +203,8 @@ const pageDescription =
                       quality={IMAGE_PRESETS.cover.quality}
                       sizes={IMAGE_PRESETS.cover.sizes}
                       alt={`Registro real da modalidade ${modality.name} no Encontro Cultural de Ouro Branco - AL`}
-                      loading="lazy"
+                      loading={index === 0 ? 'eager' : 'lazy'}
+                      fetchpriority={index === 0 ? 'high' : undefined}
                       decoding="async"
                       class:list={['h-full w-full object-cover', coverObjectPos]}
                     />
@@ -344,7 +345,7 @@ const pageDescription =
   <SectionWrapper
     surface="pedra"
     bordered
-    ariaLabelledby="batalhas-cta-heading"
+    ariaLabelledby="modalidades-cta-heading"
   >
     <div
       class="flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-end"
@@ -354,7 +355,7 @@ const pageDescription =
           Arquivo Vivo • {totalVideos} Vídeos Reais
         </p>
         <h2
-          id="batalhas-cta-heading"
+          id="modalidades-cta-heading"
           class="font-display text-4xl leading-[0.94] font-black tracking-tight text-algodao uppercase sm:text-5xl"
         >
           Assista às Batalhas no Acervo
@@ -365,7 +366,7 @@ const pageDescription =
         <Button
           variant="primary"
           size="lg"
-          href="/acervo?tipo=video"
+          href="/acervo?tipo=video#galeria-completa"
           class="w-full sm:w-auto"
         >
           Assistir vídeos das batalhas

@@ -19,6 +19,7 @@ const status: EventStatus = Astro.props.status ?? EVENT_STATUS;
 const slots: readonly ScheduleSlot[] = Astro.props.slots ?? SCHEDULE_SLOTS;
 
 const isAnnounced = status.state === 'edicao_anunciada';
+const confirmedSlots = slots.filter((slot) => slot.confirmed);
 const formattedDate =
   status.state === 'edicao_anunciada'
     ? formatEventDatePtBr(status.confirmedDateIso)
@@ -47,6 +48,31 @@ const pageTitle = `Programação | ${SITE_METADATA.shortName} — ${SITE_METADAT
 const pageDescription = isAnnounced
   ? `Programação oficial confirmada da ${status.nextEditionNumber}ª Edição do Encontro Cultural de Ouro Branco - AL.`
   : 'Em breve teremos mais informações sobre a programação da próxima edição do Encontro Cultural de Ouro Branco - AL.';
+
+const pageJsonLd: Record<string, unknown> =
+  status.state === 'edicao_anunciada'
+    ? {
+        '@type': 'Event',
+        name: status.headline,
+        description: pageDescription,
+        startDate: status.confirmedDateIso,
+        isAccessibleForFree: true,
+        location: {
+          '@type': 'Place',
+          name: status.locationName,
+          address: {
+            '@type': 'PostalAddress',
+            addressLocality: SITE_METADATA.city,
+            addressRegion: SITE_METADATA.state,
+            addressCountry: SITE_METADATA.country,
+          },
+        },
+      }
+    : {
+        '@type': 'WebPage',
+        name: pageTitle,
+        description: pageDescription,
+      };
 ---
 
 <BaseLayout
@@ -54,11 +80,7 @@ const pageDescription = isAnnounced
   description={pageDescription}
   ogImage={optimizedOg?.src}
   canonicalPath="/programacao"
-  jsonLd={{
-    '@type': 'WebPage',
-    name: pageTitle,
-    description: pageDescription,
-  }}
+  jsonLd={pageJsonLd}
 >
   {
     status.state === 'edicao_anunciada' && formattedDate ? (
@@ -138,31 +160,39 @@ const pageDescription = isAnnounced
               {`Horários da ${status.nextEditionNumber}ª Edição`}
             </h2>
 
-            <ol class="divide-y divide-grafite border-y border-grafite">
-              {slots.map((slot) => (
-                <li class="flex flex-col gap-2 py-5 md:flex-row md:items-baseline md:gap-8">
-                  <span class="w-40 shrink-0 font-mono text-base font-bold tracking-wider text-ouro">
-                    {slot.startTime}
-                    {slot.endTime ? `–${slot.endTime}` : ''}
-                  </span>
-                  <div class="flex-1 space-y-1">
-                    <div class="flex flex-wrap items-center gap-2">
-                      <h3 class="font-display text-2xl leading-tight font-black tracking-tight text-algodao uppercase sm:text-3xl">
-                        {slot.title}
-                      </h3>
-                      <Badge
-                        tone={slot.category === 'batalha' ? 'terracota' : 'neutro'}
-                      >
-                        {CATEGORY_LABELS[slot.category]}
-                      </Badge>
+            {confirmedSlots.length > 0 ? (
+              <ol class="divide-y divide-grafite border-y border-grafite">
+                {confirmedSlots.map((slot) => (
+                  <li class="flex flex-col gap-2 py-5 md:flex-row md:items-baseline md:gap-8">
+                    <span class="w-40 shrink-0 font-mono text-base font-bold tracking-wider text-ouro">
+                      {slot.startTime}
+                      {slot.endTime ? `–${slot.endTime}` : ''}
+                    </span>
+                    <div class="flex-1 space-y-1">
+                      <div class="flex flex-wrap items-center gap-2">
+                        <h3 class="font-display text-2xl leading-tight font-black tracking-tight text-algodao uppercase sm:text-3xl">
+                          {slot.title}
+                        </h3>
+                        <Badge
+                          tone={
+                            slot.category === 'batalha' ? 'terracota' : 'neutro'
+                          }
+                        >
+                          {CATEGORY_LABELS[slot.category]}
+                        </Badge>
+                      </div>
+                      <p class="text-sm leading-relaxed text-poeira sm:text-base">
+                        {slot.description}
+                      </p>
                     </div>
-                    <p class="text-sm leading-relaxed text-poeira sm:text-base">
-                      {slot.description}
-                    </p>
-                  </div>
-                </li>
-              ))}
-            </ol>
+                  </li>
+                ))}
+              </ol>
+            ) : (
+              <p class="border-y border-grafite py-6 text-base font-medium text-poeira">
+                Horários detalhados serão publicados em breve.
+              </p>
+            )}
           </div>
         </SectionWrapper>
       </>

@@ -38,7 +38,7 @@ export const IMAGE_PRESETS = {
     formats: ['webp'],
     widths: [480, 768, 1080, 1440],
     quality: 86,
-    sizes: '(max-width: 768px) 100vw, 45vw',
+    sizes: '(max-width: 1023px) 100vw, 480px',
   },
   bento: {
     name: 'bento',
@@ -52,14 +52,14 @@ export const IMAGE_PRESETS = {
     formats: ['webp'],
     widths: [400, 720, 1080],
     quality: 86,
-    sizes: '(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw',
+    sizes: '(max-width: 639px) 50vw, (max-width: 1023px) 33vw, 272px',
   },
   poster: {
     name: 'poster',
     formats: ['webp'],
     widths: [400, 720, 960],
     quality: 86,
-    sizes: '(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw',
+    sizes: '(max-width: 639px) 50vw, (max-width: 1023px) 33vw, 272px',
   },
   lightbox: {
     name: 'lightbox',

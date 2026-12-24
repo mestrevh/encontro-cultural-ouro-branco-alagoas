@@ -1,4 +1,6 @@
 // @vitest-environment happy-dom
+import fs from 'node:fs';
+import path from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   destroyArchiveFilter,
@@ -10,6 +12,8 @@ import {
   type ArchiveFilterState,
 } from '../archive-filter';
 
+const archiveFilterSourcePath = path.resolve(__dirname, '../archive-filter.ts');
+
 interface FixtureItem {
   id: string;
   year: number;
@@ -20,18 +24,23 @@ interface FixtureItem {
 function buildRepresentativeItems(): FixtureItem[] {
   const items: FixtureItem[] = [];
 
-  // 21 fotos de 2020
-  for (let i = 1; i <= 21; i += 1) {
+  // 19 fotos de 2020 (0 vídeos)
+  for (let i = 1; i <= 19; i += 1) {
     items.push({
       id: `2020-foto-${i}`,
       year: 2020,
       type: 'image',
-      tags: i <= 5 ? ['breaking', '2vs2'] : ['comunidade'],
+      tags:
+        i <= 5
+          ? ['breaking', '2vs2']
+          : i <= 8
+            ? ['free-step']
+            : ['comunidade'],
     });
   }
 
-  // 3 fotos de 2019 + 12 vídeos de 2019 (total 15)
-  for (let i = 1; i <= 3; i += 1) {
+  // 5 fotos de 2019 + 12 vídeos de 2019 (total 17)
+  for (let i = 1; i <= 5; i += 1) {
     items.push({
       id: `2019-foto-${i}`,
       year: 2019,
@@ -48,13 +57,13 @@ function buildRepresentativeItems(): FixtureItem[] {
     });
   }
 
-  // 3 fotos de 2018 + 2 vídeos de 2018 (total 5)
-  for (let i = 1; i <= 3; i += 1) {
+  // 5 fotos de 2018 + 2 vídeos de 2018 (total 7)
+  for (let i = 1; i <= 5; i += 1) {
     items.push({
       id: `2018-foto-${i}`,
       year: 2018,
       type: 'image',
-      tags: ['breaking', '1vs1'],
+      tags: i <= 3 ? ['breaking', '1vs1'] : ['free-step'],
     });
   }
   for (let i = 1; i <= 2; i += 1) {
@@ -121,6 +130,7 @@ function mountArchiveFixture(items: FixtureItem[] = buildRepresentativeItems()) 
           <button type="button" data-filter-group="tag" data-filter-value="2vs2" aria-pressed="false">2vs2</button>
           <button type="button" data-filter-group="tag" data-filter-value="kids" aria-pressed="false">Kids</button>
           <button type="button" data-filter-group="tag" data-filter-value="cypher" aria-pressed="false">Cypher</button>
+          <button type="button" data-filter-group="tag" data-filter-value="free-step" aria-pressed="false">Free Step</button>
         </div>
       </div>
 
@@ -132,7 +142,7 @@ function mountArchiveFixture(items: FixtureItem[] = buildRepresentativeItems()) 
         ${itemsHtml}
       </div>
 
-      <div data-archive-empty="" hidden class="hidden">
+      <div data-archive-empty="" hidden class="hidden flex-col">
         <p>Nenhum registro encontrado para este filtro</p>
         <button type="button" data-archive-reset="">Limpar filtros</button>
       </div>
@@ -156,7 +166,7 @@ function mountArchiveFixture(items: FixtureItem[] = buildRepresentativeItems()) 
   };
 }
 
-describe('SPEC 06 — T1: archive-filter.ts (R1, R3, E1, E2)', () => {
+describe('SPEC 06 & SPEC 12 — T1: archive-filter.ts (R1, R3, R4, E1, E2, I1)', () => {
   beforeEach(() => {
     window.history.replaceState(null, '', '/acervo');
     document.body.innerHTML = '';
@@ -168,11 +178,24 @@ describe('SPEC 06 — T1: archive-filter.ts (R1, R3, E1, E2)', () => {
     document.body.innerHTML = '';
   });
 
+  it('SPEC 12 (R1, I1): não importa media-catalog nem astro/zod para manter chunk cliente enxuto (~3 KB)', () => {
+    const source = fs.readFileSync(archiveFilterSourcePath, 'utf-8');
+    expect(source).toContain('@/lib/media-constants');
+    expect(source).not.toContain('media-catalog');
+    expect(source).not.toContain('astro/zod');
+  });
+
   it('parseia e serializa parâmetros de query omitindo valores "all" e sanitizando entradas inválidas (R3)', () => {
     expect(parseArchiveFilterSearch('?ano=2019&tipo=video&tema=cypher')).toEqual({
       year: '2019',
       type: 'video',
       tag: 'cypher',
+    });
+
+    expect(parseArchiveFilterSearch('?tema=free-step')).toEqual({
+      year: 'all',
+      type: 'all',
+      tag: 'free-step',
     });
 
     expect(parseArchiveFilterSearch('?ano=1999&tipo=audio&tema=desconhecido')).toEqual({
@@ -223,8 +246,23 @@ describe('SPEC 06 — T1: archive-filter.ts (R1, R3, E1, E2)', () => {
     expect(getChip('tag', 'all').getAttribute('aria-pressed')).toBe('true');
 
     expect(counter.getAttribute('aria-live')).toBe('polite');
-    expect(counter.textContent?.trim()).toBe('Exibindo 12 de 57 registros');
+    expect(counter.textContent?.trim()).toBe('Exibindo 12 de 59 registros');
     expect(emptyState.hidden).toBe(true);
+    expect(emptyState.classList.contains('flex')).toBe(false);
+  });
+
+  it('SPEC 12 (R4, E3): lê ?tema=free-step na URL, marca o chip Free Step como aria-pressed="true" e filtra registros Free Step', () => {
+    window.history.replaceState(null, '', '/acervo?tema=free-step#galeria-completa');
+    const { counter, getVisibleItems, getChip } = mountArchiveFixture();
+
+    initArchiveFilter(document, window);
+
+    const visible = getVisibleItems();
+    expect(visible).toHaveLength(5);
+    expect(visible.every((el) => (el.dataset.tags ?? '').includes('free-step'))).toBe(true);
+    expect(getChip('tag', 'free-step').getAttribute('aria-pressed')).toBe('true');
+    expect(getChip('tag', 'all').getAttribute('aria-pressed')).toBe('false');
+    expect(counter.textContent?.trim()).toBe('Exibindo 5 de 59 registros');
   });
 
   it('combina filtros (ano + tipo + tema) no clique e sincroniza a URL via history.replaceState (R1, R3)', () => {
@@ -235,8 +273,8 @@ describe('SPEC 06 — T1: archive-filter.ts (R1, R3, E1, E2)', () => {
     replaceSpy.mockClear();
 
     getChip('year', '2019').click();
-    expect(getVisibleItems()).toHaveLength(15);
-    expect(counter.textContent?.trim()).toBe('Exibindo 15 de 57 registros');
+    expect(getVisibleItems()).toHaveLength(17);
+    expect(counter.textContent?.trim()).toBe('Exibindo 17 de 59 registros');
     expect(window.location.search).toBe('?ano=2019');
     expect(replaceSpy).toHaveBeenLastCalledWith(null, '', '/acervo?ano=2019');
 
@@ -246,7 +284,7 @@ describe('SPEC 06 — T1: archive-filter.ts (R1, R3, E1, E2)', () => {
 
     getChip('tag', 'cypher').click();
     expect(getVisibleItems()).toHaveLength(3);
-    expect(counter.textContent?.trim()).toBe('Exibindo 3 de 57 registros');
+    expect(counter.textContent?.trim()).toBe('Exibindo 3 de 59 registros');
     expect(window.location.search).toBe('?ano=2019&tipo=video&tema=cypher');
 
     // Voltar tema para "all" remove ?tema da URL
@@ -254,7 +292,7 @@ describe('SPEC 06 — T1: archive-filter.ts (R1, R3, E1, E2)', () => {
     expect(window.location.search).toBe('?ano=2019&tipo=video');
   });
 
-  it('exibe estado vazio para combinação sem registros (2017 + video) e restaura todos os 57 itens ao clicar em "Limpar filtros" (E2, R3)', () => {
+  it('exibe estado vazio com classe flex para combinação sem registros (2017 + video) e restaura todos os 59 itens ao clicar em "Limpar filtros" (E2, R3, R4)', () => {
     const { counter, grid, emptyState, resetButton, getVisibleItems, getChip } =
       mountArchiveFixture();
 
@@ -264,9 +302,10 @@ describe('SPEC 06 — T1: archive-filter.ts (R1, R3, E1, E2)', () => {
     getChip('type', 'video').click();
 
     expect(getVisibleItems()).toHaveLength(0);
-    expect(counter.textContent?.trim()).toBe('Exibindo 0 de 57 registros');
+    expect(counter.textContent?.trim()).toBe('Exibindo 0 de 59 registros');
     expect(emptyState.hidden).toBe(false);
     expect(emptyState.classList.contains('hidden')).toBe(false);
+    expect(emptyState.classList.contains('flex')).toBe(true);
     expect(emptyState.textContent).toContain(
       'Nenhum registro encontrado para este filtro'
     );
@@ -274,9 +313,11 @@ describe('SPEC 06 — T1: archive-filter.ts (R1, R3, E1, E2)', () => {
 
     resetButton.click();
 
-    expect(getVisibleItems()).toHaveLength(57);
-    expect(counter.textContent?.trim()).toBe('Exibindo 57 de 57 registros');
+    expect(getVisibleItems()).toHaveLength(59);
+    expect(counter.textContent?.trim()).toBe('Exibindo 59 de 59 registros');
     expect(emptyState.hidden).toBe(true);
+    expect(emptyState.classList.contains('hidden')).toBe(true);
+    expect(emptyState.classList.contains('flex')).toBe(false);
     expect(grid.hidden).toBe(false);
     expect(window.location.search).toBe('');
     expect(getChip('year', 'all').getAttribute('aria-pressed')).toBe('true');
@@ -296,7 +337,7 @@ describe('SPEC 06 — T1: archive-filter.ts (R1, R3, E1, E2)', () => {
     replaceSpy.mockClear();
 
     getChip('year', '2018').click();
-    expect(getVisibleItems()).toHaveLength(5);
+    expect(getVisibleItems()).toHaveLength(7);
     expect(replaceSpy).toHaveBeenCalledTimes(1);
 
     document.dispatchEvent(new Event('astro:before-swap'));

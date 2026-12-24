@@ -180,4 +180,116 @@ describe('SPEC 04 — T3: Validação Zod de Content Collections & Verdade Cultu
     });
     expect(forbiddenUrl.success).toBe(false);
   });
+
+  it('SPEC 10 — T1: valida campos narrativos expansíveis nas 4 edições e mantém compatibilidade retroativa (R1, I1)', () => {
+    const editionFiles = fs
+      .readdirSync(contentEditionsDir)
+      .filter((f) => f.endsWith('.json'))
+      .sort();
+
+    // I1: estritamente 4 arquivos JSON históricos (zero JSON fictício para Próxima Edição)
+    expect(editionFiles).toEqual(['2017.json', '2018.json', '2019.json', '2020.json']);
+
+    for (const file of editionFiles) {
+      const raw = JSON.parse(
+        fs.readFileSync(path.join(contentEditionsDir, file), 'utf-8')
+      );
+      const parsed = editionJsonSchema.parse(raw);
+
+      expect(parsed.chapterLabel, `${file} deve definir chapterLabel`).toBeTruthy();
+      expect(
+        parsed.storyParagraphs?.length,
+        `${file} deve definir ao menos 1 parágrafo narrativo`
+      ).toBeGreaterThanOrEqual(1);
+      expect(parsed.storyStatus).toBe('rascunho_base');
+    }
+
+    // Compatibilidade retroativa: JSON legado sem campos narrativos continua válido
+    const legacyEdition = editionJsonSchema.safeParse({
+      year: 2017,
+      ordinal: '1ª Edição',
+      title: '1º Encontro Cultural de Ouro Branco',
+      subtitle: 'Ano chave para o início desta grande história',
+      description:
+        'A primeira edição marcou o nascimento da cena organizada de Breaking em Ouro Branco.',
+      coverImage: '../../assets/media/2017/evento.jpg',
+      highlights: ['Estreia histórica do ECOB'],
+      photoCount: 16,
+      videoCount: 0,
+    });
+    expect(legacyEdition.success).toBe(true);
+    if (legacyEdition.success) {
+      expect(legacyEdition.data.storyStatus).toBe('rascunho_base');
+    }
+
+    // Aceita história completa com múltiplos parágrafos
+    const completeStoryEdition = editionJsonSchema.safeParse({
+      year: 2019,
+      ordinal: '3ª Edição',
+      title: '3º Encontro Cultural de Ouro Branco',
+      subtitle: 'Nordeste ECOB: conexão regional do Breaking',
+      description:
+        'A terceira edição conectou B-Boys e crews de Alagoas e Sergipe em Ouro Branco.',
+      coverImage: '../../assets/media/2019/principal.jpg',
+      highlights: ['Conexão interestadual'],
+      photoCount: 5,
+      videoCount: 12,
+      chapterLabel: 'Capítulo 03 • Nordeste ECOB',
+      storyStatus: 'historia_completa',
+      storyParagraphs: [
+        'Relato completo do primeiro momento da terceira edição em Ouro Branco.',
+        'Segundo parágrafo expandido pela organização documentando as batalhas 2vs2.',
+      ],
+    });
+    expect(completeStoryEdition.success).toBe(true);
+
+    // Rejeita texto proibido dentro de storyParagraphs
+    const forbiddenStory = editionJsonSchema.safeParse({
+      year: 2017,
+      ordinal: '1ª Edição',
+      title: '1º Encontro Cultural de Ouro Branco',
+      subtitle: 'Ano chave para o início desta grande história',
+      description:
+        'A primeira edição marcou o nascimento da cena organizada de Breaking em Ouro Branco.',
+      coverImage: '../../assets/media/2017/evento.jpg',
+      highlights: ['Estreia histórica'],
+      photoCount: 16,
+      videoCount: 0,
+      storyParagraphs: [
+        'Apresentação fictícia do ' + ['Trio ', 'Nordestino'].join('') + ' no palco principal.',
+      ],
+    });
+    expect(forbiddenStory.success).toBe(false);
+
+    // Rejeita storyParagraphs vazio ou storyStatus inválido
+    const emptyStory = editionJsonSchema.safeParse({
+      year: 2018,
+      ordinal: '2ª Edição',
+      title: '2º Encontro Cultural de Ouro Branco',
+      subtitle: 'Consolidação do Breaking 1vs1 e Batalhas Kids',
+      description:
+        'A segunda edição consolidou o ECOB no calendário da cultura Hip Hop do Sertão Alagoano.',
+      coverImage: '../../assets/media/2018/freestep1.jpg',
+      highlights: ['Batalhas Kids'],
+      photoCount: 5,
+      videoCount: 2,
+      storyParagraphs: [],
+    });
+    expect(emptyStory.success).toBe(false);
+
+    const invalidStatus = editionJsonSchema.safeParse({
+      year: 2018,
+      ordinal: '2ª Edição',
+      title: '2º Encontro Cultural de Ouro Branco',
+      subtitle: 'Consolidação do Breaking 1vs1 e Batalhas Kids',
+      description:
+        'A segunda edição consolidou o ECOB no calendário da cultura Hip Hop do Sertão Alagoano.',
+      coverImage: '../../assets/media/2018/freestep1.jpg',
+      highlights: ['Batalhas Kids'],
+      photoCount: 5,
+      videoCount: 2,
+      storyStatus: 'publicado_invalido',
+    });
+    expect(invalidStatus.success).toBe(false);
+  });
 });

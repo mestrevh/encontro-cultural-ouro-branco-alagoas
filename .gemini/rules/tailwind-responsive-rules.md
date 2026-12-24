@@ -11,8 +11,8 @@
 
 3. **Paleta Semântica HSL "Sertão Encontra a Rua" (Zero Cores Hardcoded):**
    - Utilize estritamente os tokens definidos em `@theme` (`bg-asfalto`, `bg-pedra`, `border-grafite`, `text-algodao`, `text-poeira`, `bg-ouro`, `text-terracota`, `text-mandacaru`, `bg-lambe`, `text-tinta`, `text-barro-escuro`).
-   - **Proibido** usar cores genéricas de SaaS (`#3b82f6`, `#0f172a`, `bg-blue-*`, `bg-indigo-*`) ou hex hardcoded em componentes `.astro`.
-   - Mantenha o ritmo visual editorial de aproximadamente **75% superfícies escuras quentes (`asfalto`/`pedra`) e 25% superfícies claras (`lambe` — Papel Lambe-Lambe)**, com uso de `mandacaru` restrito a `<= 5%` da tela.
+   - **Proibido** usar cores genéricas de SaaS (`#3b82f6`, `#0f172a`, `bg-blue-*`, `bg-indigo-*`, `bg-stone-*`, `bg-amber-*`) ou hex hardcoded em componentes `.astro`.
+   - Mantenha a estética **100% Dark Street** (`SPEC 08 R6c`): alterne exclusivamente superfícies escuras quentes (`asfalto`/`pedra`) com bordas `grafite` e acentos `ouro`/`terracota`/`mandacaru` (uso de `mandacaru` restrito a `<= 5%` da tela; **zero** seções `bg-lambe` / `surface="lambe"` nas páginas públicas).
 
 4. **Proibido CSS Inline (`style="..."`):**
    - Não utilize o atributo `style` inline (nem para `animation-delay`). Utilize classes utilitárias Tailwind v4 ou tokens definidos em `global.css`.
