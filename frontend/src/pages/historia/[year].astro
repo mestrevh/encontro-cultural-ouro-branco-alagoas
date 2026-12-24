@@ -96,7 +96,7 @@ const coverObjectPos = getObjectPositionForImage(
   edition.coverImage.height
 );
 
-const pageTitle = `${edition.title} (${edition.year}) | Arquivo Vivo ${SITE_METADATA.shortName}`;
+const pageTitle = `${edition.title} (${edition.year}) | História ${SITE_METADATA.shortName}`;
 const pageDescription = `${edition.subtitle}. ${edition.description}`;
 const photoLabel = mediaCounts.photos === 1 ? 'foto' : 'fotos';
 const videoLabel = mediaCounts.videos === 1 ? 'vídeo' : 'vídeos';
@@ -111,7 +111,7 @@ const storyStatus: EditionStoryStatus = edition.storyStatus ?? 'rascunho_base';
   title={pageTitle}
   description={pageDescription}
   ogImage={optimizedOg.src}
-  canonicalPath={`/acervo/${edition.year}`}
+  canonicalPath={`/historia/${edition.year}`}
   jsonLd={{
     '@type': 'CollectionPage',
     name: pageTitle,
@@ -128,14 +128,6 @@ const storyStatus: EditionStoryStatus = edition.storyStatus ?? 'rascunho_base';
       <div
         class="flex flex-col gap-3 border-b border-grafite pb-5 sm:flex-row sm:items-center sm:justify-between"
       >
-        <a
-          href="/acervo"
-          class="inline-flex min-h-12 w-fit items-center gap-2 font-mono text-xs font-bold tracking-wider text-algodao uppercase transition-colors hover:text-ouro focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro"
-        >
-          <span aria-hidden="true">←</span>
-          <span>Voltar para todo o Acervo</span>
-        </a>
-
         <nav
           aria-label="Alternar edição por ano"
           class="flex items-center gap-2 overflow-x-auto snap-x snap-mandatory pb-1 sm:overflow-visible sm:pb-0"
@@ -145,7 +137,7 @@ const storyStatus: EditionStoryStatus = edition.storyStatus ?? 'rascunho_base';
               const isCurrent = yr === edition.year;
               return (
                 <a
-                  href={`/acervo/${yr}`}
+                  href={`/historia/${yr}`}
                   aria-current={isCurrent ? 'page' : undefined}
                   class:list={[
                     'inline-flex min-h-12 shrink-0 snap-start items-center justify-center rounded-sm border px-4 py-2 font-mono text-xs font-bold tracking-wider uppercase transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro',
@@ -159,6 +151,12 @@ const storyStatus: EditionStoryStatus = edition.storyStatus ?? 'rascunho_base';
               );
             })
           }
+          <a
+            href="/historia/proxima-edicao"
+            class="inline-flex min-h-12 shrink-0 snap-start items-center justify-center rounded-sm border border-dashed border-mandacaru/60 bg-mandacaru/10 px-4 py-2 font-mono text-xs font-bold tracking-wider whitespace-nowrap text-mandacaru uppercase transition-colors hover:border-mandacaru hover:bg-mandacaru/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mandacaru"
+          >
+            Próxima Edição
+          </a>
         </nav>
       </div>
 
@@ -226,9 +224,9 @@ const storyStatus: EditionStoryStatus = edition.storyStatus ?? 'rascunho_base';
             <button
               type="button"
               data-share-trigger=""
-              data-share-title={`${edition.title} (${edition.year}) — Arquivo Vivo ECOB`}
+              data-share-title={`${edition.title} (${edition.year}) — História ECOB`}
               data-share-text={edition.subtitle}
-              data-share-url={`/acervo/${edition.year}`}
+              data-share-url={`/historia/${edition.year}`}
               class="inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-md border border-ouro bg-ouro px-5 py-3 font-sans text-sm font-bold tracking-wide text-tinta transition-colors hover:bg-ouro/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro"
             >
               <svg
@@ -318,7 +316,7 @@ const storyStatus: EditionStoryStatus = edition.storyStatus ?? 'rascunho_base';
         {
           prevEdition ? (
             <a
-              href={`/acervo/${prevEdition.year}`}
+              href={`/historia/${prevEdition.year}`}
               class="flex min-h-14 flex-col justify-center text-left transition-colors hover:text-ouro focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro"
             >
               <span class="font-mono text-xs tracking-wider text-poeira uppercase">
@@ -338,10 +336,10 @@ const storyStatus: EditionStoryStatus = edition.storyStatus ?? 'rascunho_base';
 
       <div class="flex items-stretch py-4 sm:px-4">
         <a
-          href="/acervo"
+          href="/sobre"
           class="flex min-h-14 w-full items-center justify-center text-center font-mono text-xs font-bold tracking-wider text-ouro uppercase transition-colors hover:text-algodao focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro"
         >
-          Ver todo o Arquivo Vivo
+          Sobre o ECOB
         </a>
       </div>
 
@@ -349,7 +347,7 @@ const storyStatus: EditionStoryStatus = edition.storyStatus ?? 'rascunho_base';
         {
           nextEdition ? (
             <a
-              href={`/acervo/${nextEdition.year}`}
+              href={`/historia/${nextEdition.year}`}
               class="flex min-h-14 flex-col justify-center text-right transition-colors hover:text-ouro focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro"
             >
               <span class="font-mono text-xs tracking-wider text-poeira uppercase">
@@ -361,7 +359,7 @@ const storyStatus: EditionStoryStatus = edition.storyStatus ?? 'rascunho_base';
             </a>
           ) : (
             <a
-              href="/acervo#capitulo-proxima-edicao"
+              href="/historia/proxima-edicao"
               class="flex min-h-14 flex-col justify-center text-right transition-colors hover:text-mandacaru focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mandacaru"
             >
               <span class="font-mono text-xs tracking-wider text-mandacaru uppercase">

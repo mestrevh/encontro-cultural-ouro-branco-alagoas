@@ -46,8 +46,8 @@ describe('SPEC 01 & SPEC 12 — Página 404 100% Dark Street (R3, E5, I3, I5)', 
       const homeLink = mainQueries.getByRole('link', { name: /início|voltar/i });
       expect(homeLink.getAttribute('href')).toBe('/');
 
-      const acervoLink = mainQueries.getByRole('link', { name: /acervo/i });
-      expect(acervoLink.getAttribute('href')).toBe('/acervo');
+      const acervoLink = mainQueries.getByRole('link', { name: /hist[oó]ria/i });
+      expect(acervoLink.getAttribute('href')).toBe('/historia/2017');
     } finally {
       await cleanup();
     }
@@ -61,7 +61,7 @@ describe('SPEC 01 & SPEC 12 — Página 404 100% Dark Street (R3, E5, I3, I5)', 
       const mainQueries = within(main);
 
       const homeLink = mainQueries.getByRole('link', { name: /início|voltar/i });
-      const acervoLink = mainQueries.getByRole('link', { name: /acervo/i });
+      const acervoLink = mainQueries.getByRole('link', { name: /hist[oó]ria/i });
 
       for (const link of [homeLink, acervoLink]) {
         const classes = link.getAttribute('class') ?? '';

@@ -37,7 +37,7 @@ describe('SPEC 08 — T5: Página /programacao 100% Dark Street e Radicalmente E
       expect(main.textContent).not.toMatch(/Grade de Referência|14:00|15:00/i);
 
       // CTA discreto para explorar o Arquivo Vivo
-      const archiveLink = main.querySelector<HTMLAnchorElement>('a[href="/acervo"]');
+      const archiveLink = main.querySelector<HTMLAnchorElement>('a[href="/historia/2017"]');
       expect(archiveLink).not.toBeNull();
       expect(archiveLink?.className).toContain('min-h-12');
 

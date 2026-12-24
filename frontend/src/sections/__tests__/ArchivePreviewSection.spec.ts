@@ -40,14 +40,14 @@ describe('SPEC 05 — T5: ArchivePreviewSection (R1, R2, R3, I3, I4)', () => {
         const yearLink = within(yearNav).getByRole('link', {
           name: new RegExp(String(year)),
         });
-        expect(yearLink.getAttribute('href')).toBe(`/acervo/${year}`);
+        expect(yearLink.getAttribute('href')).toBe(`/historia/${year}`);
         expect(yearLink.className).toMatch(/\bmin-h-(11|12)\b/);
       }
 
       const archiveCta = getByRole('link', {
-        name: /Explorar todo o Arquivo Vivo \(59 registros\)/i,
+        name: /Conhecer a Hist[oó]ria \(59 registros\)/i,
       });
-      expect(archiveCta.getAttribute('href')).toBe('/acervo');
+      expect(archiveCta.getAttribute('href')).toBe('/historia/2017');
       expect(archiveCta.className).toContain('w-full');
       expect(archiveCta.className).toContain('sm:w-auto');
 

@@ -43,7 +43,7 @@ describe('SPEC 08 — ScheduleHighlightSection (100% Dark Street & Programação
       expect(container.textContent).not.toMatch(/Grade de Referência|14:00|15:00/i);
 
       const archiveLink = getByRole('link', { name: /arquivo vivo|acervo/i });
-      expect(archiveLink.getAttribute('href')).toBe('/acervo');
+      expect(archiveLink.getAttribute('href')).toBe('/historia/2017');
       expect(archiveLink.className).toContain('w-full');
       expect(archiveLink.className).toContain('sm:w-auto');
 

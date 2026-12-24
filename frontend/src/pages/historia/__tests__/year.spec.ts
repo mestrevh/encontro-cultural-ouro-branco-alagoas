@@ -73,9 +73,9 @@ describe('SPEC 06 — T5: Rotas dinâmicas estáticas /acervo/[year] (R2, R4, R7
       const links = Array.from(within(main).getAllByRole('link')).map((a) =>
         a.getAttribute('href')
       );
-      expect(links).toContain('/acervo/2018');
-      expect(links).toContain('/acervo/2020');
-      expect(links).toContain('/acervo');
+      expect(links).toContain('/historia/2018');
+      expect(links).toContain('/historia/2020');
+      expect(links).toContain('/sobre');
 
       // Botão Compartilhar da edição com feedback acessível role="status" sempre montado (sem hidden)
       const shareButton = main.querySelector<HTMLButtonElement>('[data-share-trigger]');
@@ -97,7 +97,7 @@ describe('SPEC 06 — T5: Rotas dinâmicas estáticas /acervo/[year] (R2, R4, R7
       const canonical = document
         .querySelector('link[rel="canonical"]')
         ?.getAttribute('href');
-      expect(canonical).toContain('/acervo/2019');
+      expect(canonical).toContain('/historia/2019');
 
       // I1: ZERO <video> no HTML inicial e ZERO bg-lambe (SPEC 08 — 100% Dark Street)
       expect(document.querySelectorAll('video')).toHaveLength(0);
@@ -149,8 +149,8 @@ describe('SPEC 06 — T5: Rotas dinâmicas estáticas /acervo/[year] (R2, R4, R7
       const links = Array.from(within(main).getAllByRole('link')).map((a) =>
         a.getAttribute('href')
       );
-      expect(links).toContain('/acervo/2018');
-      expect(links).not.toContain('/acervo/2016');
+      expect(links).toContain('/historia/2018');
+      expect(links).not.toContain('/historia/2016');
 
       // SEO específico de 2017
       expect(document.title).toContain('2017');
@@ -205,9 +205,9 @@ describe('SPEC 06 — T5: Rotas dinâmicas estáticas /acervo/[year] (R2, R4, R7
       const links = Array.from(within(main).getAllByRole('link')).map((a) =>
         a.getAttribute('href')
       );
-      expect(links).toContain('/acervo/2017');
-      expect(links).toContain('/acervo/2019');
-      expect(links).toContain('/acervo');
+      expect(links).toContain('/historia/2017');
+      expect(links).toContain('/historia/2019');
+      expect(links).toContain('/sobre');
 
       expect(main.querySelector('#edition-gallery-heading')?.textContent?.trim()).toBe(
         'Registros históricos da edição 2018'
@@ -261,7 +261,7 @@ describe('SPEC 06 — T5: Rotas dinâmicas estáticas /acervo/[year] (R2, R4, R7
         name: /Pr[oó]xima Edi[cç][aã]o/i,
       });
       expect(upcomingLink.getAttribute('href')).toBe(
-        '/acervo#capitulo-proxima-edicao'
+        '/historia/proxima-edicao'
       );
       expect(bottomNav.textContent).not.toContain('Edição mais recente do acervo');
     } finally {

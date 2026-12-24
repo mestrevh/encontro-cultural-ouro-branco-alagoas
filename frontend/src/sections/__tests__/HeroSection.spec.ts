@@ -168,7 +168,7 @@ describe('SPEC 09 — T2: Carrossel Fotográfico Mobile-First no HeroSection (R1
         name: /Fotos históricas do Encontro Cultural de Ouro Branco/i,
       });
       expect(carouselRegion.getAttribute('aria-roledescription')).toBe('carousel');
-      expect(carouselRegion.getAttribute('data-autoplay-ms')).toBe('6000');
+      expect(carouselRegion.getAttribute('data-autoplay-ms')).toBe('4500');
       expect(carouselRegion.className).toContain('touch-pan-y');
 
       // SPEC 12 (R5): Live region já inicia montada com aria-live="polite" (texto só escrito em ação manual)

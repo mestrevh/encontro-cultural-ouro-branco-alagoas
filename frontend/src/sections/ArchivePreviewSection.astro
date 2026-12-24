@@ -69,7 +69,7 @@ const {
           {
             years.map((year) => (
               <a
-                href={`/acervo/${year}`}
+                href={`/historia/${year}`}
                 class="inline-flex min-h-12 items-center justify-center rounded-sm border border-grafite bg-asfalto px-4 py-2 font-mono text-xs font-bold tracking-wider text-algodao uppercase transition-colors hover:border-ouro hover:text-ouro focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro"
               >
                 {year}
@@ -94,7 +94,7 @@ const {
                     year={item.year}
                     aspect="4/3"
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 368px"
-                    href={`/acervo/${item.year}#${item.id}`}
+                    href={`/historia/${item.year}#${item.id}`}
                   />
                 </article>
               );
@@ -110,7 +110,7 @@ const {
               return (
                 <article class="group flex flex-col overflow-hidden rounded-md border border-grafite bg-asfalto transition-colors duration-200 hover:border-ouro">
                   <a
-                    href={`/acervo/${item.year}#${item.id}`}
+                    href={`/historia/${item.year}#${item.id}`}
                     class="flex h-full flex-col focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro"
                   >
                     <div class="relative aspect-[4/3] w-full overflow-hidden bg-pedra">
@@ -155,10 +155,10 @@ const {
         <Button
           variant="primary"
           size="lg"
-          href="/acervo"
+          href="/historia/2017"
           class="w-full sm:w-auto"
         >
-          Explorar todo o Arquivo Vivo ({totalRecords} registros)
+          Conhecer a História ({totalRecords} registros)
         </Button>
       </div>
     </div>

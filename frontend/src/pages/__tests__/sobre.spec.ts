@@ -80,7 +80,7 @@ describe('SPEC 07 & SPEC 08 — T4 & T5: Página /sobre 100% Dark Street com Bra
         .getAllByRole('link')
         .map((a) => a.getAttribute('href'));
       for (const year of EXPECTED_YEARS) {
-        expect(timelineLinks).toContain(`/acervo/${year}`);
+        expect(timelineLinks).toContain(`/historia/${year}`);
       }
 
       // SPEC 08 (R6c / I7): Manifesto em 100% Dark Street — ZERO bg-lambe em toda a página
