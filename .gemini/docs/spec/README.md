@@ -40,6 +40,7 @@
 | **10** | [10-acervo-historia-linha-do-tempo.md](./10-acervo-historia-linha-do-tempo.md) | Onda 5 — Evolução Editorial & Experiência | `SPEC 04`, `SPEC 06`, `SPEC 08` | `feature/spec-09-10-11-carrossel-historia-modalidades` | `Concluída` |
 | **11** | [11-renomeacao-batalhas-para-modalidades.md](./11-renomeacao-batalhas-para-modalidades.md) | Onda 5 — Evolução Editorial & Experiência | `SPEC 03`, `SPEC 05`, `SPEC 07`, `SPEC 08` | `feature/spec-09-10-11-carrossel-historia-modalidades` | `Concluída` |
 | **12** | [12-auditoria-multiagente-ux-a11y-4g-conformidade.md](./12-auditoria-multiagente-ux-a11y-4g-conformidade.md) | Onda 5 — Auditoria, 4G, WCAG & Higiene | `SPEC 01`–`11` | `feature/spec-09-10-11-carrossel-historia-modalidades` | `Concluída` |
+| **13** | [13-historia-por-ano-substitui-acervo.md](./13-historia-por-ano-substitui-acervo.md) | Onda 5 — História por Ano | `SPEC 03`, `SPEC 04`, `SPEC 10`, `SPEC 12` | `feature/spec-09-10-11-carrossel-historia-modalidades` | `Concluída` |
 
 ---
 

@@ -1,17 +1,25 @@
 export type NavIcon = 'home' | 'battle' | 'archive' | 'calendar' | 'info';
 
+export interface NavChildItem {
+  readonly label: string;
+  readonly href: string;
+}
+
 export interface NavItem {
   readonly label: string;
   readonly bottomNavLabel?: string;
   readonly href: string;
+  readonly activePrefix?: string;
   readonly icon: NavIcon;
   readonly showInHeader: boolean;
   readonly showInBottomNav: boolean;
+  readonly children?: readonly NavChildItem[];
 }
 
 export interface BottomNavItem {
   readonly label: string;
   readonly href: string;
+  readonly activePrefix?: string;
   readonly icon: NavIcon;
 }
 
@@ -31,11 +39,19 @@ export const NAV_ITEMS: readonly NavItem[] = [
     showInBottomNav: true,
   },
   {
-    label: 'Acervo',
-    href: '/acervo',
+    label: 'História',
+    href: '/historia/2017',
+    activePrefix: '/historia',
     icon: 'archive',
     showInHeader: true,
     showInBottomNav: true,
+    children: [
+      { label: '2017', href: '/historia/2017' },
+      { label: '2018', href: '/historia/2018' },
+      { label: '2019', href: '/historia/2019' },
+      { label: '2020', href: '/historia/2020' },
+      { label: 'Próxima Edição', href: '/historia/proxima-edicao' },
+    ],
   },
   {
     label: 'Programação',
@@ -63,6 +79,7 @@ export const BOTTOM_NAV_ITEMS: readonly BottomNavItem[] = NAV_ITEMS.filter(
 ).map((item) => ({
   label: item.bottomNavLabel ?? item.label,
   href: item.href,
+  activePrefix: item.activePrefix,
   icon: item.icon,
 }));
 
@@ -81,7 +98,7 @@ export function normalizePathname(pathname: string): string {
 
 /**
  * Determina se um item de navegação está ativo para o pathname atual,
- * suportando subrotas (ex: /acervo/2019 ativa /acervo) sem falso positivo em /.
+ * suportando subrotas (ex: /historia/2019 ativa /historia) sem falso positivo em /.
  */
 export function isActiveNavPath(
   currentPathname: string,

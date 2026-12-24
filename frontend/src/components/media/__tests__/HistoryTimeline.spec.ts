@@ -70,7 +70,7 @@ describe('SPEC 10 — T3: HistoryTimeline.astro (R3, R4, I2, I4, I5)', () => {
         const chapterLink = within(itemEl).getByRole('link', {
           name: new RegExp(`Explorar capítulo de ${year}`, 'i'),
         });
-        expect(chapterLink.getAttribute('href')).toBe(`/acervo/${year}`);
+        expect(chapterLink.getAttribute('href')).toBe(`/historia/${year}`);
         expect(chapterLink.className).toContain('min-h-12');
       });
 

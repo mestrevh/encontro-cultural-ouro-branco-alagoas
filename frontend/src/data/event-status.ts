@@ -73,8 +73,8 @@ export const EVENT_STATUS: EventStatus = validateEventStatus({
   locationName: 'Ouro Branco — Sertão Alagoano',
   cityState: 'Ouro Branco - AL',
   ctaPrimary: {
-    label: 'Explorar Arquivo Vivo',
-    href: '/acervo',
+    label: 'Conhecer a História',
+    href: '/historia/2017',
   },
 });
 

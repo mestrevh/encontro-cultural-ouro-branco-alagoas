@@ -15,7 +15,10 @@ const currentPath = Astro.props.currentPath ?? Astro.url.pathname;
   <ul class="mx-auto grid w-full max-w-md grid-cols-4 items-stretch">
     {
       BOTTOM_NAV_ITEMS.map((item) => {
-        const isActive = isActiveNavPath(currentPath, item.href);
+        const isActive = isActiveNavPath(
+          currentPath,
+          item.activePrefix ?? item.href
+        );
         return (
           <li class="flex min-w-0">
             <a

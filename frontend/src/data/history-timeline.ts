@@ -150,7 +150,7 @@ export function buildHistoryTimeline(
         coverImage: edition.coverImage,
         photoCount: edition.photoCount,
         videoCount: edition.videoCount,
-        href: `/acervo/${edition.year}`,
+        href: `/historia/${edition.year}`,
       };
     }
   );

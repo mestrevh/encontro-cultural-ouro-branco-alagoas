@@ -169,10 +169,6 @@ const pageDescription =
     <div class="flex flex-col divide-y divide-grafite">
       {
         modalities.map((modality, index) => {
-          const archiveTag = MODALITY_ARCHIVE_TAG[modality.slug];
-          const archiveHref = archiveTag
-            ? `/acervo?tema=${archiveTag}#galeria-completa`
-            : '/acervo#galeria-completa';
           const isReversedOnDesktop = index % 2 === 1;
           const coverWidths = getResponsiveWidths(
             modality.coverImage.width,
@@ -282,15 +278,6 @@ const pageDescription =
                     </div>
                   </div>
 
-                  <div class="pt-1">
-                    <a
-                      href={archiveHref}
-                      class="inline-flex min-h-12 items-center gap-2 border-b-2 border-ouro pb-1 font-mono text-xs font-bold tracking-wider text-ouro uppercase transition-colors hover:border-algodao hover:text-algodao focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro"
-                    >
-                      <span>{`Ver ${modality.name} no acervo`}</span>
-                      <span aria-hidden="true">→</span>
-                    </a>
-                  </div>
                 </div>
               </div>
             </article>
@@ -352,13 +339,13 @@ const pageDescription =
     >
       <div class="max-w-2xl space-y-2">
         <p class="font-mono text-xs font-bold tracking-widest text-ouro uppercase">
-          Arquivo Vivo • {totalVideos} Vídeos Reais
+          História • {totalVideos} Vídeos Reais
         </p>
         <h2
           id="modalidades-cta-heading"
           class="font-display text-4xl leading-[0.94] font-black tracking-tight text-algodao uppercase sm:text-5xl"
         >
-          Assista às Batalhas no Acervo
+          Assista às Batalhas na História
         </h2>
       </div>
 
@@ -366,10 +353,10 @@ const pageDescription =
         <Button
           variant="primary"
           size="lg"
-          href="/acervo?tipo=video#galeria-completa"
+          href="/historia/2019"
           class="w-full sm:w-auto"
         >
-          Assistir vídeos das batalhas
+          Assistir vídeos (2019)
         </Button>
         <Button
           variant="secondary"

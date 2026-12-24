@@ -109,10 +109,10 @@ describe('SPEC 10 — T2: buildHistoryTimeline() (R2, I2, I6)', () => {
 
     const editions = timeline.filter((c) => c.kind === 'edition');
     expect(editions.map((e) => e.href)).toEqual([
-      '/acervo/2017',
-      '/acervo/2018',
-      '/acervo/2019',
-      '/acervo/2020',
+      '/historia/2017',
+      '/historia/2018',
+      '/historia/2019',
+      '/historia/2020',
     ]);
     expect(editions[2].storyStatus).toBe('historia_completa');
 
