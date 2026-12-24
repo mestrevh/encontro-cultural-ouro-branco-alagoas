@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import sharp from 'sharp';
 import { describe, expect, it } from 'vitest';
+import { HERO_SLIDE_CURATION, HERO_SLIDE_IDS } from '@/data/hero-slides';
 
 const frontendRoot = path.resolve(__dirname, '../../..');
 const srcAssetsMediaDir = path.join(frontendRoot, 'src', 'assets', 'media');
@@ -261,5 +262,52 @@ describe('SPEC 08 — T1 & T2: Normalização EXIF e Curadoria HD de Capas (R1, 
     }
 
     expect(lowResOrThumbViolations).toEqual([]);
+  });
+});
+
+describe('SPEC 09 — T1: Curadoria Real HD dos 5 Slides do Hero (R1, I5)', () => {
+  it('valida que HERO_SLIDE_IDS referencia 5 fotos reais HD (2017–2020), longestEdge >= 1080px, orientation === 1 e zero *_thumb.jpg', async () => {
+    expect(HERO_SLIDE_IDS).toHaveLength(5);
+    expect(HERO_SLIDE_CURATION).toHaveLength(5);
+    expect(new Set(HERO_SLIDE_IDS).size).toBe(5);
+
+    const galleryItems = JSON.parse(
+      fs.readFileSync(contentGalleryFile, 'utf-8')
+    ) as RawGalleryItem[];
+    const galleryById = new Map(galleryItems.map((item) => [item.id, item]));
+    const galleryBaseDir = path.dirname(contentGalleryFile);
+
+    const coveredYears = new Set<number>();
+
+    for (const slideId of HERO_SLIDE_IDS) {
+      const item = galleryById.get(slideId);
+      expect(item, `Slide ${slideId} não encontrado em gallery.json`).toBeDefined();
+      expect(item!.type, `Slide ${slideId} precisa ser type="image"`).toBe('image');
+      expect(item!.image, `Slide ${slideId} sem campo image`).toBeTruthy();
+      expect(item!.image!).not.toMatch(/_thumb\./i);
+
+      coveredYears.add(item!.year);
+
+      const imageAbs = path.resolve(galleryBaseDir, item!.image!);
+      expect(fs.existsSync(imageAbs), `Arquivo ausente para ${slideId}: ${imageAbs}`).toBe(true);
+
+      const meta = await sharp(imageAbs).metadata();
+      const longestEdge = Math.max(meta.width ?? 0, meta.height ?? 0);
+      expect(
+        longestEdge,
+        `Slide ${slideId} abaixo de 1080px (${meta.width}x${meta.height})`
+      ).toBeGreaterThanOrEqual(1080);
+
+      // Paisagem (width > height) e EXIF normalizado (orientation === 1 ou undefined)
+      expect(meta.width ?? 0).toBeGreaterThan(meta.height ?? 0);
+      if (meta.orientation !== undefined) {
+        expect(meta.orientation).toBe(1);
+      }
+    }
+
+    // Deve cobrir todos os 4 anos históricos (2017, 2018, 2019, 2020)
+    expect(Array.from(coveredYears).sort((a, b) => a - b)).toEqual([
+      2017, 2018, 2019, 2020,
+    ]);
   });
 });
