@@ -39,21 +39,26 @@
 | **09** | [09-carrossel-hero-mobile-first.md](./09-carrossel-hero-mobile-first.md) | Onda 5 — Evolução Editorial & Experiência | `SPEC 05`, `SPEC 08` | `feature/spec-09-10-11-carrossel-historia-modalidades` | `Concluída` |
 | **10** | [10-acervo-historia-linha-do-tempo.md](./10-acervo-historia-linha-do-tempo.md) | Onda 5 — Evolução Editorial & Experiência | `SPEC 04`, `SPEC 06`, `SPEC 08` | `feature/spec-09-10-11-carrossel-historia-modalidades` | `Concluída` |
 | **11** | [11-renomeacao-batalhas-para-modalidades.md](./11-renomeacao-batalhas-para-modalidades.md) | Onda 5 — Evolução Editorial & Experiência | `SPEC 03`, `SPEC 05`, `SPEC 07`, `SPEC 08` | `feature/spec-09-10-11-carrossel-historia-modalidades` | `Concluída` |
+| **12** | [12-auditoria-multiagente-ux-a11y-4g-conformidade.md](./12-auditoria-multiagente-ux-a11y-4g-conformidade.md) | Onda 5 — Auditoria, 4G, WCAG & Higiene | `SPEC 01`–`11` | `feature/spec-09-10-11-carrossel-historia-modalidades` | `Concluída` |
 
 ---
 
-## 4. Roadmap de Execução em 3 Ondas (Waves)
+## 4. Roadmap de Execução em 5 Ondas (Waves)
 
 ```mermaid
 flowchart LR
     S01["SPEC 01: Infra, Build Vite 8, Cloudflare SSG & Helper TDD"]
     S02["SPEC 02: Design System Sertao Encontra a Rua"]
     S03["SPEC 03: Layout, Nav Mobile Thumb-Zone, Footer & SEO"]
-    S04["SPEC 04: Dados Reais, Content Layer & Pipeline 67 Midias"]
+    S04["SPEC 04: Dados Reais, Content Layer & Pipeline Midia"]
     S05["SPEC 05: Landing Page Home ECOB (8 Dobras)"]
     S06["SPEC 06: Arquivo Vivo (/acervo) + VideoFacade + Lightbox"]
-    S07["SPEC 07: /batalhas, /programacao, /sobre & FAQ"]
-    REL["Release Final -> Merge main + Deploy Cloudflare"]
+    S07["SPEC 07: Modalidades, /programacao & /sobre"]
+    S08["SPEC 08: 100% Dark Street, Midia HD WebP & /programacao Enxuta"]
+    S09["SPEC 09: Carrossel Hero Mobile-First WAI-ARIA"]
+    S10["SPEC 10: /acervo Historia Viva 2017-2020 + Proxima Edicao"]
+    S11["SPEC 11: Transicao para /modalidades + Redirects 301"]
+    S12["SPEC 12: Auditoria Multiagente 4G, WCAG, SEO & Higiene"]
 
     S01 --> S02
     S01 --> S04
@@ -64,19 +69,28 @@ flowchart LR
     S04 --> S06
     S03 --> S07
     S04 --> S07
-    S05 --> REL
-    S06 --> REL
-    S07 --> REL
+    S05 --> S08
+    S06 --> S08
+    S07 --> S08
+    S08 --> S09
+    S08 --> S10
+    S08 --> S11
+    S09 --> S12
+    S10 --> S12
+    S11 --> S12
 ```
 
 ### Onda 1 — Fundação & Confiabilidade (`SPEC 01` -> `SPEC 02` -> `SPEC 03`)
 - **Meta:** Destravar o build de produção Astro 7/Vite 8, alinhar deploy SSG puro no Cloudflare, habilitar testes semânticos reais (`renderAstro` + `@testing-library/dom`), instaurar o Design System *"Sertão Encontra a Rua"* e entregar a casca mobile-first acessível (Header + Bottom Bar + Footer real + SEO/JSON-LD).
-- **Critério de Saída (DoD):** `npm run build` gera `./dist` limpo; zero links 404 no shell; fontes self-hosted via Astro 7 Fonts API; acessibilidade verificada via Testing Library.
 
 ### Onda 2 — Verdade Cultural & Vitrine Principal (`SPEC 04` -> `SPEC 05`)
-- **Meta:** Erradicar 100% dos dados fictícios (`mock.ts`), catalogar e otimizar todos os 67 arquivos históricos reais (2017–2020) via Content Layer API + `astro:assets` + posters WebP dos MP4, e lançar a nova Home de 8 dobras com identidade visceral do ECOB.
-- **Critério de Saída (DoD):** `mock.ts` removido do repositório; 0 referências a Unsplash ou Forró inventado; 57 itens de galeria (43 fotos AVIF/WebP + 14 vídeos com poster WebP) validados por schema Zod e testes.
+- **Meta:** Erradicar 100% dos dados fictícios (`mock.ts`), catalogar e otimizar todos os registros históricos reais (2017–2020) via Content Layer API + `astro:assets` + posters WebP dos MP4, e lançar a nova Home de 8 dobras com identidade visceral do ECOB.
 
-### Onda 3 — Arquivo Vivo, Páginas Temáticas & Release (`SPEC 06` & `SPEC 07` em paralelo -> Release)
-- **Meta:** Entregar a experiência completa do Arquivo Vivo (`/acervo` e `/acervo/[year]`) com filtros em URL, `VideoFacade` e Lightbox acessível + Web Share API, além das rotas `/batalhas`, `/programacao` e `/sobre` com FAQ nativo `<details>`, mapa de acesso a Ouro Branco-AL e estados honestos do evento.
-- **Critério de Saída (DoD):** Todas as rotas renderizando estaticamente em `./dist`, `sitemap-index.xml` gerado, `404.html` presente, 100% dos testes verdes, revisão UX/A11y concluída e deploy validado via `wrangler dev` / Cloudflare Workers Static Assets.
+### Onda 3 — Arquivo Vivo & Páginas Temáticas (`SPEC 06` & `SPEC 07`)
+- **Meta:** Entregar o Arquivo Vivo (`/acervo` e `/acervo/[year]`) com filtros em URL, `VideoFacade`, Lightbox acessível + Web Share API e as rotas temáticas (`/modalidades`, `/programacao`, `/sobre`).
+
+### Onda 4 — Refinamento Visual 100% Dark Street & Mídia HD (`SPEC 08`)
+- **Meta:** Consolidar a estética **100% Dark Street** (zero `bg-lambe`), corrigir EXIF de 2020, curar capas HD WebP (`quality >= 86`), desativar `devToolbar` e tornar `/programacao` enxuta em modo `acervo_preparacao` (59 registros reais: 45 fotos + 14 vídeos).
+
+### Onda 5 — Evolução Editorial & Auditoria Multiagente (`SPEC 09` -> `SPEC 12`)
+- **Meta:** Entregar o carrossel fotográfico WAI-ARIA no Hero (`SPEC 09`), transformar `/acervo` em História Viva cronológica `2017–2020 + Próxima Edição` (`SPEC 10`), consolidar `/modalidades` (`SPEC 11`) e eliminar todos os gargalos de Performance 4G, WCAG 2.1 AA/AAA, SEO e código legado auditados (`SPEC 12`).
