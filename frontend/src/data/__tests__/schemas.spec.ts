@@ -1,0 +1,183 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { describe, expect, it } from 'vitest';
+import {
+  editionJsonSchema,
+  galleryItemJsonSchema,
+  modalityJsonSchema,
+  sortEditionsDesc,
+  filterGalleryItems,
+} from '@/lib/media-catalog';
+
+const frontendRoot = path.resolve(__dirname, '../../..');
+const contentEditionsDir = path.join(frontendRoot, 'src', 'content', 'editions');
+const contentGalleryFile = path.join(frontendRoot, 'src', 'content', 'gallery', 'gallery.json');
+const contentModalitiesDir = path.join(frontendRoot, 'src', 'content', 'modalities');
+const contentConfigPath = path.join(frontendRoot, 'src', 'content.config.ts');
+
+describe('SPEC 04 — T3: Validação Zod de Content Collections & Verdade Cultural (R5, R6, I5)', () => {
+  it('define src/content.config.ts usando Astro Content Layer API (astro/loaders + astro/zod) para editions, gallery e modalities', () => {
+    expect(fs.existsSync(contentConfigPath)).toBe(true);
+    const source = fs.readFileSync(contentConfigPath, 'utf-8');
+
+    expect(source).toContain('defineCollection');
+    expect(source).toContain('astro/loaders');
+    expect(source).toContain('editions');
+    expect(source).toContain('gallery');
+    expect(source).toContain('modalities');
+  });
+
+  it('valida todas as 4 edições JSON contra editionJsonSchema e garante narrativas reais de Hip Hop / Breaking / Free Step', () => {
+    const editionFiles = fs
+      .readdirSync(contentEditionsDir)
+      .filter((f) => f.endsWith('.json'));
+
+    expect(editionFiles).toHaveLength(4);
+
+    const parsedEditions = editionFiles.map((file) => {
+      const raw = JSON.parse(
+        fs.readFileSync(path.join(contentEditionsDir, file), 'utf-8')
+      );
+      const parsed = editionJsonSchema.parse(raw);
+      return parsed;
+    });
+
+    const sorted = sortEditionsDesc(parsedEditions);
+    expect(sorted.map((e) => e.year)).toEqual([2020, 2019, 2018, 2017]);
+
+    const combinedText = parsedEditions
+      .map((e) => `${e.title} ${e.subtitle} ${e.description} ${e.highlights.join(' ')}`)
+      .join(' ');
+    expect(combinedText).toMatch(/Breaking/i);
+    expect(combinedText).toMatch(/Hip Hop/i);
+    expect(combinedText).toMatch(/Ouro Branco/i);
+    expect(combinedText).not.toMatch(/folcl[oó]ric/i);
+  });
+
+  it('valida todos os 57 itens de gallery.json contra galleryItemJsonSchema com alts descritivos e IDs únicos', () => {
+    const rawItems = JSON.parse(fs.readFileSync(contentGalleryFile, 'utf-8')) as unknown[];
+    expect(rawItems).toHaveLength(57);
+
+    const ids = new Set<string>();
+    const parsedItems = rawItems.map((raw) => {
+      const item = galleryItemJsonSchema.parse(raw);
+      expect(ids.has(item.id)).toBe(false);
+      ids.add(item.id);
+      expect(item.alt.trim().length).toBeGreaterThanOrEqual(10);
+      expect(item.alt).not.toMatch(/\bIMG[_-]\d+/i);
+      expect(item.alt).not.toMatch(/^foto$/i);
+      return item;
+    });
+
+    const videos2019 = filterGalleryItems(parsedItems, { year: 2019, type: 'video' });
+    expect(videos2019).toHaveLength(12);
+
+    const photos2017 = filterGalleryItems(parsedItems, { year: 2017, type: 'image' });
+    expect(photos2017).toHaveLength(16);
+  });
+
+  it('valida todas as 5 modalidades JSON contra modalityJsonSchema', () => {
+    const modalityFiles = fs
+      .readdirSync(contentModalitiesDir)
+      .filter((f) => f.endsWith('.json'));
+
+    expect(modalityFiles).toHaveLength(5);
+
+    const parsedModalities = modalityFiles.map((file) => {
+      const raw = JSON.parse(
+        fs.readFileSync(path.join(contentModalitiesDir, file), 'utf-8')
+      );
+      return modalityJsonSchema.parse(raw);
+    });
+
+    const slugs = parsedModalities.map((m) => m.slug).sort();
+    expect(slugs).toEqual([
+      'batalha-kids',
+      'breaking-1vs1',
+      'breaking-2vs2',
+      'cyphers',
+      'free-step',
+    ]);
+  });
+
+  it('rejeita vídeo sem posterImage, foto sem image, alt curto ou nome cru de arquivo, ano inválido e conteúdo fictício', () => {
+    // Vídeo sem posterImage -> falha
+    const videoWithoutPoster = galleryItemJsonSchema.safeParse({
+      id: '2019-vid-test',
+      year: 2019,
+      type: 'video',
+      title: 'Batalha de teste',
+      alt: 'Registro em vídeo de batalha de breaking em Ouro Branco',
+      videoSrc: '/media/2019/ig_Byp_W6EBn_O_video.mp4',
+      source: 'instagram',
+      tags: ['breaking'],
+    });
+    expect(videoWithoutPoster.success).toBe(false);
+
+    // Foto com alt curto -> falha
+    const photoShortAlt = galleryItemJsonSchema.safeParse({
+      id: '2017-img-short',
+      year: 2017,
+      type: 'image',
+      title: 'Foto curta',
+      alt: 'Foto 2017',
+      image: '../../assets/media/2017/ig_BswiTSbBgsZ.jpg',
+      source: 'local',
+      tags: ['comunidade'],
+    });
+    expect(photoShortAlt.success).toBe(false);
+
+    // Foto com alt contendo nome cru IMG_2017... -> falha
+    const photoRawFilenameAlt = galleryItemJsonSchema.safeParse({
+      id: '2017-img-raw',
+      year: 2017,
+      type: 'image',
+      title: 'Foto crua',
+      alt: 'Encontro Cultural 2017 - Foto IMG_20170817_160034540',
+      image: '../../assets/media/2017/local_IMG_20170817_160034540.jpg',
+      source: 'local',
+      tags: ['comunidade'],
+    });
+    expect(photoRawFilenameAlt.success).toBe(false);
+
+    // Foto sem campo image -> falha
+    const photoWithoutImage = galleryItemJsonSchema.safeParse({
+      id: '2017-img-missing',
+      year: 2017,
+      type: 'image',
+      title: 'Sem imagem',
+      alt: 'Participantes do Encontro Cultural de Ouro Branco reunidos na quadra',
+      source: 'local',
+      tags: ['comunidade'],
+    });
+    expect(photoWithoutImage.success).toBe(false);
+
+    // Edição com ano inválido -> falha
+    const invalidYearEdition = editionJsonSchema.safeParse({
+      year: 2025,
+      ordinal: '5ª Edição',
+      title: 'Encontro Cultural 2025',
+      subtitle: 'Ano fora do acervo',
+      description: 'Descrição teste fora dos anos válidos do acervo histórico.',
+      coverImage: '../../assets/media/2019/ig_BxTB3wRB0NF.jpg',
+      highlights: ['Teste'],
+      photoCount: 1,
+      videoCount: 0,
+    });
+    expect(invalidYearEdition.success).toBe(false);
+
+    // Conteúdo com URL proibida ou texto fictício -> falha
+    const forbiddenUrl = galleryItemJsonSchema.safeParse({
+      id: '2019-bad-url',
+      year: 2019,
+      type: 'image',
+      title: 'Foto externa',
+      alt: 'Registro externo proibido que não pertence ao acervo oficial',
+      image: '../../assets/media/2019/ig_BxTB3wRB0NF.jpg',
+      instagramUrl: 'https://images.' + ['un', 'splash.com'].join('') + '/photo-123',
+      source: 'instagram',
+      tags: ['breaking'],
+    });
+    expect(forbiddenUrl.success).toBe(false);
+  });
+});

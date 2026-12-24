@@ -1,0 +1,193 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { describe, expect, it } from 'vitest';
+
+const frontendRoot = path.resolve(__dirname, '../../..');
+const srcAssetsMediaDir = path.join(frontendRoot, 'src', 'assets', 'media');
+const publicMediaDir = path.join(frontendRoot, 'public', 'media');
+const contentEditionsDir = path.join(frontendRoot, 'src', 'content', 'editions');
+const contentGalleryFile = path.join(frontendRoot, 'src', 'content', 'gallery', 'gallery.json');
+const contentModalitiesDir = path.join(frontendRoot, 'src', 'content', 'modalities');
+
+const MAX_CLOUDFLARE_ASSET_BYTES = 25 * 1024 * 1024;
+const IMAGE_EXTENSIONS = new Set(['.jpg', '.jpeg', '.png', '.webp', '.avif']);
+
+interface RawEdition {
+  year: number;
+  coverImage: string;
+  photoCount: number;
+  videoCount: number;
+}
+
+interface RawGalleryItem {
+  id: string;
+  year: number;
+  type: 'image' | 'video';
+  image?: string;
+  videoSrc?: string;
+  posterImage?: string;
+}
+
+interface RawModality {
+  slug: string;
+  coverImage: string;
+}
+
+function listFilesRecursive(dir: string): string[] {
+  if (!fs.existsSync(dir)) return [];
+  const files: string[] = [];
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const fullPath = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      files.push(...listFilesRecursive(fullPath));
+    } else {
+      files.push(fullPath);
+    }
+  }
+  return files;
+}
+
+describe('SPEC 04 — T2: Integridade do Pipeline de 67 Mídias + 4 Posters (R2, R3, R4, E1, I1, I2, I3)', () => {
+  it('mantém exatamente 14 vídeos MP4 (< 25 MiB) e ZERO imagens raster em frontend/public/media/', () => {
+    expect(fs.existsSync(publicMediaDir)).toBe(true);
+    const publicFiles = listFilesRecursive(publicMediaDir);
+
+    const mp4Files = publicFiles.filter((f) => path.extname(f).toLowerCase() === '.mp4');
+    const rasterFiles = publicFiles.filter((f) =>
+      IMAGE_EXTENSIONS.has(path.extname(f).toLowerCase())
+    );
+
+    expect(rasterFiles).toEqual([]);
+    expect(mp4Files).toHaveLength(14);
+    expect(publicFiles).toHaveLength(14);
+
+    // Subpastas sem vídeos (2017 e 2020) não devem sobrar vazias em public/media
+    expect(fs.existsSync(path.join(publicMediaDir, '2017'))).toBe(false);
+    expect(fs.existsSync(path.join(publicMediaDir, '2020'))).toBe(false);
+
+    for (const mp4 of mp4Files) {
+      const stat = fs.statSync(mp4);
+      expect(stat.size).toBeGreaterThan(0);
+      expect(stat.size).toBeLessThan(MAX_CLOUDFLARE_ASSET_BYTES);
+    }
+  });
+
+  it('possui exatamente 57 imagens otimizáveis em frontend/src/assets/media/ (43 fotos + 14 posters) com zero arquivos órfãos', () => {
+    expect(fs.existsSync(srcAssetsMediaDir)).toBe(true);
+    expect(fs.existsSync(contentGalleryFile)).toBe(true);
+
+    const assetFiles = listFilesRecursive(srcAssetsMediaDir).map((f) => path.resolve(f));
+    const nonImageFiles = assetFiles.filter(
+      (f) => !IMAGE_EXTENSIONS.has(path.extname(f).toLowerCase())
+    );
+    expect(nonImageFiles).toEqual([]);
+    expect(assetFiles).toHaveLength(57);
+
+    const galleryItems = JSON.parse(
+      fs.readFileSync(contentGalleryFile, 'utf-8')
+    ) as RawGalleryItem[];
+
+    const photoItems = galleryItems.filter((item) => item.type === 'image');
+    const videoItems = galleryItems.filter((item) => item.type === 'video');
+
+    expect(galleryItems).toHaveLength(57);
+    expect(photoItems).toHaveLength(43);
+    expect(videoItems).toHaveLength(14);
+
+    const galleryBaseDir = path.dirname(contentGalleryFile);
+    const referencedAssets = new Set<string>();
+    const referencedVideos = new Set<string>();
+
+    for (const item of photoItems) {
+      expect(item.image).toBeTruthy();
+      const resolvedImage = path.resolve(galleryBaseDir, item.image!);
+      expect(fs.existsSync(resolvedImage)).toBe(true);
+      expect(fs.statSync(resolvedImage).size).toBeGreaterThan(0);
+      referencedAssets.add(resolvedImage);
+    }
+
+    for (const item of videoItems) {
+      expect(item.videoSrc).toBeTruthy();
+      expect(item.posterImage).toBeTruthy();
+
+      const resolvedPoster = path.resolve(galleryBaseDir, item.posterImage!);
+      expect(fs.existsSync(resolvedPoster)).toBe(true);
+      expect(fs.statSync(resolvedPoster).size).toBeGreaterThan(0);
+      referencedAssets.add(resolvedPoster);
+
+      const relVideo = item.videoSrc!.replace(/^\/+/, '');
+      const resolvedVideo = path.resolve(frontendRoot, 'public', relVideo);
+      expect(fs.existsSync(resolvedVideo)).toBe(true);
+      expect(fs.statSync(resolvedVideo).size).toBeLessThan(MAX_CLOUDFLARE_ASSET_BYTES);
+      referencedVideos.add(resolvedVideo);
+    }
+
+    // 43 fotos distintas + 14 posters distintos = 57 assets únicos, zero órfãos
+    expect(referencedAssets.size).toBe(57);
+    const orphanAssets = assetFiles.filter((filePath) => !referencedAssets.has(filePath));
+    expect(orphanAssets).toEqual([]);
+
+    // Todos os 14 MP4s de public/media/ referenciados, zero vídeos órfãos
+    const diskVideos = listFilesRecursive(publicMediaDir).map((f) => path.resolve(f));
+    expect(referencedVideos.size).toBe(14);
+    const orphanVideos = diskVideos.filter((filePath) => !referencedVideos.has(filePath));
+    expect(orphanVideos).toEqual([]);
+  });
+
+  it('valida exatamente 4 edições (2017–2020) e 5 modalidades apontando para coverImage existentes em src/assets/media/', () => {
+    expect(fs.existsSync(contentEditionsDir)).toBe(true);
+    const editionFiles = fs
+      .readdirSync(contentEditionsDir)
+      .filter((name) => name.endsWith('.json'))
+      .sort();
+    expect(editionFiles).toEqual(['2017.json', '2018.json', '2019.json', '2020.json']);
+
+    const galleryItems = JSON.parse(
+      fs.readFileSync(contentGalleryFile, 'utf-8')
+    ) as RawGalleryItem[];
+
+    let totalPhotos = 0;
+    let totalVideos = 0;
+
+    for (const fileName of editionFiles) {
+      const editionPath = path.join(contentEditionsDir, fileName);
+      const edition = JSON.parse(fs.readFileSync(editionPath, 'utf-8')) as RawEdition;
+      const coverAbs = path.resolve(contentEditionsDir, edition.coverImage);
+
+      expect(fs.existsSync(coverAbs)).toBe(true);
+      expect(coverAbs.startsWith(srcAssetsMediaDir)).toBe(true);
+
+      const yearPhotos = galleryItems.filter(
+        (item) => item.year === edition.year && item.type === 'image'
+      ).length;
+      const yearVideos = galleryItems.filter(
+        (item) => item.year === edition.year && item.type === 'video'
+      ).length;
+
+      expect(edition.photoCount).toBe(yearPhotos);
+      expect(edition.videoCount).toBe(yearVideos);
+
+      totalPhotos += edition.photoCount;
+      totalVideos += edition.videoCount;
+    }
+
+    expect(totalPhotos).toBe(43);
+    expect(totalVideos).toBe(14);
+
+    // 5 modalidades com coverImage válido em src/assets/media/
+    expect(fs.existsSync(contentModalitiesDir)).toBe(true);
+    const modalityFiles = fs
+      .readdirSync(contentModalitiesDir)
+      .filter((name) => name.endsWith('.json'))
+      .sort();
+    expect(modalityFiles).toHaveLength(5);
+
+    for (const fileName of modalityFiles) {
+      const modalityPath = path.join(contentModalitiesDir, fileName);
+      const modality = JSON.parse(fs.readFileSync(modalityPath, 'utf-8')) as RawModality;
+      const coverAbs = path.resolve(contentModalitiesDir, modality.coverImage);
+      expect(fs.existsSync(coverAbs)).toBe(true);
+      expect(coverAbs.startsWith(srcAssetsMediaDir)).toBe(true);
+    }
+  });
+});

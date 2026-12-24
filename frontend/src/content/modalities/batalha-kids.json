@@ -1,0 +1,19 @@
+{
+  "slug": "batalha-kids",
+  "name": "Batalha Kids",
+  "format": "Kids",
+  "tagline": "Espaço seguro e acolhedor para a nova geração mostrar talento desde cedo.",
+  "description": "Um dos maiores orgulhos do ECOB desde 2018: a Batalha Kids abre o centro da quadra para crianças e pré-adolescentes vivenciarem a cultura Hip Hop com apoio da plateia, incentivo educativo e respeito.",
+  "rules": [
+    "Aberta a jovens iniciantes e praticantes da faixa etária infantil e juvenil com inscrição gratuita.",
+    "Ambiente de incentivo positivo: torcida respeitosa, zero intimidação e orientação próxima dos organizadores.",
+    "Rounds curtos e dinâmicos com músicas selecionadas para estimular expressão e diversão."
+  ],
+  "judgingCriteria": [
+    "Alegria, atitude e coragem no centro da roda",
+    "Ritmo e acompanhamento da batida",
+    "Evolução nos movimentos básicos e equilíbrio",
+    "Criatividade e respeito ao colega de batalha"
+  ],
+  "coverImage": "../../assets/media/2018/ig_B0eZHB0hN1U_thumb.jpg"
+}

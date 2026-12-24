@@ -3,7 +3,7 @@
 | Campo | Valor |
 | --- | --- |
 | **ID / Arquivo** | `04-camada-dados-reais-e-pipeline-midia.md` |
-| **Status** | `Pronta para TDD` |
+| **Status** | `Concluída` |
 | **Onda / Prioridade** | `Onda 2 (Core & Conteúdo — Alta)` |
 | **Dependências** | `SPEC 01` |
 | **Branch sugerida** | `feature/spec-04-dados-reais-midia` |
@@ -54,12 +54,12 @@ I4: ZERO dados fictícios ou URLs de terceiros (`unsplash.com`) em `frontend/src
 I5: Todo item de galeria DEVE ter `alt` descritivo e não vazio (`alt.trim().length >= 10`), jamais genérico como `"foto"` ou nome cru de arquivo `IMG_2017...`.
 
 ## Plano TDD & Critérios de Aceite
-- [ ] **T1 (Ref: R1, E2, I4):** Teste em `frontend/src/data/__tests__/no-mock-data.spec.ts` confirmando que `frontend/src/data/mock.ts` não existe e varrendo `frontend/src/` para proibir `unsplash.com`, `Forró Pé de Serra` e `15ª Edição`.
-- [ ] **T2 (Ref: R2, R3, R4, E1, I1, I2, I3):** Teste em `frontend/src/data/__tests__/media-integrity.spec.ts` verificando no filesystem: exatamente 4 edições, 43 fotos em `src/assets/media/`, 14 posters em `src/assets/media/`, 14 MP4s em `public/media/` todos `< 25 * 1024 * 1024` bytes, zero JPGs residuais em `public/media/` e zero arquivos órfãos.
-- [ ] **T3 (Ref: R5, R6, I5):** Teste em `frontend/src/data/__tests__/schemas.spec.ts` validando todos os registros contra os schemas Zod (incluindo rejeição de vídeo sem `posterImage`, foto com `alt` curto e edição com ano inválido).
-- [ ] **T4 (Ref: R7, E3):** Teste em `frontend/src/data/__tests__/event-status.spec.ts` validando o estado padrão `acervo_preparacao` e a validação do estado alternativo `edicao_anunciada`.
-- [ ] **T5 (Ref: R8):** Teste em `frontend/src/data/__tests__/guests-faq.spec.ts` validando modalidades (`Breaking 1vs1`, `Breaking 2vs2`, `Batalha Kids`, `Free Step`, `Cyphers`), artistas históricos rotulados corretamente como `destaque-acervo` e FAQs essenciais.
-- [ ] **Gate de Build:** `cd frontend && npm run test` (100% verde) e `cd frontend && npm run build` (0 erros, todas as fotos e posters processados por `astro:assets`).
+- [x] **T1 (Ref: R1, E2, I4):** Teste em `frontend/src/data/__tests__/no-mock-data.spec.ts` confirmando que `frontend/src/data/mock.ts` não existe e varrendo `frontend/src/` para proibir `unsplash.com`, `Forró Pé de Serra` e `15ª Edição`.
+- [x] **T2 (Ref: R2, R3, R4, E1, I1, I2, I3):** Teste em `frontend/src/data/__tests__/media-integrity.spec.ts` verificando no filesystem: exatamente 4 edições, 43 fotos em `src/assets/media/`, 14 posters em `src/assets/media/`, 14 MP4s em `public/media/` todos `< 25 * 1024 * 1024` bytes, zero JPGs residuais em `public/media/` e zero arquivos órfãos.
+- [x] **T3 (Ref: R5, R6, I5):** Teste em `frontend/src/data/__tests__/schemas.spec.ts` validando todos os registros contra os schemas Zod (incluindo rejeição de vídeo sem `posterImage`, foto com `alt` curto e edição com ano inválido).
+- [x] **T4 (Ref: R7, E3):** Teste em `frontend/src/data/__tests__/event-status.spec.ts` validando o estado padrão `acervo_preparacao` e a validação do estado alternativo `edicao_anunciada`.
+- [x] **T5 (Ref: R8):** Teste em `frontend/src/data/__tests__/guests-faq.spec.ts` validando modalidades (`Breaking 1vs1`, `Breaking 2vs2`, `Batalha Kids`, `Free Step`, `Cyphers`), artistas históricos rotulados corretamente como `destaque-acervo` e FAQs essenciais.
+- [x] **Gate de Build:** `cd frontend && npm run test` (100% verde) e `cd frontend && npm run build` (0 erros, todas as fotos e posters processados por `astro:assets`).
 
 ## Fora do escopo
 - Construir a interface visual completa das páginas `/acervo`, `/batalhas`, `/programacao` ou da nova Home (Specs `05`, `06` e `07`).
