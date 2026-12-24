@@ -1,0 +1,383 @@
+---
+import { getCollection } from 'astro:content';
+import { Picture, getImage } from 'astro:assets';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Badge from '@/components/ui/Badge.astro';
+import Button from '@/components/ui/Button.astro';
+import SectionWrapper from '@/components/ui/SectionWrapper.astro';
+import { SITE_METADATA } from '@/data/site';
+import { countMediaByType } from '@/lib/media-catalog';
+
+interface BattleCodeRule {
+  readonly number: string;
+  readonly title: string;
+  readonly description: string;
+}
+
+const CANONICAL_MODALITY_ORDER = [
+  'breaking-1vs1',
+  'breaking-2vs2',
+  'batalha-kids',
+  'free-step',
+  'cyphers',
+] as const;
+
+const MODALITY_ARCHIVE_TAG: Record<string, string> = {
+  'breaking-1vs1': '1vs1',
+  'breaking-2vs2': '2vs2',
+  'batalha-kids': 'kids',
+  'free-step': 'free-step',
+  cyphers: 'cypher',
+};
+
+const BATTLE_CODE_RULES: readonly BattleCodeRule[] = [
+  {
+    number: '01',
+    title: 'Respeito na Cypher e no Combate',
+    description:
+      'Nenhuma agressão física, intimidação ou invasão do espaço do oponente. Na roda do ECOB, a resposta acontece na dança, na musicalidade e no domínio corporal.',
+  },
+  {
+    number: '02',
+    title: 'Espaço Seguro para Crianças, Famílias e Iniciantes',
+    description:
+      'Quem pisa no chão pela primeira vez merece o mesmo incentivo de quem já batalha há anos. A quadra de Ouro Branco acolhe famílias, crianças da Batalha Kids e novos talentos.',
+  },
+  {
+    number: '03',
+    title: 'Valorização do DJ, do MC e da Bancada',
+    description:
+      'Escute o breakbeat antes de entrar, acompanhe a condução do MC e honre as decisões dos jurados. Sem música e condução respeitada não existe batalha.',
+  },
+  {
+    number: '04',
+    title: 'Comunidade Acima do Ego',
+    description:
+      'O abraço ao final de cada round é lei. O Encontro Cultural existe para conectar crews de Ouro Branco, do Sertão Alagoano e de todo o Nordeste em troca genuína.',
+  },
+  {
+    number: '05',
+    title: 'Zelo pelo Chão e pelo Encontro',
+    description:
+      'Cuidamos da quadra, dos equipamentos de som e do ambiente comunitário. Cada pessoa que passa pela roda ajuda a manter o ECOB vivo e gratuito para as próximas gerações.',
+  },
+];
+
+const rawModalities = (await getCollection('modalities')).map(
+  (entry) => entry.data
+);
+const gallery = (await getCollection('gallery')).map((entry) => entry.data);
+const { videos: totalVideos } = countMediaByType(gallery);
+
+const modalities = [...rawModalities].sort((a, b) => {
+  const indexA = CANONICAL_MODALITY_ORDER.indexOf(
+    a.slug as (typeof CANONICAL_MODALITY_ORDER)[number]
+  );
+  const indexB = CANONICAL_MODALITY_ORDER.indexOf(
+    b.slug as (typeof CANONICAL_MODALITY_ORDER)[number]
+  );
+  const safeA = indexA === -1 ? Number.MAX_SAFE_INTEGER : indexA;
+  const safeB = indexB === -1 ? Number.MAX_SAFE_INTEGER : indexB;
+  return safeA - safeB;
+});
+
+const leadModality = modalities[0];
+const optimizedOg = leadModality?.coverImage
+  ? await getImage({
+      src: leadModality.coverImage,
+      format: 'jpeg',
+      width: Math.min(leadModality.coverImage.width, 1200),
+      quality: 82,
+    })
+  : undefined;
+
+const pageTitle = `Modalidades & Batalhas | ${SITE_METADATA.shortName} — ${SITE_METADATA.name}`;
+const pageDescription =
+  'Conheça as 5 modalidades reais do ECOB em Ouro Branco - AL: Breaking 1vs1, Breaking 2vs2, Batalha Kids, Free Step e Cyphers, além do Código da Roda.';
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={pageDescription}
+  ogImage={optimizedOg?.src}
+  canonicalPath="/batalhas"
+  jsonLd={{
+    '@type': 'CollectionPage',
+    name: pageTitle,
+    description: pageDescription,
+  }}
+>
+  <SectionWrapper
+    surface="asfalto"
+    grain
+    ariaLabelledby="batalhas-hero-heading"
+    class="pt-8 pb-10 sm:pt-12 sm:pb-14"
+  >
+    <div class="flex flex-col gap-6 lg:gap-8">
+      <div class="flex flex-wrap items-center gap-2.5">
+        <Badge tone="ouro">5 Modalidades Reais</Badge>
+        <Badge tone="neutro">Breaking • Free Step • Cyphers</Badge>
+      </div>
+
+      <div class="max-w-3xl space-y-3">
+        <h1
+          id="batalhas-hero-heading"
+          class="font-display text-5xl leading-[0.94] font-black tracking-tight text-balance text-algodao uppercase sm:text-6xl lg:text-7xl"
+        >
+          Modalidades &amp; <span class="text-ouro">Batalhas</span>
+        </h1>
+        <p class="text-base leading-relaxed text-poeira sm:text-lg">
+          No chão da quadra de Ouro Branco - AL, cada categoria celebra técnica,
+          musicalidade e respeito coletivo. Entenda o formato, as regras
+          objetivas, os critérios de avaliação e o Código da Roda do ECOB.
+        </p>
+      </div>
+
+      <nav
+        aria-label="Navegação rápida das modalidades"
+        class="flex items-center gap-2 overflow-x-auto snap-x snap-mandatory pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0"
+      >
+        {
+          modalities.map((modality) => (
+            <a
+              href={`#${modality.slug}`}
+              class="inline-flex min-h-12 shrink-0 snap-start items-center justify-center rounded-lg border border-grafite bg-pedra px-4 py-2 font-mono text-xs font-bold tracking-wider whitespace-nowrap text-algodao uppercase transition-colors hover:border-ouro hover:text-ouro focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro"
+            >
+              {modality.name}
+            </a>
+          ))
+        }
+        <a
+          href="#codigo-da-roda"
+          class="inline-flex min-h-12 shrink-0 snap-start items-center justify-center rounded-lg border border-ouro/40 bg-ouro/10 px-4 py-2 font-mono text-xs font-bold tracking-wider whitespace-nowrap text-ouro uppercase transition-colors hover:border-ouro hover:bg-ouro hover:text-tinta focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro"
+        >
+          Código da Roda
+        </a>
+      </nav>
+    </div>
+  </SectionWrapper>
+
+  <SectionWrapper
+    surface="pedra"
+    bordered
+    ariaLabel="Detalhamento das cinco modalidades oficiais do ECOB"
+  >
+    <div class="flex flex-col gap-8 lg:gap-12">
+      {
+        modalities.map((modality, index) => {
+          const archiveTag = MODALITY_ARCHIVE_TAG[modality.slug];
+          const archiveHref = archiveTag
+            ? `/acervo?tema=${archiveTag}`
+            : '/acervo';
+          const isReversedOnDesktop = index % 2 === 1;
+
+          return (
+            <article
+              id={modality.slug}
+              class="scroll-mt-24 overflow-hidden rounded-2xl border border-grafite bg-asfalto"
+            >
+              <div class="grid grid-cols-1 lg:grid-cols-12">
+                <div
+                  class:list={[
+                    'relative aspect-4/3 overflow-hidden bg-pedra sm:aspect-video lg:col-span-5 lg:aspect-auto',
+                    isReversedOnDesktop ? 'lg:order-2' : 'lg:order-1',
+                  ]}
+                >
+                  <Picture
+                    src={modality.coverImage}
+                    formats={['avif', 'webp']}
+                    widths={[360, 640, 960]}
+                    sizes="(max-width: 1024px) 100vw, 42vw"
+                    alt={`Registro real da modalidade ${modality.name} no Encontro Cultural de Ouro Branco - AL`}
+                    loading="lazy"
+                    decoding="async"
+                    class="h-full w-full object-cover object-top"
+                  />
+                  <div
+                    aria-hidden="true"
+                    class="pointer-events-none absolute inset-0 bg-gradient-to-t from-asfalto/70 via-transparent to-transparent lg:hidden"
+                  />
+                </div>
+
+                <div
+                  class:list={[
+                    'flex flex-col justify-between gap-6 p-5 sm:p-7 lg:col-span-7 lg:p-8',
+                    isReversedOnDesktop ? 'lg:order-1' : 'lg:order-2',
+                  ]}
+                >
+                  <div class="space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                      <div class="flex flex-wrap items-center gap-2">
+                        <Badge tone={modality.slug === 'batalha-kids' ? 'terracota' : 'ouro'}>
+                          {modality.format}
+                        </Badge>
+                        <span class="font-mono text-xs font-bold tracking-widest text-poeira uppercase">
+                          Modalidade 0{index + 1}
+                        </span>
+                      </div>
+                    </div>
+
+                    <div class="space-y-2">
+                      <h2 class="font-display text-4xl leading-[0.96] font-black tracking-tight text-algodao uppercase sm:text-5xl">
+                        {modality.name}
+                      </h2>
+                      <p class="font-sans text-base font-semibold text-ouro sm:text-lg">
+                        {modality.tagline}
+                      </p>
+                      <p class="text-sm leading-relaxed text-poeira sm:text-base">
+                        {modality.description}
+                      </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 gap-4 border-t border-grafite pt-5 sm:grid-cols-2">
+                      <div class="space-y-2.5 rounded-xl border border-grafite/80 bg-pedra p-4">
+                        <h3 class="font-mono text-xs font-bold tracking-widest text-ouro uppercase">
+                          Regras Objetivas
+                        </h3>
+                        <ul class="space-y-2 text-sm leading-relaxed text-algodao/90">
+                          {modality.rules.map((rule) => (
+                            <li class="flex items-start gap-2">
+                              <span
+                                aria-hidden="true"
+                                class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-ouro"
+                              />
+                              <span>{rule}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+
+                      <div class="space-y-2.5 rounded-xl border border-grafite/80 bg-pedra p-4">
+                        <h3 class="font-mono text-xs font-bold tracking-widest text-ouro uppercase">
+                          Critérios de Avaliação
+                        </h3>
+                        <ul class="space-y-2 text-sm leading-relaxed text-algodao/90">
+                          {modality.judgingCriteria.map((criterion) => (
+                            <li class="flex items-start gap-2">
+                              <span
+                                aria-hidden="true"
+                                class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-terracota"
+                              />
+                              <span>{criterion}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="flex flex-wrap items-center justify-between gap-3 border-t border-grafite pt-4">
+                    <span class="font-mono text-xs tracking-wider text-poeira uppercase">
+                      Registro histórico no acervo ECOB
+                    </span>
+                    <a
+                      href={archiveHref}
+                      class="inline-flex min-h-12 items-center gap-2 rounded-lg border border-grafite bg-pedra px-4 py-2 font-mono text-xs font-bold tracking-wider text-ouro uppercase transition-colors hover:border-ouro hover:bg-ouro hover:text-tinta focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro"
+                    >
+                      <span>{`Ver ${modality.name} no acervo`}</span>
+                      <span aria-hidden="true">→</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </article>
+          );
+        })
+      }
+    </div>
+  </SectionWrapper>
+
+  <SectionWrapper
+    id="codigo-da-roda"
+    surface="lambe"
+    bordered
+    grain
+    ariaLabelledby="codigo-roda-heading"
+    class="scroll-mt-20"
+  >
+    <div class="flex flex-col gap-8 lg:gap-10">
+      <div class="max-w-3xl space-y-3">
+        <Badge tone="lambe">House Rules • Cultura Hip Hop</Badge>
+        <h2
+          id="codigo-roda-heading"
+          class="font-display text-4xl leading-[0.95] font-black tracking-tight text-tinta uppercase sm:text-5xl lg:text-6xl"
+        >
+          Código da Roda
+        </h2>
+        <p class="text-base leading-relaxed font-medium text-tinta/85 sm:text-lg">
+          Antes da chave eliminatória e depois da última música, a ética da
+          cultura Hip Hop sustenta o Encontro Cultural de Ouro Branco. Quem
+          entra na roda assina este compromisso coletivo.
+        </p>
+      </div>
+
+      <ol class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+        {
+          BATTLE_CODE_RULES.map((rule) => (
+            <li class="flex flex-col gap-3 rounded-xl border border-tinta/25 bg-lambe p-5 shadow-xs sm:p-6">
+              <div class="flex items-center justify-between gap-2 border-b border-tinta/15 pb-3">
+                <span class="font-display text-4xl leading-none font-black text-barro-escuro">
+                  {rule.number}
+                </span>
+                <span class="font-mono text-xs font-bold tracking-widest text-tinta/70 uppercase">
+                  Regra da Casa
+                </span>
+              </div>
+              <h3 class="font-display text-2xl leading-tight font-black tracking-tight text-tinta uppercase sm:text-3xl">
+                {rule.title}
+              </h3>
+              <p class="text-sm leading-relaxed text-tinta/85">
+                {rule.description}
+              </p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </SectionWrapper>
+
+  <SectionWrapper
+    surface="asfalto"
+    ariaLabelledby="batalhas-cta-heading"
+  >
+    <div
+      class="flex flex-col items-start justify-between gap-6 rounded-2xl border border-grafite bg-pedra p-6 sm:p-8 lg:flex-row lg:items-center lg:p-10"
+    >
+      <div class="max-w-2xl space-y-2.5">
+        <p class="font-mono text-xs font-bold tracking-widest text-ouro uppercase">
+          Arquivo Vivo em Movimento • 2018 &amp; 2019
+        </p>
+        <h2
+          id="batalhas-cta-heading"
+          class="font-display text-4xl leading-[0.95] font-black tracking-tight text-algodao uppercase sm:text-5xl"
+        >
+          Assista às Batalhas Reais no Acervo
+        </h2>
+        <p class="text-sm leading-relaxed text-poeira sm:text-base">
+          Confira os {totalVideos} vídeos históricos captados nas rodas de
+          Breaking 1vs1, 2vs2, Batalha Kids e Cyphers em Ouro Branco - AL —
+          carregados apenas quando você aperta o play para economizar seu 4G.
+        </p>
+      </div>
+
+      <div class="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
+        <Button
+          variant="primary"
+          size="lg"
+          href="/acervo?tipo=video"
+          class="w-full sm:w-auto"
+        >
+          Assistir vídeos das batalhas
+        </Button>
+        <Button
+          variant="secondary"
+          size="lg"
+          href="/programacao"
+          class="w-full sm:w-auto"
+        >
+          Programação e infos
+        </Button>
+      </div>
+    </div>
+  </SectionWrapper>
+</BaseLayout>

@@ -3,7 +3,7 @@
 | Campo | Valor |
 | --- | --- |
 | **ID / Arquivo** | `07-batalhas-programacao-sobre-info.md` |
-| **Status** | `Pronta para TDD` |
+| **Status** | `Concluída` |
 | **Onda / Prioridade** | `Onda 3 (Experiência Completa)` |
 | **Dependências** | `SPEC 02`, `SPEC 03`, `SPEC 04` |
 | **Branch sugerida** | `feature/spec-07-batalhas-prog-sobre` |
@@ -53,11 +53,11 @@ I3: Todo link externo (Google Maps, Instagram) DEVE incluir `target="_blank" rel
 I4: Cada página (`/batalhas`, `/programacao`, `/sobre`) DEVE possuir exatamente um `<h1>`, título SEO único via `BaseLayout` e zero erros de contraste nas superfícies `asfalto`, `pedra` e `lambe`.
 
 ## Plano TDD & Critérios de Aceite
-- [ ] **T1 (Ref: R1, I1, I4):** Teste em `frontend/src/pages/__tests__/batalhas.spec.ts` com `renderAstro(BatalhasPage)` validando 1 `<h1>`, as 5 modalidades com seus respectivos `id`s, o bloco **Código da Roda** e link para `/acervo?tipo=video`.
-- [ ] **T2 (Ref: R2):** Teste de contrato validando que `frontend/src/pages/artistas.astro` foi removida e `frontend/public/_redirects` contém `/artistas /batalhas 301`.
-- [ ] **T3 (Ref: R3, R5, E2, I1, I2, I3):** Testes em `frontend/src/components/ui/__tests__/FaqAccordion.spec.ts` e `frontend/src/pages/__tests__/programacao.spec.ts` validando elementos `<details>`/`<summary>`, estado honesto do cronograma, presença da seção `#como-chegar` com link seguro para Google Maps e ausência de botões mortos de ingresso.
-- [ ] **T4 (Ref: R4, I4):** Teste em `frontend/src/pages/__tests__/sobre.spec.ts` validando 1 `<h1>`, linha do tempo com links reais para `/acervo/2017`..`/acervo/2020`, menção autêntica a Ouro Branco - AL / Sertão Alagoano e ausência de dados fictícios.
-- [ ] **Gate de Build:** `cd frontend && npm run test` (100% verde) e `cd frontend && npm run build` (0 erros, rotas `dist/batalhas/index.html`, `dist/programacao/index.html`, `dist/sobre/index.html` e `dist/_redirects` presentes).
+- [x] **T1 (Ref: R1, I1, I4):** Teste em `frontend/src/pages/__tests__/batalhas.spec.ts` com `renderAstro(BatalhasPage)` validando 1 `<h1>`, as 5 modalidades com seus respectivos `id`s, o bloco **Código da Roda** e link para `/acervo?tipo=video`.
+- [x] **T2 (Ref: R2):** Teste de contrato validando que `frontend/src/pages/artistas.astro` foi removida e `frontend/public/_redirects` contém `/artistas /batalhas 301`.
+- [x] **T3 (Ref: R3, R5, E2, I1, I2, I3):** Testes em `frontend/src/components/ui/__tests__/FaqAccordion.spec.ts` e `frontend/src/pages/__tests__/programacao.spec.ts` validando elementos `<details>`/`<summary>`, estado honesto do cronograma, presença da seção `#como-chegar` com link seguro para Google Maps e ausência de botões mortos de ingresso.
+- [x] **T4 (Ref: R4, I4):** Teste em `frontend/src/pages/__tests__/sobre.spec.ts` validando 1 `<h1>`, linha do tempo com links reais para `/acervo/2017`..`/acervo/2020`, menção autêntica a Ouro Branco - AL / Sertão Alagoano e ausência de dados fictícios.
+- [x] **Gate de Build:** `cd frontend && npm run test` (100% verde) e `cd frontend && npm run build` (0 erros, rotas `dist/batalhas/index.html`, `dist/programacao/index.html`, `dist/sobre/index.html` e `dist/_redirects` presentes).
 
 ## Fora do escopo
 - Mapa interativo com Google Maps JS SDK ou Leaflet pesado (um link externo otimizado para Google Maps + direções claras entrega UX superior em 4G com zero custo de API/bundle).
