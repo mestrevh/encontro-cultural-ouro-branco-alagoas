@@ -49,7 +49,7 @@ function listFilesRecursive(dir: string): string[] {
   return files;
 }
 
-describe('SPEC 04 — T2: Integridade do Pipeline de 67 Mídias + 4 Posters (R2, R3, R4, E1, I1, I2, I3)', () => {
+describe('SPEC 04 — T2: Integridade do Pipeline de 59 Registros (45 Fotos + 14 Vídeos) (R2, R3, R4, E1, I1, I2, I3)', () => {
   it('mantém exatamente 14 vídeos MP4 (< 25 MiB) e ZERO imagens raster em frontend/public/media/', () => {
     expect(fs.existsSync(publicMediaDir)).toBe(true);
     const publicFiles = listFilesRecursive(publicMediaDir);

@@ -85,7 +85,7 @@ describe('SPEC 02 — T2: Button Polimórfico & Mobile-First', () => {
     try {
       const button = getByRole('button', { name: 'Ver Programação' });
       const classes = button.getAttribute('class') ?? '';
-      expect(classes).toContain('border-grafite');
+      expect(classes).toContain('border-poeira/40');
       expect(classes).toContain('text-algodao');
       expect(classes).not.toMatch(/bg-blue-|bg-slate-/);
     } finally {
@@ -98,7 +98,7 @@ describe('SPEC 02 — T2: Button Polimórfico & Mobile-First', () => {
       { variant: 'primary' as const, expectedTokens: ['bg-ouro', 'text-tinta'] },
       {
         variant: 'secondary' as const,
-        expectedTokens: ['bg-pedra', 'text-algodao', 'border-grafite'],
+        expectedTokens: ['bg-pedra', 'text-algodao', 'border-poeira/40'],
       },
       {
         variant: 'ghost' as const,
@@ -130,9 +130,9 @@ describe('SPEC 02 — T2: Button Polimórfico & Mobile-First', () => {
     }
   });
 
-  it('garante ergonomia Mobile-First: área tátil mínima (min-h-12 em md/lg, min-h-11 em sm), foco visível e zero CSS inline (R5, I1)', async () => {
+  it('garante ergonomia Mobile-First: área tátil mínima >= 48px (min-h-12 em sm/md/lg), foco visível e zero CSS inline (SPEC 02 R5 + SPEC 12 R5, I1)', async () => {
     const sizeExpectations = [
-      { size: 'sm' as const, expectedMinHeight: 'min-h-11' },
+      { size: 'sm' as const, expectedMinHeight: 'min-h-12' },
       { size: 'md' as const, expectedMinHeight: 'min-h-12' },
       { size: 'lg' as const, expectedMinHeight: 'min-h-12' },
     ];

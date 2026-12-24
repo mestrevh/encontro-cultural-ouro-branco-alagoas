@@ -171,8 +171,8 @@ const pageDescription =
         modalities.map((modality, index) => {
           const archiveTag = MODALITY_ARCHIVE_TAG[modality.slug];
           const archiveHref = archiveTag
-            ? `/acervo?tema=${archiveTag}`
-            : '/acervo';
+            ? `/acervo?tema=${archiveTag}#galeria-completa`
+            : '/acervo#galeria-completa';
           const isReversedOnDesktop = index % 2 === 1;
           const coverWidths = getResponsiveWidths(
             modality.coverImage.width,
@@ -203,7 +203,8 @@ const pageDescription =
                       quality={IMAGE_PRESETS.cover.quality}
                       sizes={IMAGE_PRESETS.cover.sizes}
                       alt={`Registro real da modalidade ${modality.name} no Encontro Cultural de Ouro Branco - AL`}
-                      loading="lazy"
+                      loading={index === 0 ? 'eager' : 'lazy'}
+                      fetchpriority={index === 0 ? 'high' : undefined}
                       decoding="async"
                       class:list={['h-full w-full object-cover', coverObjectPos]}
                     />
@@ -365,7 +366,7 @@ const pageDescription =
         <Button
           variant="primary"
           size="lg"
-          href="/acervo?tipo=video"
+          href="/acervo?tipo=video#galeria-completa"
           class="w-full sm:w-auto"
         >
           Assistir vídeos das batalhas

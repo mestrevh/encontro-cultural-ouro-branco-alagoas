@@ -40,17 +40,18 @@ const tagOptions: readonly FilterOption[] = [
   { value: '2vs2', label: '2vs2' },
   { value: 'kids', label: 'Kids' },
   { value: 'cypher', label: 'Cypher' },
+  { value: 'free-step', label: 'Free Step' },
 ];
 
 const countNoun = totalCount === 1 ? 'registro' : 'registros';
 const chipClass =
-  'inline-flex min-h-12 shrink-0 snap-start cursor-pointer items-center justify-center rounded-sm border border-grafite bg-asfalto px-4 py-2 font-mono text-xs font-bold tracking-wider text-algodao uppercase whitespace-nowrap transition-colors duration-150 hover:border-ouro hover:text-ouro focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro aria-pressed:border-ouro aria-pressed:bg-ouro aria-pressed:text-tinta';
+  'inline-flex min-h-12 shrink-0 snap-start cursor-pointer items-center justify-center rounded-sm border border-poeira/35 bg-asfalto px-4 py-2 font-mono text-xs font-bold tracking-wider text-algodao uppercase whitespace-nowrap transition-colors duration-150 hover:border-ouro hover:text-ouro focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro aria-pressed:border-ouro aria-pressed:bg-ouro aria-pressed:text-tinta';
 ---
 
 <div
   data-archive-filters=""
   class:list={[
-    'flex flex-col gap-4 border-y border-grafite bg-asfalto/60 py-5 sm:gap-5 sm:px-5',
+    'flex flex-col gap-4 border-y border-grafite bg-asfalto/60 px-3.5 py-5 sm:gap-5 sm:px-5',
     className,
   ]}
 >

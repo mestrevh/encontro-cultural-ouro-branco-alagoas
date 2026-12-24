@@ -62,19 +62,40 @@ describe('SPEC 07, SPEC 08 & SPEC 11 — /modalidades 100% Dark Street, Código 
       expect(codeAnchor).not.toBeNull();
       expect(codeAnchor?.className).toContain('min-h-12');
 
-      // R3, R5 & I4: As 5 modalidades detalhadas com ids, foto real HD, regras e critérios (preservando Batalha Kids)
-      for (const slug of EXPECTED_MODALITY_SLUGS) {
+      // R3, R5 & I4 + SPEC 12 (R1, R4): 5 modalidades com LCP eager/high na 1ª, lazy nas demais, e links filtrados com #galeria-completa
+      const expectedArchiveTags: Record<string, string> = {
+        'breaking-1vs1': '1vs1',
+        'breaking-2vs2': '2vs2',
+        'batalha-kids': 'kids',
+        'free-step': 'free-step',
+        cyphers: 'cypher',
+      };
+
+      EXPECTED_MODALITY_SLUGS.forEach((slug, index) => {
         const card = main.querySelector(`#${slug}`);
         expect(card, `Bloco da modalidade #${slug} não encontrado`).not.toBeNull();
         const img = card?.querySelector('img');
         expect(img, `Imagem ausente em #${slug}`).not.toBeNull();
-        expect(img?.getAttribute('loading')).toBe('lazy');
+        if (index === 0) {
+          expect(img?.getAttribute('loading')).toBe('eager');
+          expect(img?.getAttribute('fetchpriority')).toBe('high');
+        } else {
+          expect(img?.getAttribute('loading')).toBe('lazy');
+          expect(img?.getAttribute('fetchpriority')).toBeNull();
+        }
         expect(img?.getAttribute('decoding')).toBe('async');
         expect(img?.className).toContain('object-cover');
         expect(img?.className).toMatch(/\bobject-(center|top)\b/);
         expect(card?.textContent).toMatch(/Regras/i);
         expect(card?.textContent).toMatch(/Crit[eé]rios/i);
-      }
+
+        const archiveLink = card?.querySelector<HTMLAnchorElement>(
+          'a[href^="/acervo"]'
+        );
+        expect(archiveLink?.getAttribute('href')).toBe(
+          `/acervo?tema=${expectedArchiveTags[slug]}#galeria-completa`
+        );
+      });
 
       const kidsBlock = main.querySelector('#batalha-kids');
       expect(kidsBlock?.textContent).toContain('Batalha Kids');
@@ -97,7 +118,9 @@ describe('SPEC 07, SPEC 08 & SPEC 11 — /modalidades 100% Dark Street, Código 
       const videoArchiveLink = within(main).getByRole('link', {
         name: /assistir v[ií]deos das batalhas/i,
       });
-      expect(videoArchiveLink.getAttribute('href')).toBe('/acervo?tipo=video');
+      expect(videoArchiveLink.getAttribute('href')).toBe(
+        '/acervo?tipo=video#galeria-completa'
+      );
 
       // I2: Zero links internos apontando para /batalhas
       const allLinks = Array.from(document.querySelectorAll('a'));
@@ -146,6 +169,18 @@ describe('SPEC 07, SPEC 08 & SPEC 11 — /modalidades 100% Dark Street, Código 
         name: /c[oó]digo da roda/i,
       });
       expect(codeLink.getAttribute('href')).toBe('/modalidades#codigo-da-roda');
+
+      // SPEC 12 (R5): link externo target="_blank" avisa leitores de tela via sr-only
+      const externalLinks = Array.from(
+        practical.container.querySelectorAll<HTMLAnchorElement>(
+          'a[target="_blank"]'
+        )
+      );
+      expect(externalLinks.length).toBeGreaterThanOrEqual(1);
+      for (const extLink of externalLinks) {
+        const srHint = extLink.querySelector('.sr-only');
+        expect(srHint?.textContent).toMatch(/abre em nova aba/i);
+      }
 
       for (const link of Array.from(practical.container.querySelectorAll('a'))) {
         expect(link.getAttribute('href') ?? '').not.toMatch(

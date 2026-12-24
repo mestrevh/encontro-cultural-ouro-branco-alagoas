@@ -123,7 +123,7 @@ const preparedSlides = resolvedSlides.map((slide, index) => ({
       hasCarousel && (
         <p
           data-carousel-status
-          aria-live="off"
+          aria-live="polite"
           aria-atomic="true"
           class="sr-only"
         />
@@ -201,7 +201,11 @@ const preparedSlides = resolvedSlides.map((slide, index) => ({
       ]}
     >
       <div class="flex flex-wrap items-center gap-3">
-        <Badge tone={badgeTone} pulse={isAnnounced}>
+        <Badge
+          tone={badgeTone}
+          pulse={isAnnounced}
+          class="bg-asfalto/85 backdrop-blur-xs"
+        >
           {status.badgeLabel}
         </Badge>
       </div>
@@ -306,7 +310,11 @@ const preparedSlides = resolvedSlides.map((slide, index) => ({
             </div>
 
             <div class="flex flex-wrap items-center justify-between gap-2 sm:shrink-0 sm:justify-end sm:gap-3">
-              <div class="flex items-center" role="presentation">
+              <div
+                class="flex items-center"
+                role="group"
+                aria-label="Selecionar foto do carrossel"
+              >
                 {preparedSlides.map((slide) => (
                   <button
                     type="button"
@@ -315,7 +323,7 @@ const preparedSlides = resolvedSlides.map((slide, index) => ({
                     data-active={slide.isFirst ? 'true' : 'false'}
                     aria-current={slide.isFirst ? 'true' : undefined}
                     aria-label={`Ir para foto ${slide.index + 1} de ${preparedSlides.length}: ${slide.editionLabel}`}
-                    class="group inline-flex min-h-12 min-w-10 cursor-pointer items-center justify-center rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro"
+                    class="group inline-flex min-h-12 min-w-12 cursor-pointer items-center justify-center rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro"
                   >
                     <span
                       data-carousel-dot-bar
@@ -338,7 +346,7 @@ const preparedSlides = resolvedSlides.map((slide, index) => ({
                   data-carousel-toggle
                   aria-pressed="false"
                   aria-label="Pausar apresentação automática de fotos"
-                  class="inline-flex min-h-12 min-w-12 cursor-pointer items-center justify-center rounded-md border border-grafite bg-pedra/85 text-algodao backdrop-blur-sm transition-colors hover:border-ouro hover:text-ouro focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro"
+                  class="inline-flex min-h-12 min-w-12 cursor-pointer items-center justify-center rounded-md border border-poeira/40 bg-pedra/85 text-algodao backdrop-blur-sm transition-colors hover:border-ouro hover:text-ouro focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro"
                 >
                   <svg
                     data-carousel-icon-pause
@@ -379,7 +387,7 @@ const preparedSlides = resolvedSlides.map((slide, index) => ({
                   data-hero-carousel-control=""
                   data-carousel-prev
                   aria-label="Foto anterior"
-                  class="inline-flex min-h-12 min-w-12 cursor-pointer items-center justify-center rounded-md border border-grafite bg-pedra/85 text-algodao backdrop-blur-sm transition-colors hover:border-ouro hover:text-ouro focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro"
+                  class="inline-flex min-h-12 min-w-12 cursor-pointer items-center justify-center rounded-md border border-poeira/40 bg-pedra/85 text-algodao backdrop-blur-sm transition-colors hover:border-ouro hover:text-ouro focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro"
                 >
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
@@ -402,7 +410,7 @@ const preparedSlides = resolvedSlides.map((slide, index) => ({
                   data-hero-carousel-control=""
                   data-carousel-next
                   aria-label="Próxima foto"
-                  class="inline-flex min-h-12 min-w-12 cursor-pointer items-center justify-center rounded-md border border-grafite bg-pedra/85 text-algodao backdrop-blur-sm transition-colors hover:border-ouro hover:text-ouro focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro"
+                  class="inline-flex min-h-12 min-w-12 cursor-pointer items-center justify-center rounded-md border border-poeira/40 bg-pedra/85 text-algodao backdrop-blur-sm transition-colors hover:border-ouro hover:text-ouro focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro"
                 >
                   <svg
                     xmlns="http://www.w3.org/2000/svg"

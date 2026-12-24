@@ -1,3 +1,5 @@
+import fs from 'node:fs';
+import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { renderAstro } from '@/test/render-astro';
 import {
@@ -5,7 +7,14 @@ import {
   validateEventStatus,
   type EventStatusEdicaoAnunciada,
 } from '@/data/event-status';
+import * as scheduleModule from '@/data/schedule';
+import type { ScheduleSlot } from '@/data/schedule';
 import ScheduleHighlightSection from '../ScheduleHighlightSection.astro';
+
+const scheduleHighlightPath = path.resolve(
+  __dirname,
+  '../ScheduleHighlightSection.astro'
+);
 
 describe('SPEC 08 — ScheduleHighlightSection (100% Dark Street & Programação Enxuta — R6b, R6c, I6, I7)', () => {
   it('renderiza bloco 100% Dark Street em modo acervo_preparacao com frase objetiva "em breve", ZERO grade simulada e CTA discreto para /acervo', async () => {
@@ -83,6 +92,73 @@ describe('SPEC 08 — ScheduleHighlightSection (100% Dark Street & Programação
 
       const programLink = getByRole('link', { name: /programa[cç][aã]o/i });
       expect(programLink.getAttribute('href')).toBe('/programacao');
+
+      // SPEC 12 R3: slots padrão têm confirmed: false -> exibe aviso honesto sem <ol>
+      expect(container.querySelector('ol')).toBeNull();
+      expect(container.textContent).toContain(
+        'Horários detalhados serão publicados em breve.'
+      );
+    } finally {
+      await cleanup();
+    }
+  });
+
+  it('SPEC 12 — R3: filtra somente slots confirmed: true em edicao_anunciada e remove prop morta referenceNote e SCHEDULE_REFERENCE_NOTE', async () => {
+    const announcedStatus = validateEventStatus({
+      state: 'edicao_anunciada',
+      nextEditionNumber: 5,
+      confirmedDateIso: '2026-08-15',
+      registrationUrl: 'https://inscricoes.encontroculturalob.com.br',
+      badgeLabel: '5ª Edição Confirmada • Inscrições Abertas',
+      headline: '5º Encontro Cultural de Ouro Branco',
+      subheadline:
+        'Breaking, Free Step e Cultura Hip Hop de volta à quadra em Ouro Branco - AL.',
+      locationName: 'Ouro Branco — Sertão Alagoano',
+      cityState: 'Ouro Branco - AL',
+      ctaPrimary: {
+        label: 'Inscrever Crew na 5ª Edição',
+        href: 'https://inscricoes.encontroculturalob.com.br',
+      },
+    }) as EventStatusEdicaoAnunciada;
+
+    const mixedSlots: readonly ScheduleSlot[] = [
+      {
+        id: 'abertura-oficial',
+        dayLabel: 'Dia Oficial',
+        startTime: '14:30',
+        endTime: '15:30',
+        title: 'Abertura Oficial da 5ª Edição',
+        category: 'abertura',
+        description: 'Recepção oficial das crews e abertura da quadra.',
+        confirmed: true,
+      },
+      {
+        id: 'slot-nao-confirmado',
+        dayLabel: 'Dia Oficial',
+        startTime: '19:00',
+        title: 'Bloco Provisório Não Confirmado',
+        category: 'batalha',
+        description: 'Não deve ser renderizado enquanto confirmed for false.',
+        confirmed: false,
+      },
+    ];
+
+    const { container, cleanup } = await renderAstro(ScheduleHighlightSection, {
+      props: { status: announcedStatus, slots: mixedSlots },
+    });
+
+    try {
+      const items = container.querySelectorAll('ol li');
+      expect(items).toHaveLength(1);
+      expect(container.textContent).toContain('Abertura Oficial da 5ª Edição');
+      expect(container.textContent).not.toContain(
+        'Bloco Provisório Não Confirmado'
+      );
+
+      // Legados removidos (SPEC 12 R3)
+      const source = fs.readFileSync(scheduleHighlightPath, 'utf-8');
+      expect(source).not.toContain('referenceNote');
+      expect('SCHEDULE_REFERENCE_NOTE' in scheduleModule).toBe(false);
     } finally {
       await cleanup();
     }

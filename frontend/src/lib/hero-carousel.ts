@@ -24,7 +24,6 @@ export const SWIPE_AXIS_RATIO = 1.2;
 
 const TRANSITION_FALLBACK_MS = 750;
 const PAUSE_LABEL = 'Pausar apresentação automática de fotos';
-const PLAY_LABEL = 'Reproduzir apresentação automática de fotos';
 
 const activeControllers = new WeakMap<HTMLElement, HeroCarouselController>();
 const mountedByDocument = new WeakMap<Document, HeroCarouselController[]>();
@@ -106,14 +105,16 @@ export function initHeroCarousel(root: HTMLElement): HeroCarouselController {
       ? win.matchMedia('(prefers-reduced-motion: reduce)')
       : null;
 
+  const initialReducedMotion = Boolean(reducedMotionQuery?.matches);
+
   const state = {
     currentIndex: initialIndex,
     totalSlides,
-    userPaused: false,
+    userPaused: initialReducedMotion,
     hoverPaused: false,
     focusPaused: false,
     docHidden: doc.visibilityState === 'hidden',
-    reducedMotion: Boolean(reducedMotionQuery?.matches),
+    reducedMotion: initialReducedMotion,
   };
 
   const abortController = new AbortController();
@@ -132,7 +133,6 @@ export function initHeroCarousel(root: HTMLElement): HeroCarouselController {
     !state.hoverPaused &&
     !state.focusPaused &&
     !state.docHidden &&
-    !state.reducedMotion &&
     state.totalSlides > 1;
 
   const clearAutoplayTimer = (): void => {
@@ -161,9 +161,9 @@ export function initHeroCarousel(root: HTMLElement): HeroCarouselController {
 
   const syncToggleButton = (): void => {
     if (!toggleBtn) return;
-    const paused = state.userPaused || state.reducedMotion;
+    const paused = state.userPaused;
     toggleBtn.setAttribute('aria-pressed', String(paused));
-    toggleBtn.setAttribute('aria-label', paused ? PLAY_LABEL : PAUSE_LABEL);
+    toggleBtn.setAttribute('aria-label', PAUSE_LABEL);
     pauseIcon?.classList.toggle('hidden', paused);
     playIcon?.classList.toggle('hidden', !paused);
   };
@@ -204,13 +204,8 @@ export function initHeroCarousel(root: HTMLElement): HeroCarouselController {
       }
     });
 
-    if (statusEl) {
-      if (source === 'manual') {
-        statusEl.setAttribute('aria-live', 'polite');
-        statusEl.textContent = `Foto ${activeIndex + 1} de ${state.totalSlides}: ${slideCaption}`;
-      } else {
-        statusEl.setAttribute('aria-live', 'off');
-      }
+    if (statusEl && source === 'manual') {
+      statusEl.textContent = `Foto ${activeIndex + 1} de ${state.totalSlides}: ${slideCaption}`;
     }
   };
 
@@ -428,6 +423,7 @@ export function initHeroCarousel(root: HTMLElement): HeroCarouselController {
       'change',
       (event: MediaQueryListEvent) => {
         state.reducedMotion = event.matches;
+        state.userPaused = event.matches;
         syncToggleButton();
         syncAutoplayTimer();
       },

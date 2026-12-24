@@ -32,6 +32,10 @@ const borderStyles = bordered
     ? 'border-y border-tinta/20'
     : 'border-y border-grafite'
   : '';
+
+const hasCustomScrollMargin =
+  typeof className === 'string' && /\bscroll-mt-/.test(className);
+const anchorOffsetStyles = id && !hasCustomScrollMargin ? 'scroll-mt-20' : '';
 ---
 
 <section
@@ -40,6 +44,7 @@ const borderStyles = bordered
   aria-labelledby={ariaLabelledby}
   class:list={[
     'relative overflow-x-clip px-4 py-12 sm:px-6 sm:py-16 lg:py-20',
+    anchorOffsetStyles,
     surfaceStyles[surface] ?? surfaceStyles.asfalto,
     borderStyles,
     className,

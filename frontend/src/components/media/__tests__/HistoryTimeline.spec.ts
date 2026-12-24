@@ -44,15 +44,22 @@ describe('SPEC 10 — T3: HistoryTimeline.astro (R3, R4, I2, I4, I5)', () => {
         'proxima-edicao',
       ]);
 
-      // Cada capítulo histórico tem foto HD limpa (<picture> + lazy/async), narrativa, nota expansível e link >= 48px para /acervo/<ano>
+      // Cada capítulo histórico tem foto HD limpa (<picture> + scroll-mt-40), 1º eager/high e demais lazy, narrativa, nota expansível e link >= 48px para /acervo/<ano>
       const historicalItems = items.slice(0, 4);
       const expectedYears = [2017, 2018, 2019, 2020];
       historicalItems.forEach((itemEl, index) => {
         const year = expectedYears[index];
+        expect(itemEl.className).toContain('scroll-mt-40');
         expect(itemEl.querySelector('picture')).not.toBeNull();
         const img = itemEl.querySelector('img');
         expect(img).not.toBeNull();
-        expect(img?.getAttribute('loading')).toBe('lazy');
+        if (index === 0) {
+          expect(img?.getAttribute('loading')).toBe('eager');
+          expect(img?.getAttribute('fetchpriority')).toBe('high');
+        } else {
+          expect(img?.getAttribute('loading')).toBe('lazy');
+          expect(img?.getAttribute('fetchpriority')).toBeNull();
+        }
         expect(img?.getAttribute('decoding')).toBe('async');
 
         // Nota editorial honesta de narrativa expansível (rascunho_base)
@@ -67,8 +74,9 @@ describe('SPEC 10 — T3: HistoryTimeline.astro (R3, R4, I2, I4, I5)', () => {
         expect(chapterLink.className).toContain('min-h-12');
       });
 
-      // Capítulo 05 — Próxima Edição com borda tracejada mandacaru e CTAs táteis para /programacao e /sobre
+      // Capítulo 05 — Próxima Edição com scroll-mt-40, borda tracejada mandacaru e CTAs táteis para /programacao e /sobre
       const upcomingItem = items[4];
+      expect(upcomingItem.className).toContain('scroll-mt-40');
       expect(upcomingItem.textContent).toMatch(/Próxima Edição/i);
       expect(upcomingItem.innerHTML).toContain('border-dashed');
       expect(upcomingItem.innerHTML).toContain('mandacaru');
@@ -143,6 +151,11 @@ describe('SPEC 10 — T3: HistoryTimeline.astro (R3, R4, I2, I4, I5)', () => {
       });
       expect(registerLink.getAttribute('href')).toBe(
         'https://inscricoes.encontroculturalob.com.br'
+      );
+      expect(registerLink.getAttribute('target')).toBe('_blank');
+      expect(registerLink.textContent).toContain('(abre em nova aba)');
+      expect(registerLink.querySelector('.sr-only')?.textContent).toContain(
+        'abre em nova aba'
       );
     } finally {
       await cleanup();

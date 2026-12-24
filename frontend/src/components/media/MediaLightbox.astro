@@ -29,7 +29,7 @@
         </span>
         <span
           data-lightbox-counter=""
-          class="font-mono text-xs font-medium tracking-wider text-poeira"
+          class="font-mono text-xs font-medium tracking-wider whitespace-nowrap text-poeira"
         >
         </span>
       </div>
@@ -39,7 +39,7 @@
           type="button"
           data-lightbox-share=""
           aria-label="Compartilhar este registro"
-          class="inline-flex min-h-12 min-w-12 cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-grafite bg-pedra px-3 py-2 font-mono text-xs font-bold tracking-wider text-algodao uppercase transition-colors hover:border-ouro hover:text-ouro focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro sm:px-4"
+          class="inline-flex min-h-12 min-w-12 cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-poeira/35 bg-pedra px-3 py-2 font-mono text-xs font-bold tracking-wider text-algodao uppercase transition-colors hover:border-ouro hover:text-ouro focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro sm:px-4"
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -66,7 +66,7 @@
           type="button"
           data-lightbox-close=""
           aria-label="Fechar visualizador"
-          class="inline-flex min-h-12 min-w-12 cursor-pointer items-center justify-center rounded-lg border border-grafite bg-pedra text-algodao transition-colors hover:border-ouro hover:text-ouro focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro"
+          class="inline-flex min-h-12 min-w-12 cursor-pointer items-center justify-center rounded-lg border border-poeira/35 bg-pedra text-algodao transition-colors hover:border-ouro hover:text-ouro focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro"
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -125,9 +125,11 @@
             hidden
             target="_blank"
             rel="noopener noreferrer"
-            class="hidden inline-flex min-h-12 items-center gap-1.5 font-mono text-xs font-bold tracking-wider text-ouro underline underline-offset-4 transition-colors hover:text-algodao focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro"
+            class="hidden min-h-12 items-center gap-1.5 font-mono text-xs font-bold tracking-wider text-ouro underline underline-offset-4 transition-colors hover:text-algodao focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro"
           >
-            Ver post original no Instagram ↗
+            <span>Ver post original no Instagram</span>
+            <span aria-hidden="true">↗</span>
+            <span class="sr-only"> (abre em nova aba)</span>
           </a>
         </div>
       </div>
@@ -137,7 +139,7 @@
           type="button"
           data-lightbox-prev=""
           aria-label="Registro anterior"
-          class="inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-lg border border-grafite bg-asfalto px-4 py-2 font-mono text-xs font-bold tracking-wider text-algodao uppercase transition-colors hover:border-ouro hover:text-ouro focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro disabled:pointer-events-none disabled:opacity-40"
+          class="inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-lg border border-poeira/35 bg-asfalto px-4 py-2 font-mono text-xs font-bold tracking-wider text-algodao uppercase transition-colors hover:border-ouro hover:text-ouro focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro disabled:pointer-events-none disabled:opacity-40"
         >
           <span aria-hidden="true">←</span>
           <span>Anterior</span>
@@ -147,7 +149,7 @@
           type="button"
           data-lightbox-next=""
           aria-label="Próximo registro"
-          class="inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-lg border border-grafite bg-asfalto px-4 py-2 font-mono text-xs font-bold tracking-wider text-algodao uppercase transition-colors hover:border-ouro hover:text-ouro focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro disabled:pointer-events-none disabled:opacity-40"
+          class="inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-lg border border-poeira/35 bg-asfalto px-4 py-2 font-mono text-xs font-bold tracking-wider text-algodao uppercase transition-colors hover:border-ouro hover:text-ouro focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro disabled:pointer-events-none disabled:opacity-40"
         >
           <span>Próximo</span>
           <span aria-hidden="true">→</span>
@@ -155,13 +157,21 @@
       </div>
     </div>
 
+    <p
+      data-lightbox-live=""
+      role="status"
+      aria-live="polite"
+      aria-atomic="true"
+      class="sr-only"
+    >
+    </p>
+
     <div
       data-lightbox-toast=""
       role="status"
       aria-live="polite"
       aria-atomic="true"
-      hidden
-      class="pointer-events-none fixed bottom-6 left-1/2 z-50 hidden -translate-x-1/2 rounded-lg border border-ouro bg-asfalto px-4 py-2.5 font-mono text-xs font-bold tracking-wider text-ouro uppercase shadow-xl"
+      class="sr-only pointer-events-none fixed bottom-20 left-1/2 z-50 -translate-x-1/2 rounded-lg border border-ouro bg-asfalto px-4 py-2.5 font-mono text-xs font-bold tracking-wider text-ouro uppercase opacity-0 shadow-xl transition-opacity duration-200"
     >
     </div>
   </div>

@@ -20,13 +20,13 @@ const { chapters } = Astro.props;
   class="relative ml-2 space-y-10 border-l-2 border-grafite pl-6 sm:space-y-12 sm:pl-8 lg:space-y-14 lg:pl-10"
 >
   {
-    chapters.map((chapter) => {
+    chapters.map((chapter, index) => {
       if (chapter.kind === 'upcoming') {
         return (
           <li
             id={chapter.id}
             data-timeline-chapter="proxima-edicao"
-            class="relative scroll-mt-36"
+            class="relative scroll-mt-40"
           >
             <span
               aria-hidden="true"
@@ -77,6 +77,9 @@ const { chapters } = Astro.props;
                   <span aria-hidden="true">
                     {chapter.primaryCta.external ? '↗' : '→'}
                   </span>
+                  {chapter.primaryCta.external && (
+                    <span class="sr-only"> (abre em nova aba)</span>
+                  )}
                 </a>
 
                 <a
@@ -108,7 +111,7 @@ const { chapters } = Astro.props;
         <li
           id={chapter.id}
           data-timeline-chapter={String(chapter.year)}
-          class="relative scroll-mt-36"
+          class="relative scroll-mt-40"
         >
           <span
             aria-hidden="true"
@@ -125,7 +128,8 @@ const { chapters } = Astro.props;
                   quality={IMAGE_PRESETS.cover.quality}
                   sizes={IMAGE_PRESETS.cover.sizes}
                   alt={`Foto de capa histórica da ${chapter.ordinal} (${chapter.year}) — ${chapter.title}`}
-                  loading="lazy"
+                  loading={index === 0 ? 'eager' : 'lazy'}
+                  fetchpriority={index === 0 ? 'high' : undefined}
                   decoding="async"
                   class:list={['h-full w-full object-cover', coverObjectPos]}
                 />

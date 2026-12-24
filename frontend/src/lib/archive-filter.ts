@@ -1,4 +1,4 @@
-import { GALLERY_TAGS, VALID_EDITION_YEARS } from '@/lib/media-catalog';
+import { GALLERY_TAGS, VALID_EDITION_YEARS } from '@/lib/media-constants';
 
 export type ArchiveYearFilter = 'all' | '2017' | '2018' | '2019' | '2020';
 export type ArchiveTypeFilter = 'all' | 'image' | 'video';
@@ -208,6 +208,7 @@ export function initArchiveFilter(
     if (emptyEl) {
       emptyEl.hidden = !isEmpty;
       emptyEl.classList.toggle('hidden', !isEmpty);
+      emptyEl.classList.toggle('flex', isEmpty);
     }
     if (gridEl) {
       gridEl.hidden = isEmpty;

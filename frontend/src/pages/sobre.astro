@@ -154,7 +154,7 @@ const pageDescription =
                     formats={[...IMAGE_PRESETS.cover.formats]}
                     widths={getResponsiveWidths(
                       emblemEntry.image.width,
-                      'cover'
+                      [176, 352, 528]
                     )}
                     quality={IMAGE_PRESETS.cover.quality}
                     sizes="(max-width: 640px) 144px, 176px"
@@ -186,7 +186,7 @@ const pageDescription =
           >
             {editionsAsc.length}
           </dd>
-          <p class="mt-1 font-mono text-xs text-poeira">2017–2020</p>
+          <dd class="mt-1 font-mono text-xs text-poeira">2017–2020</dd>
         </div>
 
         <div class="border-b border-grafite/70 py-4 sm:border-b-0 sm:px-5">
@@ -198,7 +198,7 @@ const pageDescription =
           >
             {mediaCounts.photos}
           </dd>
-          <p class="mt-1 font-mono text-xs text-poeira">Acervo HD</p>
+          <dd class="mt-1 font-mono text-xs text-poeira">Acervo HD</dd>
         </div>
 
         <div class="py-4 pr-4 sm:px-5">
@@ -210,7 +210,7 @@ const pageDescription =
           >
             {mediaCounts.videos}
           </dd>
-          <p class="mt-1 font-mono text-xs text-poeira">EC 2018 &amp; 2019</p>
+          <dd class="mt-1 font-mono text-xs text-poeira">EC 2018 &amp; 2019</dd>
         </div>
 
         <div class="py-4 sm:px-5 sm:last:pr-0">
@@ -222,7 +222,7 @@ const pageDescription =
           >
             {modalities.length}
           </dd>
-          <p class="mt-1 font-mono text-xs text-poeira">Da Kids ao 2vs2</p>
+          <dd class="mt-1 font-mono text-xs text-poeira">Da Kids ao 2vs2</dd>
         </div>
       </dl>
     </div>

@@ -44,7 +44,10 @@ describe('SPEC 05 & SPEC 11 R1 — HeroSection Estático (Degradação Graciosa 
       expect(h1s[0].textContent).toMatch(/Encontro Cultural de Ouro Branco/i);
       expect(h1s[0].className).toContain('font-display');
 
-      expect(getByText(EVENT_STATUS.badgeLabel)).toBeTruthy();
+      // SPEC 12 (R5): Badge sobre fotografia possui scrim escuro de alto contraste
+      const badge = getByText(EVENT_STATUS.badgeLabel);
+      expect(badge.className).toContain('bg-asfalto/85');
+      expect(badge.className).toContain('backdrop-blur-xs');
       expect(getByText(/Breaking, Free Step e Cultura Hip Hop/i)).toBeTruthy();
 
       const primaryCta = getByRole('link', {
@@ -168,10 +171,10 @@ describe('SPEC 09 — T2: Carrossel Fotográfico Mobile-First no HeroSection (R1
       expect(carouselRegion.getAttribute('data-autoplay-ms')).toBe('6000');
       expect(carouselRegion.className).toContain('touch-pan-y');
 
-      // Live region começa silenciosa (aria-live="off")
+      // SPEC 12 (R5): Live region já inicia montada com aria-live="polite" (texto só escrito em ação manual)
       const statusRegion = container.querySelector('[data-carousel-status]');
       expect(statusRegion).not.toBeNull();
-      expect(statusRegion?.getAttribute('aria-live')).toBe('off');
+      expect(statusRegion?.getAttribute('aria-live')).toBe('polite');
 
       // Exatamente 5 slides com role="group" e blindagem de LCP 4G
       const slideEls = Array.from(
@@ -216,24 +219,30 @@ describe('SPEC 09 — T2: Carrossel Fotográfico Mobile-First no HeroSection (R1
       expect(caption?.textContent).toContain('4ª Edição (2020)');
       expect(caption?.textContent).toContain('Celebração das Crews na 4ª Edição');
 
-      // Controles semânticos sempre visíveis com alvo tátil >= 48px (min-h-12)
+      // Controles semânticos sempre visíveis com alvo tátil >= 48px (min-h-12 min-w-12) e borda de alto contraste
       const toggleBtn = getByRole('button', {
         name: /Pausar apresentação automática de fotos/i,
       });
       const prevBtn = getByRole('button', { name: /Foto anterior/i });
       const nextBtn = getByRole('button', { name: /Próxima foto/i });
+      const dotsGroup = getByRole('group', {
+        name: /Selecionar foto do carrossel/i,
+      });
       const dots = Array.from(
-        carouselRegion.querySelectorAll<HTMLButtonElement>('[data-carousel-dot]')
+        dotsGroup.querySelectorAll<HTMLButtonElement>('[data-carousel-dot]')
       );
 
       expect(toggleBtn.getAttribute('aria-pressed')).toBe('false');
+      expect(toggleBtn.className).toContain('border-poeira/40');
+      expect(prevBtn.className).toContain('border-poeira/40');
+      expect(nextBtn.className).toContain('border-poeira/40');
       expect(dots).toHaveLength(5);
       expect(dots[0].getAttribute('aria-current')).toBe('true');
       for (const dot of dots.slice(1)) {
         expect(dot.hasAttribute('aria-current')).toBe(false);
       }
 
-      // Todos os <button> no Hero são controles do carrossel com type="button" e min-h-12
+      // Todos os <button> no Hero são controles do carrossel com type="button" e alvo >= 48px × 48px
       const allButtons = Array.from(container.querySelectorAll('button'));
       expect(allButtons).toHaveLength(8); // Pause + Prev + Next + 5 dots
       expect([toggleBtn, prevBtn, nextBtn, ...dots]).toHaveLength(8);
@@ -241,6 +250,7 @@ describe('SPEC 09 — T2: Carrossel Fotográfico Mobile-First no HeroSection (R1
         expect(btn.getAttribute('type')).toBe('button');
         expect(btn.hasAttribute('data-hero-carousel-control')).toBe(true);
         expect(btn.className).toContain('min-h-12');
+        expect(btn.className).toContain('min-w-12');
       }
 
       // CTA secundário aponta para Modalidades (/modalidades)

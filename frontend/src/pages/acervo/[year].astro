@@ -257,8 +257,7 @@ const storyStatus: EditionStoryStatus = edition.storyStatus ?? 'rascunho_base';
               role="status"
               aria-live="polite"
               aria-atomic="true"
-              hidden
-              class="hidden rounded-sm border border-ouro/50 bg-pedra px-3.5 py-2 font-mono text-xs font-bold tracking-wider text-ouro uppercase"
+              class="sr-only pointer-events-none rounded-sm border border-ouro/50 bg-pedra px-3.5 py-2 font-mono text-xs font-bold tracking-wider text-ouro uppercase opacity-0 transition-opacity duration-200"
             >
             </span>
           </div>
@@ -289,15 +288,18 @@ const storyStatus: EditionStoryStatus = edition.storyStatus ?? 'rascunho_base';
   <SectionWrapper
     surface="pedra"
     bordered
-    ariaLabel={`Registros históricos da edição ${edition.year}`}
+    ariaLabelledby="edition-gallery-heading"
     class="pt-8 pb-12 sm:pt-10"
   >
+    <h2 id="edition-gallery-heading" class="sr-only">
+      {`Registros históricos da edição ${edition.year}`}
+    </h2>
     <div data-archive-root="" class="flex flex-col gap-6 sm:gap-8">
       <ArchiveFilters
         totalCount={items.length}
         showYearFilter={false}
-        showTypeFilter={true}
-        showTagFilter={false}
+        showTypeFilter={mediaCounts.videos > 0 && mediaCounts.photos > 0}
+        showTagFilter={mediaCounts.videos === 0}
       />
 
       <ArchiveGrid items={items} showYearBadge={false} />
@@ -306,8 +308,7 @@ const storyStatus: EditionStoryStatus = edition.storyStatus ?? 'rascunho_base';
 
   <SectionWrapper
     surface="asfalto"
-    ariaLabel="Navegação entre edições do ECOB"
-    class="pt-8 pb-24 sm:pt-10 md:pb-16"
+    class="pt-8 pb-12 sm:pt-10 sm:pb-16"
   >
     <nav
       aria-label="Navegação entre edições"

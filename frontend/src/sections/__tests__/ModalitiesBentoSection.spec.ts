@@ -55,13 +55,31 @@ describe('SPEC 05 & SPEC 11 — T4/T2: ModalitiesBentoSection (R1, R3, R4, I2, I
       expect(gridClasses).toMatch(/\bmd:grid-cols-/);
       expect(gridClasses).toMatch(/\blg:grid-cols-/);
 
-      const images = container.querySelectorAll('img');
+      const images = Array.from(container.querySelectorAll('img'));
       expect(images.length).toBe(5);
-      for (const img of images) {
+      const expectedSizes = [
+        '(max-width: 1023px) 100vw, 560px',
+        '(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 560px',
+        '(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 368px',
+        '(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 368px',
+        '(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 368px',
+      ];
+      images.forEach((img, index) => {
         expect(img.getAttribute('loading')).toBe('lazy');
         expect(img.getAttribute('decoding')).toBe('async');
+        expect(img.getAttribute('sizes')).toBe(expectedSizes[index]);
         expect(img.className).toContain('object-cover');
         expect(img.className).toMatch(/\bobject-(center|top)\b/);
+        expect(img.className).toContain('motion-safe:group-hover:scale-[1.03]');
+      });
+
+      // SPEC 12 (R5): Badges sobre fotografia usam scrim escuro de alto contraste
+      const badges = Array.from(
+        container.querySelectorAll<HTMLElement>('article span.bg-asfalto\\/85')
+      );
+      expect(badges).toHaveLength(5);
+      for (const badge of badges) {
+        expect(badge.className).toContain('backdrop-blur-xs');
       }
 
       expect(container.innerHTML).not.toContain('bg-lambe');

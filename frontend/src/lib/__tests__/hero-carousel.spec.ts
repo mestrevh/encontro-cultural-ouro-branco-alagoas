@@ -28,21 +28,53 @@ const SLIDE_CAPTIONS = [
   '1ª Edição (2017) • Microfone Aberto & Roda no Piso da Quadra',
 ];
 
-function mockReducedMotion(matches: boolean): void {
+function mockReducedMotion(matches: boolean): {
+  triggerChange: (nextMatches: boolean) => void;
+} {
+  let currentMatches = matches;
+  const changeListeners = new Set<(event: MediaQueryListEvent) => void>();
+
   Object.defineProperty(window, 'matchMedia', {
     writable: true,
     configurable: true,
     value: vi.fn().mockImplementation((query: string) => ({
-      matches: query.includes('prefers-reduced-motion') ? matches : false,
+      get matches() {
+        return query.includes('prefers-reduced-motion') ? currentMatches : false;
+      },
       media: query,
       onchange: null,
-      addEventListener: vi.fn(),
-      removeEventListener: vi.fn(),
+      addEventListener: vi.fn(
+        (type: string, listener: (event: MediaQueryListEvent) => void) => {
+          if (type === 'change' && query.includes('prefers-reduced-motion')) {
+            changeListeners.add(listener);
+          }
+        }
+      ),
+      removeEventListener: vi.fn(
+        (type: string, listener: (event: MediaQueryListEvent) => void) => {
+          if (type === 'change') {
+            changeListeners.delete(listener);
+          }
+        }
+      ),
       addListener: vi.fn(),
       removeListener: vi.fn(),
       dispatchEvent: vi.fn(),
     })),
   });
+
+  return {
+    triggerChange: (nextMatches: boolean) => {
+      currentMatches = nextMatches;
+      const event = {
+        matches: nextMatches,
+        media: '(prefers-reduced-motion: reduce)',
+      } as MediaQueryListEvent;
+      for (const listener of changeListeners) {
+        listener(event);
+      }
+    },
+  };
 }
 
 function setDocumentVisibility(state: 'visible' | 'hidden'): void {
@@ -114,7 +146,7 @@ function mountCarouselFixture(autoplayMs = 6000): CarouselFixture {
         data-active="${index === 0 ? 'true' : 'false'}"
         ${index === 0 ? 'aria-current="true"' : ''}
         aria-label="Ir para foto ${index + 1} de ${SLIDE_CAPTIONS.length}: ${caption}"
-        class="inline-flex min-h-12 min-w-10 items-center justify-center"
+        class="inline-flex min-h-12 min-w-12 items-center justify-center"
       >
         <span data-carousel-dot-bar class="${index === 0 ? 'w-7 bg-ouro' : 'w-2.5 bg-algodao/40'}"></span>
       </button>
@@ -131,7 +163,7 @@ function mountCarouselFixture(autoplayMs = 6000): CarouselFixture {
         aria-label="Fotos históricas do Encontro Cultural de Ouro Branco"
         class="touch-pan-y"
       >
-        <p data-carousel-status aria-live="off" aria-atomic="true" class="sr-only"></p>
+        <p data-carousel-status aria-live="polite" aria-atomic="true" class="sr-only"></p>
         <div>${slidesHtml}</div>
         <div>
           <a href="/acervo" data-test-cta>Explorar Arquivo Vivo</a>
@@ -207,12 +239,13 @@ describe('SPEC 09 — T3: Controlador Vanilla TS hero-carousel.ts (R4, R5, E2, E
     document.body.innerHTML = '';
   });
 
-  it('avança automaticamente a cada 6000ms em loop circular mantendo aria-live="off" e atualizando contador/legenda/atributos (R3, R4, R5)', () => {
+  it('avança automaticamente a cada 6000ms em loop circular mantendo aria-live="polite" sem escrever texto no auto e atualizando contador/legenda/atributos (R3, R4, R5, SPEC 12 R5)', () => {
     const fixture = mountCarouselFixture(6000);
     const controller = initHeroCarousel(fixture.root);
 
     expect(controller.isAutoplayActive()).toBe(true);
-    expect(fixture.status.getAttribute('aria-live')).toBe('off');
+    expect(fixture.status.getAttribute('aria-live')).toBe('polite');
+    expect(fixture.status.textContent).toBe('');
     expect(fixture.counter.textContent?.trim()).toBe('01 / 05');
 
     // Avanço automático 0 -> 1
@@ -231,19 +264,21 @@ describe('SPEC 09 — T3: Controlador Vanilla TS hero-carousel.ts (R4, R5, E2, E
     vi.advanceTimersByTime(800);
     expect(fixture.slides[0].hasAttribute('hidden')).toBe(true);
 
-    // Counter, caption, dots e aria-live="off" (autoplay não interrompe leitor de tela)
+    // Counter, caption, dots atualizados; live region permanece polite mas NÃO escreve texto durante auto
     expect(fixture.counter.textContent?.trim()).toBe('02 / 05');
     expect(fixture.caption.textContent?.trim()).toBe(SLIDE_CAPTIONS[1]);
     expect(fixture.dots[1].getAttribute('aria-current')).toBe('true');
     expect(fixture.dots[0].hasAttribute('aria-current')).toBe(false);
-    expect(fixture.status.getAttribute('aria-live')).toBe('off');
+    expect(fixture.status.getAttribute('aria-live')).toBe('polite');
+    expect(fixture.status.textContent).toBe('');
 
     // Loop circular completo: 1 -> 2 -> 3 -> 4 -> 0
     vi.advanceTimersByTime(6000 * 4);
     expect(fixture.slides[0].getAttribute('data-active')).toBe('true');
     expect(fixture.slides[0].hasAttribute('hidden')).toBe(false);
     expect(fixture.counter.textContent?.trim()).toBe('01 / 05');
-    expect(fixture.status.getAttribute('aria-live')).toBe('off');
+    expect(fixture.status.getAttribute('aria-live')).toBe('polite');
+    expect(fixture.status.textContent).toBe('');
   });
 
   it('navega manualmente via botões Próxima/Anterior, dots e teclado (ArrowLeft/ArrowRight) anunciando em aria-live="polite" (R4, E2)', () => {
@@ -295,11 +330,13 @@ describe('SPEC 09 — T3: Controlador Vanilla TS hero-carousel.ts (R4, R5, E2, E
     const fixture = mountCarouselFixture(6000);
     const controller = initHeroCarousel(fixture.root);
 
-    // Usuário clica em pausar
+    // Usuário clica em pausar — aria-label permanece fixo coerente com aria-pressed="true" (SPEC 12 R5)
     fixture.toggleBtn.click();
     expect(controller.isAutoplayActive()).toBe(false);
     expect(fixture.toggleBtn.getAttribute('aria-pressed')).toBe('true');
-    expect(fixture.toggleBtn.getAttribute('aria-label')).toMatch(/Reproduzir/i);
+    expect(fixture.toggleBtn.getAttribute('aria-label')).toBe(
+      'Pausar apresentação automática de fotos'
+    );
 
     // Hover mouse entra e sai
     fixture.root.dispatchEvent(
@@ -328,6 +365,9 @@ describe('SPEC 09 — T3: Controlador Vanilla TS hero-carousel.ts (R4, R5, E2, E
     fixture.toggleBtn.click();
     expect(controller.isAutoplayActive()).toBe(true);
     expect(fixture.toggleBtn.getAttribute('aria-pressed')).toBe('false');
+    expect(fixture.toggleBtn.getAttribute('aria-label')).toBe(
+      'Pausar apresentação automática de fotos'
+    );
     vi.advanceTimersByTime(6000);
     expect(fixture.slides[1].getAttribute('data-active')).toBe('true');
   });
@@ -367,13 +407,18 @@ describe('SPEC 09 — T3: Controlador Vanilla TS hero-carousel.ts (R4, R5, E2, E
     expect(controller.isAutoplayActive()).toBe(true);
   });
 
-  it('desativa autoplay automaticamente quando prefers-reduced-motion: reduce está ativo, permitindo navegação manual imediata (R5, E4)', () => {
-    mockReducedMotion(true);
+  it('inicia pausado quando prefers-reduced-motion: reduce está ativo, permite opt-in manual pelo botão toggle e acompanha mudanças dinâmicas da preferência (R5, E4, SPEC 12 R5)', () => {
+    const mediaControl = mockReducedMotion(true);
     const fixture = mountCarouselFixture(6000);
     const controller = initHeroCarousel(fixture.root);
 
     expect(controller.isAutoplayActive()).toBe(false);
+    expect(controller.getState().userPaused).toBe(true);
+    expect(controller.getState().reducedMotion).toBe(true);
     expect(fixture.toggleBtn.getAttribute('aria-pressed')).toBe('true');
+    expect(fixture.toggleBtn.getAttribute('aria-label')).toBe(
+      'Pausar apresentação automática de fotos'
+    );
 
     // Tempo passa e nada muda automaticamente
     vi.advanceTimersByTime(18000);
@@ -385,6 +430,28 @@ describe('SPEC 09 — T3: Controlador Vanilla TS hero-carousel.ts (R4, R5, E2, E
     expect(fixture.slides[1].hasAttribute('hidden')).toBe(false);
     expect(fixture.slides[0].hasAttribute('hidden')).toBe(true);
     expect(fixture.counter.textContent?.trim()).toBe('02 / 05');
+
+    // Opt-in manual no botão toggle ativa reprodução mesmo sob prefers-reduced-motion: reduce
+    fixture.toggleBtn.click();
+    expect(controller.getState().userPaused).toBe(false);
+    expect(controller.isAutoplayActive()).toBe(true);
+    expect(fixture.toggleBtn.getAttribute('aria-pressed')).toBe('false');
+
+    vi.advanceTimersByTime(6000);
+    expect(fixture.slides[2].getAttribute('data-active')).toBe('true');
+
+    // Mudança dinâmica do SO para reduced-motion pausa novamente
+    mediaControl.triggerChange(true);
+    expect(controller.getState().reducedMotion).toBe(true);
+    expect(controller.getState().userPaused).toBe(true);
+    expect(controller.isAutoplayActive()).toBe(false);
+    expect(fixture.toggleBtn.getAttribute('aria-pressed')).toBe('true');
+
+    // Quando SO desativa reduced-motion, userPaused acompanha para false
+    mediaControl.triggerChange(false);
+    expect(controller.getState().reducedMotion).toBe(false);
+    expect(controller.getState().userPaused).toBe(false);
+    expect(controller.isAutoplayActive()).toBe(true);
   });
 
   it('reconhece swipe horizontal via Pointer Events, ignora scroll vertical e ignora cliques em links/botões (R4, E2)', () => {
@@ -468,13 +535,14 @@ describe('SPEC 09 — T3: Controlador Vanilla TS hero-carousel.ts (R4, R5, E2, E
     expect(fixture.slides[2].getAttribute('data-active')).toBe('true');
   });
 
-  it('aplica hidden via transitionend, cancela ocultação em troca rápida e retorna aria-live para "off" quando autoplay retoma após navegação manual (R3, R4)', () => {
+  it('aplica hidden via transitionend, cancela ocultação em troca rápida e mantém aria-live="polite" sem sobrescrever texto durante autoplay (R3, R4, SPEC 12 R5)', () => {
     const fixture = mountCarouselFixture(6000);
     initHeroCarousel(fixture.root);
 
-    // Avança manualmente 0 -> 1 (ativa aria-live="polite")
+    // Avança manualmente 0 -> 1 (escreve na live region fixa aria-live="polite")
     fixture.nextBtn.click();
     expect(fixture.status.getAttribute('aria-live')).toBe('polite');
+    expect(fixture.status.textContent).toContain('Foto 2 de 5');
     expect(fixture.slides[0].hasAttribute('hidden')).toBe(false);
 
     // transitionend imediato oculta slide anterior sem aguardar fallback
@@ -486,13 +554,16 @@ describe('SPEC 09 — T3: Controlador Vanilla TS hero-carousel.ts (R4, R5, E2, E
     expect(fixture.slides[2].getAttribute('data-active')).toBe('true');
     fixture.prevBtn.click();
     expect(fixture.slides[1].getAttribute('data-active')).toBe('true');
+    const lastManualAnnouncement = fixture.status.textContent;
+    expect(lastManualAnnouncement).toContain('Foto 2 de 5');
     vi.advanceTimersByTime(800);
     expect(fixture.slides[1].hasAttribute('hidden')).toBe(false);
     expect(fixture.slides[2].hasAttribute('hidden')).toBe(true);
 
-    // Autoplay subsequente restaura aria-live="off"
+    // Autoplay subsequente mantém aria-live="polite" e NÃO altera o texto da live region
     vi.advanceTimersByTime(6000);
     expect(fixture.slides[2].getAttribute('data-active')).toBe('true');
-    expect(fixture.status.getAttribute('aria-live')).toBe('off');
+    expect(fixture.status.getAttribute('aria-live')).toBe('polite');
+    expect(fixture.status.textContent).toBe(lastManualAnnouncement);
   });
 });

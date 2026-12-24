@@ -12,13 +12,17 @@ export interface ShareResult {
 export interface ShareOptions {
   statusElement?: HTMLElement | null;
   fallbackMessage?: string;
+  unsupportedMessage?: string;
   hideDelayMs?: number;
   navigatorObj?: Navigator;
 }
 
+export const UNSUPPORTED_SHARE_MESSAGE =
+  'Copie o link na barra de endereço.';
+
 const activeCleanups = new WeakMap<Document, () => void>();
 const boundLifecycleTargets = new WeakSet<EventTarget>();
-const statusTimers = new WeakMap<HTMLElement, ReturnType<typeof setTimeout>>();
+const activeStatusTimers = new Map<HTMLElement, ReturnType<typeof setTimeout>>();
 
 function isAbortError(error: unknown): boolean {
   if (!error || typeof error !== 'object') {
@@ -26,6 +30,26 @@ function isAbortError(error: unknown): boolean {
   }
   const errName = (error as { name?: unknown }).name;
   return errName === 'AbortError';
+}
+
+export function clearShareStatus(
+  statusElement: HTMLElement | null | undefined
+): void {
+  if (!statusElement) {
+    return;
+  }
+
+  const previousTimer = activeStatusTimers.get(statusElement);
+  if (previousTimer !== undefined) {
+    clearTimeout(previousTimer);
+    activeStatusTimers.delete(statusElement);
+  }
+
+  statusElement.hidden = false;
+  statusElement.classList.remove('hidden', 'opacity-100');
+  statusElement.classList.add('opacity-0', 'pointer-events-none', 'sr-only');
+  statusElement.removeAttribute('data-visible');
+  statusElement.textContent = '';
 }
 
 export function announceShareStatus(
@@ -37,24 +61,28 @@ export function announceShareStatus(
     return;
   }
 
-  const previousTimer = statusTimers.get(statusElement);
+  const previousTimer = activeStatusTimers.get(statusElement);
   if (previousTimer !== undefined) {
     clearTimeout(previousTimer);
-    statusTimers.delete(statusElement);
+    activeStatusTimers.delete(statusElement);
   }
 
-  statusElement.textContent = message;
   statusElement.hidden = false;
-  statusElement.classList.remove('hidden');
+  statusElement.classList.remove(
+    'hidden',
+    'opacity-0',
+    'pointer-events-none',
+    'sr-only'
+  );
+  statusElement.classList.add('opacity-100');
+  statusElement.setAttribute('data-visible', 'true');
+  statusElement.textContent = message;
 
   if (hideDelayMs > 0) {
     const timer = setTimeout(() => {
-      statusElement.hidden = true;
-      statusElement.classList.add('hidden');
-      statusElement.textContent = '';
-      statusTimers.delete(statusElement);
+      clearShareStatus(statusElement);
     }, hideDelayMs);
-    statusTimers.set(statusElement, timer);
+    activeStatusTimers.set(statusElement, timer);
   }
 }
 
@@ -96,10 +124,20 @@ export async function shareContent(
       );
       return { method: 'clipboard', success: true };
     } catch {
+      announceShareStatus(
+        options.statusElement,
+        options.unsupportedMessage ?? UNSUPPORTED_SHARE_MESSAGE,
+        options.hideDelayMs
+      );
       return { method: 'unsupported', success: false };
     }
   }
 
+  announceShareStatus(
+    options.statusElement,
+    options.unsupportedMessage ?? UNSUPPORTED_SHARE_MESSAGE,
+    options.hideDelayMs
+  );
   return { method: 'unsupported', success: false };
 }
 
@@ -108,6 +146,14 @@ export function destroyShareTriggers(root: Document = document): void {
   if (cleanup) {
     cleanup();
     activeCleanups.delete(root);
+  }
+
+  for (const [statusEl, timer] of Array.from(activeStatusTimers.entries())) {
+    if (statusEl.ownerDocument === root || root.contains(statusEl)) {
+      clearTimeout(timer);
+      activeStatusTimers.delete(statusEl);
+      clearShareStatus(statusEl);
+    }
   }
 }
 

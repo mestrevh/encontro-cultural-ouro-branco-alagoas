@@ -1,3 +1,8 @@
+const FOCUSABLE_SELECTOR =
+  'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+const BACKGROUND_INERT_SELECTOR =
+  'main, footer, nav[aria-label="Navegação rápida mobile"]';
+
 const activeCleanups = new WeakMap<Document, () => void>();
 const boundLifecycleTargets = new WeakSet<EventTarget>();
 
@@ -31,12 +36,41 @@ export function initMobileDrawer(root: Document = document): () => void {
   const closeButton = drawer.querySelector<HTMLButtonElement>(
     '[data-mobile-menu-close]'
   );
-  const backdrop = root.querySelector<HTMLElement>(
-    '[data-mobile-menu-backdrop]'
-  );
+  const inertedElements = new Set<HTMLElement>();
 
   const isOpen = (): boolean =>
     trigger.getAttribute('aria-expanded') === 'true';
+
+  const getDrawerFocusables = (): HTMLElement[] =>
+    Array.from(drawer.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR)).filter(
+      (el) =>
+        !el.hasAttribute('hidden') &&
+        el.getAttribute('aria-hidden') !== 'true' &&
+        !el.closest('[hidden], [inert]')
+    );
+
+  const setBackgroundInert = (shouldInert: boolean): void => {
+    if (shouldInert) {
+      const targets = Array.from(
+        root.querySelectorAll<HTMLElement>(BACKGROUND_INERT_SELECTOR)
+      ).filter((el) => !drawer.contains(el) && !el.contains(drawer));
+
+      for (const el of targets) {
+        if (!el.inert && !el.hasAttribute('inert')) {
+          el.inert = true;
+          el.setAttribute('inert', '');
+          inertedElements.add(el);
+        }
+      }
+      return;
+    }
+
+    for (const el of inertedElements) {
+      el.inert = false;
+      el.removeAttribute('inert');
+    }
+    inertedElements.clear();
+  };
 
   const setOpen = (nextOpen: boolean, restoreFocus: boolean): void => {
     trigger.setAttribute('aria-expanded', String(nextOpen));
@@ -46,13 +80,17 @@ export function initMobileDrawer(root: Document = document): () => void {
     if (nextOpen) {
       drawer.classList.remove('hidden');
       drawer.removeAttribute('hidden');
-      backdrop?.classList.remove('hidden');
-      backdrop?.removeAttribute('hidden');
+      root.body?.classList.add('overflow-hidden');
+      setBackgroundInert(true);
+
+      const firstFocusable = getDrawerFocusables()[0];
+      firstFocusable?.focus();
     } else {
       drawer.classList.add('hidden');
       drawer.setAttribute('hidden', '');
-      backdrop?.classList.add('hidden');
-      backdrop?.setAttribute('hidden', '');
+      root.body?.classList.remove('overflow-hidden');
+      setBackgroundInert(false);
+
       if (restoreFocus) {
         trigger.focus();
       }
@@ -78,14 +116,6 @@ export function initMobileDrawer(root: Document = document): () => void {
     { signal }
   );
 
-  backdrop?.addEventListener(
-    'click',
-    () => {
-      setOpen(false, true);
-    },
-    { signal }
-  );
-
   drawer.addEventListener(
     'click',
     (event) => {
@@ -100,9 +130,39 @@ export function initMobileDrawer(root: Document = document): () => void {
   root.addEventListener(
     'keydown',
     (event: KeyboardEvent) => {
-      if (event.key === 'Escape' && isOpen()) {
+      if (!isOpen()) {
+        return;
+      }
+
+      if (event.key === 'Escape') {
         event.preventDefault();
         setOpen(false, true);
+        return;
+      }
+
+      if (event.key === 'Tab') {
+        const trapFocusables = [trigger, ...getDrawerFocusables()];
+        if (trapFocusables.length === 0) {
+          return;
+        }
+
+        const first = trapFocusables[0];
+        const last = trapFocusables[trapFocusables.length - 1];
+        const active = root.activeElement as HTMLElement | null;
+        const activeIndex = active ? trapFocusables.indexOf(active) : -1;
+
+        if (event.shiftKey) {
+          if (activeIndex <= 0) {
+            event.preventDefault();
+            last.focus();
+          }
+        } else if (
+          activeIndex === -1 ||
+          activeIndex === trapFocusables.length - 1
+        ) {
+          event.preventDefault();
+          first.focus();
+        }
       }
     },
     { signal }

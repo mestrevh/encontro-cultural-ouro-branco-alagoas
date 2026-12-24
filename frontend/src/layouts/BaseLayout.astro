@@ -16,22 +16,10 @@ export interface Props extends SeoProps {
   canonicalPath?: string;
   noindex?: boolean;
   jsonLd?: Record<string, unknown>;
-  /**
-   * Uso interno para compatibilidade temporária de `Layout.astro` com páginas
-   * legadas que ainda declaram `<main>` próprio até as Specs 05–07.
-   */
-  wrapMain?: boolean;
 }
 
-const {
-  title,
-  description,
-  ogImage,
-  canonicalPath,
-  noindex,
-  jsonLd,
-  wrapMain = true,
-} = Astro.props;
+const { title, description, ogImage, canonicalPath, noindex, jsonLd } =
+  Astro.props;
 ---
 
 <!doctype html>
@@ -62,25 +50,13 @@ const {
 
     <Header />
 
-    {
-      wrapMain ? (
-        <main
-          id="conteudo-principal"
-          tabindex="-1"
-          class="flex-1 overflow-x-clip focus:outline-none"
-        >
-          <slot />
-        </main>
-      ) : (
-        <div
-          id="conteudo-principal"
-          tabindex="-1"
-          class="flex flex-1 flex-col overflow-x-clip focus:outline-none"
-        >
-          <slot />
-        </div>
-      )
-    }
+    <main
+      id="conteudo-principal"
+      tabindex="-1"
+      class="flex-1 overflow-x-clip focus:outline-none"
+    >
+      <slot />
+    </main>
 
     <Footer />
     <BottomNav />

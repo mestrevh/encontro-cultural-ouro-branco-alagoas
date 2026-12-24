@@ -16,9 +16,11 @@ describe('SPEC 03 — T5: Footer Real & Verdade Cultural (R6, R7, R7b, I1, I2)',
       const footer = getByRole('contentinfo');
       expect(footer.tagName.toLowerCase()).toBe('footer');
 
-      // Respiro inferior contra a BottomNav mobile (R6)
+      // Respiro inferior com safe-area contra a BottomNav mobile (SPEC 03 R6 + SPEC 12 R4)
       const footerClasses = footer.getAttribute('class') ?? '';
-      expect(footerClasses).toContain('pb-20');
+      expect(footerClasses).toContain(
+        'pb-[calc(5rem+env(safe-area-inset-bottom))]'
+      );
       expect(footerClasses).toContain('md:pb-0');
       expect(footerClasses).toContain('overflow-x-clip');
 
@@ -45,6 +47,7 @@ describe('SPEC 03 — T5: Footer Real & Verdade Cultural (R6, R7, R7b, I1, I2)',
         const link = within(nav).getByRole('link', { name });
         expect(link.getAttribute('href')).toBe(href);
         expect(link.getAttribute('class') ?? '').toMatch(/\bmin-h-12\b/);
+        expect(link.getAttribute('class') ?? '').toMatch(/\bmin-w-12\b/);
       }
 
       expect(container.querySelectorAll('a button').length).toBe(0);

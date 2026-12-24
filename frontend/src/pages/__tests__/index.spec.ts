@@ -60,7 +60,21 @@ describe('SPEC 05 & SPEC 08 — T1 & T5: Landing Page / Home ECOB 100% Dark Stre
       expect(ticker?.textContent).toContain('OURO BRANCO - AL');
       expect(ticker?.textContent).toContain('SERTÃO NA RUA');
 
-      // Dobra 3 — Manifesto + 4 métricas reais calculadas das coleções
+      // SPEC 12 (R2 / I3): Home emite og:image e twitter:image raster HTTPS (nunca favicon.svg)
+      const ogImage = document
+        .querySelector('meta[property="og:image"]')
+        ?.getAttribute('content');
+      const twitterImage = document
+        .querySelector('meta[name="twitter:image"]')
+        ?.getAttribute('content');
+      expect(ogImage).toMatch(
+        /^https:\/\/encontroculturalob\.com\.br\/.+(\.(jpeg|jpg|png|webp)|[?&]f=(jpeg|jpg|png|webp))(&|$|\?)/i
+      );
+      expect(ogImage).not.toContain('favicon.svg');
+      expect(ogImage).not.toMatch(/\.svg(\?|$)/i);
+      expect(twitterImage).toBe(ogImage);
+
+      // Dobra 3 — Manifesto + 4 métricas reais calculadas das coleções + <dl> HTML5 válido (SPEC 12 R5)
       const manifesto = main.querySelector('[data-home-section="manifesto"]');
       expect(manifesto?.textContent).toMatch(
         /Sol de barro, piso de rua, batida no sertão/i
@@ -69,6 +83,16 @@ describe('SPEC 05 & SPEC 08 — T1 & T5: Landing Page / Home ECOB 100% Dark Stre
       expect(manifesto?.textContent).toContain('2017–2020');
       expect(manifesto?.textContent).toContain('59 Registros');
       expect(manifesto?.textContent).toContain('Nordeste em Roda');
+      const manifestoDlGroups = Array.from(
+        manifesto?.querySelectorAll('dl > div') ?? []
+      );
+      expect(manifestoDlGroups).toHaveLength(4);
+      for (const group of manifestoDlGroups) {
+        const childTags = Array.from(group.children).map((el) =>
+          el.tagName.toLowerCase()
+        );
+        expect(childTags.every((tag) => tag === 'dt' || tag === 'dd')).toBe(true);
+      }
 
       // SPEC 08 (R6c / I7): 100% Dark Street — ZERO bg-lambe em toda a Home
       expect(main.querySelectorAll('.bg-lambe')).toHaveLength(0);

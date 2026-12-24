@@ -1,5 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
+import { getImage } from 'astro:assets';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import TickerMarquee from '@/components/ui/TickerMarquee.astro';
 import HeroSection from '@/sections/HeroSection.astro';
@@ -68,6 +69,13 @@ if (heroSlides.length === 0) {
   );
 }
 
+const optimizedOg = await getImage({
+  src: heroSlides[0].image,
+  format: 'jpeg',
+  width: Math.min(heroSlides[0].image.width, 1200),
+  quality: 86,
+});
+
 // Prévia curada de 6 destaques mistos (4 fotos + 2 vídeos reais cobrindo 2017–2020)
 const CURATED_ARCHIVE_IDS = [
   '2020-organizacao-roda-quadra',
@@ -110,6 +118,7 @@ const TICKER_ITEMS = [
 <BaseLayout
   title={SITE_METADATA.defaultTitle}
   description={EVENT_STATUS.subheadline}
+  ogImage={optimizedOg.src}
   canonicalPath="/"
 >
   <HeroSection status={EVENT_STATUS} slides={heroSlides} />

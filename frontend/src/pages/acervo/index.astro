@@ -110,7 +110,7 @@ const pageDescription = `Percorra a linha do tempo histórica do Encontro Cultur
               <a
                 href={`#${chapter.id}`}
                 class:list={[
-                  'inline-flex min-h-12 shrink-0 snap-start items-center justify-center rounded-sm border px-4 py-2 font-mono text-xs font-bold tracking-wider uppercase transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro',
+                  'inline-flex min-h-12 shrink-0 snap-start items-center justify-center rounded-sm border px-4 py-2 font-mono text-xs font-bold tracking-wider whitespace-nowrap uppercase transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro',
                   isUpcoming
                     ? 'border-dashed border-mandacaru/60 bg-mandacaru/10 text-mandacaru hover:border-mandacaru hover:bg-mandacaru/20'
                     : 'border-grafite bg-pedra text-algodao hover:border-ouro hover:text-ouro',
@@ -155,7 +155,7 @@ const pageDescription = `Percorra a linha do tempo histórica do Encontro Cultur
     surface="pedra"
     bordered
     ariaLabelledby="galeria-completa-heading"
-    class="scroll-mt-32 pt-10 pb-24 sm:pt-12 md:pb-16"
+    class="scroll-mt-40 pt-10 pb-12 sm:pt-12 sm:pb-16"
   >
     <div class="flex flex-col gap-6 sm:gap-8">
       <div class="max-w-3xl space-y-2">

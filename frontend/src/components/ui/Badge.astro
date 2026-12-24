@@ -27,12 +27,17 @@ const dotStyles: Record<BadgeTone, string> = {
 
 const showPulse = pulse ?? tone === 'mandacaru';
 const dotClass = dotStyles[tone] ?? dotStyles.neutro;
+const rawToneClass = toneStyles[tone] ?? toneStyles.neutro;
+const hasCustomBg = typeof className === 'string' && /\bbg-\S+/.test(className);
+const resolvedToneClass = hasCustomBg
+  ? rawToneClass.replace(/\bbg-\S+/g, '').trim()
+  : rawToneClass;
 ---
 
 <span
   class:list={[
     'inline-flex max-w-full items-center gap-2 rounded-sm border px-2.5 py-1 font-mono text-xs font-bold tracking-wider uppercase sm:px-3',
-    toneStyles[tone] ?? toneStyles.neutro,
+    resolvedToneClass,
     className,
   ]}
 >

@@ -53,6 +53,16 @@ function getBentoSpanClasses(index: number): string {
   }
   return 'lg:col-span-2';
 }
+
+function getBentoSizes(index: number): string {
+  if (index === 0) {
+    return '(max-width: 1023px) 100vw, 560px';
+  }
+  if (index === 1) {
+    return '(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 560px';
+  }
+  return '(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 368px';
+}
 ---
 
 <div data-home-section="modalities">
@@ -121,12 +131,12 @@ function getBentoSpanClasses(index: number): string {
                       formats={[...IMAGE_PRESETS.bento.formats]}
                       widths={widths}
                       quality={IMAGE_PRESETS.bento.quality}
-                      sizes={IMAGE_PRESETS.bento.sizes}
+                      sizes={getBentoSizes(index)}
                       alt={`Registro real da modalidade ${modality.name} no Encontro Cultural de Ouro Branco`}
                       loading="lazy"
                       decoding="async"
                       class:list={[
-                        'h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]',
+                        'h-full w-full object-cover transition-transform duration-300 motion-safe:group-hover:scale-[1.03]',
                         objectPos,
                       ]}
                     />
@@ -138,7 +148,10 @@ function getBentoSpanClasses(index: number): string {
 
                   <div class="relative z-10 flex flex-col gap-2 p-5 sm:p-6">
                     <div class="flex items-center justify-between gap-2">
-                      <Badge tone={index === 2 ? 'terracota' : 'ouro'}>
+                      <Badge
+                        tone={index === 2 ? 'terracota' : 'ouro'}
+                        class="bg-asfalto/85 backdrop-blur-xs"
+                      >
                         {modality.format}
                       </Badge>
                       <span class="font-mono text-xs font-bold tracking-wider text-algodao/80 uppercase">

@@ -18,7 +18,7 @@ const verifiedSocialLinks = [
 ---
 
 <footer
-  class="mt-auto overflow-x-clip border-t border-grafite bg-pedra pb-20 text-algodao md:pb-0"
+  class="mt-auto overflow-x-clip border-t border-grafite bg-pedra pb-[calc(5rem+env(safe-area-inset-bottom))] text-algodao md:pb-0"
 >
   <div class="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 lg:py-12">
     <div
@@ -62,7 +62,7 @@ const verifiedSocialLinks = [
                 <li>
                   <a
                     href={item.href}
-                    class="inline-flex min-h-12 items-center text-sm font-medium text-algodao/90 transition-colors hover:text-ouro focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro"
+                    class="inline-flex min-h-12 min-w-12 items-center text-sm font-medium text-algodao/90 transition-colors hover:text-ouro focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro"
                   >
                     {item.label}
                   </a>
@@ -91,7 +91,7 @@ const verifiedSocialLinks = [
                           ? 'noopener noreferrer'
                           : undefined
                       }
-                      class="inline-flex min-h-12 items-center text-sm font-medium text-algodao/90 transition-colors hover:text-ouro focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro"
+                      class="inline-flex min-h-12 min-w-12 items-center text-sm font-medium text-algodao/90 transition-colors hover:text-ouro focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro"
                     >
                       {social.label}
                     </a>
