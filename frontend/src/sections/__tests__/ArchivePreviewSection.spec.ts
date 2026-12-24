@@ -38,7 +38,7 @@ describe('SPEC 05 — T5: ArchivePreviewSection (R1, R2, R3, I3, I4)', () => {
       }
 
       const archiveCta = getByRole('link', {
-        name: /Explorar todo o Arquivo Vivo \(57 registros\)/i,
+        name: /Explorar todo o Arquivo Vivo \(59 registros\)/i,
       });
       expect(archiveCta.getAttribute('href')).toBe('/acervo');
       expect(archiveCta.className).toContain('w-full');
@@ -50,7 +50,7 @@ describe('SPEC 05 — T5: ArchivePreviewSection (R1, R2, R3, I3, I4)', () => {
       expect(container.querySelector('video')).toBeNull();
       expect(html.toLowerCase()).not.toContain('<video');
 
-      // Todas as imagens abaixo da dobra com lazy + async
+      // Todas as imagens abaixo da dobra com lazy + async e fotografia limpa (sem gradiente escuro cobrindo a foto)
       const images = container.querySelectorAll('img');
       expect(images.length).toBe(curated.length);
       for (const img of images) {
@@ -58,6 +58,8 @@ describe('SPEC 05 — T5: ArchivePreviewSection (R1, R2, R3, I3, I4)', () => {
         expect(img.getAttribute('decoding')).toBe('async');
       }
 
+      expect(html).not.toContain('from-asfalto/95');
+      expect(html).not.toContain('bg-lambe');
       expect(container.querySelectorAll('[style]')).toHaveLength(0);
     } finally {
       await cleanup();

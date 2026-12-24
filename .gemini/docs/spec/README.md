@@ -34,6 +34,7 @@
 | **05** | [05-landing-page-home-ecob.md](./05-landing-page-home-ecob.md) | Onda 2 — Core & Conteúdo | `SPEC 02`, `SPEC 03`, `SPEC 04` | `feature/spec-05-landing-home` | `Concluída` |
 | **06** | [06-arquivo-vivo-galeria-lightbox.md](./06-arquivo-vivo-galeria-lightbox.md) | Onda 3 — Experiência | `SPEC 02`, `SPEC 03`, `SPEC 04` | `feature/spec-06-arquivo-vivo` | `Concluída` |
 | **07** | [07-batalhas-programacao-sobre-info.md](./07-batalhas-programacao-sobre-info.md) | Onda 3 — Experiência | `SPEC 02`, `SPEC 03`, `SPEC 04` | `feature/spec-07-batalhas-prog-sobre` | `Concluída` |
+| **08** | [08-refinamento-visual-midia-hd-console.md](./08-refinamento-visual-midia-hd-console.md) | Onda 4 — Refinamento & Qualidade | `SPEC 01`–`07` | `feature/spec-08-refinamento-visual-midia` | `Concluída` |
 
 ---
 

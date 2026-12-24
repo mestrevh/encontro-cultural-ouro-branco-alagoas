@@ -12,6 +12,11 @@ import MediaLightbox from '@/components/media/MediaLightbox.astro';
 import SectionWrapper from '@/components/ui/SectionWrapper.astro';
 import { SITE_METADATA } from '@/data/site';
 import { countMediaByType, sortGalleryItems } from '@/lib/media-catalog';
+import {
+  IMAGE_PRESETS,
+  getObjectPositionForImage,
+  getResponsiveWidths,
+} from '@/lib/image-presets';
 
 export interface EditionSummary {
   year: number;
@@ -75,8 +80,14 @@ const optimizedOg = await getImage({
   src: edition.coverImage,
   format: 'jpeg',
   width: Math.min(edition.coverImage.width, 1200),
-  quality: 82,
+  quality: 86,
 });
+
+const coverWidths = getResponsiveWidths(edition.coverImage.width, 'cover');
+const coverObjectPos = getObjectPositionForImage(
+  edition.coverImage.width,
+  edition.coverImage.height
+);
 
 const pageTitle = `${edition.title} (${edition.year}) | Arquivo Vivo ${SITE_METADATA.shortName}`;
 const pageDescription = `${edition.subtitle}. ${edition.description}`;
@@ -103,11 +114,11 @@ const videoLabel = mediaCounts.videos === 1 ? 'vídeo' : 'vídeos';
   >
     <div class="flex flex-col gap-6 lg:gap-8">
       <div
-        class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"
+        class="flex flex-col gap-3 border-b border-grafite pb-5 sm:flex-row sm:items-center sm:justify-between"
       >
         <a
           href="/acervo"
-          class="inline-flex min-h-12 w-fit items-center gap-2 rounded-lg border border-grafite bg-pedra px-4 py-2 font-mono text-xs font-bold tracking-wider text-algodao uppercase transition-colors hover:border-ouro hover:text-ouro focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro"
+          class="inline-flex min-h-12 w-fit items-center gap-2 font-mono text-xs font-bold tracking-wider text-algodao uppercase transition-colors hover:text-ouro focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro"
         >
           <span aria-hidden="true">←</span>
           <span>Voltar para todo o Acervo</span>
@@ -125,7 +136,7 @@ const videoLabel = mediaCounts.videos === 1 ? 'vídeo' : 'vídeos';
                   href={`/acervo/${yr}`}
                   aria-current={isCurrent ? 'page' : undefined}
                   class:list={[
-                    'inline-flex min-h-12 shrink-0 snap-start items-center justify-center rounded-lg border px-4 py-2 font-mono text-xs font-bold tracking-wider uppercase transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro',
+                    'inline-flex min-h-12 shrink-0 snap-start items-center justify-center rounded-sm border px-4 py-2 font-mono text-xs font-bold tracking-wider uppercase transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro',
                     isCurrent
                       ? 'border-ouro bg-ouro text-tinta'
                       : 'border-grafite bg-pedra text-algodao hover:border-ouro hover:text-ouro',
@@ -139,7 +150,7 @@ const videoLabel = mediaCounts.videos === 1 ? 'vídeo' : 'vídeos';
         </nav>
       </div>
 
-      <div class="grid grid-cols-1 items-start gap-6 lg:grid-cols-12 lg:gap-8">
+      <div class="grid grid-cols-1 items-start gap-6 lg:grid-cols-12 lg:gap-10">
         <div class="flex flex-col gap-4 lg:col-span-7">
           <div class="flex flex-wrap items-center gap-2.5">
             <Badge tone="ouro">
@@ -152,7 +163,7 @@ const videoLabel = mediaCounts.videos === 1 ? 'vídeo' : 'vídeos';
 
           <h1
             id="edition-hero-heading"
-            class="font-display text-4xl leading-[0.95] font-black tracking-tight text-balance text-algodao uppercase sm:text-5xl lg:text-6xl"
+            class="font-display text-4xl leading-[0.94] font-black tracking-tight text-balance text-algodao uppercase sm:text-5xl lg:text-6xl"
           >
             {edition.title}
           </h1>
@@ -186,7 +197,7 @@ const videoLabel = mediaCounts.videos === 1 ? 'vídeo' : 'vídeos';
               data-share-title={`${edition.title} (${edition.year}) — Arquivo Vivo ECOB`}
               data-share-text={edition.subtitle}
               data-share-url={`/acervo/${edition.year}`}
-              class="inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-lg border border-ouro bg-ouro px-5 py-3 font-sans text-sm font-bold tracking-wide text-tinta transition-colors hover:bg-ouro/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro"
+              class="inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-md border border-ouro bg-ouro px-5 py-3 font-sans text-sm font-bold tracking-wide text-tinta transition-colors hover:bg-ouro/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro"
             >
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -215,26 +226,27 @@ const videoLabel = mediaCounts.videos === 1 ? 'vídeo' : 'vídeos';
               aria-live="polite"
               aria-atomic="true"
               hidden
-              class="hidden rounded-lg border border-ouro/50 bg-pedra px-3.5 py-2 font-mono text-xs font-bold tracking-wider text-ouro uppercase"
+              class="hidden rounded-sm border border-ouro/50 bg-pedra px-3.5 py-2 font-mono text-xs font-bold tracking-wider text-ouro uppercase"
             >
             </span>
           </div>
         </div>
 
         <div
-          class="overflow-hidden rounded-2xl border border-grafite bg-pedra lg:col-span-5"
+          class="overflow-hidden rounded-md border border-grafite bg-pedra lg:col-span-5"
         >
           <div class="aspect-[4/3] w-full overflow-hidden">
             <Picture
               src={edition.coverImage}
-              formats={['avif', 'webp']}
-              widths={[400, 720, 1080]}
-              sizes="(max-width: 1024px) 100vw, 42vw"
+              formats={[...IMAGE_PRESETS.cover.formats]}
+              widths={coverWidths}
+              quality={IMAGE_PRESETS.cover.quality}
+              sizes={IMAGE_PRESETS.cover.sizes}
               alt={`Foto de capa histórica da ${edition.ordinal} (${edition.year}) — ${edition.title}`}
               loading="eager"
               fetchpriority="high"
               decoding="sync"
-              class="h-full w-full object-cover object-top"
+              class:list={['h-full w-full object-cover', coverObjectPos]}
             />
           </div>
         </div>
@@ -267,14 +279,14 @@ const videoLabel = mediaCounts.videos === 1 ? 'vídeo' : 'vídeos';
   >
     <nav
       aria-label="Navegação entre edições"
-      class="grid grid-cols-1 gap-3 sm:grid-cols-3"
+      class="grid grid-cols-1 divide-y divide-grafite border-y border-grafite sm:grid-cols-3 sm:divide-x sm:divide-y-0"
     >
-      <div>
+      <div class="py-4 sm:pr-4">
         {
           prevEdition ? (
             <a
               href={`/acervo/${prevEdition.year}`}
-              class="flex min-h-14 flex-col justify-center rounded-xl border border-grafite bg-pedra px-4 py-3 text-left transition-colors hover:border-ouro focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro"
+              class="flex min-h-14 flex-col justify-center text-left transition-colors hover:text-ouro focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro"
             >
               <span class="font-mono text-xs tracking-wider text-poeira uppercase">
                 ← Edição anterior
@@ -284,28 +296,28 @@ const videoLabel = mediaCounts.videos === 1 ? 'vídeo' : 'vídeos';
               </span>
             </a>
           ) : (
-            <span class="flex min-h-14 items-center rounded-xl border border-grafite/50 bg-pedra/40 px-4 py-3 font-mono text-xs tracking-wider text-poeira uppercase">
+            <span class="flex min-h-14 items-center font-mono text-xs tracking-wider text-poeira uppercase">
               Primeira edição documentada
             </span>
           )
         }
       </div>
 
-      <div class="flex items-stretch">
+      <div class="flex items-stretch py-4 sm:px-4">
         <a
           href="/acervo"
-          class="flex min-h-14 w-full items-center justify-center rounded-xl border border-grafite bg-pedra px-4 py-3 text-center font-mono text-xs font-bold tracking-wider text-ouro uppercase transition-colors hover:border-ouro focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro"
+          class="flex min-h-14 w-full items-center justify-center text-center font-mono text-xs font-bold tracking-wider text-ouro uppercase transition-colors hover:text-algodao focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro"
         >
           Ver todo o Arquivo Vivo
         </a>
       </div>
 
-      <div>
+      <div class="py-4 sm:pl-4">
         {
           nextEdition ? (
             <a
               href={`/acervo/${nextEdition.year}`}
-              class="flex min-h-14 flex-col justify-center rounded-xl border border-grafite bg-pedra px-4 py-3 text-right transition-colors hover:border-ouro focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro"
+              class="flex min-h-14 flex-col justify-center text-right transition-colors hover:text-ouro focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro"
             >
               <span class="font-mono text-xs tracking-wider text-poeira uppercase">
                 Próxima edição →
@@ -315,7 +327,7 @@ const videoLabel = mediaCounts.videos === 1 ? 'vídeo' : 'vídeos';
               </span>
             </a>
           ) : (
-            <span class="flex min-h-14 items-center justify-end rounded-xl border border-grafite/50 bg-pedra/40 px-4 py-3 font-mono text-xs tracking-wider text-poeira uppercase">
+            <span class="flex min-h-14 items-center justify-end font-mono text-xs tracking-wider text-poeira uppercase">
               Edição mais recente do acervo
             </span>
           )

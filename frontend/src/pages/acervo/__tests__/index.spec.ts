@@ -9,8 +9,8 @@ import AcervoIndexPage from '../index.astro';
 const mediaComponentsDir = path.resolve(__dirname, '../../../components/media');
 const acervoPagesDir = path.resolve(__dirname, '..');
 
-describe('SPEC 06 — T4: Página /acervo (Arquivo Vivo Completo — R1, R3, R4, I1, I4)', () => {
-  it('renderiza todos os 57 registros (43 fotos + 14 vídeos) ordenados por edição descendente, filtros acessíveis, MediaLightbox e ZERO <video> no HTML inicial', async () => {
+describe('SPEC 06 & SPEC 08 — T4 & T5: Página /acervo (Arquivo Vivo Completo)', () => {
+  it('renderiza todos os 59 registros (45 fotos + 14 vídeos) ordenados por edição descendente, filtros acessíveis, MediaLightbox e ZERO <video> no HTML inicial', async () => {
     const { getAllByRole, getByRole, document, html, cleanup } =
       await renderAstro(AcervoIndexPage, {
         request: new Request('https://encontroculturalob.com.br/acervo'),
@@ -24,13 +24,13 @@ describe('SPEC 06 — T4: Página /acervo (Arquivo Vivo Completo — R1, R3, R4,
       expect(h1s).toHaveLength(1);
       expect(h1s[0].textContent).toMatch(/Arquivo Vivo/i);
 
-      // I4: Exatamente 57 registros (43 fotos + 14 vídeos)
+      // I4: Exatamente 59 registros (45 fotos + 14 vídeos)
       const items = Array.from(main.querySelectorAll<HTMLElement>('[data-archive-item]'));
-      expect(items).toHaveLength(57);
+      expect(items).toHaveLength(59);
 
       const photos = items.filter((el) => el.dataset.type === 'image');
       const videos = items.filter((el) => el.dataset.type === 'video');
-      expect(photos).toHaveLength(43);
+      expect(photos).toHaveLength(45);
       expect(videos).toHaveLength(14);
 
       // R1: Ordenação decrescente por edição (2020 -> 2019 -> 2018 -> 2017)
@@ -80,13 +80,13 @@ describe('SPEC 06 — T4: Página /acervo (Arquivo Vivo Completo — R1, R3, R4,
       // Contador acessível aria-live="polite" + estado vazio com botão "Limpar filtros"
       const counter = main.querySelector('[data-archive-count]');
       expect(counter?.getAttribute('aria-live')).toBe('polite');
-      expect(counter?.textContent?.trim()).toBe('Exibindo 57 de 57 registros');
+      expect(counter?.textContent?.trim()).toBe('Exibindo 59 de 59 registros');
 
       const emptyState = main.querySelector('[data-archive-empty]');
       expect(emptyState).not.toBeNull();
       expect(emptyState?.textContent).toContain('Limpar filtros');
 
-      // R4: Fotos com <picture>, loading="lazy", decoding="async", object-cover object-top e data-lightbox-src
+      // SPEC 08 (R4, R5): Fotos limpas com <picture>, loading="lazy", decoding="async", sem gradiente escuro cobrindo a foto e sem data-* duplicado no botão
       for (const photoCard of photos) {
         expect(photoCard.querySelector('picture')).not.toBeNull();
         const img = photoCard.querySelector('img');
@@ -94,9 +94,22 @@ describe('SPEC 06 — T4: Página /acervo (Arquivo Vivo Completo — R1, R3, R4,
         expect(img?.getAttribute('loading')).toBe('lazy');
         expect(img?.getAttribute('decoding')).toBe('async');
         expect(img?.className).toContain('object-cover');
-        expect(img?.className).toContain('object-top');
+        expect(img?.className).toMatch(/\bobject-(center|top)\b/);
         expect(photoCard.dataset.lightboxSrc?.length).toBeGreaterThan(0);
+
+        const triggerBtn = photoCard.querySelector<HTMLButtonElement>(
+          'button[data-lightbox-trigger]'
+        );
+        expect(triggerBtn).not.toBeNull();
+        // Metadados separados abaixo da imagem, sem véu escuro sobre a fotografia
+        expect(triggerBtn?.innerHTML).not.toContain('bg-gradient-to-t');
+        // Enxugamento DOM: sem duplicar data-lightbox-src e data-media-id já presentes no <article>
+        expect(triggerBtn?.hasAttribute('data-lightbox-src')).toBe(false);
+        expect(triggerBtn?.hasAttribute('data-media-id')).toBe(false);
       }
+
+      // SPEC 08 (R6c / I7): 100% Dark Street — ZERO bg-lambe
+      expect(html).not.toContain('bg-lambe');
 
       // R4: Vídeos usam VideoFacade em modo botão (sem href) e ZERO <video> no HTML inicial
       const videoFacadeButtons = main.querySelectorAll<HTMLButtonElement>(

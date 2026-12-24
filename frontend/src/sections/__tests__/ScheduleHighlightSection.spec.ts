@@ -7,9 +7,9 @@ import {
 } from '@/data/event-status';
 import ScheduleHighlightSection from '../ScheduleHighlightSection.astro';
 
-describe('SPEC 05 — ScheduleHighlightSection (Papel Lambe-Lambe — R1, R4, E2)', () => {
-  it('renderiza bloco claro Papel Lambe-Lambe em modo acervo_preparacao com grade de referência e CTA para /programacao', async () => {
-    const { getByRole, getByText, container, cleanup } = await renderAstro(
+describe('SPEC 08 — ScheduleHighlightSection (100% Dark Street & Programação Enxuta — R6b, R6c, I6, I7)', () => {
+  it('renderiza bloco 100% Dark Street em modo acervo_preparacao com frase objetiva "em breve", ZERO grade simulada e CTA discreto para /acervo', async () => {
+    const { getByRole, getByText, container, html, cleanup } = await renderAstro(
       ScheduleHighlightSection,
       {
         props: { status: EVENT_STATUS },
@@ -19,18 +19,24 @@ describe('SPEC 05 — ScheduleHighlightSection (Papel Lambe-Lambe — R1, R4, E2
     try {
       const section = container.querySelector('section');
       expect(section).not.toBeNull();
-      expect(section?.className).toContain('bg-lambe');
-      expect(section?.className).toContain('text-tinta');
+      // R6c / I7: 100% Dark Street — ZERO bg-lambe
+      expect(section?.className).not.toContain('bg-lambe');
+      expect(html).not.toContain('bg-lambe');
 
       const heading = getByRole('heading', { level: 2 });
-      expect(heading.textContent).toBeTruthy();
+      expect(heading.textContent).toMatch(/programa[cç][aã]o/i);
 
-      expect(getByText(/Grade de Referência/i)).toBeTruthy();
+      // R6b / I6: apenas frase direta sobre mais informações em breve, SEM grade de horários simulada
+      expect(
+        getByText(/em breve.*mais informa[cç][oõ]es.*programa[cç][aã]o|mais informa[cç][oõ]es.*programa[cç][aã]o.*em breve/i)
+      ).toBeTruthy();
+      expect(container.querySelector('ol')).toBeNull();
+      expect(container.textContent).not.toMatch(/Grade de Referência|14:00|15:00/i);
 
-      const programLink = getByRole('link', { name: /programa[cç][aã]o/i });
-      expect(programLink.getAttribute('href')).toBe('/programacao');
-      expect(programLink.className).toContain('w-full');
-      expect(programLink.className).toContain('sm:w-auto');
+      const archiveLink = getByRole('link', { name: /arquivo vivo|acervo/i });
+      expect(archiveLink.getAttribute('href')).toBe('/acervo');
+      expect(archiveLink.className).toContain('w-full');
+      expect(archiveLink.className).toContain('sm:w-auto');
 
       expect(container.querySelectorAll('[style]')).toHaveLength(0);
     } finally {
@@ -38,7 +44,7 @@ describe('SPEC 05 — ScheduleHighlightSection (Papel Lambe-Lambe — R1, R4, E2
     }
   });
 
-  it('alterna automaticamente para programação confirmada quando eventStatus é edicao_anunciada (R4)', async () => {
+  it('alterna automaticamente para programação confirmada em Dark Street quando eventStatus é edicao_anunciada (R4, R6c)', async () => {
     const announcedStatus = validateEventStatus({
       state: 'edicao_anunciada',
       nextEditionNumber: 5,
@@ -56,7 +62,7 @@ describe('SPEC 05 — ScheduleHighlightSection (Papel Lambe-Lambe — R1, R4, E2
       },
     }) as EventStatusEdicaoAnunciada;
 
-    const { getByRole, getByText, container, cleanup } = await renderAstro(
+    const { getByRole, getByText, container, html, cleanup } = await renderAstro(
       ScheduleHighlightSection,
       {
         props: { status: announcedStatus },
@@ -64,6 +70,7 @@ describe('SPEC 05 — ScheduleHighlightSection (Papel Lambe-Lambe — R1, R4, E2
     );
 
     try {
+      expect(html).not.toContain('bg-lambe');
       expect(getByText(/5ª Edição Confirmada/i)).toBeTruthy();
       const timeEl = container.querySelector('time');
       expect(timeEl?.getAttribute('datetime')).toBe('2026-08-15');

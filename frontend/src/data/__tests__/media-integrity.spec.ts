@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import sharp from 'sharp';
 import { describe, expect, it } from 'vitest';
 
 const frontendRoot = path.resolve(__dirname, '../../..');
@@ -72,7 +73,7 @@ describe('SPEC 04 — T2: Integridade do Pipeline de 67 Mídias + 4 Posters (R2,
     }
   });
 
-  it('possui exatamente 57 imagens otimizáveis em frontend/src/assets/media/ (43 fotos + 14 posters) com zero arquivos órfãos', () => {
+  it('possui exatamente 45 imagens otimizáveis em frontend/src/assets/media/ e 59 registros (45 fotos + 14 vídeos) com zero arquivos órfãos', () => {
     expect(fs.existsSync(srcAssetsMediaDir)).toBe(true);
     expect(fs.existsSync(contentGalleryFile)).toBe(true);
 
@@ -81,7 +82,7 @@ describe('SPEC 04 — T2: Integridade do Pipeline de 67 Mídias + 4 Posters (R2,
       (f) => !IMAGE_EXTENSIONS.has(path.extname(f).toLowerCase())
     );
     expect(nonImageFiles).toEqual([]);
-    expect(assetFiles).toHaveLength(57);
+    expect(assetFiles).toHaveLength(45);
 
     const galleryItems = JSON.parse(
       fs.readFileSync(contentGalleryFile, 'utf-8')
@@ -90,8 +91,8 @@ describe('SPEC 04 — T2: Integridade do Pipeline de 67 Mídias + 4 Posters (R2,
     const photoItems = galleryItems.filter((item) => item.type === 'image');
     const videoItems = galleryItems.filter((item) => item.type === 'video');
 
-    expect(galleryItems).toHaveLength(57);
-    expect(photoItems).toHaveLength(43);
+    expect(galleryItems).toHaveLength(59);
+    expect(photoItems).toHaveLength(45);
     expect(videoItems).toHaveLength(14);
 
     const galleryBaseDir = path.dirname(contentGalleryFile);
@@ -122,8 +123,8 @@ describe('SPEC 04 — T2: Integridade do Pipeline de 67 Mídias + 4 Posters (R2,
       referencedVideos.add(resolvedVideo);
     }
 
-    // 43 fotos distintas + 14 posters distintos = 57 assets únicos, zero órfãos
-    expect(referencedAssets.size).toBe(57);
+    // Todos os 45 assets de src/assets/media/ referenciados, zero órfãos
+    expect(referencedAssets.size).toBe(45);
     const orphanAssets = assetFiles.filter((filePath) => !referencedAssets.has(filePath));
     expect(orphanAssets).toEqual([]);
 
@@ -171,7 +172,7 @@ describe('SPEC 04 — T2: Integridade do Pipeline de 67 Mídias + 4 Posters (R2,
       totalVideos += edition.videoCount;
     }
 
-    expect(totalPhotos).toBe(43);
+    expect(totalPhotos).toBe(45);
     expect(totalVideos).toBe(14);
 
     // 5 modalidades com coverImage válido em src/assets/media/
@@ -189,5 +190,76 @@ describe('SPEC 04 — T2: Integridade do Pipeline de 67 Mídias + 4 Posters (R2,
       expect(fs.existsSync(coverAbs)).toBe(true);
       expect(coverAbs.startsWith(srcAssetsMediaDir)).toBe(true);
     }
+  });
+});
+
+describe('SPEC 08 — T1 & T2: Normalização EXIF e Curadoria HD de Capas (R1, R2, I1, I2)', () => {
+  it('T1 (R1, I1): garante que 100% das imagens em src/assets/media/ possuem EXIF orientation === 1 ou undefined (zero foto deitada)', async () => {
+    const assetFiles = listFilesRecursive(srcAssetsMediaDir).filter((filePath) =>
+      IMAGE_EXTENSIONS.has(path.extname(filePath).toLowerCase())
+    );
+    expect(assetFiles).toHaveLength(45);
+
+    const rotatedFiles: string[] = [];
+
+    for (const filePath of assetFiles) {
+      const metadata = await sharp(filePath).metadata();
+      if (metadata.orientation !== undefined && metadata.orientation > 1) {
+        rotatedFiles.push(
+          `${path.relative(srcAssetsMediaDir, filePath)} (orientation=${metadata.orientation})`
+        );
+      }
+    }
+
+    expect(rotatedFiles).toEqual([]);
+  });
+
+  it('T2 (R2, I2): garante que todas as coverImage de editions e modalities têm lado maior >= 1080px e ZERO referência a *_thumb.jpg', async () => {
+    const editionFiles = fs
+      .readdirSync(contentEditionsDir)
+      .filter((name) => name.endsWith('.json'))
+      .sort();
+    const modalityFiles = fs
+      .readdirSync(contentModalitiesDir)
+      .filter((name) => name.endsWith('.json'))
+      .sort();
+
+    const lowResOrThumbViolations: string[] = [];
+
+    for (const fileName of editionFiles) {
+      const editionPath = path.join(contentEditionsDir, fileName);
+      const edition = JSON.parse(fs.readFileSync(editionPath, 'utf-8')) as RawEdition;
+      if (/_thumb\./i.test(edition.coverImage)) {
+        lowResOrThumbViolations.push(`editions/${fileName}: usa thumbnail (${edition.coverImage})`);
+      }
+      const coverAbs = path.resolve(contentEditionsDir, edition.coverImage);
+      const meta = await sharp(coverAbs).metadata();
+      const longestEdge = Math.max(meta.width ?? 0, meta.height ?? 0);
+      if (longestEdge < 1080) {
+        lowResOrThumbViolations.push(
+          `editions/${fileName}: ${meta.width}x${meta.height} (< 1080px)`
+        );
+      }
+    }
+
+    for (const fileName of modalityFiles) {
+      const modalityPath = path.join(contentModalitiesDir, fileName);
+      const modality = JSON.parse(fs.readFileSync(modalityPath, 'utf-8')) as RawModality;
+      if (/_thumb\./i.test(modality.coverImage)) {
+        lowResOrThumbViolations.push(
+          `modalities/${fileName}: usa thumbnail (${modality.coverImage})`
+        );
+      }
+      const coverAbs = path.resolve(contentModalitiesDir, modality.coverImage);
+      const meta = await sharp(coverAbs).metadata();
+      const longestEdge = Math.max(meta.width ?? 0, meta.height ?? 0);
+      if (longestEdge < 1080) {
+        lowResOrThumbViolations.push(
+          `modalities/${fileName}: ${meta.width}x${meta.height} (< 1080px)`
+        );
+      }
+    }
+
+    expect(lowResOrThumbViolations).toEqual([]);
   });
 });

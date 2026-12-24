@@ -61,6 +61,11 @@ describe('SPEC 05 — T3: HeroSection Dinâmico & Mobile-First (R1, R3, R4, I1, 
       expect(heroImg.getAttribute('fetchpriority')).toBe('high');
       expect(container.querySelector('picture')).not.toBeNull();
 
+      // SPEC 08 (R4): fotografia limpa sem duplo overlay escuro sufocante (sem bg-asfalto/70)
+      expect(container.innerHTML).not.toContain('bg-asfalto/70');
+      expect(container.innerHTML).toContain('bg-gradient-to-t');
+      expect(container.innerHTML).not.toContain('bg-lambe');
+
       // Zero botões mortos e zero style inline
       expect(container.querySelectorAll('button')).toHaveLength(0);
       expect(container.querySelectorAll('a button')).toHaveLength(0);

@@ -9,8 +9,8 @@ import SobrePage from '../sobre.astro';
 const sobrePagePath = path.resolve(__dirname, '../sobre.astro');
 const EXPECTED_YEARS = [2017, 2018, 2019, 2020] as const;
 
-describe('SPEC 07 — T4: Página /sobre (R4, I1, I4)', () => {
-  it('renderiza exatamente 1 <h1>, história real desde 2017, linha do tempo com links /acervo/2017..2020, manifesto do Sertão Alagoano e créditos autênticos (R4, I1, I4)', async () => {
+describe('SPEC 07 & SPEC 08 — T4 & T5: Página /sobre 100% Dark Street com Brasão Oficial', () => {
+  it('renderiza exatamente 1 <h1>, brasão oficial Nordeste ECOB, história real desde 2017, linha do tempo com links /acervo/2017..2020, manifesto Dark Street (ZERO bg-lambe) e créditos autênticos', async () => {
     const { getAllByRole, getByRole, document, html, cleanup } =
       await renderAstro(SobrePage);
 
@@ -36,7 +36,13 @@ describe('SPEC 07 — T4: Página /sobre (R4, I1, I4)', () => {
       expect(main.textContent).toContain('Free Step');
       expect(main.textContent).toContain('Nordeste ECOB');
 
-      // R4: Linha do tempo visual das 4 edições com fotos reais e links clicáveis para /acervo/2017..2020
+      // SPEC 08 (R2): Brasão oficial Nordeste ECOB valorizado em /sobre
+      const emblemImg = main.querySelector<HTMLImageElement>(
+        'img[alt*="brasão" i], img[alt*="Nordeste ECOB" i]'
+      );
+      expect(emblemImg).not.toBeNull();
+
+      // R4: Linha do tempo visual das 4 edições com fotos reais HD e links clicáveis para /acervo/2017..2020
       const timeline = main.querySelector('section#linha-do-tempo');
       expect(timeline).not.toBeNull();
 
@@ -46,7 +52,7 @@ describe('SPEC 07 — T4: Página /sobre (R4, I1, I4)', () => {
         expect(img.getAttribute('loading')).toBe('lazy');
         expect(img.getAttribute('decoding')).toBe('async');
         expect(img.className).toContain('object-cover');
-        expect(img.className).toContain('object-top');
+        expect(img.className).toMatch(/\bobject-(center|top)\b/);
       }
 
       const timelineLinks = within(timeline as HTMLElement)
@@ -56,11 +62,11 @@ describe('SPEC 07 — T4: Página /sobre (R4, I1, I4)', () => {
         expect(timelineLinks).toContain(`/acervo/${year}`);
       }
 
-      // R4: Manifesto em superfície Papel Lambe-Lambe
+      // SPEC 08 (R6c / I7): Manifesto em 100% Dark Street — ZERO bg-lambe em toda a página
       const manifesto = main.querySelector('section#manifesto');
       expect(manifesto).not.toBeNull();
-      expect(manifesto?.className).toContain('bg-lambe');
-      expect(manifesto?.className).toContain('text-tinta');
+      expect(manifesto?.className).not.toContain('bg-lambe');
+      expect(html).not.toContain('bg-lambe');
       expect(manifesto?.textContent).toMatch(/juventude/i);
       expect(manifesto?.textContent).toMatch(/Sert[aã]o Alagoano/i);
 

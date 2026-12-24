@@ -6,61 +6,50 @@ import SectionWrapper from '@/components/ui/SectionWrapper.astro';
 <div data-home-section="community-cta">
   <SectionWrapper
     id="comunidade"
-    surface="pedra"
-    bordered
+    surface="asfalto"
     grain
     ariaLabelledby="comunidade-heading"
   >
     <div
-      class="relative overflow-hidden rounded-2xl border border-ouro/40 bg-asfalto p-6 sm:p-10 lg:p-12"
+      class="flex flex-col gap-6 border-t-2 border-ouro pt-8 lg:flex-row lg:items-end lg:justify-between lg:gap-10"
     >
-      <div
-        aria-hidden="true"
-        class="pointer-events-none absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-ouro via-terracota to-ouro"
-      />
-
-      <div
-        class="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between lg:gap-10"
-      >
-        <div class="max-w-2xl space-y-3">
-          <p
-            class="font-mono text-xs font-bold tracking-widest text-terracota uppercase"
-          >
-            Cultura Hip Hop no Interior de Alagoas
-          </p>
-          <h2
-            id="comunidade-heading"
-            class="font-display text-4xl leading-[0.95] font-black tracking-tight text-algodao uppercase sm:text-5xl"
-          >
-            Fortaleça a história que o Sertão escreveu na rua
-          </h2>
-          <p class="text-sm leading-relaxed text-poeira sm:text-base">
-            Conheça a linha do tempo completa do Encontro Cultural de Ouro
-            Branco desde 2017, revisite as batalhas e compartilhe os registros
-            do Arquivo Vivo mantendo os créditos dos dançarinos e crews.
-          </p>
-        </div>
-
-        <div
-          class="flex w-full shrink-0 flex-col gap-3 sm:w-auto sm:flex-row lg:flex-col xl:flex-row"
+      <div class="max-w-2xl space-y-3">
+        <p
+          class="font-mono text-xs font-bold tracking-widest text-terracota uppercase"
         >
-          <Button
-            variant="primary"
-            size="lg"
-            href="/sobre"
-            class="w-full sm:w-auto"
-          >
-            Conhecer a história do ECOB
-          </Button>
-          <Button
-            variant="secondary"
-            size="lg"
-            href="/acervo"
-            class="w-full sm:w-auto"
-          >
-            Explorar o Arquivo Vivo
-          </Button>
-        </div>
+          Cultura Hip Hop no Sertão Alagoano
+        </p>
+        <h2
+          id="comunidade-heading"
+          class="font-display text-4xl leading-[0.94] font-black tracking-tight text-algodao uppercase sm:text-5xl lg:text-6xl"
+        >
+          A história que o Sertão escreveu na rua
+        </h2>
+        <p class="text-sm leading-relaxed text-poeira sm:text-base">
+          Reviva a linha do tempo desde 2017 e compartilhe os registros reais do
+          ECOB preservando os créditos das crews.
+        </p>
+      </div>
+
+      <div
+        class="flex w-full shrink-0 flex-col gap-3 sm:w-auto sm:flex-row"
+      >
+        <Button
+          variant="primary"
+          size="lg"
+          href="/sobre"
+          class="w-full sm:w-auto"
+        >
+          História do ECOB
+        </Button>
+        <Button
+          variant="secondary"
+          size="lg"
+          href="/acervo"
+          class="w-full sm:w-auto"
+        >
+          Arquivo Vivo
+        </Button>
       </div>
     </div>
   </SectionWrapper>

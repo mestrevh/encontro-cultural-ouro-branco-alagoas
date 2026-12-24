@@ -17,9 +17,10 @@ describe('SPEC 03 — T3: Header (R3, R7b, R8, I1, I2)', () => {
       const header = getByRole('banner');
       expect(header.tagName.toLowerCase()).toBe('header');
 
-      // Marca ECOB — Ouro Branco/AL linkando para /
+      // Marca ECOB — Ouro Branco/AL com emblema autoral linkando para /
       const brandLink = getByRole('link', { name: /ecob.*ouro branco\/al/i });
       expect(brandLink.getAttribute('href')).toBe('/');
+      expect(brandLink.querySelector('svg[aria-hidden="true"]')).not.toBeNull();
 
       // Navegação principal desktop com as 5 rotas reais
       const desktopNav = getByRole('navigation', {
@@ -79,6 +80,12 @@ describe('SPEC 03 — T3: Header (R3, R7b, R8, I1, I2)', () => {
         name: 'Acervo',
       });
       expect(acervoLink.getAttribute('aria-current')).toBe('page');
+      // SPEC 08 (R6): indicador editorial limpo (borda inferior dourada) sem caixinha quadrada de formulário
+      expect(acervoLink.className).toContain('border-b-2');
+      expect(acervoLink.className).toContain('border-ouro');
+      expect(acervoLink.className).toContain('text-ouro');
+      expect(acervoLink.className).not.toContain('border-ouro/40');
+      expect(acervoLink.className).not.toContain('bg-pedra');
 
       const inicioLink = within(desktopNav).getByRole('link', {
         name: 'Início',

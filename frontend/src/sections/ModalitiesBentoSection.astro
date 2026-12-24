@@ -4,6 +4,11 @@ import { Picture } from 'astro:assets';
 import Badge from '@/components/ui/Badge.astro';
 import Button from '@/components/ui/Button.astro';
 import SectionWrapper from '@/components/ui/SectionWrapper.astro';
+import {
+  IMAGE_PRESETS,
+  getObjectPositionForImage,
+  getResponsiveWidths,
+} from '@/lib/image-presets';
 
 export interface ModalityCardItem {
   slug: string;
@@ -58,25 +63,20 @@ function getBentoSpanClasses(index: number): string {
   >
     <div class="flex flex-col gap-8 lg:gap-10">
       <div
-        class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between"
+        class="flex flex-col gap-4 border-b border-grafite pb-6 md:flex-row md:items-end md:justify-between"
       >
-        <div class="max-w-2xl space-y-2.5">
+        <div class="max-w-2xl space-y-2">
           <p
             class="font-mono text-xs font-bold tracking-widest text-ouro uppercase"
           >
-            Na Pista &amp; Na Roda • 5 Modalidades
+            Na Pista &amp; Na Roda • 5 Frentes
           </p>
           <h2
             id="modalidades-heading"
-            class="font-display text-4xl leading-[0.96] font-black tracking-tight text-algodao uppercase sm:text-5xl lg:text-6xl"
+            class="font-display text-4xl leading-[0.94] font-black tracking-tight text-algodao uppercase sm:text-5xl lg:text-6xl"
           >
-            Modalidades &amp; Batalhas do ECOB
+            Modalidades &amp; Batalhas
           </h2>
-          <p class="text-sm leading-relaxed text-poeira sm:text-base">
-            Do Breaking 1vs1 e 2vs2 às Batalhas Kids, Free Step e Cyphers
-            abertas: cada frente celebra técnica, musicalidade e respeito na
-            quadra de Ouro Branco - AL.
-          </p>
         </div>
 
         <Button
@@ -94,60 +94,70 @@ function getBentoSpanClasses(index: number): string {
         class="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-5 lg:grid-cols-6"
       >
         {
-          orderedModalities.map((modality, index) => (
-            <article
-              class:list={[
-                'group relative overflow-hidden rounded-xl border border-grafite bg-pedra transition-colors duration-200 hover:border-ouro',
-                getBentoSpanClasses(index),
-              ]}
-            >
-              <a
-                href={`/batalhas#${modality.slug}`}
-                class="flex h-full min-h-72 flex-col justify-end focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro sm:min-h-80"
-              >
-                <div class="absolute inset-0 overflow-hidden">
-                  <Picture
-                    src={modality.coverImage}
-                    formats={['avif', 'webp']}
-                    widths={[360, 640, 960]}
-                    sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                    alt={`Registro real da modalidade ${modality.name} no Encontro Cultural de Ouro Branco`}
-                    loading="lazy"
-                    decoding="async"
-                    class="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]"
-                  />
-                  <div
-                    aria-hidden="true"
-                    class="absolute inset-0 bg-gradient-to-t from-asfalto via-asfalto/70 to-asfalto/25"
-                  />
-                </div>
+          orderedModalities.map((modality, index) => {
+            const widths = getResponsiveWidths(
+              modality.coverImage.width,
+              'bento'
+            );
+            const objectPos = getObjectPositionForImage(
+              modality.coverImage.width,
+              modality.coverImage.height
+            );
 
-                <div class="relative z-10 flex flex-col gap-2.5 p-5 sm:p-6">
-                  <div class="flex items-center justify-between gap-2">
-                    <Badge tone={index === 2 ? 'terracota' : 'ouro'}>
-                      {modality.format}
-                    </Badge>
-                    <span class="font-mono text-xs font-bold tracking-wider text-poeira uppercase">
-                      0{index + 1}
-                    </span>
+            return (
+              <article
+                class:list={[
+                  'group relative overflow-hidden rounded-md border border-grafite bg-pedra transition-colors duration-200 hover:border-ouro',
+                  getBentoSpanClasses(index),
+                ]}
+              >
+                <a
+                  href={`/batalhas#${modality.slug}`}
+                  class="flex h-full min-h-72 flex-col justify-end focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro sm:min-h-80"
+                >
+                  <div class="absolute inset-0 overflow-hidden">
+                    <Picture
+                      src={modality.coverImage}
+                      formats={[...IMAGE_PRESETS.bento.formats]}
+                      widths={widths}
+                      quality={IMAGE_PRESETS.bento.quality}
+                      sizes={IMAGE_PRESETS.bento.sizes}
+                      alt={`Registro real da modalidade ${modality.name} no Encontro Cultural de Ouro Branco`}
+                      loading="lazy"
+                      decoding="async"
+                      class:list={[
+                        'h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]',
+                        objectPos,
+                      ]}
+                    />
+                    <div
+                      aria-hidden="true"
+                      class="absolute inset-0 bg-gradient-to-t from-asfalto via-asfalto/45 to-transparent"
+                    />
                   </div>
 
-                  <h3 class="font-display text-3xl leading-none font-black tracking-tight text-algodao uppercase transition-colors group-hover:text-ouro sm:text-4xl">
-                    {modality.name}
-                  </h3>
+                  <div class="relative z-10 flex flex-col gap-2 p-5 sm:p-6">
+                    <div class="flex items-center justify-between gap-2">
+                      <Badge tone={index === 2 ? 'terracota' : 'ouro'}>
+                        {modality.format}
+                      </Badge>
+                      <span class="font-mono text-xs font-bold tracking-wider text-algodao/80 uppercase">
+                        0{index + 1}
+                      </span>
+                    </div>
 
-                  <p class="line-clamp-2 text-sm leading-relaxed text-algodao/85">
-                    {modality.tagline}
-                  </p>
+                    <h3 class="font-display text-3xl leading-none font-black tracking-tight text-algodao uppercase transition-colors group-hover:text-ouro sm:text-4xl">
+                      {modality.name}
+                    </h3>
 
-                  <span class="mt-1 inline-flex items-center gap-1.5 font-mono text-xs font-bold tracking-wider text-ouro uppercase">
-                    <span>Explorar modalidade</span>
-                    <span aria-hidden="true">→</span>
-                  </span>
-                </div>
-              </a>
-            </article>
-          ))
+                    <p class="line-clamp-2 text-sm leading-snug text-algodao/90">
+                      {modality.tagline}
+                    </p>
+                  </div>
+                </a>
+              </article>
+            );
+          })
         }
       </div>
     </div>

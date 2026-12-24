@@ -54,6 +54,9 @@ describe('SPEC 05 — T2: VideoFacade Mobile-First (R2, I3, I4)', () => {
       const playIcon = link.querySelector('svg[aria-hidden="true"]');
       expect(playIcon).not.toBeNull();
 
+      // SPEC 08 (R4): poster limpo sem véu escuro from-asfalto/95 esmagando a imagem
+      expect(html).not.toContain('from-asfalto/95');
+
       // Invariante I3: NUNCA emitir tag <video> no HTML inicial
       expect(container.querySelector('video')).toBeNull();
       expect(html.toLowerCase()).not.toContain('<video');
