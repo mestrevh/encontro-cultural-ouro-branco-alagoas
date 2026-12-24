@@ -20,6 +20,7 @@
 
 - [spec-model.md](./spec-model.md) — Template oficial de Spec do projeto.
 - [brainstorm-referencias.md](./brainstorm-referencias.md) — Auditoria do repositório, síntese de referências (Astro GitHub + Hip Hop/Eventos Culturais) e ADRs.
+- [pesquisa-carrossel-e-referencias.md](./pesquisa-carrossel-e-referencias.md) — Pesquisa multiagente no GitHub (carrosséis Astro/Vanilla TS/WAI-ARIA) e fora do GitHub (sites de eventos, timelines históricas e modalidades) para a Onda 5.
 
 ---
 
@@ -35,6 +36,9 @@
 | **06** | [06-arquivo-vivo-galeria-lightbox.md](./06-arquivo-vivo-galeria-lightbox.md) | Onda 3 — Experiência | `SPEC 02`, `SPEC 03`, `SPEC 04` | `feature/spec-06-arquivo-vivo` | `Concluída` |
 | **07** | [07-batalhas-programacao-sobre-info.md](./07-batalhas-programacao-sobre-info.md) | Onda 3 — Experiência | `SPEC 02`, `SPEC 03`, `SPEC 04` | `feature/spec-07-batalhas-prog-sobre` | `Concluída` |
 | **08** | [08-refinamento-visual-midia-hd-console.md](./08-refinamento-visual-midia-hd-console.md) | Onda 4 — Refinamento & Qualidade | `SPEC 01`–`07` | `feature/spec-08-refinamento-visual-midia` | `Concluída` |
+| **09** | [09-carrossel-hero-mobile-first.md](./09-carrossel-hero-mobile-first.md) | Onda 5 — Evolução Editorial & Experiência | `SPEC 05`, `SPEC 08` | `feature/spec-09-10-11-carrossel-historia-modalidades` | `Concluída` |
+| **10** | [10-acervo-historia-linha-do-tempo.md](./10-acervo-historia-linha-do-tempo.md) | Onda 5 — Evolução Editorial & Experiência | `SPEC 04`, `SPEC 06`, `SPEC 08` | `feature/spec-09-10-11-carrossel-historia-modalidades` | `Concluída` |
+| **11** | [11-renomeacao-batalhas-para-modalidades.md](./11-renomeacao-batalhas-para-modalidades.md) | Onda 5 — Evolução Editorial & Experiência | `SPEC 03`, `SPEC 05`, `SPEC 07`, `SPEC 08` | `feature/spec-09-10-11-carrossel-historia-modalidades` | `Concluída` |
 
 ---
 
