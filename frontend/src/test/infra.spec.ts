@@ -133,6 +133,15 @@ describe('SPEC 01 — Infraestrutura, Build Astro 7/Vite 8 & Deploy Cloudflare S
       expect(astroConfigRaw).toMatch(/https:\/\//);
       expect(astroConfigRaw).toMatch(/integrations\s*:\s*\[[\s\S]*sitemap\(/);
     });
+
+    it('SPEC 08 — T4 (R5, I4): desativa devToolbar e configura prefetch sob toque (tap / prefetchAll: false) em astro.config.mjs', () => {
+      const astroConfigPath = path.join(frontendRoot, 'astro.config.mjs');
+      const astroConfigRaw = fs.readFileSync(astroConfigPath, 'utf-8');
+
+      expect(astroConfigRaw).toMatch(/devToolbar\s*:\s*\{[\s\S]*enabled\s*:\s*false/);
+      expect(astroConfigRaw).toMatch(/prefetch\s*:\s*\{[\s\S]*prefetchAll\s*:\s*false/);
+      expect(astroConfigRaw).toMatch(/prefetch\s*:\s*\{[\s\S]*defaultStrategy\s*:\s*['"]tap['"]/);
+    });
   });
 
   describe('T2 (R4, I4): Configuração TypeScript strict e resolução do alias @/*', () => {

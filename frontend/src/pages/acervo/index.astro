@@ -32,7 +32,7 @@ const optimizedOg = leadEdition?.coverImage
       src: leadEdition.coverImage,
       format: 'jpeg',
       width: Math.min(leadEdition.coverImage.width, 1200),
-      quality: 82,
+      quality: 86,
     })
   : undefined;
 
@@ -65,29 +65,28 @@ const pageDescription = `Explore os ${mediaCounts.total} registros históricos r
         </Badge>
       </div>
 
-      <div class="max-w-3xl space-y-3">
+      <div class="max-w-3xl space-y-2.5">
         <h1
           id="acervo-hero-heading"
-          class="font-display text-5xl leading-[0.94] font-black tracking-tight text-balance text-algodao uppercase sm:text-6xl lg:text-7xl"
+          class="font-display text-5xl leading-[0.92] font-black tracking-tight text-balance text-algodao uppercase sm:text-6xl lg:text-7xl"
         >
           Arquivo Vivo do <span class="text-ouro">ECOB</span>
         </h1>
         <p class="text-base leading-relaxed text-poeira sm:text-lg">
-          Cada foto e cada vídeo preserva a caminhada do Breaking, Free Step e
-          da Cultura Hip Hop em Ouro Branco - AL. Filtre por edição, tipo ou
-          modalidade — os vídeos só carregam quando você aperta o play.
+          Memória fotográfica e audiovisual do Breaking e Free Step em Ouro
+          Branco - AL. Vídeos sob demanda para respeitar seu 4G.
         </p>
       </div>
 
       <nav
         aria-label="Acessar páginas dedicadas por edição"
-        class="grid grid-cols-2 gap-3 sm:grid-cols-4"
+        class="grid grid-cols-2 border-y border-grafite sm:grid-cols-4 sm:divide-x sm:divide-grafite"
       >
         {
           editions.map((edition) => (
             <a
               href={`/acervo/${edition.year}`}
-              class="group flex min-h-12 flex-col justify-between gap-1 rounded-xl border border-grafite bg-pedra p-3.5 transition-colors hover:border-ouro focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro sm:p-4"
+              class="group flex min-h-12 flex-col justify-between gap-1 border-b border-grafite/70 py-4 pr-4 transition-colors hover:text-ouro focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro sm:border-b-0 sm:px-5 sm:first:pl-0 sm:last:pr-0"
             >
               <div class="flex items-center justify-between gap-2">
                 <span class="font-mono text-xs font-bold tracking-wider text-ouro uppercase">

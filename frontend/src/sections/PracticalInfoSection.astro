@@ -1,33 +1,36 @@
 ---
 import SectionWrapper from '@/components/ui/SectionWrapper.astro';
 
-const PRACTICAL_CARDS = [
+const PRACTICAL_ITEMS = [
   {
+    index: '01',
     eyebrow: 'Localização',
     title: 'Ouro Branco — Sertão Alagoano',
     description:
-      'Realizado em Ouro Branco - Alagoas, no Alto Sertão Alagoano, com acesso rodoviário principal pela AL-130 ligando a cidade a Santana do Ipanema, Maravilha e demais municípios do Nordeste.',
-    linkLabel: 'Ver como chegar a Ouro Branco',
-    href: '/programacao#como-chegar',
-    icon: 'pin',
+      'Alto Sertão de Alagoas, com acesso pela rodovia AL-130 via Santana do Ipanema e Maravilha.',
+    linkLabel: 'Abrir no Google Maps',
+    href: 'https://www.google.com/maps/search/?api=1&query=Ouro+Branco,+AL',
+    external: true,
   },
   {
-    eyebrow: 'Entrada & Participação',
-    title: 'Acesso Gratuito & Comunitário',
+    index: '02',
+    eyebrow: 'Acesso Comunitário',
+    title: 'Entrada Gratuita',
     description:
-      'O ECOB é construído como encontro cultural comunitário e aberto: zero cobrança de ingresso para assistir e acolhimento direto às crews locais e visitantes.',
-    linkLabel: 'Tirar dúvidas no FAQ oficial',
-    href: '/programacao#faq',
-    icon: 'ticket',
+      'Encontro independente construído pela comunidade: aberto para crews, jovens e famílias sem ingresso pago.',
+    linkLabel: 'Conhecer a história do ECOB',
+    href: '/sobre',
+    external: false,
   },
   {
-    eyebrow: 'Convivência',
-    title: 'Código da Roda & Famílias',
+    index: '03',
+    eyebrow: 'Ética na Quadra',
+    title: 'Código da Roda',
     description:
-      'Respeito ao beat, ao oponente e ao público. Crianças, jovens iniciantes e familiares são sempre bem-vindos na quadra, nas cyphers abertas e na Batalha Kids.',
-    linkLabel: 'Conhecer a cultura das batalhas',
-    href: '/batalhas',
-    icon: 'community',
+      'Respeito ao beat, ao oponente e às crianças da Batalha Kids. Quem entra na roda honra a cultura.',
+    linkLabel: 'Ler o Código da Roda',
+    href: '/batalhas#codigo-da-roda',
+    external: false,
   },
 ] as const;
 ---
@@ -35,105 +38,53 @@ const PRACTICAL_CARDS = [
 <div data-home-section="practical-info">
   <SectionWrapper
     id="informacoes-praticas"
-    surface="asfalto"
+    surface="pedra"
+    bordered
     ariaLabelledby="info-praticas-heading"
   >
-    <div class="flex flex-col gap-8 lg:gap-10">
-      <div class="max-w-2xl space-y-2.5">
+    <div class="flex flex-col gap-8">
+      <div class="max-w-2xl space-y-2">
         <p
           class="font-mono text-xs font-bold tracking-widest text-ouro uppercase"
         >
-          Guia Rápido • Chegada &amp; Convivência
+          Chegada &amp; Convivência
         </p>
         <h2
           id="info-praticas-heading"
-          class="font-display text-4xl leading-[0.96] font-black tracking-tight text-algodao uppercase sm:text-5xl lg:text-6xl"
+          class="font-display text-4xl leading-[0.94] font-black tracking-tight text-algodao uppercase sm:text-5xl"
         >
-          Informações Práticas para Chegar Junto
+          Como Chegar Junto
         </h2>
       </div>
 
-      <div class="grid grid-cols-1 gap-4 md:grid-cols-3 md:gap-5">
+      <div
+        class="grid grid-cols-1 divide-y divide-grafite border-y border-grafite md:grid-cols-3 md:divide-x md:divide-y-0"
+      >
         {
-          PRACTICAL_CARDS.map((card) => (
-            <article class="flex flex-col justify-between gap-5 rounded-xl border border-grafite bg-pedra p-6">
+          PRACTICAL_ITEMS.map((item) => (
+            <article class="flex flex-col justify-between gap-5 py-6 md:px-6 md:first:pl-0 md:last:pr-0">
               <div class="space-y-3">
-                <div class="flex items-center justify-between gap-2">
-                  <span class="font-mono text-xs font-bold tracking-widest text-ouro uppercase">
-                    {card.eyebrow}
-                  </span>
-                  <span
-                    aria-hidden="true"
-                    class="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-grafite bg-asfalto text-ouro"
-                  >
-                    {card.icon === 'pin' && (
-                      <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        width="18"
-                        height="18"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="2"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                      >
-                        <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
-                        <circle cx="12" cy="10" r="3" />
-                      </svg>
-                    )}
-                    {card.icon === 'ticket' && (
-                      <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        width="18"
-                        height="18"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="2"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                      >
-                        <circle cx="12" cy="12" r="10" />
-                        <path d="m9 12 2 2 4-4" />
-                      </svg>
-                    )}
-                    {card.icon === 'community' && (
-                      <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        width="18"
-                        height="18"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="2"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                      >
-                        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
-                        <circle cx="9" cy="7" r="4" />
-                        <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
-                        <path d="M16 3.13a4 4 0 0 1 0 7.75" />
-                      </svg>
-                    )}
-                  </span>
-                </div>
+                <span class="font-mono text-xs font-bold tracking-widest text-ouro uppercase">
+                  {item.index} // {item.eyebrow}
+                </span>
 
                 <h3 class="font-display text-2xl leading-tight font-black tracking-tight text-algodao uppercase sm:text-3xl">
-                  {card.title}
+                  {item.title}
                 </h3>
 
                 <p class="text-sm leading-relaxed text-poeira">
-                  {card.description}
+                  {item.description}
                 </p>
               </div>
 
               <a
-                href={card.href}
-                class="inline-flex min-h-12 items-center justify-between gap-2 border-t border-grafite pt-3 font-mono text-xs font-bold tracking-wider text-ouro uppercase transition-colors hover:text-algodao focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro"
+                href={item.href}
+                target={item.external ? '_blank' : undefined}
+                rel={item.external ? 'noopener noreferrer' : undefined}
+                class="inline-flex min-h-12 items-center justify-between gap-2 border-t border-grafite/70 pt-3 font-mono text-xs font-bold tracking-wider text-ouro uppercase transition-colors hover:text-algodao focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro"
               >
-                <span>{card.linkLabel}</span>
-                <span aria-hidden="true">→</span>
+                <span>{item.linkLabel}</span>
+                <span aria-hidden="true">{item.external ? '↗' : '→'}</span>
               </a>
             </article>
           ))

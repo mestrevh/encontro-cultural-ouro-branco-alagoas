@@ -54,9 +54,9 @@ describe('SPEC 04 — T3: Validação Zod de Content Collections & Verdade Cultu
     expect(combinedText).not.toMatch(/folcl[oó]ric/i);
   });
 
-  it('valida todos os 57 itens de gallery.json contra galleryItemJsonSchema com alts descritivos e IDs únicos', () => {
+  it('valida todos os 59 itens de gallery.json contra galleryItemJsonSchema com alts descritivos e IDs únicos', () => {
     const rawItems = JSON.parse(fs.readFileSync(contentGalleryFile, 'utf-8')) as unknown[];
-    expect(rawItems).toHaveLength(57);
+    expect(rawItems).toHaveLength(59);
 
     const ids = new Set<string>();
     const parsedItems = rawItems.map((raw) => {

@@ -20,8 +20,8 @@ const EXPECTED_SECTION_ORDER = [
   'community-cta',
 ] as const;
 
-describe('SPEC 05 — T1: Landing Page / Home ECOB em 8 Dobras (R1, R2, R3, E1–E3, I1–I5)', () => {
-  it('renderiza exatamente 1 <h1>, as 8 dobras em ordem narrativa e alternância 75% escuro / 25% Papel Lambe-Lambe', async () => {
+describe('SPEC 05 & SPEC 08 — T1 & T5: Landing Page / Home ECOB 100% Dark Street em 8 Dobras', () => {
+  it('renderiza exatamente 1 <h1>, as 8 dobras em ordem narrativa, 100% Dark Street (ZERO bg-lambe) e programação enxuta', async () => {
     const { getAllByRole, getByRole, document, html, cleanup } =
       await renderAstro(IndexPage);
 
@@ -40,7 +40,7 @@ describe('SPEC 05 — T1: Landing Page / Home ECOB em 8 Dobras (R1, R2, R3, E1�
       const h2s = within(main).getAllByRole('heading', { level: 2 });
       expect(h2s.length).toBeGreaterThanOrEqual(6);
       const h3s = within(main).getAllByRole('heading', { level: 3 });
-      expect(h3s.length).toBeGreaterThanOrEqual(8);
+      expect(h3s.length).toBeGreaterThanOrEqual(6);
 
       // R1: Exatamente 8 dobras na ordem narrativa oficial
       const sectionBlocks = Array.from(
@@ -67,22 +67,26 @@ describe('SPEC 05 — T1: Landing Page / Home ECOB em 8 Dobras (R1, R2, R3, E1�
       );
       expect(manifesto?.textContent).toContain('4 Edições');
       expect(manifesto?.textContent).toContain('2017–2020');
-      expect(manifesto?.textContent).toContain('57 Registros');
+      expect(manifesto?.textContent).toContain('59 Registros');
       expect(manifesto?.textContent).toContain('Nordeste em Roda');
 
-      // Dobra 6 — Superfície clara Papel Lambe-Lambe (~25% editorial)
-      const lambeSections = main.querySelectorAll('section.bg-lambe');
-      expect(lambeSections).toHaveLength(1);
-      expect(lambeSections[0].className).toContain('text-tinta');
+      // SPEC 08 (R6c / I7): 100% Dark Street — ZERO bg-lambe em toda a Home
+      expect(main.querySelectorAll('.bg-lambe')).toHaveLength(0);
+      expect(html).not.toContain('bg-lambe');
 
-      // Dobra 7 — Informações Práticas com links para #como-chegar e #faq
+      // SPEC 08 (R6b / I6): Programação enxuta em acervo_preparacao (sem grade simulada)
+      const schedule = main.querySelector('[data-home-section="schedule-highlight"]');
+      expect(schedule?.textContent).toMatch(/em breve/i);
+      expect(schedule?.textContent).not.toMatch(/Grade de Referência|14:00/i);
+
+      // Dobra 7 — Informações Práticas com links reais para /batalhas#codigo-da-roda e /sobre
       const practical = main.querySelector('[data-home-section="practical-info"]');
       expect(practical?.textContent).toMatch(/Ouro Branco/i);
       const practicalLinks = Array.from(practical?.querySelectorAll('a') ?? []).map(
         (a) => a.getAttribute('href')
       );
-      expect(practicalLinks).toContain('/programacao#como-chegar');
-      expect(practicalLinks).toContain('/programacao#faq');
+      expect(practicalLinks).toContain('/batalhas#codigo-da-roda');
+      expect(practicalLinks).toContain('/sobre');
 
       // Dobra 8 — CTA Comunitário com links para /sobre e /acervo
       const community = main.querySelector('[data-home-section="community-cta"]');

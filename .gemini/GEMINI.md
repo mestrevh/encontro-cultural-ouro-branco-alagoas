@@ -3,7 +3,7 @@
 ## Identidade
 Portal oficial e Arquivo Vivo **estritamente Mobile-First** do **Encontro Cultural de Ouro Branco - Alagoas (ECOB)** — celebrando **Breaking, Free Step e Cultura Hip Hop** no Sertão Alagoano.
 - **Prioridade Mobile-First Inegociável:** O público-alvo acessa majoritariamente pelo **celular (360px–430px em 4G)**. Toda Spec, componente, página e teste DEVE ser concebido primeiro para smartphones (layout base 1 coluna sem prefixo -> `sm:`/`md:`/`lg:`, navegação na zona do polegar, alvos táteis `>= 48px`, zero overflow horizontal, fotos AVIF/WebP otimizadas e vídeos MP4 carregados apenas sob demanda).
-- **Direção de Arte:** *"Sertão Encontra a Rua"* (*Sol de barro, piso de rua, batida no sertão*) — contraste editorial 75% superfícies escuras quentes (`asfalto`/`pedra`) e 25% `lambe` (Papel Lambe-Lambe), foco extremo em UX/UI mobile 4G, performance, acessibilidade WCAG AA/AAA e verdade cultural (zero dados fictícios; próxima edição mantida em modo honesto *"Próxima Edição em Preparação"* até anúncio oficial).
+- **Direção de Arte:** *"Sertão Encontra a Rua — 100% Dark Street"* (*Sol de barro, piso de rua, batida no sertão*) — estética 100% escura quente de alto contraste (`asfalto`/`pedra`/`grafite` com acentos `ouro`, `terracota` e `mandacaru`, sem faixas claras bege), fotografia real HD limpa como protagonista, foco extremo em UX/UI mobile 4G, acessibilidade WCAG AA/AAA e verdade cultural (zero dados fictícios; próxima edição mantida em modo honesto *"Próxima Edição em Preparação"* até anúncio oficial).
 
 ## Arquitetura
 - **Framework:** Astro 7 (SSG puro focado em performance máxima; ilhas vanilla TS apenas onde necessário — zero frameworks pesados).

@@ -7,6 +7,13 @@ import tailwindcss from '@tailwindcss/vite';
 export default defineConfig({
   site: process.env.SITE_URL || 'https://encontroculturalob.com.br',
   output: 'static',
+  devToolbar: {
+    enabled: false,
+  },
+  prefetch: {
+    prefetchAll: false,
+    defaultStrategy: 'tap',
+  },
   integrations: [sitemap()],
 
   vite: {

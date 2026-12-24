@@ -35,7 +35,7 @@ describe('Edicoes Culturais Data & Media Verification', () => {
 
   it('should verify every photo/poster exists in src/assets/media and every video exists in public/media', () => {
     const allMedia = getAllMedia();
-    expect(allMedia).toHaveLength(57);
+    expect(allMedia).toHaveLength(59);
 
     for (const media of allMedia) {
       if (media.type === 'image') {
@@ -57,12 +57,12 @@ describe('Edicoes Culturais Data & Media Verification', () => {
     }
   });
 
-  it('should contain exact counts of 43 image items and 14 video items', () => {
+  it('should contain exact counts of 45 image items and 14 video items', () => {
     const allMedia = getAllMedia();
     const images = allMedia.filter((m) => m.type === 'image');
     const videos = allMedia.filter((m) => m.type === 'video');
 
-    expect(images).toHaveLength(43);
+    expect(images).toHaveLength(45);
     expect(videos).toHaveLength(14);
   });
 });

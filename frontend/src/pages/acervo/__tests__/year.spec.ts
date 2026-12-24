@@ -13,7 +13,7 @@ describe('SPEC 06 — T5: Rotas dinâmicas estáticas /acervo/[year] (R2, R4, R7
     expect(years).toEqual([2017, 2018, 2019, 2020]);
   });
 
-  it('renderiza /acervo/2019 com 15 registros reais (3 fotos + 12 vídeos), narrativa, SEO com og:image da edição, navegação 2018/2020, botão Compartilhar e ZERO <video> (R2, R7, I1)', async () => {
+  it('renderiza /acervo/2019 com 17 registros reais (5 fotos + 12 vídeos), narrativa, SEO com og:image da edição, navegação 2018/2020, botão Compartilhar e ZERO <video> (R2, R7, I1)', async () => {
     const paths = await getStaticPaths();
     const path2019 = paths.find((entry) => String(entry.params.year) === '2019');
     expect(path2019).toBeDefined();
@@ -37,13 +37,13 @@ describe('SPEC 06 — T5: Rotas dinâmicas estáticas /acervo/[year] (R2, R4, R7
 
       // Narrativa autêntica e contagens reais
       expect(main.textContent).toMatch(/Nordeste ECOB/i);
-      expect(main.textContent).toMatch(/3 fotos/i);
+      expect(main.textContent).toMatch(/5 fotos/i);
       expect(main.textContent).toMatch(/12 vídeos/i);
 
-      // Exatamente 15 itens: 3 fotos + 12 vídeos
+      // Exatamente 17 itens: 5 fotos + 12 vídeos
       const items = Array.from(main.querySelectorAll<HTMLElement>('[data-archive-item]'));
-      expect(items).toHaveLength(15);
-      expect(items.filter((el) => el.dataset.type === 'image')).toHaveLength(3);
+      expect(items).toHaveLength(17);
+      expect(items.filter((el) => el.dataset.type === 'image')).toHaveLength(5);
       expect(items.filter((el) => el.dataset.type === 'video')).toHaveLength(12);
 
       // Filtros internos (Tudo / Fotos / Vídeos)
@@ -79,9 +79,10 @@ describe('SPEC 06 — T5: Rotas dinâmicas estáticas /acervo/[year] (R2, R4, R7
         ?.getAttribute('href');
       expect(canonical).toContain('/acervo/2019');
 
-      // I1: ZERO <video> no HTML inicial
+      // I1: ZERO <video> no HTML inicial e ZERO bg-lambe (SPEC 08 — 100% Dark Street)
       expect(document.querySelectorAll('video')).toHaveLength(0);
       expect(html.toLowerCase()).not.toContain('<video');
+      expect(html).not.toContain('bg-lambe');
       expect(document.querySelectorAll('[style]')).toHaveLength(0);
       expect(hasForbiddenContent(html)).toBe(false);
     } finally {
@@ -130,9 +131,32 @@ describe('SPEC 06 — T5: Rotas dinâmicas estáticas /acervo/[year] (R2, R4, R7
       expect(ogImage).toBeTruthy();
       expect(ogImage).not.toContain('favicon.svg');
 
-      // Zero <video> no HTML inicial
+      // Zero <video> no HTML inicial e ZERO bg-lambe
       expect(document.querySelectorAll('video')).toHaveLength(0);
       expect(html.toLowerCase()).not.toContain('<video');
+      expect(html).not.toContain('bg-lambe');
+    } finally {
+      await cleanup();
+    }
+  });
+
+  it('SPEC 08: renderiza /acervo/2020 com 19 fotos reais, zero bg-lambe e fotografia limpa sem gradiente escuro', async () => {
+    const paths = await getStaticPaths();
+    const path2020 = paths.find((entry) => String(entry.params.year) === '2020');
+    expect(path2020).toBeDefined();
+
+    const { getByRole, html, cleanup } = await renderAstro(YearPage, {
+      params: path2020!.params,
+      props: path2020!.props,
+      request: new Request('https://encontroculturalob.com.br/acervo/2020'),
+    });
+
+    try {
+      const main = getByRole('main');
+      const items = Array.from(main.querySelectorAll<HTMLElement>('[data-archive-item]'));
+      expect(items).toHaveLength(19);
+      expect(html).not.toContain('bg-lambe');
+      expect(html).not.toContain('from-asfalto/95');
     } finally {
       await cleanup();
     }

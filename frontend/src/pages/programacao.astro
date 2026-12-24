@@ -5,30 +5,14 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import Badge from '@/components/ui/Badge.astro';
 import Button from '@/components/ui/Button.astro';
 import SectionWrapper from '@/components/ui/SectionWrapper.astro';
-import FaqAccordion from '@/components/ui/FaqAccordion.astro';
 import { EVENT_STATUS, type EventStatus } from '@/data/event-status';
-import {
-  SCHEDULE_REFERENCE_NOTE,
-  SCHEDULE_SLOTS,
-  type ScheduleSlot,
-} from '@/data/schedule';
-import { GUESTS, type GuestRole } from '@/data/guests';
-import { FAQ_ITEMS } from '@/data/faq';
+import { SCHEDULE_SLOTS, type ScheduleSlot } from '@/data/schedule';
 import { SITE_METADATA } from '@/data/site';
 import { formatEventDatePtBr } from '@/lib/format-date';
 
 export interface Props {
   status?: EventStatus;
   slots?: readonly ScheduleSlot[];
-}
-
-interface AccessInfo {
-  readonly city: 'Ouro Branco';
-  readonly state: 'Alagoas';
-  readonly region: 'Alto Sertão Alagoano';
-  readonly referencePoint: string;
-  readonly mapsUrl: string;
-  readonly entryPolicy: string;
 }
 
 const status: EventStatus = Astro.props.status ?? EVENT_STATUS;
@@ -48,41 +32,6 @@ const CATEGORY_LABELS: Record<ScheduleSlot['category'], string> = {
   encerramento: 'Encerramento',
 };
 
-const ROLE_LABELS: Record<GuestRole, string> = {
-  'destaque-acervo': 'Destaques do Acervo',
-  jurado: 'Jurados',
-  dj: 'DJs',
-  mc: 'MCs',
-  convidado: 'Convidados',
-};
-
-const ROLE_SINGULAR_LABELS: Record<GuestRole, string> = {
-  'destaque-acervo': 'Destaque do Acervo',
-  jurado: 'Jurado',
-  dj: 'DJ',
-  mc: 'MC',
-  convidado: 'Convidado',
-};
-
-const availableRoles = Array.from(
-  new Set(GUESTS.map((guest) => guest.role))
-) as GuestRole[];
-
-const availableYears = Array.from(
-  new Set(GUESTS.flatMap((guest) => guest.editionYears))
-).sort((a, b) => b - a);
-
-const ACCESS_INFO: AccessInfo = {
-  city: 'Ouro Branco',
-  state: 'Alagoas',
-  region: 'Alto Sertão Alagoano',
-  referencePoint:
-    'Acesso rodoviário principal pela rodovia estadual AL-130, conectando Ouro Branco a Santana do Ipanema, Maravilha e à divisa com Pernambuco. O endereço exato da quadra/espaço é divulgado oficialmente em cada edição.',
-  mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Ouro+Branco,+AL',
-  entryPolicy:
-    'Entrada gratuita e comunitária — aberta para moradores, crianças, famílias, B-Boys, B-Girls e crews visitantes de todo o Nordeste.',
-};
-
 const editions = (await getCollection('editions')).map((entry) => entry.data);
 const latestEdition = [...editions].sort((a, b) => b.year - a.year)[0];
 const optimizedOg = latestEdition?.coverImage
@@ -90,16 +39,14 @@ const optimizedOg = latestEdition?.coverImage
       src: latestEdition.coverImage,
       format: 'jpeg',
       width: Math.min(latestEdition.coverImage.width, 1200),
-      quality: 82,
+      quality: 86,
     })
   : undefined;
 
-const chipClass =
-  'inline-flex min-h-12 shrink-0 snap-start cursor-pointer items-center justify-center rounded-lg border border-grafite bg-pedra px-4 py-2 font-mono text-xs font-bold tracking-wider text-algodao uppercase whitespace-nowrap transition-colors duration-150 hover:border-ouro hover:text-ouro focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro aria-pressed:border-ouro aria-pressed:bg-ouro aria-pressed:text-tinta';
-
-const pageTitle = `Programação, Como Chegar & FAQ | ${SITE_METADATA.shortName} — ${SITE_METADATA.name}`;
-const pageDescription =
-  'Acompanhe o status real da próxima edição do ECOB, confira a grade de referência de um dia de encontro, destaques históricos, como chegar a Ouro Branco - AL e perguntas frequentes.';
+const pageTitle = `Programação | ${SITE_METADATA.shortName} — ${SITE_METADATA.name}`;
+const pageDescription = isAnnounced
+  ? `Programação oficial confirmada da ${status.nextEditionNumber}ª Edição do Encontro Cultural de Ouro Branco - AL.`
+  : 'Em breve teremos mais informações sobre a programação da próxima edição do Encontro Cultural de Ouro Branco - AL.';
 ---
 
 <BaseLayout
@@ -108,60 +55,41 @@ const pageDescription =
   ogImage={optimizedOg?.src}
   canonicalPath="/programacao"
   jsonLd={{
-    '@type': 'FAQPage',
+    '@type': 'WebPage',
     name: pageTitle,
     description: pageDescription,
-    mainEntity: FAQ_ITEMS.map((item) => ({
-      '@type': 'Question',
-      name: item.question,
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: item.answer,
-      },
-    })),
   }}
 >
-  <SectionWrapper
-    surface="asfalto"
-    grain
-    ariaLabelledby="programacao-hero-heading"
-    class="pt-8 pb-10 sm:pt-12 sm:pb-14"
-  >
-    <div class="flex flex-col gap-6 lg:gap-8">
-      <div class="flex flex-wrap items-center gap-2.5">
-        {
-          isAnnounced ? (
-            <Badge tone="mandacaru" pulse>
-              {`${status.nextEditionNumber}ª Edição Confirmada • ${status.cityState}`}
-            </Badge>
-          ) : (
-            <>
-              <Badge tone="ouro">{status.badgeLabel}</Badge>
-              <Badge tone="neutro">
-                Grade de Referência — Datas oficiais em breve
-              </Badge>
-            </>
-          )
-        }
-      </div>
-
-      <div class="max-w-3xl space-y-3">
-        <h1
-          id="programacao-hero-heading"
-          class="font-display text-5xl leading-[0.94] font-black tracking-tight text-balance text-algodao uppercase sm:text-6xl lg:text-7xl"
+  {
+    status.state === 'edicao_anunciada' && formattedDate ? (
+      <>
+        <SectionWrapper
+          surface="asfalto"
+          grain
+          ariaLabelledby="programacao-hero-heading"
+          class="pt-10 pb-12 sm:pt-14 sm:pb-16"
         >
-          Programação &amp; <span class="text-ouro">Informações</span>
-        </h1>
+          <div class="flex flex-col gap-6 border-t-2 border-ouro pt-6">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <Badge tone="mandacaru" pulse>
+                {`${status.nextEditionNumber}ª Edição Confirmada • ${status.cityState}`}
+              </Badge>
+            </div>
 
-        {
-          status.state === 'edicao_anunciada' && formattedDate ? (
-            <div class="space-y-4">
+            <div class="max-w-3xl space-y-4">
+              <h1
+                id="programacao-hero-heading"
+                class="font-display text-5xl leading-[0.92] font-black tracking-tight text-balance text-algodao uppercase sm:text-6xl lg:text-7xl"
+              >
+                Programação <span class="text-ouro">Oficial</span>
+              </h1>
+
               <p class="text-base leading-relaxed text-algodao/90 sm:text-lg">
                 A{' '}
                 <strong class="text-ouro">
                   {status.nextEditionNumber}ª Edição
                 </strong>{' '}
-                está oficialmente confirmada em{' '}
+                acontece em{' '}
                 <strong class="text-algodao">{status.locationName}</strong> no
                 dia{' '}
                 <time
@@ -170,10 +98,10 @@ const pageDescription =
                 >
                   {formattedDate}
                 </time>
-                . Confira os horários oficiais, organize sua chegada e faça sua
-                inscrição gratuita.
+                .
               </p>
-              <div class="flex flex-col gap-3 sm:flex-row">
+
+              <div class="flex flex-col gap-3 pt-2 sm:flex-row">
                 <Button
                   variant="primary"
                   size="lg"
@@ -186,467 +114,92 @@ const pageDescription =
                 <Button
                   variant="secondary"
                   size="lg"
-                  href="#como-chegar"
+                  href="/acervo"
                   class="w-full sm:w-auto"
                 >
-                  Como chegar a Ouro Branco
+                  Explorar Arquivo Vivo
                 </Button>
               </div>
             </div>
-          ) : (
-            <p class="text-base leading-relaxed text-poeira sm:text-lg">
-              {SCHEDULE_REFERENCE_NOTE}
-            </p>
-          )
-        }
-      </div>
-
-      <nav
-        aria-label="Atalhos desta página"
-        class="flex items-center gap-2 overflow-x-auto snap-x snap-mandatory pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0"
-      >
-        <a
-          href="#cronograma"
-          class="inline-flex min-h-12 shrink-0 snap-start items-center justify-center rounded-lg border border-grafite bg-pedra px-4 py-2 font-mono text-xs font-bold tracking-wider whitespace-nowrap text-algodao uppercase transition-colors hover:border-ouro hover:text-ouro focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro"
-        >
-          Cronograma
-        </a>
-        <a
-          href="#destaques"
-          class="inline-flex min-h-12 shrink-0 snap-start items-center justify-center rounded-lg border border-grafite bg-pedra px-4 py-2 font-mono text-xs font-bold tracking-wider whitespace-nowrap text-algodao uppercase transition-colors hover:border-ouro hover:text-ouro focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro"
-        >
-          Destaques do Acervo
-        </a>
-        <a
-          href="#como-chegar"
-          class="inline-flex min-h-12 shrink-0 snap-start items-center justify-center rounded-lg border border-grafite bg-pedra px-4 py-2 font-mono text-xs font-bold tracking-wider whitespace-nowrap text-algodao uppercase transition-colors hover:border-ouro hover:text-ouro focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro"
-        >
-          Como Chegar
-        </a>
-        <a
-          href="#faq"
-          class="inline-flex min-h-12 shrink-0 snap-start items-center justify-center rounded-lg border border-grafite bg-pedra px-4 py-2 font-mono text-xs font-bold tracking-wider whitespace-nowrap text-algodao uppercase transition-colors hover:border-ouro hover:text-ouro focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro"
-        >
-          Perguntas Frequentes
-        </a>
-      </nav>
-    </div>
-  </SectionWrapper>
-
-  <SectionWrapper
-    id="cronograma"
-    surface="pedra"
-    bordered
-    ariaLabelledby="cronograma-heading"
-    class="scroll-mt-20"
-  >
-    <div class="flex flex-col gap-6 lg:gap-8">
-      <div
-        class="flex flex-col gap-3 border-b border-grafite pb-6 md:flex-row md:items-end md:justify-between"
-      >
-        <div class="space-y-2">
-          <p class="font-mono text-xs font-bold tracking-widest text-ouro uppercase">
-            {
-              isAnnounced
-                ? `Horários Oficiais • ${status.locationName}`
-                : `Roteiro Típico • ${status.locationName}`
-            }
-          </p>
-          <h2
-            id="cronograma-heading"
-            class="font-display text-4xl leading-[0.95] font-black tracking-tight text-algodao uppercase sm:text-5xl"
-          >
-            {
-              isAnnounced
-                ? `Cronograma da ${status.nextEditionNumber}ª Edição`
-                : 'Estrutura Típica de um Dia de ECOB'
-            }
-          </h2>
-        </div>
-
-        <Badge tone={isAnnounced ? 'mandacaru' : 'ouro'}>
-          {
-            isAnnounced && formattedDate
-              ? `Confirmado • ${formattedDate}`
-              : 'Grade de Referência — Datas oficiais em breve'
-          }
-        </Badge>
-      </div>
-
-      <ol class="flex flex-col gap-3.5">
-        {
-          slots.map((slot) => (
-            <li class="flex flex-col gap-3 rounded-xl border border-grafite bg-asfalto p-5 md:flex-row md:items-start md:gap-6 sm:p-6">
-              <div class="flex shrink-0 flex-wrap items-center justify-between gap-2 md:w-44 md:flex-col md:items-start">
-                <span class="font-mono text-base font-bold tracking-wider text-ouro sm:text-lg">
-                  {slot.startTime}
-                  {slot.endTime ? `–${slot.endTime}` : ''}
-                </span>
-                <div class="flex flex-wrap items-center gap-1.5">
-                  <Badge tone={slot.category === 'batalha' ? 'terracota' : 'neutro'}>
-                    {CATEGORY_LABELS[slot.category]}
-                  </Badge>
-                  {!isAnnounced && !slot.confirmed && (
-                    <span class="font-mono text-xs text-poeira uppercase">
-                      Referência
-                    </span>
-                  )}
-                </div>
-              </div>
-
-              <div class="flex-1 space-y-1.5 border-t border-grafite/70 pt-3 md:border-t-0 md:border-l md:pt-0 md:pl-6">
-                <h3 class="font-display text-2xl leading-tight font-black tracking-tight text-algodao uppercase sm:text-3xl">
-                  {slot.title}
-                </h3>
-                <p class="text-sm leading-relaxed text-poeira sm:text-base">
-                  {slot.description}
-                </p>
-              </div>
-            </li>
-          ))
-        }
-      </ol>
-    </div>
-  </SectionWrapper>
-
-  <SectionWrapper
-    id="destaques"
-    surface="asfalto"
-    ariaLabelledby="destaques-heading"
-    class="scroll-mt-20"
-  >
-    <div class="flex flex-col gap-6 lg:gap-8">
-      <div class="max-w-3xl space-y-2.5">
-        <p class="font-mono text-xs font-bold tracking-widest text-ouro uppercase">
-          Memória Documentada • EC 2018 &amp; EC 2019
-        </p>
-        <h2
-          id="destaques-heading"
-          class="font-display text-4xl leading-[0.95] font-black tracking-tight text-algodao uppercase sm:text-5xl"
-        >
-          Destaques &amp; Participações no Acervo
-        </h2>
-        <p class="text-sm leading-relaxed text-poeira sm:text-base">
-          Nomes, crews e registradores verificados nas edições históricas do
-          ECOB (2018 e 2019), sem promessas antecipadas para futuras chaves.
-          Filtre por papel ou edição para conhecer quem já marcou presença na
-          roda.
-        </p>
-      </div>
-
-      <div data-guests-root="" class="flex flex-col gap-6">
-        <div
-          class="flex flex-col gap-4 rounded-xl border border-grafite bg-pedra/70 p-4 sm:gap-5 sm:p-5"
-        >
-          <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
-            <div
-              role="group"
-              aria-labelledby="filtro-destaques-papel-label"
-              class="flex flex-col gap-2"
-            >
-              <span
-                id="filtro-destaques-papel-label"
-                class="font-mono text-xs font-bold tracking-widest text-poeira uppercase"
-              >
-                Papel no Encontro
-              </span>
-              <div
-                class="flex items-center gap-2 overflow-x-auto snap-x snap-mandatory pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0"
-              >
-                <button
-                  type="button"
-                  data-guests-filter-group="role"
-                  data-guests-filter-value="all"
-                  aria-pressed="true"
-                  class={chipClass}
-                >
-                  Todos
-                </button>
-                {
-                  availableRoles.map((role) => (
-                    <button
-                      type="button"
-                      data-guests-filter-group="role"
-                      data-guests-filter-value={role}
-                      aria-pressed="false"
-                      class={chipClass}
-                    >
-                      {ROLE_LABELS[role]}
-                    </button>
-                  ))
-                }
-              </div>
-            </div>
-
-            <div
-              role="group"
-              aria-labelledby="filtro-destaques-edicao-label"
-              class="flex flex-col gap-2"
-            >
-              <span
-                id="filtro-destaques-edicao-label"
-                class="font-mono text-xs font-bold tracking-widest text-poeira uppercase"
-              >
-                Edição Registrada
-              </span>
-              <div
-                class="flex items-center gap-2 overflow-x-auto snap-x snap-mandatory pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0"
-              >
-                <button
-                  type="button"
-                  data-guests-filter-group="year"
-                  data-guests-filter-value="all"
-                  aria-pressed="true"
-                  class={chipClass}
-                >
-                  Todas
-                </button>
-                {
-                  availableYears.map((year) => (
-                    <button
-                      type="button"
-                      data-guests-filter-group="year"
-                      data-guests-filter-value={String(year)}
-                      aria-pressed="false"
-                      class={chipClass}
-                    >
-                      {`EC ${year}`}
-                    </button>
-                  ))
-                }
-              </div>
-            </div>
           </div>
+        </SectionWrapper>
 
-          <div
-            class="flex flex-wrap items-center justify-between gap-2 border-t border-grafite pt-3"
-          >
-            <p
-              data-guests-count=""
-              role="status"
-              aria-live="polite"
-              aria-atomic="true"
-              class="font-mono text-xs font-bold tracking-wider text-ouro uppercase"
-            >
-              {`Exibindo ${GUESTS.length} de ${GUESTS.length} participações`}
-            </p>
-            <span class="font-mono text-xs text-poeira">
-              Registros históricos verificados no Arquivo Vivo
-            </span>
-          </div>
-        </div>
-
-        <div
-          data-guests-grid=""
-          class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3"
+        <SectionWrapper
+          id="cronograma"
+          surface="pedra"
+          bordered
+          ariaLabelledby="cronograma-heading"
         >
-          {
-            GUESTS.map((guest) => (
-              <article
-                data-guest-item=""
-                data-guest-id={guest.id}
-                data-guest-role={guest.role}
-                data-guest-years={guest.editionYears.join(',')}
-                class="flex flex-col justify-between gap-4 rounded-xl border border-grafite bg-pedra p-5 sm:p-6"
-              >
-                <div class="space-y-3">
-                  <div class="flex flex-wrap items-center justify-between gap-2">
-                    <Badge tone="neutro">
-                      {ROLE_SINGULAR_LABELS[guest.role]}
-                    </Badge>
-                    <span class="font-mono text-xs font-bold tracking-wider text-ouro uppercase">
-                      {guest.editionYears
-                        .map((year) => `EC ${year}`)
-                        .join(' • ')}
-                    </span>
-                  </div>
+          <div class="flex flex-col gap-6">
+            <h2
+              id="cronograma-heading"
+              class="font-display text-4xl leading-[0.94] font-black tracking-tight text-algodao uppercase sm:text-5xl"
+            >
+              {`Horários da ${status.nextEditionNumber}ª Edição`}
+            </h2>
 
-                  <div>
-                    <h3 class="font-display text-2xl leading-tight font-black tracking-tight text-algodao uppercase sm:text-3xl">
-                      {guest.name}
-                    </h3>
-                    <p class="mt-1 font-mono text-xs font-medium tracking-wider text-poeira uppercase">
-                      {guest.crew ? `${guest.crew} · ` : ''}
-                      {guest.originCity}
+            <ol class="divide-y divide-grafite border-y border-grafite">
+              {slots.map((slot) => (
+                <li class="flex flex-col gap-2 py-5 md:flex-row md:items-baseline md:gap-8">
+                  <span class="w-40 shrink-0 font-mono text-base font-bold tracking-wider text-ouro">
+                    {slot.startTime}
+                    {slot.endTime ? `–${slot.endTime}` : ''}
+                  </span>
+                  <div class="flex-1 space-y-1">
+                    <div class="flex flex-wrap items-center gap-2">
+                      <h3 class="font-display text-2xl leading-tight font-black tracking-tight text-algodao uppercase sm:text-3xl">
+                        {slot.title}
+                      </h3>
+                      <Badge
+                        tone={slot.category === 'batalha' ? 'terracota' : 'neutro'}
+                      >
+                        {CATEGORY_LABELS[slot.category]}
+                      </Badge>
+                    </div>
+                    <p class="text-sm leading-relaxed text-poeira sm:text-base">
+                      {slot.description}
                     </p>
                   </div>
-
-                  <p class="text-sm leading-relaxed text-poeira">{guest.bio}</p>
-                </div>
-
-                {guest.instagramHandle &&
-                  !guest.name.includes(guest.instagramHandle) && (
-                    <div class="border-t border-grafite pt-3 font-mono text-xs text-ouro">
-                      {guest.instagramHandle}
-                    </div>
-                  )}
-              </article>
-            ))
-          }
-        </div>
-
-        <div
-          data-guests-empty=""
-          hidden
-          class="hidden flex-col items-center gap-4 rounded-xl border border-grafite bg-pedra p-8 text-center"
-        >
-          <p class="text-base font-semibold text-algodao">
-            Nenhuma participação encontrada para esta combinação de filtros.
-          </p>
-          <button
-            type="button"
-            data-guests-reset=""
-            class="inline-flex min-h-12 cursor-pointer items-center justify-center rounded-lg border border-ouro bg-ouro px-5 py-2.5 font-sans text-sm font-bold text-tinta transition-colors hover:bg-ouro/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro"
-          >
-            Mostrar todas as participações
-          </button>
-        </div>
-      </div>
-    </div>
-  </SectionWrapper>
-
-  <SectionWrapper
-    id="como-chegar"
-    surface="lambe"
-    bordered
-    grain
-    ariaLabelledby="como-chegar-heading"
-    class="scroll-mt-20"
-  >
-    <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
-      <div class="space-y-4 lg:col-span-7">
-        <Badge tone="lambe">Localização &amp; Acesso Comunitário</Badge>
-        <h2
-          id="como-chegar-heading"
-          class="font-display text-4xl leading-[0.95] font-black tracking-tight text-tinta uppercase sm:text-5xl lg:text-6xl"
-        >
-          Como Chegar a {ACCESS_INFO.city} - AL
-        </h2>
-        <p class="text-base leading-relaxed font-medium text-tinta/85 sm:text-lg">
-          O Encontro Cultural acontece em{' '}
-          <strong class="text-tinta">
-            {`${ACCESS_INFO.city} - ${ACCESS_INFO.state} (${ACCESS_INFO.region})`}
-          </strong>
-          . {ACCESS_INFO.referencePoint}
-        </p>
-
-        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
-          <div class="rounded-xl border border-tinta/20 bg-lambe p-4">
-            <h3 class="font-mono text-xs font-bold tracking-widest text-barro-escuro uppercase">
-              Acesso Rodoviário
-            </h3>
-            <p class="mt-1.5 text-sm leading-relaxed text-tinta/85">
-              Rodovia estadual <strong>AL-130</strong> via{' '}
-              <strong>Santana do Ipanema</strong> e <strong>Maravilha</strong>,
-              com ligação direta ao Sertão de Pernambuco e cidades vizinhas.
-            </p>
+                </li>
+              ))}
+            </ol>
           </div>
+        </SectionWrapper>
+      </>
+    ) : (
+      <SectionWrapper
+        surface="asfalto"
+        grain
+        ariaLabelledby="programacao-hero-heading"
+        class="flex min-h-[62dvh] items-center py-16 sm:py-24"
+      >
+        <div class="mx-auto flex w-full max-w-3xl flex-col items-start gap-6 border-t-2 border-ouro pt-8">
+          <Badge tone="ouro">Próxima Edição em Preparação</Badge>
 
-          <div class="rounded-xl border border-tinta/20 bg-lambe p-4">
-            <h3 class="font-mono text-xs font-bold tracking-widest text-barro-escuro uppercase">
-              Política de Entrada
-            </h3>
-            <p class="mt-1.5 text-sm leading-relaxed text-tinta/85">
-              {ACCESS_INFO.entryPolicy}
-            </p>
+          <h1
+            id="programacao-hero-heading"
+            class="font-display text-5xl leading-[0.92] font-black tracking-tight text-algodao uppercase sm:text-6xl lg:text-7xl"
+          >
+            Programação
+          </h1>
+
+          <p class="max-w-xl text-lg leading-relaxed font-medium text-poeira sm:text-xl">
+            Em breve teremos mais informações sobre a programação da próxima
+            edição.
+          </p>
+
+          <div class="pt-2">
+            <Button
+              variant="secondary"
+              size="lg"
+              href="/acervo"
+              class="w-full sm:w-auto"
+            >
+              Explorar o Arquivo Vivo
+            </Button>
           </div>
         </div>
-      </div>
-
-      <div
-        class="flex flex-col justify-between gap-5 rounded-2xl border border-tinta/25 bg-tinta p-6 text-algodao sm:p-8 lg:col-span-5"
-      >
-        <div class="space-y-2.5">
-          <span class="font-mono text-xs font-bold tracking-widest text-ouro uppercase">
-            Rota no Mapa • Zero Peso Extra no 4G
-          </span>
-          <h3 class="font-display text-3xl leading-none font-black uppercase sm:text-4xl">
-            {ACCESS_INFO.city} — {ACCESS_INFO.state}
-          </h3>
-          <p class="text-sm leading-relaxed text-poeira">
-            Abra diretamente no Google Maps para traçar o trajeto saindo da sua
-            cidade até Ouro Branco no Alto Sertão Alagoano.
-          </p>
-        </div>
-
-        <Button
-          variant="primary"
-          size="lg"
-          href={ACCESS_INFO.mapsUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="w-full"
-        >
-          <span>Abrir Ouro Branco - AL no Google Maps</span>
-          <span aria-hidden="true">↗</span>
-        </Button>
-      </div>
-    </div>
-  </SectionWrapper>
-
-  <SectionWrapper
-    id="faq"
-    surface="pedra"
-    bordered
-    ariaLabelledby="faq-heading"
-    class="scroll-mt-20"
-  >
-    <div class="flex flex-col gap-8">
-      <div class="max-w-3xl space-y-2.5">
-        <p class="font-mono text-xs font-bold tracking-widest text-ouro uppercase">
-          Tire Suas Dúvidas • Sem Enrolação
-        </p>
-        <h2
-          id="faq-heading"
-          class="font-display text-4xl leading-[0.95] font-black tracking-tight text-algodao uppercase sm:text-5xl"
-        >
-          Perguntas Frequentes
-        </h2>
-        <p class="text-sm leading-relaxed text-poeira sm:text-base">
-          Tudo o que famílias, jovens iniciantes e crews visitantes precisam
-          saber sobre gratuidade, Batalha Kids, modalidades, acesso e uso dos
-          registros do Arquivo Vivo.
-        </p>
-      </div>
-
-      <FaqAccordion items={FAQ_ITEMS} surface="asfalto" />
-
-      <div
-        class="flex flex-col items-start justify-between gap-4 rounded-xl border border-grafite bg-asfalto p-5 sm:flex-row sm:items-center sm:p-6"
-      >
-        <p class="text-sm leading-relaxed text-poeira sm:text-base">
-          Quer conhecer os detalhes de cada categoria ou rever os registros
-          reais das edições de 2017 a 2020?
-        </p>
-        <div class="flex w-full flex-col gap-2.5 sm:w-auto sm:flex-row">
-          <Button
-            variant="secondary"
-            size="md"
-            href="/batalhas"
-            class="w-full sm:w-auto"
-          >
-            Ver modalidades
-          </Button>
-          <Button
-            variant="primary"
-            size="md"
-            href="/acervo"
-            class="w-full sm:w-auto"
-          >
-            Explorar acervo
-          </Button>
-        </div>
-      </div>
-    </div>
-  </SectionWrapper>
-
-  <script>
-    import {
-      initGuestsFilter,
-      registerGuestsFilterLifecycle,
-    } from '@/lib/guests-filter';
-
-    registerGuestsFilterLifecycle();
-    initGuestsFilter();
-  </script>
+      </SectionWrapper>
+    )
+  }
 </BaseLayout>

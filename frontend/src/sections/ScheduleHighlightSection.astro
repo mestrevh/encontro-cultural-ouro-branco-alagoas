@@ -3,11 +3,7 @@ import Badge from '@/components/ui/Badge.astro';
 import Button from '@/components/ui/Button.astro';
 import SectionWrapper from '@/components/ui/SectionWrapper.astro';
 import { EVENT_STATUS, type EventStatus } from '@/data/event-status';
-import {
-  SCHEDULE_REFERENCE_NOTE,
-  SCHEDULE_SLOTS,
-  type ScheduleSlot,
-} from '@/data/schedule';
+import { SCHEDULE_SLOTS, type ScheduleSlot } from '@/data/schedule';
 import { formatEventDatePtBr } from '@/lib/format-date';
 
 export interface Props {
@@ -16,32 +12,13 @@ export interface Props {
   referenceNote?: string;
 }
 
-const {
-  status = EVENT_STATUS,
-  slots = SCHEDULE_SLOTS,
-  referenceNote = SCHEDULE_REFERENCE_NOTE,
-} = Astro.props;
+const { status = EVENT_STATUS, slots = SCHEDULE_SLOTS } = Astro.props;
 
 const isAnnounced = status.state === 'edicao_anunciada';
 const formattedDate =
   status.state === 'edicao_anunciada'
     ? formatEventDatePtBr(status.confirmedDateIso)
     : undefined;
-
-const highlightIds = [
-  'chegada-credenciamento',
-  'batalha-kids',
-  'eliminatorias-free-step-1vs1',
-  'premiacao-cypher-encerramento',
-];
-
-const highlightedSlots = (() => {
-  const curated = highlightIds
-    .map((id) => slots.find((slot) => slot.id === id))
-    .filter((slot): slot is ScheduleSlot => slot !== undefined);
-
-  return curated.length >= 4 ? curated : slots.slice(0, 4);
-})();
 
 const CATEGORY_LABELS: Record<ScheduleSlot['category'], string> = {
   abertura: 'Abertura',
@@ -55,117 +32,113 @@ const CATEGORY_LABELS: Record<ScheduleSlot['category'], string> = {
 <div data-home-section="schedule-highlight">
   <SectionWrapper
     id="programacao-destaque"
-    surface="lambe"
+    surface="asfalto"
     bordered
     grain
     ariaLabelledby="programacao-heading"
   >
-    <div class="flex flex-col gap-8 lg:gap-10">
-      <div class="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end">
-        <div class="space-y-3 lg:col-span-8">
-          <div class="flex flex-wrap items-center gap-2">
-            <Badge tone="lambe">
-              {
-                isAnnounced
-                  ? `${status.nextEditionNumber}ª Edição Confirmada • Programação Oficial`
-                  : 'Próxima Edição em Preparação • Roteiro Típico'
-              }
-            </Badge>
-          </div>
+    {
+      isAnnounced && formattedDate ? (
+        <div class="flex flex-col gap-8 lg:gap-10">
+          <div class="grid grid-cols-1 gap-6 border-t-2 border-ouro pt-6 lg:grid-cols-12 lg:items-end">
+            <div class="space-y-3 lg:col-span-8">
+              <Badge tone="mandacaru" pulse>
+                {`${status.nextEditionNumber}ª Edição Confirmada • Programação Oficial`}
+              </Badge>
 
-          <h2
-            id="programacao-heading"
-            class="font-display text-4xl leading-[0.95] font-black tracking-tight text-tinta uppercase sm:text-5xl lg:text-6xl"
-          >
-            {
-              isAnnounced
-                ? `Programação da ${status.nextEditionNumber}ª Edição`
-                : 'Como pulsa um dia de ECOB'
-            }
-          </h2>
+              <h2
+                id="programacao-heading"
+                class="font-display text-4xl leading-[0.94] font-black tracking-tight text-algodao uppercase sm:text-5xl lg:text-6xl"
+              >
+                {`Programação da ${status.nextEditionNumber}ª Edição`}
+              </h2>
 
-          {
-            isAnnounced && formattedDate ? (
-              <p class="text-base leading-relaxed font-medium text-tinta/85 sm:text-lg">
-                Encontro confirmado em{' '}
-                <strong class="text-barro-escuro">{status.locationName}</strong>{' '}
-                no dia{' '}
+              <p class="max-w-2xl text-base leading-relaxed text-algodao/90 sm:text-lg">
+                Confirmada em{' '}
+                <strong class="text-ouro">{status.locationName}</strong> em{' '}
                 <time
                   datetime={status.confirmedDateIso}
-                  class="font-bold text-tinta underline decoration-barro-escuro decoration-2 underline-offset-4"
+                  class="font-bold text-algodao underline decoration-ouro decoration-2 underline-offset-4"
                 >
                   {formattedDate}
                 </time>
-                . Confira o ritmo da quadra e garanta sua presença com sua crew.
+                .
               </p>
-            ) : (
-              <p class="max-w-2xl text-base leading-relaxed font-medium text-tinta/85 sm:text-lg">
-                {referenceNote}
-              </p>
-            )
-          }
-        </div>
+            </div>
 
-        <div class="flex flex-col gap-3 sm:flex-row lg:col-span-4 lg:justify-end">
-          {
-            status.state === 'edicao_anunciada' ? (
-              <>
-                <Button
-                  variant="lambe"
-                  size="lg"
-                  href={status.registrationUrl}
-                  target="_blank"
-                  class="w-full sm:w-auto"
-                >
-                  {status.ctaPrimary.label}
-                </Button>
-                <a
-                  href="/programacao"
-                  class="inline-flex min-h-12 w-full items-center justify-center rounded-lg border-2 border-tinta bg-transparent px-6 py-3.5 font-sans text-base font-bold tracking-wide text-tinta transition-colors duration-200 hover:bg-tinta hover:text-lambe focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-barro-escuro sm:min-h-14 sm:w-auto sm:px-8 sm:text-lg"
-                >
-                  Ver programação completa
-                </a>
-              </>
-            ) : (
+            <div class="flex flex-col gap-3 sm:flex-row lg:col-span-4 lg:justify-end">
               <Button
-                variant="lambe"
+                variant="primary"
+                size="lg"
+                href={status.registrationUrl}
+                target="_blank"
+                class="w-full sm:w-auto"
+              >
+                {status.ctaPrimary.label}
+              </Button>
+              <Button
+                variant="secondary"
                 size="lg"
                 href="/programacao"
                 class="w-full sm:w-auto"
               >
-                Ver programação e infos
+                Ver programação completa
               </Button>
-            )
-          }
-        </div>
-      </div>
+            </div>
+          </div>
 
-      <ol class="grid grid-cols-1 gap-4 md:grid-cols-2">
-        {
-          highlightedSlots.map((slot) => (
-            <li class="flex flex-col justify-between gap-3 rounded-xl border border-tinta/25 bg-lambe p-5 shadow-xs">
-              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-tinta/15 pb-3">
-                <span class="font-mono text-sm font-bold tracking-wider text-barro-escuro">
+          <ol class="divide-y divide-grafite border-y border-grafite">
+            {slots.slice(0, 4).map((slot) => (
+              <li class="flex flex-col gap-2 py-5 md:flex-row md:items-baseline md:gap-8">
+                <span class="w-36 shrink-0 font-mono text-sm font-bold tracking-wider text-ouro">
                   {slot.startTime}
                   {slot.endTime ? ` — ${slot.endTime}` : ''}
                 </span>
-                <span class="rounded-sm border border-tinta/25 px-2 py-0.5 font-mono text-xs font-bold tracking-wider text-tinta uppercase">
-                  {CATEGORY_LABELS[slot.category]}
-                </span>
-              </div>
+                <div class="flex-1 space-y-1">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <h3 class="font-display text-2xl leading-tight font-black tracking-tight text-algodao uppercase sm:text-3xl">
+                      {slot.title}
+                    </h3>
+                    <span class="font-mono text-xs font-bold tracking-wider text-poeira uppercase">
+                      • {CATEGORY_LABELS[slot.category]}
+                    </span>
+                  </div>
+                  <p class="text-sm leading-relaxed text-poeira">
+                    {slot.description}
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      ) : (
+        <div class="flex flex-col gap-6 border-t-2 border-ouro pt-8 md:flex-row md:items-end md:justify-between lg:gap-10">
+          <div class="max-w-2xl space-y-3">
+            <Badge tone="ouro">Próxima Edição em Preparação</Badge>
 
-              <div class="space-y-1.5">
-                <h3 class="font-display text-2xl leading-tight font-black tracking-tight text-tinta uppercase sm:text-3xl">
-                  {slot.title}
-                </h3>
-                <p class="text-sm leading-relaxed text-tinta/85">
-                  {slot.description}
-                </p>
-              </div>
-            </li>
-          ))
-        }
-      </ol>
-    </div>
+            <h2
+              id="programacao-heading"
+              class="font-display text-4xl leading-[0.94] font-black tracking-tight text-algodao uppercase sm:text-5xl lg:text-6xl"
+            >
+              Programação
+            </h2>
+
+            <p class="text-base leading-relaxed font-medium text-poeira sm:text-lg">
+              Em breve teremos mais informações sobre a programação da próxima
+              edição.
+            </p>
+          </div>
+
+          <Button
+            variant="secondary"
+            size="lg"
+            href="/acervo"
+            class="w-full shrink-0 sm:w-auto"
+          >
+            Explorar o Arquivo Vivo
+          </Button>
+        </div>
+      )
+    }
   </SectionWrapper>
 </div>

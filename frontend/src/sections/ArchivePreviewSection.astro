@@ -5,6 +5,11 @@ import VideoFacade from '@/components/media/VideoFacade.astro';
 import Button from '@/components/ui/Button.astro';
 import SectionWrapper from '@/components/ui/SectionWrapper.astro';
 import { VALID_EDITION_YEARS } from '@/lib/media-catalog';
+import {
+  IMAGE_PRESETS,
+  getObjectPositionForImage,
+  getResponsiveWidths,
+} from '@/lib/image-presets';
 
 export interface ArchivePreviewItem {
   id: string;
@@ -41,35 +46,31 @@ const {
   >
     <div class="flex flex-col gap-8 lg:gap-10">
       <div
-        class="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between"
+        class="flex flex-col gap-5 border-b border-grafite pb-6 lg:flex-row lg:items-end lg:justify-between"
       >
-        <div class="max-w-2xl space-y-2.5">
+        <div class="max-w-2xl space-y-2">
           <p
             class="font-mono text-xs font-bold tracking-widest text-ouro uppercase"
           >
-            Memória Real 2017–2020 • Fotos &amp; Vídeos
+            Memória Real 2017–2020
           </p>
           <h2
             id="arquivo-vivo-heading"
-            class="font-display text-4xl leading-[0.96] font-black tracking-tight text-algodao uppercase sm:text-5xl lg:text-6xl"
+            class="font-display text-4xl leading-[0.94] font-black tracking-tight text-algodao uppercase sm:text-5xl lg:text-6xl"
           >
             Arquivo Vivo do ECOB
           </h2>
-          <p class="text-sm leading-relaxed text-poeira sm:text-base">
-            Registros reais de quem construiu a cena no chão da quadra. Fotos
-            otimizadas e vídeos carregados sob demanda para respeitar seu 4G.
-          </p>
         </div>
 
         <nav
           aria-label="Acessar edições do acervo por ano"
-          class="flex flex-wrap items-center gap-2.5"
+          class="flex flex-wrap items-center gap-2"
         >
           {
             years.map((year) => (
               <a
                 href={`/acervo/${year}`}
-                class="inline-flex min-h-12 items-center justify-center rounded-lg border border-grafite bg-asfalto px-4 py-2 font-mono text-xs font-bold tracking-wider text-algodao uppercase transition-colors hover:border-ouro hover:text-ouro focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro"
+                class="inline-flex min-h-12 items-center justify-center rounded-sm border border-grafite bg-asfalto px-4 py-2 font-mono text-xs font-bold tracking-wider text-algodao uppercase transition-colors hover:border-ouro hover:text-ouro focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro"
               >
                 {year}
               </a>
@@ -80,63 +81,72 @@ const {
 
       <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {
-          items.map((item) =>
-            item.type === 'video' && item.posterImage && item.videoSrc ? (
-              <article class="flex flex-col">
-                <VideoFacade
-                  id={item.id}
-                  videoSrc={item.videoSrc}
-                  posterImage={item.posterImage}
-                  title={item.title}
-                  alt={item.alt}
-                  year={item.year}
-                  aspect="4/5"
-                  href={`/acervo/${item.year}#${item.id}`}
-                />
-              </article>
-            ) : item.image ? (
-              <article class="group relative overflow-hidden rounded-xl border border-grafite bg-asfalto transition-colors duration-200 hover:border-ouro">
-                <a
-                  href={`/acervo/${item.year}#${item.id}`}
-                  class="relative block aspect-[4/5] w-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro"
-                >
-                  <Picture
-                    src={item.image}
-                    formats={['avif', 'webp']}
-                    widths={[360, 640]}
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+          items.map((item) => {
+            if (item.type === 'video' && item.posterImage && item.videoSrc) {
+              return (
+                <article class="flex flex-col">
+                  <VideoFacade
+                    id={item.id}
+                    videoSrc={item.videoSrc}
+                    posterImage={item.posterImage}
+                    title={item.title}
                     alt={item.alt}
-                    loading="lazy"
-                    decoding="async"
-                    class="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]"
+                    year={item.year}
+                    aspect="4/3"
+                    href={`/acervo/${item.year}#${item.id}`}
                   />
+                </article>
+              );
+            }
 
-                  <div
-                    aria-hidden="true"
-                    class="pointer-events-none absolute inset-0 bg-gradient-to-t from-asfalto/95 via-asfalto/30 to-asfalto/40"
-                  />
+            if (item.image) {
+              const widths = getResponsiveWidths(item.image.width, 'card');
+              const objectPos = getObjectPositionForImage(
+                item.image.width,
+                item.image.height
+              );
 
-                  <div class="pointer-events-none absolute inset-x-3 top-3 flex items-center justify-between gap-2">
-                    <span class="rounded-sm border border-grafite bg-asfalto/85 px-2.5 py-1 font-mono text-xs font-bold tracking-wider text-poeira uppercase backdrop-blur-xs">
-                      FOTO
-                    </span>
-                    <span class="rounded-sm border border-grafite bg-asfalto/85 px-2 py-1 font-mono text-xs font-bold tracking-wider text-algodao backdrop-blur-xs">
-                      {item.year}
-                    </span>
-                  </div>
+              return (
+                <article class="group flex flex-col overflow-hidden rounded-md border border-grafite bg-asfalto transition-colors duration-200 hover:border-ouro">
+                  <a
+                    href={`/acervo/${item.year}#${item.id}`}
+                    class="flex h-full flex-col focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro"
+                  >
+                    <div class="relative aspect-[4/3] w-full overflow-hidden bg-pedra">
+                      <Picture
+                        src={item.image}
+                        formats={[...IMAGE_PRESETS.card.formats]}
+                        widths={widths}
+                        quality={IMAGE_PRESETS.card.quality}
+                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                        alt={item.alt}
+                        loading="lazy"
+                        decoding="async"
+                        class:list={[
+                          'h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]',
+                          objectPos,
+                        ]}
+                      />
+                      <span class="pointer-events-none absolute top-2.5 right-2.5 rounded-xs bg-asfalto/80 px-2 py-0.5 font-mono text-xs font-bold tracking-wider text-algodao">
+                        {item.year}
+                      </span>
+                    </div>
 
-                  <div class="pointer-events-none absolute inset-x-0 bottom-0 flex flex-col gap-1 p-4">
-                    <h3 class="line-clamp-2 font-sans text-sm leading-snug font-bold text-algodao transition-colors group-hover:text-ouro sm:text-base">
-                      {item.title}
-                    </h3>
-                    <span class="font-mono text-xs font-medium tracking-wider text-poeira uppercase">
-                      Ver registro completo →
-                    </span>
-                  </div>
-                </a>
-              </article>
-            ) : null
-          )
+                    <div class="flex flex-1 flex-col justify-between gap-2 border-t border-grafite/80 bg-asfalto p-4">
+                      <h3 class="line-clamp-2 font-sans text-sm leading-snug font-bold text-algodao transition-colors group-hover:text-ouro sm:text-base">
+                        {item.title}
+                      </h3>
+                      <span class="font-mono text-xs font-medium tracking-wider text-poeira uppercase">
+                        Ver registro →
+                      </span>
+                    </div>
+                  </a>
+                </article>
+              );
+            }
+
+            return null;
+          })
         }
       </div>
 

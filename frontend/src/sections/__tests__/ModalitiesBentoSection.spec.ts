@@ -48,9 +48,10 @@ describe('SPEC 05 — T4: ModalitiesBentoSection (R1, R3, I4)', () => {
         expect(img.getAttribute('loading')).toBe('lazy');
         expect(img.getAttribute('decoding')).toBe('async');
         expect(img.className).toContain('object-cover');
-        expect(img.className).toContain('object-top');
+        expect(img.className).toMatch(/\bobject-(center|top)\b/);
       }
 
+      expect(container.innerHTML).not.toContain('bg-lambe');
       expect(container.querySelectorAll('[style]')).toHaveLength(0);
     } finally {
       await cleanup();

@@ -19,8 +19,8 @@ const EXPECTED_MODALITY_SLUGS = [
   'cyphers',
 ] as const;
 
-describe('SPEC 07 — T1 & T2: /batalhas, Código da Roda e Redirect 301 de /artistas (R1, R2, E1, E3, I1, I4)', () => {
-  it('renderiza exatamente 1 <h1>, as 5 modalidades com seus respectivos ids e fotos reais, bloco Papel Lambe-Lambe Código da Roda e CTA para /acervo?tipo=video (R1, E1, I1, I4)', async () => {
+describe('SPEC 07 & SPEC 08 — /batalhas 100% Dark Street, Código da Roda e Redirect 301 de /artistas', () => {
+  it('renderiza exatamente 1 <h1>, as 5 modalidades com seus respectivos ids e fotos HD, bloco Código da Roda em Dark Street (ZERO bg-lambe) e CTA para /acervo?tipo=video', async () => {
     const { getAllByRole, getByRole, document, html, cleanup } =
       await renderAstro(BatalhasPage);
 
@@ -45,7 +45,7 @@ describe('SPEC 07 — T1 & T2: /batalhas, Código da Roda e Redirect 301 de /art
         expect(anchorLink?.className).toContain('min-h-12');
       }
 
-      // R1: As 5 modalidades detalhadas com seus respectivos ids, foto real, regras e critérios
+      // R1: As 5 modalidades detalhadas com seus respectivos ids, foto real HD, regras e critérios
       for (const slug of EXPECTED_MODALITY_SLUGS) {
         const card = main.querySelector(`#${slug}`);
         expect(card, `Bloco da modalidade #${slug} não encontrado`).not.toBeNull();
@@ -54,16 +54,16 @@ describe('SPEC 07 — T1 & T2: /batalhas, Código da Roda e Redirect 301 de /art
         expect(img?.getAttribute('loading')).toBe('lazy');
         expect(img?.getAttribute('decoding')).toBe('async');
         expect(img?.className).toContain('object-cover');
-        expect(img?.className).toContain('object-top');
+        expect(img?.className).toMatch(/\bobject-(center|top)\b/);
         expect(card?.textContent).toMatch(/Regras/i);
         expect(card?.textContent).toMatch(/Crit[eé]rios/i);
       }
 
-      // R1: Bloco claro Papel Lambe-Lambe dedicado ao Código da Roda (House Rules)
+      // SPEC 08 (R6c / I7): Código da Roda em 100% Dark Street — ZERO bg-lambe em toda a página
       const codeSection = main.querySelector('section#codigo-da-roda');
       expect(codeSection).not.toBeNull();
-      expect(codeSection?.className).toContain('bg-lambe');
-      expect(codeSection?.className).toContain('text-tinta');
+      expect(codeSection?.className).not.toContain('bg-lambe');
+      expect(html).not.toContain('bg-lambe');
       expect(codeSection?.textContent).toMatch(/C[oó]digo da Roda/i);
       expect(codeSection?.textContent).toMatch(/cypher/i);
       expect(codeSection?.textContent).toMatch(/crian[cç]as|fam[ií]lias|iniciantes/i);

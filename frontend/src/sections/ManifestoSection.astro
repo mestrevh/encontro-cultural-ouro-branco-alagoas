@@ -32,51 +32,40 @@ const { metrics } = Astro.props;
           </p>
           <h2
             id="manifesto-heading"
-            class="font-display text-4xl leading-[0.96] font-black tracking-tight text-algodao uppercase sm:text-5xl lg:text-6xl"
+            class="font-display text-4xl leading-[0.94] font-black tracking-tight text-algodao uppercase sm:text-5xl lg:text-6xl"
           >
             Sol de barro, piso de rua, batida no sertão
           </h2>
         </div>
 
-        <div class="space-y-4 lg:col-span-5">
+        <div class="border-l-2 border-ouro/60 pl-4 lg:col-span-5 lg:pl-6">
           <p class="text-base leading-relaxed text-algodao/90 sm:text-lg">
-            Desde 2017, o <strong>Encontro Cultural de Ouro Branco</strong> transforma
-            a quadra do Alto Sertão Alagoano em ponto de encontro vivo para B-Boys,
-            B-Girls, praticantes de Free Step, crianças e famílias.
-          </p>
-          <p class="text-sm leading-relaxed text-poeira sm:text-base">
-            Sem ingresso pago, sem barreira entre palco e plateia: cada edição é
-            construída pela comunidade, preservando a memória de quem faz a
-            cultura Hip Hop pulsar no interior do Nordeste.
+            Desde 2017, o <strong>ECOB</strong> transforma a quadra de Ouro
+            Branco - AL em roda aberta para Breaking, Free Step, crianças e
+            crews do Nordeste — gratuito e feito pela comunidade.
           </p>
         </div>
       </div>
 
-      <dl class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <dl
+        class="grid grid-cols-2 border-y border-grafite sm:divide-x sm:divide-grafite lg:grid-cols-4"
+      >
         {
           metrics.map((metric, index) => (
-            <div class="flex flex-col justify-between gap-2 rounded-xl border border-grafite bg-asfalto p-5">
-              <div class="flex items-center justify-between gap-2">
-                <span class="font-mono text-xs font-bold tracking-widest text-terracota uppercase">
-                  0{index + 1}
-                </span>
-                <span
-                  aria-hidden="true"
-                  class="h-1.5 w-8 rounded-full bg-ouro/30"
-                />
-              </div>
+            <div class="flex flex-col justify-between gap-2 border-b border-grafite/70 py-5 pr-4 sm:border-b-0 sm:px-5 sm:first:pl-0 sm:last:pr-0">
+              <span class="font-mono text-xs font-bold tracking-widest text-terracota uppercase">
+                0{index + 1} // {metric.label}
+              </span>
 
-              <div class="mt-2 flex flex-col-reverse gap-1">
-                <dt class="font-mono text-xs font-bold tracking-wider text-algodao uppercase">
-                  {metric.label}
-                </dt>
+              <div class="mt-1 flex flex-col-reverse gap-1">
+                <dt class="sr-only">{metric.label}</dt>
                 <dd class="font-display text-3xl leading-none font-black tracking-tight text-ouro uppercase sm:text-4xl">
                   {metric.value}
                 </dd>
               </div>
 
               {metric.detail && (
-                <p class="mt-1 border-t border-grafite pt-2 text-xs leading-relaxed text-poeira">
+                <p class="text-xs leading-relaxed text-poeira">
                   {metric.detail}
                 </p>
               )}
