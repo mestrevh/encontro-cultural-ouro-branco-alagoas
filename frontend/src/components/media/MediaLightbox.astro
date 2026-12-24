@@ -1,0 +1,178 @@
+---
+---
+
+<dialog
+  id="media-lightbox"
+  data-media-lightbox=""
+  aria-modal="true"
+  aria-labelledby="media-lightbox-title"
+  class="fixed inset-0 z-50 m-auto max-h-[96dvh] w-[calc(100%-1rem)] max-w-4xl overflow-hidden rounded-2xl border border-grafite bg-pedra p-0 text-algodao shadow-2xl backdrop:bg-asfalto/92 backdrop:backdrop-blur-sm open:flex open:flex-col sm:w-[calc(100%-2rem)]"
+>
+  <div
+    data-lightbox-surface=""
+    class="flex max-h-[96dvh] w-full flex-col overflow-hidden"
+  >
+    <div
+      class="flex shrink-0 items-center justify-between gap-2 border-b border-grafite bg-asfalto px-3 py-2.5 sm:px-5"
+    >
+      <div class="flex min-w-0 items-center gap-2">
+        <span
+          data-lightbox-type=""
+          class="rounded-sm border border-ouro/40 bg-ouro/15 px-2 py-1 font-mono text-xs font-bold tracking-wider text-ouro uppercase"
+        >
+          FOTO
+        </span>
+        <span
+          data-lightbox-year=""
+          class="rounded-sm border border-grafite bg-pedra px-2 py-1 font-mono text-xs font-bold tracking-wider text-algodao"
+        >
+        </span>
+        <span
+          data-lightbox-counter=""
+          class="font-mono text-xs font-medium tracking-wider text-poeira"
+        >
+        </span>
+      </div>
+
+      <div class="flex shrink-0 items-center gap-2">
+        <button
+          type="button"
+          data-lightbox-share=""
+          aria-label="Compartilhar este registro"
+          class="inline-flex min-h-12 min-w-12 cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-grafite bg-pedra px-3 py-2 font-mono text-xs font-bold tracking-wider text-algodao uppercase transition-colors hover:border-ouro hover:text-ouro focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro sm:px-4"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <circle cx="18" cy="5" r="3"></circle>
+            <circle cx="6" cy="12" r="3"></circle>
+            <circle cx="18" cy="19" r="3"></circle>
+            <line x1="8.59" x2="15.42" y1="13.51" y2="17.49"></line>
+            <line x1="15.41" x2="8.59" y1="6.51" y2="10.49"></line>
+          </svg>
+          <span class="sr-only sm:not-sr-only">Compartilhar</span>
+        </button>
+
+        <button
+          type="button"
+          data-lightbox-close=""
+          aria-label="Fechar visualizador"
+          class="inline-flex min-h-12 min-w-12 cursor-pointer items-center justify-center rounded-lg border border-grafite bg-pedra text-algodao transition-colors hover:border-ouro hover:text-ouro focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <line x1="18" x2="6" y1="6" y2="18"></line>
+            <line x1="6" x2="18" y1="6" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div
+      data-lightbox-stage=""
+      class="relative flex min-h-52 flex-1 items-center justify-center overflow-hidden bg-asfalto px-2 py-3 sm:min-h-72 sm:px-5 sm:py-4"
+    >
+    </div>
+
+    <div
+      class="flex shrink-0 flex-col gap-3 border-t border-grafite bg-pedra px-4 py-3.5 sm:px-6 sm:py-4"
+    >
+      <div class="max-h-36 space-y-1.5 overflow-y-auto pr-1 sm:max-h-40">
+        <h2
+          id="media-lightbox-title"
+          data-lightbox-title=""
+          class="font-display text-2xl leading-tight font-black tracking-tight text-algodao uppercase sm:text-3xl"
+        >
+          Registro do Arquivo Vivo
+        </h2>
+
+        <p
+          data-lightbox-caption=""
+          hidden
+          class="hidden text-sm leading-relaxed whitespace-pre-line text-poeira"
+        >
+        </p>
+
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-1 pt-0.5">
+          <p
+            data-lightbox-credits=""
+            hidden
+            class="hidden font-mono text-xs font-medium tracking-wider text-ouro uppercase"
+          >
+          </p>
+
+          <a
+            data-lightbox-instagram=""
+            hidden
+            target="_blank"
+            rel="noopener noreferrer"
+            class="hidden inline-flex min-h-12 items-center gap-1.5 font-mono text-xs font-bold tracking-wider text-ouro underline underline-offset-4 transition-colors hover:text-algodao focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro"
+          >
+            Ver post original no Instagram ↗
+          </a>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2.5 pt-1 sm:gap-3">
+        <button
+          type="button"
+          data-lightbox-prev=""
+          aria-label="Registro anterior"
+          class="inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-lg border border-grafite bg-asfalto px-4 py-2 font-mono text-xs font-bold tracking-wider text-algodao uppercase transition-colors hover:border-ouro hover:text-ouro focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro disabled:pointer-events-none disabled:opacity-40"
+        >
+          <span aria-hidden="true">←</span>
+          <span>Anterior</span>
+        </button>
+
+        <button
+          type="button"
+          data-lightbox-next=""
+          aria-label="Próximo registro"
+          class="inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-lg border border-grafite bg-asfalto px-4 py-2 font-mono text-xs font-bold tracking-wider text-algodao uppercase transition-colors hover:border-ouro hover:text-ouro focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro disabled:pointer-events-none disabled:opacity-40"
+        >
+          <span>Próximo</span>
+          <span aria-hidden="true">→</span>
+        </button>
+      </div>
+    </div>
+
+    <div
+      data-lightbox-toast=""
+      role="status"
+      aria-live="polite"
+      aria-atomic="true"
+      hidden
+      class="pointer-events-none fixed bottom-6 left-1/2 z-50 hidden -translate-x-1/2 rounded-lg border border-ouro bg-asfalto px-4 py-2.5 font-mono text-xs font-bold tracking-wider text-ouro uppercase shadow-xl"
+    >
+    </div>
+  </div>
+</dialog>
+
+<script>
+  import {
+    initMediaLightbox,
+    registerMediaLightboxLifecycle,
+  } from '@/lib/media-lightbox';
+
+  registerMediaLightboxLifecycle();
+  initMediaLightbox();
+</script>

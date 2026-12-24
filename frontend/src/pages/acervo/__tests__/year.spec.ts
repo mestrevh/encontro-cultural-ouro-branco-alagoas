@@ -1,0 +1,140 @@
+import { describe, expect, it } from 'vitest';
+import { within } from '@testing-library/dom';
+import { renderAstro } from '@/test/render-astro';
+import { hasForbiddenContent } from '@/lib/media-catalog';
+import YearPage, { getStaticPaths } from '../[year].astro';
+
+describe('SPEC 06 — T5: Rotas dinâmicas estáticas /acervo/[year] (R2, R4, R7, I1, I3)', () => {
+  it('getStaticPaths() retorna exatamente as 4 edições históricas [2017, 2018, 2019, 2020] (R2, I3)', async () => {
+    const paths = await getStaticPaths();
+    const years = paths.map((entry) => Number(entry.params.year));
+
+    expect(paths).toHaveLength(4);
+    expect(years).toEqual([2017, 2018, 2019, 2020]);
+  });
+
+  it('renderiza /acervo/2019 com 15 registros reais (3 fotos + 12 vídeos), narrativa, SEO com og:image da edição, navegação 2018/2020, botão Compartilhar e ZERO <video> (R2, R7, I1)', async () => {
+    const paths = await getStaticPaths();
+    const path2019 = paths.find((entry) => String(entry.params.year) === '2019');
+    expect(path2019).toBeDefined();
+
+    const { getAllByRole, getByRole, document, html, cleanup } = await renderAstro(
+      YearPage,
+      {
+        params: path2019!.params,
+        props: path2019!.props,
+        request: new Request('https://encontroculturalob.com.br/acervo/2019'),
+      }
+    );
+
+    try {
+      const main = getByRole('main');
+
+      // Único <h1> com título da 3ª Edição (2019)
+      const h1s = getAllByRole('heading', { level: 1 });
+      expect(h1s).toHaveLength(1);
+      expect(h1s[0].textContent).toMatch(/3º Encontro Cultural de Ouro Branco/i);
+
+      // Narrativa autêntica e contagens reais
+      expect(main.textContent).toMatch(/Nordeste ECOB/i);
+      expect(main.textContent).toMatch(/3 fotos/i);
+      expect(main.textContent).toMatch(/12 vídeos/i);
+
+      // Exatamente 15 itens: 3 fotos + 12 vídeos
+      const items = Array.from(main.querySelectorAll<HTMLElement>('[data-archive-item]'));
+      expect(items).toHaveLength(15);
+      expect(items.filter((el) => el.dataset.type === 'image')).toHaveLength(3);
+      expect(items.filter((el) => el.dataset.type === 'video')).toHaveLength(12);
+
+      // Filtros internos (Tudo / Fotos / Vídeos)
+      const typeValues = Array.from(
+        main.querySelectorAll<HTMLButtonElement>('[data-filter-group="type"]')
+      ).map((btn) => btn.dataset.filterValue);
+      expect(typeValues).toEqual(['all', 'image', 'video']);
+
+      // Navegação entre edições (anterior 2018 e próxima 2020)
+      const links = Array.from(within(main).getAllByRole('link')).map((a) =>
+        a.getAttribute('href')
+      );
+      expect(links).toContain('/acervo/2018');
+      expect(links).toContain('/acervo/2020');
+      expect(links).toContain('/acervo');
+
+      // Botão Compartilhar da edição com feedback acessível role="status"
+      const shareButton = main.querySelector<HTMLButtonElement>('[data-share-trigger]');
+      expect(shareButton).not.toBeNull();
+      expect(shareButton?.textContent).toMatch(/Compartilhar/i);
+      expect(main.querySelector('[data-share-status][role="status"]')).not.toBeNull();
+
+      // SEO específico da edição (title, description, canonical, og:image otimizado da coverImage)
+      expect(document.title).toContain('2019');
+      const ogImage = document
+        .querySelector('meta[property="og:image"]')
+        ?.getAttribute('content');
+      expect(ogImage).toBeTruthy();
+      expect(ogImage).not.toContain('favicon.svg');
+
+      const canonical = document
+        .querySelector('link[rel="canonical"]')
+        ?.getAttribute('href');
+      expect(canonical).toContain('/acervo/2019');
+
+      // I1: ZERO <video> no HTML inicial
+      expect(document.querySelectorAll('video')).toHaveLength(0);
+      expect(html.toLowerCase()).not.toContain('<video');
+      expect(document.querySelectorAll('[style]')).toHaveLength(0);
+      expect(hasForbiddenContent(html)).toBe(false);
+    } finally {
+      await cleanup();
+    }
+  });
+
+  it('renderiza /acervo/2017 com 16 fotos reais (0 vídeos), narrativa histórica da 1ª edição e link para 2018 (R2, I1)', async () => {
+    const paths = await getStaticPaths();
+    const path2017 = paths.find((entry) => String(entry.params.year) === '2017');
+    expect(path2017).toBeDefined();
+
+    const { getAllByRole, getByRole, document, html, cleanup } = await renderAstro(
+      YearPage,
+      {
+        params: path2017!.params,
+        props: path2017!.props,
+        request: new Request('https://encontroculturalob.com.br/acervo/2017'),
+      }
+    );
+
+    try {
+      const main = getByRole('main');
+
+      const h1s = getAllByRole('heading', { level: 1 });
+      expect(h1s).toHaveLength(1);
+      expect(h1s[0].textContent).toMatch(/1º Encontro Cultural de Ouro Branco/i);
+
+      const items = Array.from(main.querySelectorAll<HTMLElement>('[data-archive-item]'));
+      expect(items).toHaveLength(16);
+      expect(items.filter((el) => el.dataset.type === 'image')).toHaveLength(16);
+      expect(items.filter((el) => el.dataset.type === 'video')).toHaveLength(0);
+
+      // Próxima edição 2018 presente, sem link inválido para 2016
+      const links = Array.from(within(main).getAllByRole('link')).map((a) =>
+        a.getAttribute('href')
+      );
+      expect(links).toContain('/acervo/2018');
+      expect(links).not.toContain('/acervo/2016');
+
+      // SEO específico de 2017
+      expect(document.title).toContain('2017');
+      const ogImage = document
+        .querySelector('meta[property="og:image"]')
+        ?.getAttribute('content');
+      expect(ogImage).toBeTruthy();
+      expect(ogImage).not.toContain('favicon.svg');
+
+      // Zero <video> no HTML inicial
+      expect(document.querySelectorAll('video')).toHaveLength(0);
+      expect(html.toLowerCase()).not.toContain('<video');
+    } finally {
+      await cleanup();
+    }
+  });
+});

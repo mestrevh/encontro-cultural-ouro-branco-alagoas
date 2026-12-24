@@ -1,0 +1,182 @@
+---
+export interface FilterOption {
+  readonly value: string;
+  readonly label: string;
+}
+
+export interface Props {
+  totalCount: number;
+  years?: readonly number[];
+  showYearFilter?: boolean;
+  showTypeFilter?: boolean;
+  showTagFilter?: boolean;
+  class?: string;
+}
+
+const {
+  totalCount,
+  years = [2020, 2019, 2018, 2017],
+  showYearFilter = true,
+  showTypeFilter = true,
+  showTagFilter = true,
+  class: className,
+} = Astro.props;
+
+const yearOptions: readonly FilterOption[] = [
+  { value: 'all', label: 'Todas' },
+  ...years.map((year) => ({ value: String(year), label: String(year) })),
+];
+
+const typeOptions: readonly FilterOption[] = [
+  { value: 'all', label: 'Tudo' },
+  { value: 'image', label: 'Fotos' },
+  { value: 'video', label: 'Vídeos' },
+];
+
+const tagOptions: readonly FilterOption[] = [
+  { value: 'all', label: 'Todos' },
+  { value: 'breaking', label: 'Breaking' },
+  { value: '1vs1', label: '1vs1' },
+  { value: '2vs2', label: '2vs2' },
+  { value: 'kids', label: 'Kids' },
+  { value: 'cypher', label: 'Cypher' },
+];
+
+const countNoun = totalCount === 1 ? 'registro' : 'registros';
+const chipClass =
+  'inline-flex min-h-12 shrink-0 snap-start cursor-pointer items-center justify-center rounded-lg border border-grafite bg-asfalto px-4 py-2 font-mono text-xs font-bold tracking-wider text-algodao uppercase whitespace-nowrap transition-colors duration-150 hover:border-ouro hover:text-ouro focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro aria-pressed:border-ouro aria-pressed:bg-ouro aria-pressed:text-tinta';
+---
+
+<div
+  data-archive-filters=""
+  class:list={[
+    'flex flex-col gap-4 rounded-xl border border-grafite bg-asfalto/70 p-4 sm:gap-5 sm:p-5',
+    className,
+  ]}
+>
+  {
+    showYearFilter && (
+      <div
+        role="group"
+        aria-labelledby="filtro-ano-label"
+        class="flex flex-col gap-2"
+      >
+        <span
+          id="filtro-ano-label"
+          class="font-mono text-xs font-bold tracking-widest text-poeira uppercase"
+        >
+          Edição / Ano
+        </span>
+        <div
+          data-filter-strip="year"
+          class="flex items-center gap-2 overflow-x-auto snap-x snap-mandatory pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0"
+        >
+          {yearOptions.map((option) => (
+            <button
+              type="button"
+              data-filter-group="year"
+              data-filter-value={option.value}
+              aria-pressed={option.value === 'all' ? 'true' : 'false'}
+              class={chipClass}
+            >
+              {option.label}
+            </button>
+          ))}
+        </div>
+      </div>
+    )
+  }
+
+  {
+    showTypeFilter && (
+      <div
+        role="group"
+        aria-labelledby="filtro-tipo-label"
+        class="flex flex-col gap-2"
+      >
+        <span
+          id="filtro-tipo-label"
+          class="font-mono text-xs font-bold tracking-widest text-poeira uppercase"
+        >
+          Tipo de Mídia
+        </span>
+        <div
+          data-filter-strip="type"
+          class="flex items-center gap-2 overflow-x-auto snap-x snap-mandatory pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0"
+        >
+          {typeOptions.map((option) => (
+            <button
+              type="button"
+              data-filter-group="type"
+              data-filter-value={option.value}
+              aria-pressed={option.value === 'all' ? 'true' : 'false'}
+              class={chipClass}
+            >
+              {option.label}
+            </button>
+          ))}
+        </div>
+      </div>
+    )
+  }
+
+  {
+    showTagFilter && (
+      <div
+        role="group"
+        aria-labelledby="filtro-tema-label"
+        class="flex flex-col gap-2"
+      >
+        <span
+          id="filtro-tema-label"
+          class="font-mono text-xs font-bold tracking-widest text-poeira uppercase"
+        >
+          Tema / Modalidade
+        </span>
+        <div
+          data-filter-strip="tag"
+          class="flex items-center gap-2 overflow-x-auto snap-x snap-mandatory pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0"
+        >
+          {tagOptions.map((option) => (
+            <button
+              type="button"
+              data-filter-group="tag"
+              data-filter-value={option.value}
+              aria-pressed={option.value === 'all' ? 'true' : 'false'}
+              class={chipClass}
+            >
+              {option.label}
+            </button>
+          ))}
+        </div>
+      </div>
+    )
+  }
+
+  <div
+    class="flex flex-wrap items-center justify-between gap-3 border-t border-grafite pt-3"
+  >
+    <p
+      data-archive-count=""
+      role="status"
+      aria-live="polite"
+      aria-atomic="true"
+      class="font-mono text-xs font-bold tracking-wider text-ouro uppercase"
+    >
+      {`Exibindo ${totalCount} de ${totalCount} ${countNoun}`}
+    </p>
+    <p class="font-mono text-xs text-poeira">
+      Toque em qualquer registro para ampliar ou assistir
+    </p>
+  </div>
+</div>
+
+<script>
+  import {
+    initArchiveFilter,
+    registerArchiveFilterLifecycle,
+  } from '@/lib/archive-filter';
+
+  registerArchiveFilterLifecycle();
+  initArchiveFilter();
+</script>

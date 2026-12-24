@@ -1,0 +1,182 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Picture, getImage } from 'astro:assets';
+import VideoFacade from '@/components/media/VideoFacade.astro';
+import Button from '@/components/ui/Button.astro';
+
+export interface ArchiveGridItem {
+  id: string;
+  year: number;
+  type: 'image' | 'video';
+  title: string;
+  alt: string;
+  image?: ImageMetadata;
+  videoSrc?: string;
+  posterImage?: ImageMetadata;
+  caption?: string;
+  credits?: string;
+  instagramUrl?: string;
+  tags: readonly string[];
+}
+
+export interface Props {
+  items: readonly ArchiveGridItem[];
+  showYearBadge?: boolean;
+  class?: string;
+}
+
+const { items, showYearBadge = true, class: className } = Astro.props;
+
+interface PreparedArchiveItem extends ArchiveGridItem {
+  lightboxSrc: string;
+  lightboxPosterSrc?: string;
+}
+
+const preparedItems: PreparedArchiveItem[] = await Promise.all(
+  items.map(async (item) => {
+    if (item.type === 'video' && item.videoSrc) {
+      let lightboxPosterSrc: string | undefined;
+      if (item.posterImage) {
+        const optimizedPoster = await getImage({
+          src: item.posterImage,
+          format: 'webp',
+          width: Math.min(item.posterImage.width, 960),
+          quality: 80,
+        });
+        lightboxPosterSrc = optimizedPoster.src;
+      }
+
+      return {
+        ...item,
+        lightboxSrc: item.videoSrc,
+        lightboxPosterSrc,
+      };
+    }
+
+    if (item.image) {
+      const optimizedPhoto = await getImage({
+        src: item.image,
+        format: 'webp',
+        width: Math.min(item.image.width, 1440),
+        quality: 84,
+      });
+
+      return {
+        ...item,
+        lightboxSrc: optimizedPhoto.src,
+      };
+    }
+
+    return {
+      ...item,
+      lightboxSrc: '',
+    };
+  })
+);
+---
+
+<div class:list={['flex flex-col gap-6', className]}>
+  <div
+    data-archive-grid=""
+    class="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 lg:gap-5"
+  >
+    {
+      preparedItems.map((item) => (
+        <article
+          id={item.id}
+          data-archive-item=""
+          data-media-id={item.id}
+          data-year={String(item.year)}
+          data-type={item.type}
+          data-tags={item.tags.join(',')}
+          data-lightbox-src={item.lightboxSrc}
+          data-lightbox-poster={item.lightboxPosterSrc ?? ''}
+          data-media-title={item.title}
+          data-media-alt={item.alt}
+          data-media-caption={item.caption ?? ''}
+          data-media-credits={item.credits ?? ''}
+          data-media-instagram={item.instagramUrl ?? ''}
+          class="scroll-mt-24 rounded-xl target:ring-2 target:ring-ouro"
+        >
+          {item.type === 'video' && item.posterImage && item.videoSrc ? (
+            <VideoFacade
+              id={item.id}
+              videoSrc={item.videoSrc}
+              posterImage={item.posterImage}
+              title={item.title}
+              alt={item.alt}
+              year={item.year}
+              aspect="4/5"
+            />
+          ) : item.image ? (
+            <button
+              type="button"
+              data-lightbox-trigger=""
+              data-media-id={item.id}
+              data-media-type="image"
+              data-lightbox-src={item.lightboxSrc}
+              aria-label={`Ampliar foto: ${item.title}`}
+              class="group relative block aspect-[4/5] min-h-12 w-full cursor-pointer overflow-hidden rounded-xl border border-grafite bg-asfalto text-left transition-colors duration-200 hover:border-ouro focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro"
+            >
+              <Picture
+                src={item.image}
+                formats={['avif', 'webp']}
+                widths={[240, 420, 640]}
+                sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+                alt={item.alt}
+                loading="lazy"
+                decoding="async"
+                class="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]"
+              />
+
+              <span
+                aria-hidden="true"
+                class="pointer-events-none absolute inset-0 bg-gradient-to-t from-asfalto/95 via-asfalto/30 to-asfalto/40"
+              />
+
+              <span class="pointer-events-none absolute inset-x-2.5 top-2.5 flex items-center justify-between gap-2 sm:inset-x-3 sm:top-3">
+                <span class="rounded-sm border border-grafite bg-asfalto/85 px-2 py-0.5 font-mono text-xs font-bold tracking-wider text-poeira uppercase backdrop-blur-xs">
+                  FOTO
+                </span>
+                {showYearBadge && (
+                  <span class="rounded-sm border border-grafite bg-asfalto/85 px-2 py-0.5 font-mono text-xs font-bold tracking-wider text-algodao backdrop-blur-xs">
+                    {item.year}
+                  </span>
+                )}
+              </span>
+
+              <span class="pointer-events-none absolute inset-x-0 bottom-0 flex flex-col gap-1 p-3 sm:p-4">
+                <span class="line-clamp-2 font-sans text-xs leading-snug font-bold text-algodao transition-colors group-hover:text-ouro sm:text-sm">
+                  {item.title}
+                </span>
+              </span>
+            </button>
+          ) : null}
+        </article>
+      ))
+    }
+  </div>
+
+  <div
+    data-archive-empty=""
+    hidden
+    class="hidden flex-col items-center justify-center gap-4 rounded-2xl border border-dashed border-grafite bg-asfalto/80 px-6 py-12 text-center"
+  >
+    <p class="font-display text-3xl font-black tracking-tight text-algodao uppercase sm:text-4xl">
+      Nenhum registro encontrado para este filtro
+    </p>
+    <p class="max-w-md text-sm leading-relaxed text-poeira sm:text-base">
+      Tente combinar outra edição, modalidade ou tipo de mídia — ou limpe os
+      filtros para explorar todo o acervo disponível.
+    </p>
+    <Button
+      variant="primary"
+      size="md"
+      type="button"
+      data-archive-reset=""
+      class="mt-1"
+    >
+      Limpar filtros
+    </Button>
+  </div>
+</div>

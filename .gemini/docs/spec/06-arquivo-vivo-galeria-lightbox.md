@@ -3,7 +3,7 @@
 | Campo | Valor |
 | --- | --- |
 | **ID / Arquivo** | `06-arquivo-vivo-galeria-lightbox.md` |
-| **Status** | `Pronta para TDD` |
+| **Status** | `Concluída` |
 | **Onda / Prioridade** | `Onda 3 (Experiência Completa)` |
 | **Dependências** | `SPEC 02`, `SPEC 03`, `SPEC 04`, `VideoFacade` (`SPEC 05`) |
 | **Branch sugerida** | `feature/spec-06-arquivo-vivo` |
@@ -49,12 +49,12 @@ I3: Todas as 4 rotas estáticas `/acervo/2017`, `/acervo/2018`, `/acervo/2019` e
 I4: A soma dos itens renderizados em `/acervo` DEVE corresponder exatamente aos 57 registros validados da coleção `gallery` (43 fotos + 14 vídeos).
 
 ## Plano TDD & Critérios de Aceite
-- [ ] **T1 (Ref: R1, R3, E1, E2):** Testes unitários em `frontend/src/lib/__tests__/archive-filter.spec.ts` (ambiente `happy-dom`) validando filtragem combinada (`ano` + `tipo` + `tema`), leitura inicial de `window.location.search`, atualização via `history.replaceState`, contador `aria-live="polite"`, estado vazio e botão `"Limpar filtros"`.
-- [ ] **T2 (Ref: R5, R6, E3, I2):** Testes unitários em `frontend/src/lib/__tests__/media-lightbox.spec.ts` validando abertura de foto, abertura de vídeo com atribuição tardia de `src`, navegação `ArrowRight`/`ArrowLeft`, fechamento com `Escape`, limpeza obrigatória (`pause()`, remoção de `src`, `load()`) ao fechar/trocar e restauração de foco.
-- [ ] **T3 (Ref: R7, E4):** Testes unitários em `frontend/src/lib/__tests__/web-share.spec.ts` mockando `navigator.share` (sucesso e `AbortError` silencioso) e fallback para `navigator.clipboard.writeText` com anúncio no toast `role="status"`.
-- [ ] **T4 (Ref: R1, R4, I1, I4):** Teste em `frontend/src/pages/acervo/__tests__/index.spec.ts` com `renderAstro()` validando os 57 itens, presença de `ArchiveFilters` + `MediaLightbox` e ausência de `<video src="...">` no HTML inicial.
-- [ ] **T5 (Ref: R2, I3):** Teste em `frontend/src/pages/acervo/__tests__/year.spec.ts` validando `getStaticPaths()` retornando exatamente `[2017, 2018, 2019, 2020]` e renderização correta de `/acervo/2019` (15 itens: 3 fotos + 12 vídeos) e `/acervo/2017` (16 fotos).
-- [ ] **Gate de Build:** `cd frontend && npm run test` (100% verde) e `cd frontend && npm run build` (0 erros, páginas `/acervo/2017..2020` geradas em `./dist`).
+- [x] **T1 (Ref: R1, R3, E1, E2):** Testes unitários em `frontend/src/lib/__tests__/archive-filter.spec.ts` (ambiente `happy-dom`) validando filtragem combinada (`ano` + `tipo` + `tema`), leitura inicial de `window.location.search`, atualização via `history.replaceState`, contador `aria-live="polite"`, estado vazio e botão `"Limpar filtros"`.
+- [x] **T2 (Ref: R5, R6, E3, I2):** Testes unitários em `frontend/src/lib/__tests__/media-lightbox.spec.ts` validando abertura de foto, abertura de vídeo com atribuição tardia de `src`, navegação `ArrowRight`/`ArrowLeft`, fechamento com `Escape`, limpeza obrigatória (`pause()`, remoção de `src`, `load()`) ao fechar/trocar e restauração de foco.
+- [x] **T3 (Ref: R7, E4):** Testes unitários em `frontend/src/lib/__tests__/web-share.spec.ts` mockando `navigator.share` (sucesso e `AbortError` silencioso) e fallback para `navigator.clipboard.writeText` com anúncio no toast `role="status"`.
+- [x] **T4 (Ref: R1, R4, I1, I4):** Teste em `frontend/src/pages/acervo/__tests__/index.spec.ts` com `renderAstro()` validando os 57 itens, presença de `ArchiveFilters` + `MediaLightbox` e ausência de `<video src="...">` no HTML inicial.
+- [x] **T5 (Ref: R2, I3):** Teste em `frontend/src/pages/acervo/__tests__/year.spec.ts` validando `getStaticPaths()` retornando exatamente `[2017, 2018, 2019, 2020]` e renderização correta de `/acervo/2019` (15 itens: 3 fotos + 12 vídeos) e `/acervo/2017` (16 fotos).
+- [x] **Gate de Build:** `cd frontend && npm run test` (100% verde) e `cd frontend && npm run build` (0 erros, páginas `/acervo/2017..2020` geradas em `./dist`).
 
 ## Fora do escopo
 - Upload de novas fotos/vídeos pela interface web ou painel administrativo CMS.
