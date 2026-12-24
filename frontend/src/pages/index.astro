@@ -1,77 +1,148 @@
 ---
 import { getCollection } from 'astro:content';
-import { Picture } from 'astro:assets';
-import Layout from '../layouts/Layout.astro';
-import Button from '../components/ui/Button.astro';
-import Badge from '../components/ui/Badge.astro';
-import { EVENT_STATUS } from '../data/event-status';
-import { sortEditionsDesc } from '../lib/media-catalog';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import TickerMarquee from '@/components/ui/TickerMarquee.astro';
+import HeroSection from '@/sections/HeroSection.astro';
+import ManifestoSection, {
+  type RealMetric,
+} from '@/sections/ManifestoSection.astro';
+import ModalitiesBentoSection from '@/sections/ModalitiesBentoSection.astro';
+import ArchivePreviewSection from '@/sections/ArchivePreviewSection.astro';
+import ScheduleHighlightSection from '@/sections/ScheduleHighlightSection.astro';
+import PracticalInfoSection from '@/sections/PracticalInfoSection.astro';
+import CommunityCtaSection from '@/sections/CommunityCtaSection.astro';
+import { EVENT_STATUS } from '@/data/event-status';
+import { SCHEDULE_REFERENCE_NOTE, SCHEDULE_SLOTS } from '@/data/schedule';
+import { SITE_METADATA } from '@/data/site';
+import {
+  countMediaByType,
+  sortEditionsDesc,
+  sortGalleryItems,
+} from '@/lib/media-catalog';
 
 const editions = sortEditionsDesc(
   (await getCollection('editions')).map((entry) => entry.data)
 );
-const modalities = (await getCollection('modalities')).map((entry) => entry.data);
-const gallery = (await getCollection('gallery')).map((entry) => entry.data);
-const featuredItems = gallery.filter((item) => item.featured).slice(0, 4);
+const modalities = (await getCollection('modalities')).map(
+  (entry) => entry.data
+);
+const gallery = sortGalleryItems(
+  (await getCollection('gallery')).map((entry) => entry.data)
+);
+
+const mediaCounts = countMediaByType(gallery);
+const editionYears = editions.map((edition) => edition.year);
+const minYear = Math.min(...editionYears);
+const maxYear = Math.max(...editionYears);
+
+const realMetrics: readonly RealMetric[] = [
+  {
+    value: `${editions.length} Edições`,
+    label: 'Documentadas',
+    detail: 'Quatro capítulos preservados no Arquivo Vivo',
+  },
+  {
+    value: `${minYear}–${maxYear}`,
+    label: 'Linha do Tempo',
+    detail: 'Memória real das quadras de Ouro Branco - AL',
+  },
+  {
+    value: `${mediaCounts.total} Registros`,
+    label: 'Acervo Histórico',
+    detail: `${mediaCounts.photos} fotos e ${mediaCounts.videos} vídeos reais`,
+  },
+  {
+    value: 'Nordeste em Roda',
+    label: 'Conexão Regional',
+    detail: 'Ouro Branco - AL, Inhapi - AL e Aracaju - SE',
+  },
+];
+
+// Foto real landscape de altíssima resolução (4032x2268) sem sobreposição gráfica central
+const heroPhoto =
+  gallery.find(
+    (item) => item.id === '2017-quadra-coberta-01' && item.type === 'image' && item.image
+  ) ?? gallery.find((item) => item.type === 'image' && item.image);
+
+if (!heroPhoto || !heroPhoto.image) {
+  throw new Error('Nenhuma foto real disponível na coleção gallery para o Hero.');
+}
+
+// Prévia curada de 6 destaques mistos (4 fotos + 2 vídeos reais cobrindo 2017–2020)
+const CURATED_ARCHIVE_IDS = [
+  '2020-roda-conversa-quadra',
+  '2019-vid-cypher-jhonw-oficial',
+  '2019-premiados-terceira-edicao',
+  '2018-vid-batalhas-kids-dentricks',
+  '2020-campeoes-bboy-2vs2',
+  '2017-turma-primeiro-encontro',
+] as const;
+
+const curatedArchiveItems = (() => {
+  const byId = CURATED_ARCHIVE_IDS.map((id) =>
+    gallery.find((item) => item.id === id)
+  ).filter((item): item is (typeof gallery)[number] => item !== undefined);
+
+  if (byId.length >= 4 && byId.some((item) => item.type === 'video')) {
+    return byId;
+  }
+
+  const featuredPhotos = gallery
+    .filter((item) => item.type === 'image' && item.featured)
+    .slice(0, 4);
+  const featuredVideos = gallery
+    .filter((item) => item.type === 'video' && item.featured)
+    .slice(0, 2);
+  return [...featuredPhotos, ...featuredVideos];
+})();
+
+const TICKER_ITEMS = [
+  'BREAKING 1VS1',
+  'BATALHAS 2VS2',
+  'BATALHA KIDS',
+  'FREE STEP',
+  'CYPHERS',
+  'OURO BRANCO - AL',
+  'SERTÃO NA RUA',
+];
 ---
 
-<Layout
-  title="Encontro Cultural de Ouro Branco - AL"
+<BaseLayout
+  title={SITE_METADATA.defaultTitle}
   description={EVENT_STATUS.subheadline}
+  canonicalPath="/"
 >
-  <section class="relative overflow-x-clip px-4 py-12 md:py-20">
-    <div class="mx-auto flex max-w-5xl flex-col items-center text-center">
-      <div class="mb-6">
-        <Badge tone="ouro">{EVENT_STATUS.badgeLabel}</Badge>
-      </div>
+  <HeroSection
+    status={EVENT_STATUS}
+    heroImage={heroPhoto.image}
+    heroImageAlt={heroPhoto.alt}
+  />
 
-      <h1 class="mb-6 font-display text-4xl font-black uppercase tracking-tight text-algodao md:text-6xl lg:text-7xl">
-        Encontro Cultural <br class="hidden md:block" />
-        <span class="text-ouro">Ouro Branco</span>
-      </h1>
+  <div data-home-section="ticker" class="overflow-x-clip">
+    <TickerMarquee
+      items={TICKER_ITEMS}
+      surface="ouro"
+      ariaLabel="Destaques culturais do Encontro Cultural de Ouro Branco"
+    />
+  </div>
 
-      <p class="mb-10 max-w-2xl text-lg leading-relaxed text-poeira md:text-2xl">
-        {EVENT_STATUS.subheadline}
-      </p>
+  <ManifestoSection metrics={realMetrics} />
 
-      <div class="flex w-full flex-col items-center justify-center gap-6 sm:w-auto sm:flex-row">
-        <Button variant="primary" href={EVENT_STATUS.ctaPrimary.href} class="w-full sm:w-auto">
-          {EVENT_STATUS.ctaPrimary.label}
-        </Button>
-        <Button variant="outline" href="/programacao" class="w-full sm:w-auto">
-          Ver Programação
-        </Button>
-      </div>
-    </div>
+  <ModalitiesBentoSection modalities={modalities} />
 
-    <div class="mx-auto mt-14 grid max-w-5xl grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-      {editions.map((edition) => (
-        <article class="overflow-hidden border border-grafite bg-pedra">
-          <Picture
-            src={edition.coverImage}
-            formats={['avif', 'webp']}
-            alt={`Capa da ${edition.ordinal} — ${edition.title}`}
-            class="aspect-video w-full object-cover object-top"
-            loading="lazy"
-            decoding="async"
-          />
-          <div class="p-4 text-left">
-            <p class="font-mono text-xs uppercase text-ouro">{edition.ordinal}</p>
-            <h2 class="mt-1 font-display text-xl font-bold uppercase text-algodao">
-              {edition.year}
-            </h2>
-            <p class="mt-1 text-sm text-poeira">
-              {edition.photoCount} fotos · {edition.videoCount} vídeos
-            </p>
-          </div>
-        </article>
-      ))}
-    </div>
+  <ArchivePreviewSection
+    items={curatedArchiveItems}
+    totalRecords={mediaCounts.total}
+    years={[...editionYears].sort((a, b) => a - b)}
+  />
 
-    <div class="mx-auto mt-10 max-w-5xl text-center">
-      <p class="font-mono text-xs uppercase tracking-widest text-poeira">
-        {editions.length} Edições · {gallery.length} Registros Reais · {modalities.length} Modalidades ({featuredItems.length} destaques)
-      </p>
-    </div>
-  </section>
-</Layout>
+  <ScheduleHighlightSection
+    status={EVENT_STATUS}
+    slots={SCHEDULE_SLOTS}
+    referenceNote={SCHEDULE_REFERENCE_NOTE}
+  />
+
+  <PracticalInfoSection />
+
+  <CommunityCtaSection />
+</BaseLayout>

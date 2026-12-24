@@ -3,7 +3,7 @@
 | Campo | Valor |
 | --- | --- |
 | **ID / Arquivo** | `05-landing-page-home-ecob.md` |
-| **Status** | `Pronta para TDD` |
+| **Status** | `Concluída` |
 | **Onda / Prioridade** | `Onda 2 (Core & Conteúdo)` |
 | **Dependências** | `SPEC 02`, `SPEC 03`, `SPEC 04` |
 | **Branch sugerida** | `feature/spec-05-landing-home` |
@@ -47,12 +47,12 @@ I4: ZERO atributo `style="..."` inline (especialmente `style="animation-delay"` 
 I5: ZERO dados fictícios ou URLs `unsplash.com` renderizados no HTML final da Home.
 
 ## Plano TDD & Critérios de Aceite
-- [ ] **T1 (Ref: R1, E3, I1, I2, I4, I5):** Reescrever `frontend/src/pages/__tests__/index.spec.ts` com `renderAstro(IndexPage)` verificando: exatamente 1 `<h1>`, presença das 8 dobras, ausência de `"Garantir Ingresso"` / `"Forró"` / `"unsplash.com"`, ausência de atributo `style=` inline e todos os CTAs sendo links reais (`getAllByRole('link')` com `href` não-vazio e diferente de `#`).
-- [ ] **T2 (Ref: R2, I3):** Teste em `frontend/src/components/media/__tests__/VideoFacade.spec.ts` verificando renderização da imagem poster com `alt`, badge de vídeo, botão/link acessível e ausência de download de `<video autoplay>`.
-- [ ] **T3 (Ref: R1, R4):** Teste em `frontend/src/sections/__tests__/HeroSection.spec.ts` validando renderização correta tanto para `state: 'acervo_preparacao'` quanto para `state: 'edicao_anunciada'`.
-- [ ] **T4 (Ref: R1):** Teste em `frontend/src/sections/__tests__/ModalitiesBentoSection.spec.ts` validando presença das 5 modalidades (`Breaking 1vs1`, `Breaking 2vs2`, `Batalha Kids`, `Free Step`, `Cyphers`) e links `/batalhas#<slug>`.
-- [ ] **T5 (Ref: R1):** Teste em `frontend/src/sections/__tests__/ArchivePreviewSection.spec.ts` validando links diretos para os 4 anos (`/acervo/2017`, `/acervo/2018`, `/acervo/2019`, `/acervo/2020`) e CTA para `/acervo`.
-- [ ] **Gate de Build:** `cd frontend && npm run test` (100% verde) e `cd frontend && npm run build` (0 erros).
+- [x] **T1 (Ref: R1, E3, I1, I2, I4, I5):** Reescrever `frontend/src/pages/__tests__/index.spec.ts` com `renderAstro(IndexPage)` verificando: exatamente 1 `<h1>`, presença das 8 dobras, ausência de `"Garantir Ingresso"` / `"Forró"` / `"unsplash.com"`, ausência de atributo `style=` inline e todos os CTAs sendo links reais (`getAllByRole('link')` com `href` não-vazio e diferente de `#`).
+- [x] **T2 (Ref: R2, I3):** Teste em `frontend/src/components/media/__tests__/VideoFacade.spec.ts` verificando renderização da imagem poster com `alt`, badge de vídeo, botão/link acessível e ausência de download de `<video autoplay>`.
+- [x] **T3 (Ref: R1, R4):** Teste em `frontend/src/sections/__tests__/HeroSection.spec.ts` validando renderização correta tanto para `state: 'acervo_preparacao'` quanto para `state: 'edicao_anunciada'`.
+- [x] **T4 (Ref: R1):** Teste em `frontend/src/sections/__tests__/ModalitiesBentoSection.spec.ts` validando presença das 5 modalidades (`Breaking 1vs1`, `Breaking 2vs2`, `Batalha Kids`, `Free Step`, `Cyphers`) e links `/batalhas#<slug>`.
+- [x] **T5 (Ref: R1):** Teste em `frontend/src/sections/__tests__/ArchivePreviewSection.spec.ts` validando links diretos para os 4 anos (`/acervo/2017`, `/acervo/2018`, `/acervo/2019`, `/acervo/2020`) e CTA para `/acervo`.
+- [x] **Gate de Build:** `cd frontend && npm run test` (100% verde) e `cd frontend && npm run build` (0 erros).
 
 ## Fora do escopo
 - Implementar o Lightbox interativo completo e a grade filtrável de todos os 57 itens (responsabilidade da `SPEC 06` em `/acervo`).
