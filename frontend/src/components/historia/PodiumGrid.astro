@@ -1,0 +1,122 @@
+---
+import SectionWrapper from '@/components/ui/SectionWrapper.astro';
+
+export interface PodiumCategory {
+  modality: string;
+  first: string;
+  second?: string;
+  third?: string;
+}
+
+export interface Props {
+  id?: string;
+  heading: string;
+  subheading?: string;
+  categories: readonly PodiumCategory[];
+  surface?: 'asfalto' | 'pedra';
+}
+
+const {
+  id = 'podio',
+  heading,
+  subheading,
+  categories,
+  surface = 'pedra',
+} = Astro.props;
+
+const gridColsClass =
+  categories.length >= 3
+    ? 'md:grid-cols-3'
+    : categories.length === 2
+      ? 'md:grid-cols-2'
+      : 'md:grid-cols-1';
+---
+
+<SectionWrapper
+  id={id}
+  surface={surface}
+  bordered
+  ariaLabelledby={`${id}-heading`}
+  class="scroll-mt-20 py-10 sm:py-12"
+>
+  <div class="flex flex-col gap-6 sm:gap-8">
+    <div class="space-y-2">
+      <p class="font-mono text-xs font-bold tracking-widest text-ouro uppercase">
+        Campeões Oficiais
+      </p>
+      <h2
+        id={`${id}-heading`}
+        class="font-display text-3xl leading-[0.95] font-black tracking-tight text-algodao uppercase sm:text-4xl lg:text-5xl"
+      >
+        {heading}
+      </h2>
+      {
+        subheading && (
+          <p class="max-w-2xl text-sm leading-relaxed text-poeira sm:text-base">
+            {subheading}
+          </p>
+        )
+      }
+    </div>
+
+    <div class:list={['grid grid-cols-1 gap-4 sm:gap-5', gridColsClass]}>
+      {
+        categories.map((cat) => (
+          <article class="flex flex-col gap-4 rounded-md border border-grafite bg-asfalto p-5">
+            <h3 class="border-b border-grafite pb-3 font-display text-2xl leading-none font-black tracking-tight text-ouro uppercase">
+              {cat.modality}
+            </h3>
+
+            <ol class="flex flex-col gap-3">
+              <li class="flex items-start gap-3 rounded-sm border border-ouro/40 bg-ouro/10 p-3">
+                <span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-sm bg-ouro font-display text-lg font-black text-tinta">
+                  1º
+                </span>
+                <div class="min-w-0">
+                  <span class="block font-mono text-[11px] font-bold tracking-wider text-ouro uppercase">
+                    Campeão
+                  </span>
+                  <span class="block text-sm font-bold text-algodao sm:text-base">
+                    {cat.first}
+                  </span>
+                </div>
+              </li>
+
+              {cat.second && (
+                <li class="flex items-start gap-3 rounded-sm border border-grafite bg-pedra p-3">
+                  <span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-sm border border-algodao/40 bg-asfalto font-display text-lg font-black text-algodao">
+                    2º
+                  </span>
+                  <div class="min-w-0">
+                    <span class="block font-mono text-[11px] font-bold tracking-wider text-poeira uppercase">
+                      Vice-campeão
+                    </span>
+                    <span class="block text-sm font-semibold text-algodao sm:text-base">
+                      {cat.second}
+                    </span>
+                  </div>
+                </li>
+              )}
+
+              {cat.third && (
+                <li class="flex items-start gap-3 rounded-sm border border-grafite bg-pedra p-3">
+                  <span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-sm border border-terracota/50 bg-terracota/15 font-display text-lg font-black text-terracota">
+                    3º
+                  </span>
+                  <div class="min-w-0">
+                    <span class="block font-mono text-[11px] font-bold tracking-wider text-terracota uppercase">
+                      3º Lugar
+                    </span>
+                    <span class="block text-sm font-semibold text-algodao sm:text-base">
+                      {cat.third}
+                    </span>
+                  </div>
+                </li>
+              )}
+            </ol>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</SectionWrapper>

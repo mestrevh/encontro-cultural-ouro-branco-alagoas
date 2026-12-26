@@ -1,0 +1,65 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Badge from '@/components/ui/Badge.astro';
+import Button from '@/components/ui/Button.astro';
+import SectionWrapper from '@/components/ui/SectionWrapper.astro';
+
+const pageTitle =
+  'Página não encontrada | ECOB — Encontro Cultural de Ouro Branco - AL';
+const pageDescription =
+  'O endereço procurado não está disponível ou foi movido. Volte para o início ou conheça a História do Encontro Cultural de Ouro Branco - AL.';
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={pageDescription}
+  canonicalPath="/404"
+  noindex={true}
+  jsonLd={{
+    '@type': 'WebPage',
+    name: pageTitle,
+    description: pageDescription,
+  }}
+>
+  <SectionWrapper
+    surface="asfalto"
+    grain
+    ariaLabelledby="not-found-title"
+    class="flex min-h-[65dvh] items-center justify-center py-12 sm:py-16"
+  >
+    <div
+      class="mx-auto flex w-full max-w-xl flex-col items-center rounded-2xl border border-grafite bg-pedra/80 p-6 text-center sm:p-10"
+    >
+      <Badge tone="ouro">Erro 404</Badge>
+
+      <h1
+        id="not-found-title"
+        class="mt-5 font-display text-4xl leading-[0.94] font-black tracking-tight text-algodao uppercase sm:text-5xl lg:text-6xl"
+      >
+        Página não encontrada
+      </h1>
+
+      <p class="mt-4 text-base leading-relaxed text-poeira sm:text-lg">
+        O endereço que você procurou não está disponível ou foi movido. Volte
+        para o início ou explore o acervo histórico do Encontro Cultural de Ouro
+        Branco - AL.
+      </p>
+
+      <div
+        class="mt-8 flex w-full flex-col gap-3 sm:flex-row sm:items-center sm:justify-center sm:gap-4"
+      >
+        <Button variant="primary" size="lg" href="/" class="w-full sm:w-auto">
+          Voltar ao início
+        </Button>
+        <Button
+          variant="secondary"
+          size="lg"
+          href="/historia/2017"
+          class="w-full sm:w-auto"
+        >
+          Conhecer a História
+        </Button>
+      </div>
+    </div>
+  </SectionWrapper>
+</BaseLayout>

@@ -1,0 +1,305 @@
+---
+import { getCollection } from 'astro:content';
+import EditionShell from '@/components/historia/EditionShell.astro';
+import StoryChapterCard, {
+  type StoryPhoto,
+} from '@/components/historia/StoryChapterCard.astro';
+import PodiumGrid, {
+  type PodiumCategory,
+} from '@/components/historia/PodiumGrid.astro';
+import PosterRelicSection, {
+  type JudgeGroup,
+  type PosterRelicItem,
+  type ScheduleEntry,
+} from '@/components/historia/PosterRelicSection.astro';
+import SectionWrapper from '@/components/ui/SectionWrapper.astro';
+import { sortEditionsDesc, sortGalleryItems } from '@/lib/media-catalog';
+
+import acervo06Img from '@/assets/media/2020/acervo-06-B6850-yhjW0.jpg';
+import organizacaoImg from '@/assets/media/2020/organizacao.jpg';
+import acervo04Img from '@/assets/media/2020/acervo-04-B679b7DB5N-.jpg';
+import acervo08Img from '@/assets/media/2020/acervo-08-B6-odJrB8m9.jpg';
+import breaking2vs2Img from '@/assets/media/2020/breaking2vs2.jpg';
+import rap4Img from '@/assets/media/2020/rap4.jpg';
+import cartazImg from '@/assets/media/2020/cartaz-2020.jpg';
+import programacaoImg from '@/assets/media/2020/programacao-2020.jpg';
+
+const editions = sortEditionsDesc(
+  (await getCollection('editions')).map((entry) => entry.data)
+);
+const edition = editions.find((item) => item.year === 2020);
+
+if (!edition) {
+  throw new Error('Metadados da edição de 2020 não encontrados em editions.');
+}
+
+const prevEdition = editions.find((item) => item.year === 2019);
+const allYears = editions.map((item) => item.year).sort((a, b) => a - b);
+
+const items = sortGalleryItems(
+  (await getCollection('gallery'))
+    .filter((entry) => entry.data.year === 2020)
+    .map((entry) => entry.data)
+);
+
+const quickLinks = [
+  { label: 'História', href: '#historia' },
+  { label: 'Pódio', href: '#podio' },
+  { label: 'Cartaz & Prog.', href: '#cartaz' },
+  { label: 'Galeria', href: '#galeria' },
+] as const;
+
+const morningPhotos: readonly StoryPhoto[] = [
+  {
+    id: 'story-2020-manha-workshop',
+    image: acervo06Img,
+    alt: 'Participantes reunidos durante aula e vivência de dança na manhã do 4º ECOB em 2020',
+    title: 'Workshops & Dança na Quadra (2020)',
+    caption:
+      'Momentos de workshop, aprendizado e troca cultural na Quadra Poliesportiva durante a manhã do 4º ECOB (2020)',
+    credits: 'Acervo ECOB',
+    year: 2020,
+  },
+  {
+    id: 'story-2020-manha-organizacao',
+    image: organizacaoImg,
+    alt: 'Organização e troca cultural entre participantes na Quadra Poliesportiva de Ouro Branco em 2020',
+    title: 'Organização & Showcases da Manhã (2020)',
+    caption:
+      'Acolhimento das crews, showcases e oficinas gratuitas conduzidas na abertura do 4º ECOB (2020)',
+    credits: 'Acervo ECOB',
+    year: 2020,
+  },
+];
+
+const afternoonPhotos: readonly StoryPhoto[] = [
+  {
+    id: 'story-2020-tarde-dj',
+    image: acervo04Img,
+    alt: 'DJ Pytter comandando as pick-ups na quadra durante o 4º ECOB em 2020',
+    title: 'DJ Pytter no Comando (2020)',
+    caption:
+      'DJ Pytter conduzindo o som ao vivo na quadra durante as batalhas do 4º ECOB (2020)',
+    credits: 'Acervo ECOB',
+    year: 2020,
+  },
+  {
+    id: 'story-2020-tarde-breaking',
+    image: acervo08Img,
+    alt: 'Bboy em ação durante as batalhas de Breaking na tarde do 4º ECOB em 2020',
+    title: 'Breaking em Ação (2020)',
+    caption:
+      'Energia das disputas de Breaking 1vs1 e 2vs2 na Quadra Poliesportiva em Ouro Branco',
+    credits: 'Acervo ECOB',
+    year: 2020,
+  },
+  {
+    id: 'story-2020-tarde-2vs2',
+    image: breaking2vs2Img,
+    alt: 'Disputa de Breaking 2vs2 cercada pelo público na quadra durante o 4º ECOB em 2020',
+    title: 'Batalhas 2vs2, All Style & Rimas (2020)',
+    caption:
+      'Tarde marcada pelo Breaking 1vs1 e 2vs2, estreia do All Style Dance e Cypher de MC’s',
+    credits: 'Acervo ECOB',
+    year: 2020,
+  },
+];
+
+const closingPhotos: readonly StoryPhoto[] = [
+  {
+    id: 'story-2020-encerramento-praca',
+    image: rap4Img,
+    alt: 'Participantes do Rap, All Style Dance e Breaking reunidos à noite na praça no encerramento do 4º ECOB em 2020',
+    title: 'Encerramento na Praça (2020)',
+    caption:
+      'Participantes do Rap, All Style Dance e Breaking reunidos à noite na praça no encerramento do 4º ECOB (2020)',
+    credits: 'Acervo ECOB',
+    year: 2020,
+  },
+];
+
+const podiumCategories: readonly PodiumCategory[] = [
+  {
+    modality: 'Breaking 1vs1',
+    first: 'Bboy RafaBreak',
+    second: 'Bboy Borracha',
+    third: 'Bboy Black',
+  },
+  {
+    modality: 'Breaking 2vs2',
+    first: 'Bboy Caranguejo & Bboy Dinoloko (Aílon Silva)',
+    second: 'Bboy Chaverico & Bboy Junior GS',
+    third: 'Bboy Ciel & Bboy Vertin',
+  },
+  {
+    modality: 'All Style Dance',
+    first: 'Vertin',
+    second: 'Jonas Loopers',
+    third: 'Bboy Garça',
+  },
+];
+
+const posters: readonly PosterRelicItem[] = [
+  {
+    id: 'story-2020-cartaz-oficial',
+    image: cartazImg,
+    alt: 'Cartaz oficial do 4º Encontro Cultural de Ouro Branco realizado em 04 de janeiro de 2020',
+    title: 'Cartaz Oficial — 4º ECOB (2020)',
+    caption:
+      'Cartaz oficial do 4º Encontro Cultural de Ouro Branco (04 de janeiro de 2020)',
+    credits: 'Acervo ECOB (Instagram @encontro_cultural_ob)',
+    instagramUrl: 'https://www.instagram.com/p/B5AWis8BbKE/',
+    year: 2020,
+  },
+  {
+    id: 'story-2020-programacao-oficial',
+    image: programacaoImg,
+    alt: 'Arte da programação oficial do 4º Encontro Cultural de Ouro Branco com horários de 08h00 às 17h00',
+    title: 'Programação Oficial — 4º ECOB (2020)',
+    caption:
+      'Grade de programação oficial das 08h00 às 17h00 do 4º Encontro Cultural de Ouro Branco (2020)',
+    credits: 'Acervo ECOB (Instagram @encontro_cultural_ob)',
+    instagramUrl: 'https://www.instagram.com/p/B5EioIqBsDQ/',
+    year: 2020,
+  },
+];
+
+const scheduleItems: readonly ScheduleEntry[] = [
+  { time: '08h00', activity: 'Cypher de abertura' },
+  {
+    time: '09h00 às 10h00',
+    activity:
+      "Showcases (Football Freestyle, Os Loopers, Tripulação D'Browns e Ouro Free Dancers)",
+  },
+  {
+    time: '11h00 às 12h00',
+    activity: 'Workshops (FitDance com Isadora Mendes e Breaking com RafaBreak)',
+  },
+  { time: '12h00', activity: 'Pausa para almoço' },
+  { time: '13h00', activity: 'DJ Música Livre (DJ Pytter)' },
+  { time: '13h30', activity: 'Breaking 1vs1' },
+  { time: '14h30', activity: 'Hip Hop Dance / All Style 1vs1' },
+  { time: '15h00 às 16h00', activity: 'Breaking 2vs2' },
+  { time: '16h00 às 17h00', activity: "Cypher de MC's (Batalhas de Rima)" },
+];
+
+const judgesGroups: readonly JudgeGroup[] = [
+  {
+    label: 'Jurados Oficiais',
+    names: ['Junior GS', 'RafaBreak', 'Chaverico', 'Borracha'],
+  },
+];
+---
+
+<EditionShell
+  edition={edition}
+  items={items}
+  prevEdition={
+    prevEdition
+      ? {
+          year: prevEdition.year,
+          ordinal: prevEdition.ordinal,
+          title: prevEdition.title,
+        }
+      : undefined
+  }
+  allYears={allYears}
+  eventDate={edition.eventDate ?? '04 de janeiro de 2020'}
+  eventLocation={
+    edition.eventLocation ??
+    'Quadra Poliesportiva de Ouro Branco e Praça — Ouro Branco, AL'
+  }
+  motto="Arte e Cultura na Kebrada de Ouro Branco Alagoas"
+  quickLinks={quickLinks}
+  nextHookLabel="Capítulo 05 • Legado Vivo"
+  nextHookText={edition.nextEditionHook}
+>
+  <SectionWrapper
+    id="historia"
+    surface="asfalto"
+    bordered
+    ariaLabelledby="historia-2020-heading"
+    class="scroll-mt-20 py-10 sm:py-12"
+  >
+    <div class="flex flex-col gap-6 sm:gap-8">
+      <div class="space-y-2">
+        <p class="font-mono text-xs font-bold tracking-widest text-ouro uppercase">
+          Narrativa em 3 Momentos
+        </p>
+        <h2
+          id="historia-2020-heading"
+          class="font-display text-3xl leading-[0.95] font-black tracking-tight text-algodao uppercase sm:text-4xl lg:text-5xl"
+        >
+          Como foi a maior edição do ECOB
+        </h2>
+        <p class="max-w-3xl text-sm leading-relaxed text-poeira sm:text-base">
+          Do aprendizado nas oficinas da manhã ao encerramento coletivo na praça,
+          o 4º Encontro Cultural consolidou a força do Hip Hop no Sertão Alagoano.
+        </p>
+      </div>
+
+      <div class="flex flex-col gap-6">
+        <StoryChapterCard
+          id="momento-manha"
+          stepLabel="1º Momento"
+          timeLabel="Manhã"
+          title="Aprendizado, Showcases & Workshops"
+          layout="lado_a_lado"
+          paragraphs={[
+            "Logo pela manhã, na Quadra Poliesportiva de Ouro Branco, o 4º ECOB abriu espaço para a formação e troca de conhecimento. Além da cypher inicial e dos showcases (Football Freestyle, Os Loopers, Tripulação D'Browns e Ouro Free Dancers), todos os presentes tiveram a oportunidade de aprender na prática com dois workshops marcantes.",
+            'Os momentos formativos reuniram FitDance, conduzido por Isadora Mendes, e Breaking, ministrado por RafaBreak — fortalecendo a base técnica e comunitária da cena local.',
+          ]}
+          photos={morningPhotos}
+        />
+
+        <StoryChapterCard
+          id="momento-tarde"
+          stepLabel="2º Momento"
+          timeLabel="Tarde"
+          title="DJ Pytter no Comando, Batalhas de Breaking, All Style & Rimas"
+          layout="galeria"
+          paragraphs={[
+            'Após a pausa do meio-dia, DJ Pytter assumiu o som e embalou a tarde mais disputada da história do encontro, fortalecendo as conexões entre crews e público.',
+            "A quadra recebeu as batalhas de Breaking 1vs1 e 2vs2, a estreia das disputas de All Style Dance (1vs1) e as batalhas de rima (Cypher de MC's) — elevando o nível artístico e consolidando a força da cultura Hip Hop no Sertão Alagoano.",
+          ]}
+          photos={afternoonPhotos}
+        />
+
+        <StoryChapterCard
+          id="momento-encerramento"
+          stepLabel="3º Momento"
+          timeLabel="Encerramento na Praça"
+          title="Rap, All Style & Celebração Coletiva"
+          layout="destaque"
+          paragraphs={[
+            'Quando o dia na quadra chegou ao fim, a energia do 4º ECOB ganhou as ruas e terminou na praça de Ouro Branco.',
+            'Reunindo participantes do Rap, do All Style Dance e do Breaking com seus troféus em mãos, o encerramento à noite fechou a quarta edição com motivação, irmandade e dança a céu aberto.',
+          ]}
+          photos={closingPhotos}
+        />
+      </div>
+    </div>
+  </SectionWrapper>
+
+  <PodiumGrid
+    id="podio"
+    surface="pedra"
+    heading="Campeões & Pódio Oficial (2020)"
+    subheading="Classificação oficial das três modalidades disputadas no 4º Encontro Cultural de Ouro Branco."
+    categories={podiumCategories}
+  />
+
+  <PosterRelicSection
+    id="cartaz"
+    surface="asfalto"
+    eyebrow="Relíquia do Acervo • 2020"
+    heading="Cartaz Oficial & Programação Completa"
+    intro="Com inscrições gratuitas e apoio da Prefeitura Municipal de Ouro Branco, o 4º ECOB apresentou sua estrutura mais completa até então, com programação contínua das 08h00 às 17h00."
+    metaBadges={['04/01/2020', 'Inscrições gratuitas', '08h00 às 17h00']}
+    posters={posters}
+    scheduleItems={scheduleItems}
+    officialDj="DJ Pytter"
+    judgesGroups={judgesGroups}
+    institutionalSupport="Prefeitura Municipal de Ouro Branco — inscrições gratuitas"
+  />
+</EditionShell>

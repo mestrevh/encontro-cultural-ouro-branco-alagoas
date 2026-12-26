@@ -1,0 +1,425 @@
+---
+import { getCollection } from 'astro:content';
+import { Picture, getImage } from 'astro:assets';
+import coverImg from '@/assets/media/proxima-edicao/capa-proxima-edicao.jpg';
+import emblemImg from '@/assets/media/perfil-instagram.jpg';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import MediaLightbox from '@/components/media/MediaLightbox.astro';
+import Badge from '@/components/ui/Badge.astro';
+import SectionWrapper from '@/components/ui/SectionWrapper.astro';
+import {
+  HISTORICAL_SUPPORTERS_2018,
+  INSTITUTIONAL_SUPPORT_2020,
+  SPONSORSHIP_SLOTS,
+  UPCOMING_THEME,
+} from '@/data/batalha-de-ouro';
+import { EVENT_STATUS } from '@/data/event-status';
+import { buildHistoryTimeline } from '@/data/history-timeline';
+import { SITE_METADATA } from '@/data/site';
+import {
+  IMAGE_PRESETS,
+  getLightboxWidth,
+  getResponsiveWidths,
+} from '@/lib/image-presets';
+import { sortEditionsDesc } from '@/lib/media-catalog';
+
+const editions = sortEditionsDesc(
+  (await getCollection('editions')).map((entry) => entry.data)
+);
+const allYears = editions.map((edition) => edition.year).sort((a, b) => a - b);
+const chapters = buildHistoryTimeline(editions, EVENT_STATUS);
+const upcoming = chapters.find((chapter) => chapter.kind === 'upcoming');
+
+if (!upcoming || upcoming.kind !== 'upcoming') {
+  throw new Error(
+    'Capítulo Próxima Edição não encontrado em buildHistoryTimeline.'
+  );
+}
+
+const optimizedOg = await getImage({
+  src: coverImg,
+  format: 'jpeg',
+  width: Math.min(coverImg.width, 1200),
+  quality: 86,
+});
+
+const coverLightbox = await getImage({
+  src: coverImg,
+  format: IMAGE_PRESETS.lightbox.format,
+  width: getLightboxWidth(coverImg.width),
+  quality: IMAGE_PRESETS.lightbox.quality,
+});
+
+const emblemLightbox = await getImage({
+  src: emblemImg,
+  format: IMAGE_PRESETS.lightbox.format,
+  width: getLightboxWidth(emblemImg.width),
+  quality: IMAGE_PRESETS.lightbox.quality,
+});
+
+const coverWidths = getResponsiveWidths(coverImg.width, 'cover');
+
+const pageTitle = `Próxima Edição — ${UPCOMING_THEME.fullTheme} | História ${SITE_METADATA.shortName}`;
+const pageDescription = `${UPCOMING_THEME.fullTheme}. ${upcoming.description}`;
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={pageDescription}
+  ogImage={optimizedOg.src}
+  canonicalPath="/historia/proxima-edicao"
+  jsonLd={{
+    '@type': 'WebPage',
+    name: pageTitle,
+    description: pageDescription,
+  }}
+>
+  <SectionWrapper
+    surface="asfalto"
+    grain
+    ariaLabelledby="proxima-edicao-heading"
+    class="pt-6 pb-12 sm:pt-10 sm:pb-14"
+  >
+    <div class="flex flex-col gap-6 lg:gap-8">
+      <div
+        class="flex flex-col gap-3 border-b border-grafite pb-5 sm:flex-row sm:items-center sm:justify-between"
+      >
+        <a
+          href="/historia/2020"
+          class="inline-flex min-h-12 w-fit items-center gap-2 font-mono text-xs font-bold tracking-wider text-algodao uppercase transition-colors hover:text-ouro focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro"
+        >
+          <span aria-hidden="true">←</span>
+          <span>Capítulo de 2020</span>
+        </a>
+
+        <nav
+          aria-label="Alternar edição por ano"
+          class="flex items-center gap-2 overflow-x-auto snap-x snap-mandatory pb-1 sm:overflow-visible sm:pb-0"
+        >
+          {
+            allYears.map((yr) => (
+              <a
+                href={`/historia/${yr}`}
+                class="inline-flex min-h-12 shrink-0 snap-start items-center justify-center rounded-sm border border-grafite bg-pedra px-4 py-2 font-mono text-xs font-bold tracking-wider text-algodao uppercase transition-colors hover:border-ouro hover:text-ouro focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro"
+              >
+                {yr}
+              </a>
+            ))
+          }
+          <a
+            href="/historia/proxima-edicao"
+            aria-current="page"
+            class="inline-flex min-h-12 shrink-0 snap-start items-center justify-center rounded-sm border border-mandacaru bg-mandacaru px-4 py-2 font-mono text-xs font-bold tracking-wider whitespace-nowrap text-tinta uppercase focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mandacaru"
+          >
+            Próxima Edição
+          </a>
+        </nav>
+      </div>
+
+      <article
+        class="grid grid-cols-1 items-start gap-8 rounded-md border-2 border-dashed border-ouro/55 bg-pedra p-5 sm:p-8 lg:grid-cols-12 lg:gap-10 lg:p-10"
+      >
+        <div class="flex flex-col gap-5 lg:col-span-7">
+          <div class="flex flex-wrap items-center gap-3">
+            <Picture
+              src={emblemImg}
+              formats={['webp']}
+              widths={[120, 150]}
+              quality={88}
+              sizes="72px"
+              alt={UPCOMING_THEME.emblemAlt}
+              loading="eager"
+              decoding="async"
+              class="h-16 w-16 shrink-0 rounded-full border-2 border-ouro bg-asfalto object-cover sm:h-20 sm:w-20"
+            />
+            <div class="flex flex-wrap items-center gap-2">
+              <Badge tone="mandacaru">{upcoming.badgeLabel}</Badge>
+              <Badge tone="ouro">Tema Oficial</Badge>
+            </div>
+          </div>
+
+          <p class="font-mono text-xs font-bold tracking-widest text-poeira uppercase">
+            {upcoming.chapterLabel}
+          </p>
+
+          <div class="space-y-2">
+            <h1
+              id="proxima-edicao-heading"
+              class="font-display text-4xl leading-[0.94] font-black tracking-tight text-balance text-algodao uppercase sm:text-5xl lg:text-6xl"
+            >
+              {upcoming.title}
+            </h1>
+
+            <p
+              class="font-display text-3xl leading-[0.96] font-black tracking-tight text-ouro uppercase sm:text-4xl lg:text-5xl"
+            >
+              {UPCOMING_THEME.editionTitle}
+            </p>
+
+            <p
+              class="font-mono text-xs font-bold tracking-widest text-terracota uppercase sm:text-sm"
+            >
+              “{UPCOMING_THEME.tagline}” • Em memória de {UPCOMING_THEME.tributeName}
+            </p>
+          </div>
+
+          {
+            upcoming.state === 'edicao_anunciada' &&
+              upcoming.confirmedDateLabel && (
+                <p class="font-mono text-sm font-bold tracking-wider text-mandacaru uppercase">
+                  <time datetime={upcoming.confirmedDateIso}>
+                    {upcoming.confirmedDateLabel}
+                  </time>
+                </p>
+              )
+          }
+
+          <div class="space-y-3 text-sm leading-relaxed text-algodao/90 sm:text-base">
+            <p>{UPCOMING_THEME.tributeDescription}</p>
+            <p>{upcoming.description}</p>
+          </div>
+
+          <div class="flex flex-col gap-3 pt-2 sm:flex-row sm:flex-wrap">
+            <a
+              href={upcoming.primaryCta.href}
+              target={upcoming.primaryCta.external ? '_blank' : undefined}
+              rel={
+                upcoming.primaryCta.external ? 'noopener noreferrer' : undefined
+              }
+              class="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-md border border-mandacaru bg-mandacaru px-5 py-3 font-sans text-sm font-bold tracking-wide text-tinta transition-colors hover:bg-mandacaru/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mandacaru sm:w-auto"
+            >
+              <span>{upcoming.primaryCta.label}</span>
+              <span aria-hidden="true">
+                {upcoming.primaryCta.external ? '↗' : '→'}
+              </span>
+            </a>
+
+            <a
+              href="#apoiar"
+              class="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-md border border-ouro bg-ouro px-5 py-3 font-sans text-sm font-bold tracking-wide text-tinta transition-colors hover:bg-ouro/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro sm:w-auto"
+            >
+              <span>Apoiar esta edição</span>
+              <span aria-hidden="true">↓</span>
+            </a>
+
+            <a
+              href={upcoming.secondaryCta.href}
+              class="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-md border border-grafite bg-asfalto px-5 py-3 font-sans text-sm font-bold tracking-wide text-algodao transition-colors hover:border-ouro hover:text-ouro focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro sm:w-auto"
+            >
+              <span>{upcoming.secondaryCta.label}</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+
+        <figure
+          data-story-media=""
+          data-media-id="proxima-edicao-arte-homenagem"
+          data-type="image"
+          data-lightbox-src={coverLightbox.src}
+          data-media-title={`${UPCOMING_THEME.fullTheme} — Homenagem a ${UPCOMING_THEME.tributeName}`}
+          data-media-alt={UPCOMING_THEME.tributeArtworkAlt}
+          data-media-caption="Arte oficial dedicada à próxima edição do Encontro Cultural de Ouro Branco — Batalha de Ouro: Uma Lenda Nunca Morre."
+          data-media-credits="Acervo ECOB (@encontro_cultural_ob)"
+          data-media-instagram={UPCOMING_THEME.instagramPostUrl}
+          class="flex flex-col gap-2 lg:col-span-5"
+        >
+          <button
+            type="button"
+            data-lightbox-trigger=""
+            aria-label={`Ampliar arte oficial: ${UPCOMING_THEME.fullTheme}`}
+            class="group block min-h-12 w-full cursor-pointer overflow-hidden rounded-md border border-ouro/50 bg-asfalto text-left transition-colors hover:border-ouro focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro"
+          >
+            <span class="block aspect-[4/5] w-full overflow-hidden">
+              <Picture
+                src={coverImg}
+                formats={[...IMAGE_PRESETS.cover.formats]}
+                widths={coverWidths}
+                quality={IMAGE_PRESETS.cover.quality}
+                sizes="(max-width: 1023px) 100vw, 420px"
+                alt={UPCOMING_THEME.tributeArtworkAlt}
+                loading="eager"
+                fetchpriority="high"
+                decoding="sync"
+                class="h-full w-full object-cover object-top transition-transform duration-300 motion-safe:group-hover:scale-[1.02]"
+              />
+            </span>
+            <span class="flex items-center justify-between border-t border-grafite px-4 py-3 font-mono text-xs font-bold tracking-wider text-ouro uppercase">
+              <span>Ampliar arte oficial</span>
+              <span aria-hidden="true">↗</span>
+            </span>
+          </button>
+          <figcaption class="text-xs leading-relaxed text-poeira">
+            Arte oficial da homenagem a {UPCOMING_THEME.tributeName} — “{UPCOMING_THEME.tagline}”.
+          </figcaption>
+        </figure>
+      </article>
+    </div>
+  </SectionWrapper>
+
+  <SectionWrapper
+    id="identidade-visual"
+    surface="pedra"
+    bordered
+    ariaLabelledby="identidade-visual-heading"
+    class="py-10 sm:py-12"
+  >
+    <div class="flex flex-col gap-6">
+      <div class="space-y-2">
+        <p class="font-mono text-xs font-bold tracking-widest text-ouro uppercase">
+          Identidade Visual Oficial
+        </p>
+        <h2
+          id="identidade-visual-heading"
+          class="font-display text-3xl leading-[0.95] font-black tracking-tight text-algodao uppercase sm:text-4xl"
+        >
+          Brasão &amp; Arte — {UPCOMING_THEME.editionTitle}
+        </h2>
+        <p class="max-w-2xl text-sm leading-relaxed text-poeira sm:text-base">
+          Toque nas imagens abaixo para visualizar o brasão oficial da Batalha de
+          Ouro e a arte da homenagem em tela cheia.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+        <figure
+          data-story-media=""
+          data-media-id="proxima-edicao-brasao-oficial"
+          data-type="image"
+          data-lightbox-src={emblemLightbox.src}
+          data-media-title="Brasão Oficial — Encontro Cultural: Batalha de Ouro (Ouro Branco - AL)"
+          data-media-alt={UPCOMING_THEME.emblemAlt}
+          data-media-caption="Emblema oficial do Encontro Cultural de Ouro Branco — Batalha de Ouro, Alagoas."
+          data-media-credits="Acervo ECOB (@encontro_cultural_ob)"
+          class="flex flex-col gap-3 rounded-md border border-grafite bg-asfalto p-5"
+        >
+          <button
+            type="button"
+            data-lightbox-trigger=""
+            aria-label="Ampliar brasão oficial Encontro Cultural Batalha de Ouro"
+            class="group flex min-h-12 w-full cursor-pointer flex-col items-center justify-center gap-4 rounded-md border border-ouro/35 bg-pedra p-6 transition-colors hover:border-ouro focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro"
+          >
+            <Picture
+              src={emblemImg}
+              formats={['webp']}
+              widths={[150]}
+              quality={90}
+              sizes="150px"
+              alt={UPCOMING_THEME.emblemAlt}
+              loading="lazy"
+              decoding="async"
+              class="h-36 w-36 rounded-full border-2 border-ouro/70 object-cover transition-transform duration-300 motion-safe:group-hover:scale-105"
+            />
+            <span class="font-mono text-xs font-bold tracking-wider text-ouro uppercase">
+              Ver brasão em tela cheia ↗
+            </span>
+          </button>
+          <figcaption class="text-xs leading-relaxed text-poeira">
+            Brasão oficial “Encontro Cultural — Batalha de Ouro — Ouro Branco,
+            Alagoas”.
+          </figcaption>
+        </figure>
+
+        <div class="flex flex-col justify-between gap-4 rounded-md border border-grafite bg-asfalto p-5 sm:p-6">
+          <div class="space-y-3">
+            <Badge tone="ouro">{UPCOMING_THEME.fullTheme}</Badge>
+            <h3 class="font-display text-3xl leading-tight font-black text-algodao uppercase">
+              O legado segue vivo na quadra
+            </h3>
+            <p class="text-sm leading-relaxed text-algodao/90 sm:text-base">
+              Assim como nas edições de 2017 a 2020, o próximo encontro mantém a
+              essência gratuita, comunitária e aberta para B-Boys, B-Girls,
+              dançarinos de Free Step, All Style, MC's e famílias de todo o
+              Sertão Alagoano.
+            </p>
+          </div>
+          <a
+            href="/historia/2017"
+            class="inline-flex min-h-12 w-fit items-center gap-2 font-mono text-xs font-bold tracking-wider text-ouro uppercase transition-colors hover:text-algodao focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro"
+          >
+            <span>Relembrar desde a 1ª Edição (2017)</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </SectionWrapper>
+
+  <SectionWrapper
+    id="apoiar"
+    surface="asfalto"
+    bordered
+    ariaLabelledby="apoiar-heading"
+    class="scroll-mt-20 py-10 pb-14 sm:py-12 sm:pb-16"
+  >
+    <div class="flex flex-col gap-6 lg:gap-8">
+      <div class="max-w-3xl space-y-2">
+        <p class="font-mono text-xs font-bold tracking-widest text-mandacaru uppercase">
+          Apoio &amp; Patrocínio • Próxima Edição
+        </p>
+        <h2
+          id="apoiar-heading"
+          class="font-display text-3xl leading-[0.95] font-black tracking-tight text-algodao uppercase sm:text-4xl lg:text-5xl"
+        >
+          Espaços para Apoiadores da {UPCOMING_THEME.editionTitle}
+        </h2>
+        <p class="text-sm leading-relaxed text-algodao/90 sm:text-base">
+          Quer colocar sua marca, comércio ou instituição ao lado da cultura
+          urbana gratuita em Ouro Branco - AL? Os espaços abaixo estão abertos
+          para a próxima edição.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          SPONSORSHIP_SLOTS.map((slot) => (
+            <article
+              data-sponsorship-slot={slot.index}
+              class="flex flex-col justify-between gap-4 rounded-md border-2 border-dashed border-ouro/45 bg-pedra p-5"
+            >
+              <div class="space-y-3">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-mono text-xs font-bold tracking-widest text-ouro uppercase">
+                    {slot.index} // {slot.tier}
+                  </span>
+                  <span class="rounded-xs border border-mandacaru/40 bg-mandacaru/15 px-2 py-0.5 font-mono text-[11px] font-bold tracking-wider text-mandacaru uppercase">
+                    {slot.availabilityLabel}
+                  </span>
+                </div>
+                <h3 class="font-display text-2xl leading-tight font-black text-algodao uppercase">
+                  {slot.title}
+                </h3>
+                <p class="text-xs leading-relaxed text-poeira sm:text-sm">
+                  {slot.description}
+                </p>
+              </div>
+              <p class="border-t border-grafite pt-3 font-mono text-[11px] font-bold tracking-wider text-ouro uppercase">
+                Espaço reservado • Próxima Edição
+              </p>
+            </article>
+          ))
+        }
+      </div>
+
+      <div class="rounded-md border border-grafite bg-pedra p-5">
+        <p class="mb-3 font-mono text-xs font-bold tracking-widest text-ouro uppercase">
+          Comércios e instituições que já apoiaram o ECOB
+        </p>
+        <ul class="flex flex-wrap gap-2">
+          {
+            HISTORICAL_SUPPORTERS_2018.map((name) => (
+              <li class="rounded-sm border border-grafite bg-asfalto px-3 py-1.5 font-mono text-xs font-medium text-algodao">
+                {name}
+              </li>
+            ))
+          }
+          <li class="rounded-sm border border-mandacaru/40 bg-mandacaru/10 px-3 py-1.5 font-mono text-xs font-bold text-mandacaru">
+            {INSTITUTIONAL_SUPPORT_2020}
+          </li>
+        </ul>
+      </div>
+    </div>
+  </SectionWrapper>
+
+  <MediaLightbox />
+</BaseLayout>

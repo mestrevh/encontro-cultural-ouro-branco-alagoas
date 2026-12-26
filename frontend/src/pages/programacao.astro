@@ -1,35 +1,258 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import { agenda } from '../data/mock';
+import { getCollection } from 'astro:content';
+import { Picture, getImage } from 'astro:assets';
+import emblemImg from '@/assets/media/perfil-instagram.jpg';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Badge from '@/components/ui/Badge.astro';
+import Button from '@/components/ui/Button.astro';
+import SectionWrapper from '@/components/ui/SectionWrapper.astro';
+import { UPCOMING_THEME } from '@/data/batalha-de-ouro';
+import { EVENT_STATUS, type EventStatus } from '@/data/event-status';
+import { SCHEDULE_SLOTS, type ScheduleSlot } from '@/data/schedule';
+import { SITE_METADATA } from '@/data/site';
+import { formatEventDatePtBr } from '@/lib/format-date';
+
+export interface Props {
+  status?: EventStatus;
+  slots?: readonly ScheduleSlot[];
+}
+
+const status: EventStatus = Astro.props.status ?? EVENT_STATUS;
+const slots: readonly ScheduleSlot[] = Astro.props.slots ?? SCHEDULE_SLOTS;
+
+const isAnnounced = status.state === 'edicao_anunciada';
+const confirmedSlots = slots.filter((slot) => slot.confirmed);
+const formattedDate =
+  status.state === 'edicao_anunciada'
+    ? formatEventDatePtBr(status.confirmedDateIso)
+    : undefined;
+
+const CATEGORY_LABELS: Record<ScheduleSlot['category'], string> = {
+  abertura: 'Abertura',
+  batalha: 'Batalhas',
+  cypher: 'Cypher',
+  oficina: 'Vivência',
+  encerramento: 'Encerramento',
+};
+
+const editions = (await getCollection('editions')).map((entry) => entry.data);
+const latestEdition = [...editions].sort((a, b) => b.year - a.year)[0];
+const optimizedOg = latestEdition?.coverImage
+  ? await getImage({
+      src: latestEdition.coverImage,
+      format: 'jpeg',
+      width: Math.min(latestEdition.coverImage.width, 1200),
+      quality: 86,
+    })
+  : undefined;
+
+const pageTitle = `Programação | ${SITE_METADATA.shortName} — ${SITE_METADATA.name}`;
+const pageDescription = isAnnounced
+  ? `Programação oficial confirmada da ${status.nextEditionNumber}ª Edição do Encontro Cultural de Ouro Branco - AL.`
+  : 'Em breve teremos mais informações sobre a programação da próxima edição do Encontro Cultural de Ouro Branco - AL.';
+
+const pageJsonLd: Record<string, unknown> =
+  status.state === 'edicao_anunciada'
+    ? {
+        '@type': 'Event',
+        name: status.headline,
+        description: pageDescription,
+        startDate: status.confirmedDateIso,
+        isAccessibleForFree: true,
+        location: {
+          '@type': 'Place',
+          name: status.locationName,
+          address: {
+            '@type': 'PostalAddress',
+            addressLocality: SITE_METADATA.city,
+            addressRegion: SITE_METADATA.state,
+            addressCountry: SITE_METADATA.country,
+          },
+        },
+      }
+    : {
+        '@type': 'WebPage',
+        name: pageTitle,
+        description: pageDescription,
+      };
 ---
 
-<Layout title="Programação do Evento | Ouro Branco">
-  <main class="container mx-auto px-4 py-16 flex-1">
-    <div class="max-w-4xl mx-auto">
-      <h1 class="text-4xl md:text-5xl font-bold mb-4 text-white">Programação do Evento</h1>
-      <p class="text-lg text-slate-400 mb-12">Confira a agenda completa do Encontro Cultural Ouro Branco.</p>
+<BaseLayout
+  title={pageTitle}
+  description={pageDescription}
+  ogImage={optimizedOg?.src}
+  canonicalPath="/programacao"
+  jsonLd={pageJsonLd}
+>
+  {
+    status.state === 'edicao_anunciada' && formattedDate ? (
+      <>
+        <SectionWrapper
+          surface="asfalto"
+          grain
+          ariaLabelledby="programacao-hero-heading"
+          class="pt-10 pb-12 sm:pt-14 sm:pb-16"
+        >
+          <div class="flex flex-col gap-6 border-t-2 border-ouro pt-6">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <Badge tone="mandacaru" pulse>
+                {`${status.nextEditionNumber}ª Edição Confirmada • ${status.cityState}`}
+              </Badge>
+            </div>
 
-      <div class="space-y-12">
-        {agenda.map((diaItem) => (
-          <section class="bg-slate-800/50 rounded-2xl p-6 md:p-8 border border-slate-700/50 backdrop-blur-sm">
-            <div class="mb-6 pb-4 border-b border-slate-700">
-              <h2 class="text-2xl font-bold text-blue-400">{diaItem.dia}</h2>
-              <p class="text-slate-400 mt-1">{diaItem.palco}</p>
+            <div class="max-w-3xl space-y-4">
+              <h1
+                id="programacao-hero-heading"
+                class="font-display text-5xl leading-[0.92] font-black tracking-tight text-balance text-algodao uppercase sm:text-6xl lg:text-7xl"
+              >
+                Programação <span class="text-ouro">Oficial</span>
+              </h1>
+
+              <p class="text-base leading-relaxed text-algodao/90 sm:text-lg">
+                A{' '}
+                <strong class="text-ouro">
+                  {status.nextEditionNumber}ª Edição
+                </strong>{' '}
+                acontece em{' '}
+                <strong class="text-algodao">{status.locationName}</strong> no
+                dia{' '}
+                <time
+                  datetime={status.confirmedDateIso}
+                  class="font-bold text-ouro underline decoration-ouro/60 underline-offset-4"
+                >
+                  {formattedDate}
+                </time>
+                .
+              </p>
+
+              <div class="flex flex-col gap-3 pt-2 sm:flex-row">
+                <Button
+                  variant="primary"
+                  size="lg"
+                  href={status.registrationUrl}
+                  target="_blank"
+                  class="w-full sm:w-auto"
+                >
+                  {status.ctaPrimary.label}
+                </Button>
+                <Button
+                  variant="secondary"
+                  size="lg"
+                  href="/historia/2017"
+                  class="w-full sm:w-auto"
+                >
+                  Explorar Arquivo Vivo
+                </Button>
+              </div>
             </div>
-            
-            <div class="space-y-4">
-              {diaItem.shows.map((show) => (
-                <div class="flex flex-col md:flex-row items-start md:items-center gap-4 md:gap-6 p-4 rounded-xl hover:bg-slate-700/30 transition-colors">
-                  <div class="text-xl font-bold text-slate-300 md:w-20">{show.horario}</div>
-                  <div class="flex-1">
-                    <h3 class="text-xl font-semibold text-white">{show.artista}</h3>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </section>
-        ))}
-      </div>
-    </div>
-  </main>
-</Layout>
+          </div>
+        </SectionWrapper>
+
+        <SectionWrapper
+          id="cronograma"
+          surface="pedra"
+          bordered
+          ariaLabelledby="cronograma-heading"
+        >
+          <div class="flex flex-col gap-6">
+            <h2
+              id="cronograma-heading"
+              class="font-display text-4xl leading-[0.94] font-black tracking-tight text-algodao uppercase sm:text-5xl"
+            >
+              {`Horários da ${status.nextEditionNumber}ª Edição`}
+            </h2>
+
+            {confirmedSlots.length > 0 ? (
+              <ol class="divide-y divide-grafite border-y border-grafite">
+                {confirmedSlots.map((slot) => (
+                  <li class="flex flex-col gap-2 py-5 md:flex-row md:items-baseline md:gap-8">
+                    <span class="w-40 shrink-0 font-mono text-base font-bold tracking-wider text-ouro">
+                      {slot.startTime}
+                      {slot.endTime ? `–${slot.endTime}` : ''}
+                    </span>
+                    <div class="flex-1 space-y-1">
+                      <div class="flex flex-wrap items-center gap-2">
+                        <h3 class="font-display text-2xl leading-tight font-black tracking-tight text-algodao uppercase sm:text-3xl">
+                          {slot.title}
+                        </h3>
+                        <Badge
+                          tone={
+                            slot.category === 'batalha' ? 'terracota' : 'neutro'
+                          }
+                        >
+                          {CATEGORY_LABELS[slot.category]}
+                        </Badge>
+                      </div>
+                      <p class="text-sm leading-relaxed text-poeira sm:text-base">
+                        {slot.description}
+                      </p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            ) : (
+              <p class="border-y border-grafite py-6 text-base font-medium text-poeira">
+                Horários detalhados serão publicados em breve.
+              </p>
+            )}
+          </div>
+        </SectionWrapper>
+      </>
+    ) : (
+      <SectionWrapper
+        surface="asfalto"
+        grain
+        ariaLabelledby="programacao-hero-heading"
+        class="flex min-h-[62dvh] items-center py-16 sm:py-24"
+      >
+        <div class="mx-auto flex w-full max-w-3xl flex-col items-start gap-6 border-t-2 border-ouro pt-8">
+          <div class="flex flex-wrap items-center gap-3">
+            <Picture
+              src={emblemImg}
+              formats={['webp']}
+              widths={[96, 150]}
+              quality={88}
+              sizes="48px"
+              alt={UPCOMING_THEME.emblemAlt}
+              loading="eager"
+              decoding="async"
+              class="h-12 w-12 shrink-0 rounded-full border border-ouro/60 bg-pedra object-cover"
+            />
+            <Badge tone="ouro">{UPCOMING_THEME.fullTheme}</Badge>
+          </div>
+
+          <h1
+            id="programacao-hero-heading"
+            class="font-display text-5xl leading-[0.92] font-black tracking-tight text-algodao uppercase sm:text-6xl lg:text-7xl"
+          >
+            Programação
+          </h1>
+
+          <p class="max-w-xl text-lg leading-relaxed font-medium text-poeira sm:text-xl">
+            Em breve teremos mais informações sobre a programação da próxima
+            edição.
+          </p>
+
+          <div class="flex w-full flex-col gap-3 pt-2 sm:w-auto sm:flex-row">
+            <Button
+              variant="primary"
+              size="lg"
+              href="/historia/proxima-edicao"
+              class="w-full sm:w-auto"
+            >
+              Ver Próxima Edição
+            </Button>
+            <Button
+              variant="secondary"
+              size="lg"
+              href="/historia/2017"
+              class="w-full sm:w-auto"
+            >
+              Explorar o Arquivo Vivo
+            </Button>
+          </div>
+        </div>
+      </SectionWrapper>
+    )
+  }
+</BaseLayout>

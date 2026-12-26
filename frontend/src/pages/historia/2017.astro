@@ -1,0 +1,179 @@
+---
+import { getCollection } from 'astro:content';
+import eventoImg from '@/assets/media/2017/evento.jpg';
+import organizacao2Img from '@/assets/media/2017/organizacao2.jpg';
+import principalImg from '@/assets/media/2017/principal.jpg';
+import EditionShell from '@/components/historia/EditionShell.astro';
+import StoryChapterCard from '@/components/historia/StoryChapterCard.astro';
+import YouTubeFacade from '@/components/historia/YouTubeFacade.astro';
+import SectionWrapper from '@/components/ui/SectionWrapper.astro';
+import { sortGalleryItems } from '@/lib/media-catalog';
+
+const editions = (await getCollection('editions'))
+  .map((entry) => entry.data)
+  .sort((a, b) => a.year - b.year);
+
+const edition = editions.find((item) => item.year === 2017);
+if (!edition) {
+  throw new Error('Edição 2017 não encontrada em src/content/editions/2017.json.');
+}
+
+const allYears = editions.map((item) => item.year);
+const nextEditionData = editions.find((item) => item.year === 2018);
+const nextEdition = nextEditionData
+  ? {
+      year: nextEditionData.year,
+      ordinal: nextEditionData.ordinal,
+      title: nextEditionData.title,
+    }
+  : undefined;
+
+const galleryEntries = (await getCollection('gallery'))
+  .map((entry) => entry.data)
+  .filter((item) => item.year === 2017);
+const items = sortGalleryItems(galleryEntries);
+
+const quickLinks = [
+  { label: 'História', href: '#historia' },
+  { label: 'Galeria', href: '#galeria' },
+] as const;
+
+const moments = [
+  {
+    id: 'momento-1',
+    stepLabel: '1º Momento',
+    title: 'Como tudo começou',
+    layout: 'destaque' as const,
+    paragraphs: [
+      'A história do Encontro Cultural de Ouro Branco começou quando Junior GS decidiu entrar em contato com a equipe Ouro Free Dancers para tirar o projeto do papel.',
+      'Desde o planejamento inicial, a proposta era clara: abrir espaço no município para manifestações urbanas que raramente chegavam ao Sertão Alagoano, apresentando a dança Free Step ao lado do Breaking, do BMX e do Futebol Freestyle — não apenas como espetáculo, mas também como oportunidade de aprendizado para a comunidade.',
+    ],
+    photos: [
+      {
+        id: 'story-2017-evento',
+        image: eventoImg,
+        alt: 'Toda a equipe reunida na Quadra Poliesportiva de Ouro Branco com bicicleta BMX na primeira edição do ECOB em 2017',
+        title: 'Equipe reunida na Quadra Poliesportiva — 1º ECOB (2017)',
+        caption:
+          'Toda a equipe reunida na Quadra Poliesportiva de Ouro Branco para a primeira edição do ECOB',
+        credits: 'Acervo ECOB',
+        year: 2017,
+      },
+    ],
+  },
+  {
+    id: 'momento-2',
+    stepLabel: '2º Momento',
+    title: 'Divulgação estratégica nas escolas',
+    layout: 'lado_a_lado' as const,
+    paragraphs: [
+      'Com a proposta definida, o passo seguinte foi mobilizar o público. Para alcançar os jovens da cidade, a equipe apostou na divulgação em pontos estratégicos, com foco especial nas escolas do município de Ouro Branco - AL.',
+      'A receptividade durante as visitas superou as expectativas e já dava sinais claros de que a quadra receberia um grande público no dia do evento.',
+    ],
+    photos: [
+      {
+        id: 'story-2017-escolas',
+        image: organizacao2Img,
+        alt: 'Equipe realizando a divulgação do 1º ECOB em sala de aula nas escolas de Ouro Branco - AL',
+        title: 'Divulgação nas escolas de Ouro Branco — 1º ECOB (2017)',
+        caption:
+          'Equipe realizando a divulgação do 1º ECOB em sala de aula nas escolas de Ouro Branco - AL',
+        credits: 'Acervo ECOB',
+        year: 2017,
+      },
+    ],
+  },
+  {
+    id: 'momento-3',
+    stepLabel: '3º Momento',
+    title: 'O sucesso do encontro e a conexão Free Step + Breaking',
+    layout: 'destaque' as const,
+    paragraphs: [
+      'Na Quadra Poliesportiva de Ouro Branco, a primeira edição se confirmou como um verdadeiro sucesso. O encontro abriu espaço para novas conexões entre artistas, jovens e moradores da cidade, e mostrou na prática a força das culturas urbanas no Sertão.',
+      'Entre todas as apresentações, a conexão entre o Free Step e o Breaking ganhou protagonismo e se consolidou como a principal atração do Encontro Cultural de Ouro Branco, abrindo caminho para as edições seguintes.',
+    ],
+    photos: [
+      {
+        id: 'story-2017-principal',
+        image: principalImg,
+        alt: 'Participantes e público reunidos na Quadra Poliesportiva de Ouro Branco com o símbolo oficial do Encontro Cultural de Ouro Branco',
+        title: 'Público e participantes na quadra — 1º ECOB (2017)',
+        caption:
+          'Participantes e público reunidos na quadra com o símbolo oficial do Encontro Cultural de Ouro Branco',
+        credits: 'Acervo ECOB',
+        year: 2017,
+      },
+    ],
+  },
+] as const;
+---
+
+<EditionShell
+  edition={edition}
+  items={items}
+  prevEdition={undefined}
+  nextEdition={nextEdition}
+  allYears={allYears}
+  eventDate={edition.eventDate ?? 'Agosto de 2017'}
+  eventLocation={edition.eventLocation ??
+    'Quadra Poliesportiva de Ouro Branco — Ouro Branco, AL'}
+  quickLinks={quickLinks}
+  nextHookLabel="Gancho para 2018"
+  nextHookText={edition.nextEditionHook}
+  heroMediaMode="custom"
+>
+  <div slot="hero-media" class="w-full">
+    <YouTubeFacade
+      title="Apresentação Oficial — 1º ECOB (2017)"
+      description="Vídeo oficial de apresentação do 1º Encontro Cultural de Ouro Branco na Quadra Poliesportiva em agosto de 2017."
+      youtubeUrl="https://youtu.be/XNHV3nAFTew?si=_trWpjO7DswRxQ3I"
+      videoId="XNHV3nAFTew"
+      posterImage={principalImg}
+      posterAlt="Participantes e público reunidos na Quadra Poliesportiva de Ouro Branco com o símbolo oficial do ECOB em 2017"
+      badgeLabel="Vídeo Oficial • 2017"
+      ctaLabel="Assistir no YouTube"
+      eager={true}
+    />
+  </div>
+
+  <SectionWrapper
+    id="historia"
+    surface="asfalto"
+    bordered
+    ariaLabelledby="historia-heading"
+    class="scroll-mt-20 py-10 sm:py-12"
+  >
+    <div class="mb-6 flex flex-col gap-1.5 sm:mb-8">
+      <p
+        class="font-mono text-xs font-bold tracking-widest text-ouro uppercase"
+      >
+        Narrativa Cronológica • 3 Momentos
+      </p>
+      <h2
+        id="historia-heading"
+        class="font-display text-3xl leading-none font-black tracking-tight text-algodao uppercase sm:text-4xl"
+      >
+        A história da primeira edição
+      </h2>
+      <p class="max-w-2xl text-sm text-poeira sm:text-base">
+        Do contato inicial entre Junior GS e a Ouro Free Dancers até a
+        consolidação da conexão entre Free Step e Breaking no Sertão Alagoano.
+      </p>
+    </div>
+
+    <div class="flex flex-col gap-6 sm:gap-8">
+      {
+        moments.map((moment) => (
+          <StoryChapterCard
+            id={moment.id}
+            stepLabel={moment.stepLabel}
+            title={moment.title}
+            paragraphs={moment.paragraphs}
+            photos={moment.photos}
+            layout={moment.layout}
+          />
+        ))
+      }
+    </div>
+  </SectionWrapper>
+</EditionShell>

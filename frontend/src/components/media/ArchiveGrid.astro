@@ -1,0 +1,210 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Picture, getImage } from 'astro:assets';
+import VideoFacade from '@/components/media/VideoFacade.astro';
+import Button from '@/components/ui/Button.astro';
+import {
+  IMAGE_PRESETS,
+  getLightboxWidth,
+  getObjectPositionForImage,
+  getResponsiveWidths,
+} from '@/lib/image-presets';
+
+export interface ArchiveGridItem {
+  id: string;
+  year: number;
+  type: 'image' | 'video';
+  title: string;
+  alt: string;
+  image?: ImageMetadata;
+  videoSrc?: string;
+  posterImage?: ImageMetadata;
+  caption?: string;
+  credits?: string;
+  instagramUrl?: string;
+  tags: readonly string[];
+}
+
+export interface Props {
+  items: readonly ArchiveGridItem[];
+  showYearBadge?: boolean;
+  class?: string;
+}
+
+const { items, showYearBadge = true, class: className } = Astro.props;
+
+interface PreparedArchiveItem extends ArchiveGridItem {
+  lightboxSrc: string;
+  lightboxSrcset?: string;
+  lightboxPosterSrc?: string;
+  photoWidths: number[];
+  photoObjectPos: 'object-center' | 'object-top';
+}
+
+const preparedItems: PreparedArchiveItem[] = await Promise.all(
+  items.map(async (item) => {
+    if (item.type === 'video' && item.videoSrc) {
+      let lightboxPosterSrc: string | undefined;
+      if (item.posterImage) {
+        const optimizedPoster = await getImage({
+          src: item.posterImage,
+          format: IMAGE_PRESETS.lightbox.format,
+          width: getLightboxWidth(item.posterImage.width, 960),
+          quality: IMAGE_PRESETS.poster.quality,
+        });
+        lightboxPosterSrc = optimizedPoster.src;
+      }
+
+      return {
+        ...item,
+        lightboxSrc: item.videoSrc,
+        lightboxPosterSrc,
+        photoWidths: [],
+        photoObjectPos: 'object-center',
+      };
+    }
+
+    if (item.image) {
+      const lightboxWidth = getLightboxWidth(item.image.width);
+      const optimizedPhoto = await getImage({
+        src: item.image,
+        format: IMAGE_PRESETS.lightbox.format,
+        width: lightboxWidth,
+        quality: IMAGE_PRESETS.lightbox.quality,
+      });
+
+      let lightboxSrcset: string | undefined;
+      if (item.image.width > 1200) {
+        const optimizedMobilePhoto = await getImage({
+          src: item.image,
+          format: IMAGE_PRESETS.lightbox.format,
+          width: 1080,
+          quality: 88,
+        });
+        lightboxSrcset = `${optimizedMobilePhoto.src} 1080w, ${optimizedPhoto.src} ${lightboxWidth}w`;
+      }
+
+      return {
+        ...item,
+        lightboxSrc: optimizedPhoto.src,
+        lightboxSrcset,
+        photoWidths: getResponsiveWidths(item.image.width, 'card'),
+        photoObjectPos: getObjectPositionForImage(
+          item.image.width,
+          item.image.height
+        ),
+      };
+    }
+
+    return {
+      ...item,
+      lightboxSrc: '',
+      photoWidths: [],
+      photoObjectPos: 'object-center',
+    };
+  })
+);
+---
+
+<div class:list={['flex flex-col gap-6', className]}>
+  <div
+    data-archive-grid=""
+    class="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 lg:gap-5"
+  >
+    {
+      preparedItems.map((item) => (
+        <article
+          id={item.id}
+          data-archive-item=""
+          data-media-id={item.id}
+          data-year={String(item.year)}
+          data-type={item.type}
+          data-tags={item.tags.join(',')}
+          data-lightbox-src={item.lightboxSrc}
+          data-lightbox-srcset={item.lightboxSrcset}
+          data-lightbox-poster={item.lightboxPosterSrc}
+          data-media-title={item.title}
+          data-media-alt={item.alt}
+          data-media-caption={item.caption || undefined}
+          data-media-credits={item.credits || undefined}
+          data-media-instagram={item.instagramUrl || undefined}
+          class="flex min-w-0 scroll-mt-40 rounded-md target:ring-2 target:ring-ouro"
+        >
+          {item.type === 'video' && item.posterImage && item.videoSrc ? (
+            <VideoFacade
+              id={item.id}
+              videoSrc={item.videoSrc}
+              posterImage={item.posterImage}
+              title={item.title}
+              alt={item.alt}
+              year={item.year}
+              aspect="4/3"
+              showYearBadge={showYearBadge}
+            />
+          ) : item.image ? (
+            <button
+              type="button"
+              data-lightbox-trigger=""
+              aria-label={`Ampliar foto: ${item.title}`}
+              class="group flex h-full min-h-12 w-full cursor-pointer flex-col overflow-hidden rounded-md border border-grafite bg-asfalto text-left transition-colors duration-200 hover:border-ouro focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro"
+            >
+              <span class="relative block aspect-[4/3] w-full overflow-hidden bg-pedra">
+                <Picture
+                  src={item.image}
+                  formats={[...IMAGE_PRESETS.card.formats]}
+                  fallbackFormat="webp"
+                  widths={item.photoWidths}
+                  quality={IMAGE_PRESETS.card.quality}
+                  sizes={IMAGE_PRESETS.card.sizes}
+                  alt={item.alt}
+                  loading="lazy"
+                  decoding="async"
+                  class:list={[
+                    'h-full w-full object-cover transition-transform duration-300 motion-safe:group-hover:scale-[1.03]',
+                    item.photoObjectPos,
+                  ]}
+                />
+                {showYearBadge && (
+                  <span class="pointer-events-none absolute top-2 right-2 rounded-xs bg-asfalto/80 px-2 py-0.5 font-mono text-xs font-bold tracking-wider text-algodao">
+                    {item.year}
+                  </span>
+                )}
+              </span>
+
+              <span class="flex flex-1 flex-col justify-between gap-1 border-t border-grafite/80 bg-asfalto px-3 py-3 sm:px-3.5">
+                <span class="line-clamp-2 font-sans text-xs leading-snug font-bold text-algodao transition-colors group-hover:text-ouro sm:text-sm">
+                  {item.title}
+                </span>
+                <span class="font-mono text-xs tracking-wider text-poeira uppercase">
+                  Foto
+                </span>
+              </span>
+            </button>
+          ) : null}
+        </article>
+      ))
+    }
+  </div>
+
+  <div
+    data-archive-empty=""
+    hidden
+    class="hidden flex-col items-center justify-center gap-4 border border-dashed border-grafite bg-asfalto/80 px-6 py-12 text-center [&:not([hidden])]:flex"
+  >
+    <p class="font-display text-3xl font-black tracking-tight text-algodao uppercase sm:text-4xl">
+      Nenhum registro encontrado para este filtro
+    </p>
+    <p class="max-w-md text-sm leading-relaxed text-poeira sm:text-base">
+      Combine outra edição, modalidade ou tipo de mídia — ou limpe os filtros.
+    </p>
+    <Button
+      variant="primary"
+      size="md"
+      type="button"
+      data-archive-reset=""
+      class="mt-1"
+    >
+      Limpar filtros
+    </Button>
+  </div>
+</div>

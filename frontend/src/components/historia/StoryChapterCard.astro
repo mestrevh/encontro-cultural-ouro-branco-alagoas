@@ -1,0 +1,232 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Picture, getImage } from 'astro:assets';
+import Badge from '@/components/ui/Badge.astro';
+import {
+  IMAGE_PRESETS,
+  getLightboxWidth,
+  getObjectPositionForImage,
+  getResponsiveWidths,
+} from '@/lib/image-presets';
+
+export interface StoryPhoto {
+  id: string;
+  image: ImageMetadata;
+  alt: string;
+  title: string;
+  caption?: string;
+  credits?: string;
+  year: number;
+}
+
+export interface Props {
+  id?: string;
+  stepLabel: string;
+  timeLabel?: string;
+  title: string;
+  paragraphs: readonly string[];
+  photos?: readonly StoryPhoto[];
+  layout?: 'destaque' | 'lado_a_lado' | 'galeria';
+}
+
+const {
+  id,
+  stepLabel,
+  timeLabel,
+  title,
+  paragraphs,
+  photos = [],
+  layout = 'destaque',
+} = Astro.props;
+
+const hasSlotMedia = Astro.slots.has('media');
+
+const preparedPhotos = await Promise.all(
+  photos.map(async (photo) => {
+    const lightboxWidth = getLightboxWidth(photo.image.width);
+    const optimized = await getImage({
+      src: photo.image,
+      format: IMAGE_PRESETS.lightbox.format,
+      width: lightboxWidth,
+      quality: IMAGE_PRESETS.lightbox.quality,
+    });
+    const preset = layout === 'destaque' ? 'cover' : 'card';
+    return {
+      ...photo,
+      lightboxSrc: optimized.src,
+      widths: getResponsiveWidths(photo.image.width, preset),
+      sizes:
+        layout === 'galeria'
+          ? '(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw'
+          : IMAGE_PRESETS[preset].sizes,
+      formats: [...IMAGE_PRESETS[preset].formats],
+      quality: IMAGE_PRESETS[preset].quality,
+      objectPos: getObjectPositionForImage(
+        photo.image.width,
+        photo.image.height
+      ),
+    };
+  })
+);
+---
+
+<article
+  id={id}
+  data-story-chapter=""
+  class="flex flex-col gap-5 rounded-md border border-grafite bg-pedra p-5 sm:p-7 lg:p-8"
+>
+  <div
+    class:list={[
+      'grid grid-cols-1 gap-6',
+      layout === 'lado_a_lado' && preparedPhotos.length === 1
+        ? 'lg:grid-cols-12 lg:items-center lg:gap-8'
+        : '',
+    ]}
+  >
+    <div
+      class:list={[
+        'flex flex-col gap-3',
+        layout === 'lado_a_lado' && preparedPhotos.length === 1
+          ? 'lg:col-span-6'
+          : '',
+      ]}
+    >
+      <div class="flex flex-wrap items-center gap-2">
+        <Badge tone="ouro">{stepLabel}</Badge>
+        {timeLabel && <Badge tone="terracota">{timeLabel}</Badge>}
+      </div>
+
+      <h3 class="font-display text-3xl leading-[0.96] font-black tracking-tight text-balance text-algodao uppercase sm:text-4xl">
+        {title}
+      </h3>
+
+      <div class="space-y-3 text-sm leading-relaxed text-algodao/90 sm:text-base">
+        {paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+      </div>
+    </div>
+
+    {
+      preparedPhotos.length === 1 && layout === 'lado_a_lado' && (
+        <figure
+          data-story-media=""
+          data-media-id={preparedPhotos[0].id}
+          data-year={String(preparedPhotos[0].year)}
+          data-type="image"
+          data-lightbox-src={preparedPhotos[0].lightboxSrc}
+          data-media-title={preparedPhotos[0].title}
+          data-media-alt={preparedPhotos[0].alt}
+          data-media-caption={preparedPhotos[0].caption}
+          data-media-credits={preparedPhotos[0].credits}
+          class="flex flex-col gap-2 lg:col-span-6"
+        >
+          <button
+            type="button"
+            data-lightbox-trigger=""
+            aria-label={`Ampliar foto: ${preparedPhotos[0].title}`}
+            class="group block min-h-12 w-full cursor-pointer overflow-hidden rounded-md border border-grafite bg-asfalto text-left transition-colors hover:border-ouro focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro"
+          >
+            <span class="block aspect-[4/3] w-full overflow-hidden">
+              <Picture
+                src={preparedPhotos[0].image}
+                formats={preparedPhotos[0].formats}
+                widths={preparedPhotos[0].widths}
+                quality={preparedPhotos[0].quality}
+                sizes={preparedPhotos[0].sizes}
+                alt={preparedPhotos[0].alt}
+                loading="lazy"
+                decoding="async"
+                class:list={[
+                  'h-full w-full object-cover transition-transform duration-300 motion-safe:group-hover:scale-[1.03]',
+                  preparedPhotos[0].objectPos,
+                ]}
+              />
+            </span>
+          </button>
+          {preparedPhotos[0].caption && (
+            <figcaption class="text-xs leading-relaxed text-poeira">
+              {preparedPhotos[0].caption}
+              {preparedPhotos[0].credits && (
+                <span class="ml-1 font-mono text-[11px] text-ouro uppercase">
+                  • {preparedPhotos[0].credits}
+                </span>
+              )}
+            </figcaption>
+          )}
+        </figure>
+      )
+    }
+  </div>
+
+  {
+    preparedPhotos.length > 0 &&
+      !(layout === 'lado_a_lado' && preparedPhotos.length === 1) && (
+        <div
+          class:list={[
+            'grid gap-4',
+            preparedPhotos.length === 1
+              ? 'grid-cols-1'
+              : preparedPhotos.length === 2
+                ? 'grid-cols-1 sm:grid-cols-2'
+                : 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3',
+          ]}
+        >
+          {preparedPhotos.map((photo) => (
+            <figure
+              data-story-media=""
+              data-media-id={photo.id}
+              data-year={String(photo.year)}
+              data-type="image"
+              data-lightbox-src={photo.lightboxSrc}
+              data-media-title={photo.title}
+              data-media-alt={photo.alt}
+              data-media-caption={photo.caption}
+              data-media-credits={photo.credits}
+              class="flex flex-col gap-2"
+            >
+              <button
+                type="button"
+                data-lightbox-trigger=""
+                aria-label={`Ampliar foto: ${photo.title}`}
+                class="group block min-h-12 w-full cursor-pointer overflow-hidden rounded-md border border-grafite bg-asfalto text-left transition-colors hover:border-ouro focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro"
+              >
+                <span class="block aspect-[4/3] w-full overflow-hidden">
+                  <Picture
+                    src={photo.image}
+                    formats={photo.formats}
+                    widths={photo.widths}
+                    quality={photo.quality}
+                    sizes={photo.sizes}
+                    alt={photo.alt}
+                    loading="lazy"
+                    decoding="async"
+                    class:list={[
+                      'h-full w-full object-cover transition-transform duration-300 motion-safe:group-hover:scale-[1.03]',
+                      photo.objectPos,
+                    ]}
+                  />
+                </span>
+              </button>
+              {photo.caption && (
+                <figcaption class="text-xs leading-relaxed text-poeira">
+                  {photo.caption}
+                  {photo.credits && (
+                    <span class="ml-1 font-mono text-[11px] text-ouro uppercase">
+                      • {photo.credits}
+                    </span>
+                  )}
+                </figcaption>
+              )}
+            </figure>
+          ))}
+        </div>
+      )
+  }
+
+  {
+    hasSlotMedia && (
+      <div class="pt-1">
+        <slot name="media" />
+      </div>
+    )
+  }
+</article>

@@ -1,0 +1,360 @@
+---
+import { getCollection } from 'astro:content';
+import { getImage } from 'astro:assets';
+import EditionShell from '@/components/historia/EditionShell.astro';
+import PodiumGrid, {
+  type PodiumCategory,
+} from '@/components/historia/PodiumGrid.astro';
+import PosterRelicSection, {
+  type JudgeGroup,
+  type PosterRelicItem,
+} from '@/components/historia/PosterRelicSection.astro';
+import StoryChapterCard from '@/components/historia/StoryChapterCard.astro';
+import YouTubeFacade from '@/components/historia/YouTubeFacade.astro';
+import VideoFacade from '@/components/media/VideoFacade.astro';
+import SectionWrapper from '@/components/ui/SectionWrapper.astro';
+import { sortEditionsDesc, sortGalleryItems } from '@/lib/media-catalog';
+import { IMAGE_PRESETS, getLightboxWidth } from '@/lib/image-presets';
+
+import principalImg from '@/assets/media/2019/principal.jpg';
+import principal1Img from '@/assets/media/2019/principal1.webp';
+import breakingImg from '@/assets/media/2019/breaking.jpg';
+import cartazImg from '@/assets/media/2019/cartaz-2019.jpg';
+
+const TARGET_YEAR = 2019;
+const PLAYLIST_ID = 'PLJKi6-29ROP0';
+const PLAYLIST_URL =
+  'https://youtube.com/playlist?list=PLJKi6-29ROP0&si=juSSHZcOYTgPdOS6';
+
+const allEditions = sortEditionsDesc(
+  (await getCollection('editions')).map((entry) => entry.data)
+);
+const edition = allEditions.find((item) => item.year === TARGET_YEAR);
+
+if (!edition) {
+  throw new Error('Dados da edição 2019 não encontrados na coleção editions.');
+}
+
+const allYears = allEditions
+  .map((item) => item.year)
+  .sort((a, b) => a - b);
+
+const prevEditionData = allEditions.find((item) => item.year === 2018);
+const nextEditionData = allEditions.find((item) => item.year === 2020);
+
+const editionItems = sortGalleryItems(
+  (await getCollection('gallery'))
+    .map((entry) => entry.data)
+    .filter((item) => item.year === TARGET_YEAR)
+);
+
+const STORY_VIDEO_IDS = [
+  '2019-vid-breaking-1vs1-01',
+  '2019-vid-breaking-2vs2-01',
+  '2019-vid-cypher-oficial',
+] as const;
+
+const preparedStoryVideos = await Promise.all(
+  STORY_VIDEO_IDS.map(async (videoId) => {
+    const item = editionItems.find((entry) => entry.id === videoId);
+    if (!item || item.type !== 'video' || !item.videoSrc || !item.posterImage) {
+      throw new Error(
+        `Vídeo de destaque "${videoId}" não encontrado na coleção gallery de 2019.`
+      );
+    }
+    const optimizedPoster = await getImage({
+      src: item.posterImage,
+      format: IMAGE_PRESETS.lightbox.format,
+      width: getLightboxWidth(item.posterImage.width, 960),
+      quality: IMAGE_PRESETS.poster.quality,
+    });
+    return {
+      ...item,
+      videoSrc: item.videoSrc,
+      posterImage: item.posterImage,
+      lightboxPosterSrc: optimizedPoster.src,
+    };
+  })
+);
+
+const quickLinks = [
+  { label: 'História', href: '#historia' },
+  { label: 'Playlist', href: '#playlist' },
+  { label: 'Pódio', href: '#podio' },
+  { label: 'Cartaz', href: '#cartaz' },
+  { label: 'Galeria', href: '#galeria' },
+] as const;
+
+const podiumCategories: readonly PodiumCategory[] = [
+  {
+    modality: 'Free Step',
+    first: 'Devanio Soares',
+    second: 'Mestre VH',
+    third: 'Aílon Silva',
+  },
+  {
+    modality: 'Breaking 1vs1',
+    first: 'Bboy Clif',
+    second: 'Bboy Cobra',
+    third: 'Bboy Caranguejo',
+  },
+  {
+    modality: 'Breaking 2vs2',
+    first: 'Bboy Ciel & Bboy Jeferson',
+    second: 'Bboy Chaverico & Bboy Junior GS',
+    third: 'Bboy Beat & Bboy Caranguejo',
+  },
+];
+
+const posterItems: readonly PosterRelicItem[] = [
+  {
+    id: 'story-cartaz-2019',
+    image: cartazImg,
+    alt: 'Cartaz oficial de divulgação do 3º Encontro Cultural de Ouro Branco realizado em 03 de fevereiro de 2019, com entrada gratuita das 9h às 17h',
+    title: 'Cartaz Oficial — 3º Encontro Cultural de Ouro Branco (2019)',
+    caption:
+      'Cartaz oficial de divulgação do 3º Encontro Cultural de Ouro Branco (2019) • Acervo ECOB (Instagram @encontro_cultural_ob)',
+    credits: 'Acervo ECOB (Instagram @encontro_cultural_ob)',
+    instagramUrl: 'https://www.instagram.com/p/BswlcJihrMT/',
+    year: TARGET_YEAR,
+  },
+];
+
+const posterMetaBadges = [
+  '9h às 17h',
+  'Entrada gratuita',
+  'Wilas Freestyle',
+  'Matheus JG BMX',
+  "Cypher MC's",
+  'Racha Show Free Step',
+] as const;
+
+const judgesGroups: readonly JudgeGroup[] = [
+  {
+    label: 'Breaking 1vs1',
+    names: ['Bboy Junior GS', 'Bboy Chaverico', 'Bboy Ciel'],
+  },
+  {
+    label: 'Free Step',
+    names: ['MR. VH (Mestre VH)'],
+  },
+  {
+    label: 'Breaking (em equipe)',
+    names: ['Bboy Clif', 'Bboy Borracha', 'Bboy Joedson'],
+  },
+];
+---
+
+<EditionShell
+  edition={edition}
+  items={editionItems}
+  prevEdition={
+    prevEditionData
+      ? {
+          year: prevEditionData.year,
+          ordinal: prevEditionData.ordinal,
+          title: prevEditionData.title,
+        }
+      : undefined
+  }
+  nextEdition={
+    nextEditionData
+      ? {
+          year: nextEditionData.year,
+          ordinal: nextEditionData.ordinal,
+          title: nextEditionData.title,
+        }
+      : undefined
+  }
+  allYears={allYears}
+  eventDate={edition.eventDate ?? '03 de fevereiro de 2019'}
+  eventLocation={
+    edition.eventLocation ??
+    'Quadra Poliesportiva de Ouro Branco — Ouro Branco, AL'
+  }
+  quickLinks={quickLinks}
+  nextHookLabel="Gancho para 2020"
+  nextHookText={edition.nextEditionHook}
+>
+  <SectionWrapper
+    id="playlist"
+    surface="pedra"
+    bordered
+    ariaLabelledby="playlist-heading"
+    class="scroll-mt-20 py-10 sm:py-12"
+  >
+    <div class="flex flex-col gap-6">
+      <div class="space-y-2">
+        <p class="font-mono text-xs font-bold tracking-widest text-ouro uppercase">
+          Arquivo Audiovisual • YouTube
+        </p>
+        <h2
+          id="playlist-heading"
+          class="font-display text-3xl leading-[0.95] font-black tracking-tight text-algodao uppercase sm:text-4xl lg:text-5xl"
+        >
+          Playlist Oficial — Meet Up de Free Step (2019)
+        </h2>
+        <p class="max-w-2xl text-sm leading-relaxed text-poeira sm:text-base">
+          Reviva os registros oficiais da Meet Up e do mini campeonato de Free
+          Step realizados na manhã do 3º ECOB. O player carrega apenas sob
+          demanda para economizar seu 4G.
+        </p>
+      </div>
+
+      <YouTubeFacade
+        title="Meet Up de Free Step — 3º ECOB (Playlist Oficial)"
+        description="Playlist oficial com os vídeos da Meet Up e mini campeonato de Free Step de 2019 no YouTube."
+        youtubeUrl={PLAYLIST_URL}
+        playlistId={PLAYLIST_ID}
+        posterImage={principal1Img}
+        posterAlt="Roda principal do 3º Encontro Cultural de Ouro Branco (2019) — capa da playlist oficial da Meet Up de Free Step"
+        badgeLabel="Playlist YouTube"
+        ctaLabel="Abrir playlist no YouTube"
+      />
+    </div>
+  </SectionWrapper>
+
+  <SectionWrapper
+    id="historia"
+    surface="asfalto"
+    bordered
+    ariaLabelledby="historia-heading"
+    class="scroll-mt-20 py-10 sm:py-12"
+  >
+    <div class="flex flex-col gap-6 sm:gap-8">
+      <div class="space-y-2">
+        <p class="font-mono text-xs font-bold tracking-widest text-ouro uppercase">
+          Narrativa em 3 Momentos
+        </p>
+        <h2
+          id="historia-heading"
+          class="font-display text-3xl leading-[0.95] font-black tracking-tight text-algodao uppercase sm:text-4xl lg:text-5xl"
+        >
+          Como foi o 3º ECOB (03/02/2019)
+        </h2>
+        <p class="max-w-2xl text-sm leading-relaxed text-poeira sm:text-base">
+          Da manhã de Free Step com a galera de Sergipe às batalhas de Breaking
+          1vs1 e 2vs2 e ao encerramento marcado pela representatividade no Rap.
+        </p>
+      </div>
+
+      <div class="flex flex-col gap-5 sm:gap-6">
+        <StoryChapterCard
+          id="momento-manha"
+          stepLabel="1º Momento"
+          timeLabel="Manhã"
+          title="Free Step com a Galera de Sergipe & Futebol Freestyle"
+          layout="lado_a_lado"
+          paragraphs={[
+            'Seguindo a tradição consolidada na edição anterior, a programação começou pela manhã com o Free Step em destaque.',
+            'Desta vez, a quadra recebeu a galera de Sergipe para apresentações e um mini campeonato acirrado — vencido por Devanio Soares — além da apresentação de Futebol Freestyle (com Wilas Freestyle), aquecendo o público desde as primeiras horas do encontro.',
+          ]}
+          photos={[
+            {
+              id: 'story-2019-manha',
+              image: principalImg,
+              alt: 'Premiados e campeões do 3º Encontro Cultural de Ouro Branco (2019) segurando os troféus oficiais do ECOB na quadra',
+              title: 'Premiados da 3ª Edição — Encontro Cultural OB',
+              caption:
+                'Premiados e campeões do 3º Encontro Cultural de Ouro Branco (2019) com os troféus oficiais do ECOB',
+              credits: 'Acervo ECOB',
+              year: TARGET_YEAR,
+            },
+          ]}
+        />
+
+        <StoryChapterCard
+          id="momento-tarde"
+          stepLabel="2º Momento"
+          timeLabel="Tarde"
+          title="Batalhas de Breaking 1vs1 e 2vs2 & Cyphers nas Paradas"
+          layout="destaque"
+          paragraphs={[
+            'Na parte da tarde, o chão da quadra pegou fogo com as batalhas de Breaking nas modalidades 1vs1 e 2vs2.',
+            'Reunindo B-Boys de renome de Alagoas e Sergipe na disputa pelos troféus do Encontro Cultural, o nível técnico chamou atenção do começo ao fim — e, mesmo durante as pausas da chave oficial, a energia não caía: a cada parada, novas cyphers se formavam espontaneamente no centro da roda.',
+          ]}
+        >
+          <div slot="media" class="flex flex-col gap-3">
+            <p class="font-mono text-xs font-bold tracking-wider text-poeira uppercase">
+              Destaques em vídeo — toque para assistir sob demanda
+            </p>
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+              {
+                preparedStoryVideos.map((vid) => (
+                  <div
+                    data-story-media=""
+                    data-media-id={`story-${vid.id}`}
+                    data-year={String(vid.year)}
+                    data-type="video"
+                    data-lightbox-src={vid.videoSrc}
+                    data-lightbox-poster={vid.lightboxPosterSrc}
+                    data-media-title={vid.title}
+                    data-media-alt={vid.alt}
+                    data-media-caption={vid.caption}
+                    data-media-credits={vid.credits}
+                    data-media-instagram={vid.instagramUrl}
+                    class="flex min-w-0 flex-col gap-2"
+                  >
+                    <VideoFacade
+                      id={`story-${vid.id}`}
+                      videoSrc={vid.videoSrc}
+                      posterImage={vid.posterImage}
+                      title={vid.title}
+                      alt={vid.alt}
+                      year={vid.year}
+                      aspect="4/3"
+                      showYearBadge={false}
+                    />
+                  </div>
+                ))
+              }
+            </div>
+          </div>
+        </StoryChapterCard>
+
+        <StoryChapterCard
+          id="momento-encerramento"
+          stepLabel="3º Momento"
+          timeLabel="Encerramento"
+          title="Representatividade no Rap & Fechamento da Roda"
+          layout="lado_a_lado"
+          paragraphs={[
+            'No encerramento da edição, o microfone ganhou voz com a apresentação da única representante do Rap no evento.',
+            'Reconhecida pela coragem, presença de palco e representatividade dentro da cultura Hip Hop no Sertão, ela recebeu o troféu comemorativo diante de todos os participantes, fechando o 3º ECOB em clima de celebração coletiva.',
+          ]}
+          photos={[
+            {
+              id: 'story-2019-encerramento',
+              image: breakingImg,
+              alt: 'Participantes reunidos na Quadra Poliesportiva de Ouro Branco durante o 3º ECOB em 2019',
+              title: 'Encerramento da 3ª Edição — Quadra Poliesportiva',
+              caption:
+                'Participantes reunidos na Quadra Poliesportiva de Ouro Branco durante o 3º ECOB (2019)',
+              credits: 'Acervo ECOB',
+              year: TARGET_YEAR,
+            },
+          ]}
+        />
+      </div>
+    </div>
+  </SectionWrapper>
+
+  <PodiumGrid
+    id="podio"
+    heading="Campeões & Pódio Oficial (2019)"
+    subheading="Classificação oficial das três modalidades disputadas na Quadra Poliesportiva de Ouro Branco em 03 de fevereiro de 2019."
+    categories={podiumCategories}
+    surface="pedra"
+  />
+
+  <PosterRelicSection
+    id="cartaz"
+    eyebrow="Relíquia do Acervo"
+    heading="Cartaz Oficial do 3º ECOB (2019)"
+    intro="O cartaz oficial de divulgação do 3º Encontro Cultural de Ouro Branco documenta a estrutura completa planejada para o dia inteiro de programação (das 9h às 17h, com entrada gratuita), trazendo as batalhas de B-Boys (1vs1 e em equipe), Batalhas de Free Step (Racha Show), Cypher MC's e apresentações especiais de Wilas Freestyle (Futebol Freestyle) e Matheus JG BMX."
+    posters={posterItems}
+    metaBadges={posterMetaBadges}
+    judgesGroups={judgesGroups}
+    surface="asfalto"
+  />
+</EditionShell>

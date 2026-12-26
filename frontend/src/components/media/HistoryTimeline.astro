@@ -1,0 +1,208 @@
+---
+import { Picture } from 'astro:assets';
+import Badge from '@/components/ui/Badge.astro';
+import type { HistoryTimelineChapter } from '@/data/history-timeline';
+import {
+  IMAGE_PRESETS,
+  getObjectPositionForImage,
+  getResponsiveWidths,
+} from '@/lib/image-presets';
+
+export interface Props {
+  chapters: readonly HistoryTimelineChapter[];
+}
+
+const { chapters } = Astro.props;
+---
+
+<ol
+  data-history-timeline=""
+  class="relative ml-2 space-y-10 border-l-2 border-grafite pl-6 sm:space-y-12 sm:pl-8 lg:space-y-14 lg:pl-10"
+>
+  {
+    chapters.map((chapter, index) => {
+      if (chapter.kind === 'upcoming') {
+        return (
+          <li
+            id={chapter.id}
+            data-timeline-chapter="proxima-edicao"
+            class="relative scroll-mt-40"
+          >
+            <span
+              aria-hidden="true"
+              class="absolute top-6 -left-[33px] flex h-4 w-4 items-center justify-center rounded-full border-2 border-dashed border-mandacaru bg-asfalto sm:-left-[41px] lg:-left-[49px]"
+            >
+              <span class="h-1.5 w-1.5 rounded-full bg-mandacaru" />
+            </span>
+
+            <article class="flex flex-col gap-5 rounded-md border-2 border-dashed border-mandacaru/60 bg-pedra p-5 sm:p-8 lg:p-10">
+              <div class="flex flex-wrap items-center gap-2.5">
+                <Badge tone="mandacaru">{chapter.badgeLabel}</Badge>
+                <span class="font-mono text-xs font-bold tracking-wider text-poeira uppercase">
+                  {chapter.chapterLabel}
+                </span>
+              </div>
+
+              <div class="space-y-3">
+                <h3 class="font-display text-4xl leading-[0.94] font-black tracking-tight text-balance text-algodao uppercase sm:text-5xl">
+                  {chapter.title}
+                </h3>
+
+                {chapter.state === 'edicao_anunciada' &&
+                  chapter.confirmedDateLabel && (
+                    <p class="font-mono text-sm font-bold tracking-wider text-mandacaru uppercase">
+                      <time datetime={chapter.confirmedDateIso}>
+                        {chapter.confirmedDateLabel}
+                      </time>
+                    </p>
+                  )}
+
+                <p class="max-w-3xl text-sm leading-relaxed text-algodao/90 sm:text-base">
+                  {chapter.description}
+                </p>
+              </div>
+
+              <div class="flex flex-col gap-3 pt-1 sm:flex-row sm:flex-wrap">
+                <a
+                  href={chapter.primaryCta.href}
+                  target={chapter.primaryCta.external ? '_blank' : undefined}
+                  rel={
+                    chapter.primaryCta.external
+                      ? 'noopener noreferrer'
+                      : undefined
+                  }
+                  class="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-md border border-mandacaru bg-mandacaru px-5 py-3 font-sans text-sm font-bold tracking-wide text-tinta transition-colors hover:bg-mandacaru/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mandacaru sm:w-auto"
+                >
+                  <span>{chapter.primaryCta.label}</span>
+                  <span aria-hidden="true">
+                    {chapter.primaryCta.external ? '↗' : '→'}
+                  </span>
+                  {chapter.primaryCta.external && (
+                    <span class="sr-only"> (abre em nova aba)</span>
+                  )}
+                </a>
+
+                <a
+                  href={chapter.secondaryCta.href}
+                  class="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-md border border-grafite bg-asfalto px-5 py-3 font-sans text-sm font-bold tracking-wide text-algodao transition-colors hover:border-mandacaru hover:text-mandacaru focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mandacaru sm:w-auto"
+                >
+                  <span>{chapter.secondaryCta.label}</span>
+                  <span aria-hidden="true">→</span>
+                </a>
+              </div>
+            </article>
+          </li>
+        );
+      }
+
+      const coverWidths = getResponsiveWidths(chapter.coverImage.width, 'cover');
+      const coverObjectPos = getObjectPositionForImage(
+        chapter.coverImage.width,
+        chapter.coverImage.height
+      );
+      const photoWord = chapter.photoCount === 1 ? 'foto' : 'fotos';
+      const videoWord = chapter.videoCount === 1 ? 'vídeo' : 'vídeos';
+      const mediaSummary =
+        chapter.videoCount > 0
+          ? `${chapter.photoCount} ${photoWord} • ${chapter.videoCount} ${videoWord}`
+          : `${chapter.photoCount} ${photoWord}`;
+
+      return (
+        <li
+          id={chapter.id}
+          data-timeline-chapter={String(chapter.year)}
+          class="relative scroll-mt-40"
+        >
+          <span
+            aria-hidden="true"
+            class="absolute top-6 -left-[33px] flex h-4 w-4 items-center justify-center rounded-full border-2 border-asfalto bg-ouro sm:-left-[41px] lg:-left-[49px]"
+          />
+
+          <article class="overflow-hidden rounded-md border border-grafite bg-pedra">
+            <div class="grid grid-cols-1 lg:grid-cols-12">
+              <div class="aspect-[4/3] w-full overflow-hidden border-b border-grafite bg-asfalto lg:col-span-5 lg:aspect-auto lg:h-full lg:border-r lg:border-b-0">
+                <Picture
+                  src={chapter.coverImage}
+                  formats={[...IMAGE_PRESETS.cover.formats]}
+                  widths={coverWidths}
+                  quality={IMAGE_PRESETS.cover.quality}
+                  sizes={IMAGE_PRESETS.cover.sizes}
+                  alt={`Foto de capa histórica da ${chapter.ordinal} (${chapter.year}) — ${chapter.title}`}
+                  loading={index === 0 ? 'eager' : 'lazy'}
+                  fetchpriority={index === 0 ? 'high' : undefined}
+                  decoding="async"
+                  class:list={['h-full w-full object-cover', coverObjectPos]}
+                />
+              </div>
+
+              <div class="flex flex-col justify-between gap-5 p-5 sm:p-7 lg:col-span-7 lg:p-8">
+                <div class="flex flex-col gap-4">
+                  <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
+                    <span class="font-display text-4xl leading-none font-black tracking-tight text-ouro sm:text-5xl">
+                      {chapter.year}
+                    </span>
+                    <Badge tone="ouro">{chapter.ordinal}</Badge>
+                    <span class="font-mono text-xs font-bold tracking-wider text-poeira uppercase">
+                      {chapter.chapterLabel}
+                    </span>
+                  </div>
+
+                  <div class="space-y-1.5">
+                    <h3 class="font-display text-3xl leading-[0.96] font-black tracking-tight text-balance text-algodao uppercase sm:text-4xl">
+                      {chapter.title}
+                    </h3>
+                    <p class="font-sans text-sm font-bold text-ouro sm:text-base">
+                      {chapter.subtitle}
+                    </p>
+                  </div>
+
+                  <div class="space-y-3 text-sm leading-relaxed text-algodao/90 sm:text-base">
+                    {chapter.storyParagraphs.map((paragraph) => (
+                      <p>{paragraph}</p>
+                    ))}
+                  </div>
+
+                  <ul class="space-y-1.5 border-t border-grafite pt-4">
+                    {chapter.highlights.map((highlight) => (
+                      <li class="flex items-start gap-2.5 text-sm leading-relaxed text-poeira">
+                        <span
+                          aria-hidden="true"
+                          class="mt-2 inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-ouro"
+                        />
+                        <span>{highlight}</span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  {chapter.storyStatus === 'rascunho_base' && (
+                    <p
+                      data-story-status="rascunho_base"
+                      class="rounded-sm border border-dashed border-grafite bg-asfalto/70 px-3.5 py-2.5 font-mono text-xs leading-relaxed text-poeira"
+                    >
+                      História em construção • Este capítulo receberá o relato
+                      completo da organização.
+                    </p>
+                  )}
+                </div>
+
+                <div class="flex flex-col gap-3 border-t border-grafite pt-4 sm:flex-row sm:items-center sm:justify-between">
+                  <span class="font-mono text-xs font-bold tracking-wider text-poeira uppercase">
+                    {mediaSummary}
+                  </span>
+
+                  <a
+                    href={chapter.href}
+                    class="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-md border border-ouro bg-ouro px-5 py-3 font-sans text-sm font-bold tracking-wide text-tinta transition-colors hover:bg-ouro/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro sm:w-auto"
+                  >
+                    <span>{`Explorar capítulo de ${chapter.year}`}</span>
+                    <span aria-hidden="true">→</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </article>
+        </li>
+      );
+    })
+  }
+</ol>
