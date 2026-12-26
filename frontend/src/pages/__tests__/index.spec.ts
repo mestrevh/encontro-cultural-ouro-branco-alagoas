@@ -12,10 +12,12 @@ const indexPagePath = path.resolve(__dirname, '../index.astro');
 const EXPECTED_SECTION_ORDER = [
   'hero',
   'ticker',
+  'next-edition-spotlight',
   'manifesto',
   'modalities',
   'archive-preview',
   'schedule-highlight',
+  'sponsors-support',
   'practical-info',
   'community-cta',
 ] as const;
@@ -50,8 +52,10 @@ describe('SPEC 05 & SPEC 08 — T1 & T5: Landing Page / Home ECOB 100% Dark Stre
         [...EXPECTED_SECTION_ORDER]
       );
 
-      // Dobra 2 — TickerMarquee em ouro
+      // Dobra 2 — TickerMarquee em ouro (incluindo tema Batalha de Ouro — Uma Lenda Nunca Morre)
       const ticker = main.querySelector('[data-home-section="ticker"]');
+      expect(ticker?.textContent).toContain('BATALHA DE OURO');
+      expect(ticker?.textContent).toContain('UMA LENDA NUNCA MORRE');
       expect(ticker?.textContent).toContain('BREAKING 1VS1');
       expect(ticker?.textContent).toContain('BATALHAS 2VS2');
       expect(ticker?.textContent).toContain('BATALHA KIDS');
@@ -59,6 +63,43 @@ describe('SPEC 05 & SPEC 08 — T1 & T5: Landing Page / Home ECOB 100% Dark Stre
       expect(ticker?.textContent).toContain('CYPHERS');
       expect(ticker?.textContent).toContain('OURO BRANCO - AL');
       expect(ticker?.textContent).toContain('SERTÃO NA RUA');
+
+      // Dobra 3 — Destaque da Próxima Edição: Batalha de Ouro — Uma Lenda Nunca Morre com as 2 imagens oficiais (SPEC 18)
+      const spotlight = main.querySelector(
+        '[data-home-section="next-edition-spotlight"]'
+      );
+      expect(spotlight).not.toBeNull();
+      expect(spotlight?.textContent).toMatch(/Batalha de Ouro/i);
+      expect(spotlight?.textContent).toMatch(/Uma Lenda Nunca Morre/i);
+      expect(
+        spotlight?.querySelector('img[alt*="Uma Lenda Nunca Morre" i]')
+      ).not.toBeNull();
+      expect(
+        spotlight?.querySelector('img[alt*="Brasão oficial" i]')
+      ).not.toBeNull();
+      expect(
+        spotlight?.querySelector('a[href="/historia/proxima-edicao"]')
+      ).not.toBeNull();
+      expect(
+        spotlight?.querySelector('a[href="#apoio-patrocinio"]')
+      ).not.toBeNull();
+
+      // Dobra 8 — Apoio & Possíveis Patrocínios na Home (SPEC 18)
+      const sponsors = main.querySelector(
+        '[data-home-section="sponsors-support"]'
+      );
+      expect(sponsors).not.toBeNull();
+      expect(sponsors?.textContent).toMatch(/Apoio.*Patroc[ií]nio/i);
+      expect(sponsors?.querySelectorAll('[data-sponsorship-slot]')).toHaveLength(
+        4
+      );
+      expect(sponsors?.textContent).toContain('Extilo Extremo');
+      expect(sponsors?.textContent).toContain(
+        'Prefeitura Municipal de Ouro Branco'
+      );
+      expect(
+        sponsors?.querySelector('a[href="/historia/proxima-edicao#apoiar"]')
+      ).not.toBeNull();
 
       // SPEC 12 (R2 / I3): Home emite og:image e twitter:image raster HTTPS (nunca favicon.svg)
       const ogImage = document
@@ -196,11 +237,14 @@ describe('SPEC 05 & SPEC 08 — T1 & T5: Landing Page / Home ECOB 100% Dark Stre
       }
 
       const heroImgs = Array.from(heroSection?.querySelectorAll('img') ?? []);
-      expect(heroImgs).toHaveLength(5);
-      expect(heroImgs[0].getAttribute('loading')).toBe('eager');
-      expect(heroImgs[0].getAttribute('fetchpriority')).toBe('high');
-      expect(heroImgs[0].getAttribute('decoding')).toBe('sync');
-      for (const deferredHeroImg of heroImgs.slice(1)) {
+      const heroCarouselImgs = Array.from(
+        heroSection?.querySelectorAll('[data-carousel-slide] img') ?? []
+      );
+      expect(heroCarouselImgs).toHaveLength(5);
+      expect(heroCarouselImgs[0].getAttribute('loading')).toBe('eager');
+      expect(heroCarouselImgs[0].getAttribute('fetchpriority')).toBe('high');
+      expect(heroCarouselImgs[0].getAttribute('decoding')).toBe('sync');
+      for (const deferredHeroImg of heroCarouselImgs.slice(1)) {
         expect(deferredHeroImg.getAttribute('loading')).toBe('lazy');
         expect(deferredHeroImg.getAttribute('fetchpriority')).toBe('low');
         expect(deferredHeroImg.getAttribute('decoding')).toBe('async');

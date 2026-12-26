@@ -17,10 +17,11 @@ describe('SPEC 03 — T3: Header (R3, R7b, R8, I1, I2)', () => {
       const header = getByRole('banner');
       expect(header.tagName.toLowerCase()).toBe('header');
 
-      // Marca ECOB — Ouro Branco/AL com emblema autoral linkando para /
+      // Marca ECOB — Ouro Branco/AL com brasão oficial Batalha de Ouro linkando para /
       const brandLink = getByRole('link', { name: /ecob.*ouro branco\/al/i });
       expect(brandLink.getAttribute('href')).toBe('/');
-      expect(brandLink.querySelector('svg[aria-hidden="true"]')).not.toBeNull();
+      const brandEmblem = brandLink.querySelector('picture img');
+      expect(brandEmblem).not.toBeNull();
 
       // Navegação principal desktop com rotas + dropdown História (2017–2020 e Próxima Edição)
       const desktopNav = getByRole('navigation', {
@@ -70,9 +71,8 @@ describe('SPEC 03 — T3: Header (R3, R7b, R8, I1, I2)', () => {
       expect(menuButton.className).toMatch(/\bmin-w-12\b/);
       expect(menuButton.className).toContain('border-poeira/35');
 
-      // SPEC 12 (R5): separador decorativo "/" oculto de leitores de tela e ícone com motion-safe
-      const brandSvg = brandLink.querySelector('svg[aria-hidden="true"]');
-      expect(brandSvg?.getAttribute('class') ?? '').toContain(
+      // SPEC 12 (R5) & SPEC 18 (R2): separador decorativo "/" oculto de leitores de tela e brasão com motion-safe
+      expect(brandEmblem?.getAttribute('class') ?? '').toContain(
         'motion-safe:group-hover:scale-105'
       );
       const separatorSlash = Array.from(brandLink.querySelectorAll('span')).find(

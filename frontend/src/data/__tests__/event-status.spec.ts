@@ -12,7 +12,7 @@ describe('SPEC 04 — T4: Estado Oficial do Evento & Cronograma Transparente (R7
     const parsed = eventStatusSchema.parse(EVENT_STATUS);
 
     expect(parsed.state).toBe('acervo_preparacao');
-    expect(parsed.badgeLabel).toContain('Acervo Vivo 2017–2020');
+    expect(parsed.badgeLabel).toContain('Batalha de Ouro');
     expect(parsed.badgeLabel).toContain('Próxima Edição em Preparação');
     expect(parsed.cityState).toBe('Ouro Branco - AL');
     expect(parsed.locationName).toContain('Ouro Branco');

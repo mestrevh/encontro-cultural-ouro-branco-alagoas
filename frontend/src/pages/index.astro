@@ -4,12 +4,14 @@ import { getImage } from 'astro:assets';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import TickerMarquee from '@/components/ui/TickerMarquee.astro';
 import HeroSection from '@/sections/HeroSection.astro';
+import NextEditionSpotlightSection from '@/sections/NextEditionSpotlightSection.astro';
 import ManifestoSection, {
   type RealMetric,
 } from '@/sections/ManifestoSection.astro';
 import ModalitiesBentoSection from '@/sections/ModalitiesBentoSection.astro';
 import ArchivePreviewSection from '@/sections/ArchivePreviewSection.astro';
 import ScheduleHighlightSection from '@/sections/ScheduleHighlightSection.astro';
+import SponsorsSupportSection from '@/sections/SponsorsSupportSection.astro';
 import PracticalInfoSection from '@/sections/PracticalInfoSection.astro';
 import CommunityCtaSection from '@/sections/CommunityCtaSection.astro';
 import { EVENT_STATUS } from '@/data/event-status';
@@ -105,6 +107,8 @@ const curatedArchiveItems = (() => {
 })();
 
 const TICKER_ITEMS = [
+  'BATALHA DE OURO',
+  'UMA LENDA NUNCA MORRE',
   'BREAKING 1VS1',
   'BATALHAS 2VS2',
   'BATALHA KIDS',
@@ -131,6 +135,8 @@ const TICKER_ITEMS = [
     />
   </div>
 
+  <NextEditionSpotlightSection />
+
   <ManifestoSection metrics={realMetrics} />
 
   <ModalitiesBentoSection modalities={modalities} />
@@ -142,6 +148,8 @@ const TICKER_ITEMS = [
   />
 
   <ScheduleHighlightSection status={EVENT_STATUS} slots={SCHEDULE_SLOTS} />
+
+  <SponsorsSupportSection />
 
   <PracticalInfoSection />
 
