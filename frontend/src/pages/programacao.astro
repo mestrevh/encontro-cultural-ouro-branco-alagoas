@@ -1,10 +1,12 @@
 ---
 import { getCollection } from 'astro:content';
-import { getImage } from 'astro:assets';
+import { Picture, getImage } from 'astro:assets';
+import emblemImg from '@/assets/media/perfil-instagram.jpg';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Badge from '@/components/ui/Badge.astro';
 import Button from '@/components/ui/Button.astro';
 import SectionWrapper from '@/components/ui/SectionWrapper.astro';
+import { UPCOMING_THEME } from '@/data/batalha-de-ouro';
 import { EVENT_STATUS, type EventStatus } from '@/data/event-status';
 import { SCHEDULE_SLOTS, type ScheduleSlot } from '@/data/schedule';
 import { SITE_METADATA } from '@/data/site';
@@ -204,7 +206,20 @@ const pageJsonLd: Record<string, unknown> =
         class="flex min-h-[62dvh] items-center py-16 sm:py-24"
       >
         <div class="mx-auto flex w-full max-w-3xl flex-col items-start gap-6 border-t-2 border-ouro pt-8">
-          <Badge tone="ouro">Próxima Edição em Preparação</Badge>
+          <div class="flex flex-wrap items-center gap-3">
+            <Picture
+              src={emblemImg}
+              formats={['webp']}
+              widths={[96, 150]}
+              quality={88}
+              sizes="48px"
+              alt={UPCOMING_THEME.emblemAlt}
+              loading="eager"
+              decoding="async"
+              class="h-12 w-12 shrink-0 rounded-full border border-ouro/60 bg-pedra object-cover"
+            />
+            <Badge tone="ouro">{UPCOMING_THEME.fullTheme}</Badge>
+          </div>
 
           <h1
             id="programacao-hero-heading"
@@ -218,7 +233,15 @@ const pageJsonLd: Record<string, unknown> =
             edição.
           </p>
 
-          <div class="pt-2">
+          <div class="flex w-full flex-col gap-3 pt-2 sm:w-auto sm:flex-row">
+            <Button
+              variant="primary"
+              size="lg"
+              href="/historia/proxima-edicao"
+              class="w-full sm:w-auto"
+            >
+              Ver Próxima Edição
+            </Button>
             <Button
               variant="secondary"
               size="lg"

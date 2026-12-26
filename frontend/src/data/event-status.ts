@@ -66,10 +66,10 @@ export function validateEventStatus(input: EventStatus): EventStatus {
  */
 export const EVENT_STATUS: EventStatus = validateEventStatus({
   state: 'acervo_preparacao',
-  badgeLabel: 'Acervo Vivo 2017–2020 • Próxima Edição em Preparação',
+  badgeLabel: 'Batalha de Ouro • Próxima Edição em Preparação',
   headline: 'Encontro Cultural de Ouro Branco',
   subheadline:
-    'Breaking, Free Step e Cultura Hip Hop no coração do Sertão Alagoano. Explore os registros históricos de 2017 a 2020 enquanto preparamos a próxima edição.',
+    'Breaking, Free Step e Cultura Hip Hop no coração do Sertão Alagoano. Em preparação para a Batalha de Ouro — Uma Lenda Nunca Morre, explore a história de 2017 a 2020.',
   locationName: 'Ouro Branco — Sertão Alagoano',
   cityState: 'Ouro Branco - AL',
   ctaPrimary: {

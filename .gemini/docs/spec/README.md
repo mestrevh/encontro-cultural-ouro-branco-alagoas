@@ -45,6 +45,7 @@
 | **15** | [15-historia-2018-segunda-edicao.md](./15-historia-2018-segunda-edicao.md) | Onda 6 — Histórias Completas por Edição | `SPEC 04`, `SPEC 06`, `SPEC 08`, `SPEC 10`, `SPEC 12`, `SPEC 13` | `feature/spec-14-17-historias-edicoes` | `Concluída` |
 | **16** | [16-historia-2019-terceira-edicao.md](./16-historia-2019-terceira-edicao.md) | Onda 6 — Histórias Completas por Edição | `SPEC 04`, `SPEC 06`, `SPEC 08`, `SPEC 10`, `SPEC 12`, `SPEC 13` | `feature/spec-14-17-historias-edicoes` | `Concluída` |
 | **17** | [17-historia-2020-quarta-edicao.md](./17-historia-2020-quarta-edicao.md) | Onda 6 — Histórias Completas por Edição | `SPEC 04`, `SPEC 06`, `SPEC 08`, `SPEC 10`, `SPEC 12`, `SPEC 13` | `feature/spec-14-17-historias-edicoes` | `Concluída` |
+| **18** | [18-historia-proxima-edicao-batalha-de-ouro.md](./18-historia-proxima-edicao-batalha-de-ouro.md) | Onda 6 — Histórias Completas por Edição | `SPEC 04`, `SPEC 06`, `SPEC 08`, `SPEC 10`, `SPEC 13` | `feature/spec-18-proxima-edicao-batalha-de-ouro` | `Concluída` |
 
 ---
 

@@ -55,16 +55,15 @@ export const NAV_ITEMS: readonly NavItem[] = [
   },
   {
     label: 'Programação',
-    bottomNavLabel: 'Info',
     href: '/programacao',
-    icon: 'info',
+    icon: 'calendar',
     showInHeader: true,
     showInBottomNav: true,
   },
   {
     label: 'Sobre',
     href: '/sobre',
-    icon: 'calendar',
+    icon: 'info',
     showInHeader: true,
     showInBottomNav: false,
   },

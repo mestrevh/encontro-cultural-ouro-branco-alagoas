@@ -1,4 +1,7 @@
 ---
+import { Picture } from 'astro:assets';
+import emblemImg from '@/assets/media/perfil-instagram.jpg';
+import { UPCOMING_THEME } from '@/data/batalha-de-ouro';
 import { FOOTER_NAV_ITEMS } from '@/data/navigation';
 import { SITE_METADATA } from '@/data/site';
 
@@ -25,17 +28,30 @@ const verifiedSocialLinks = [
       class="flex flex-col gap-8 md:flex-row md:items-start md:justify-between"
     >
       <div class="max-w-md space-y-3">
-        <div class="flex flex-wrap items-baseline gap-2">
-          <span
-            class="font-display text-3xl font-black tracking-wide text-ouro uppercase"
-          >
-            {SITE_METADATA.shortName}
-          </span>
-          <span
-            class="font-mono text-xs font-medium tracking-wider text-poeira uppercase"
-          >
-            {SITE_METADATA.city} - {SITE_METADATA.state} • {SITE_METADATA.region}
-          </span>
+        <div class="flex items-center gap-3">
+          <Picture
+            src={emblemImg}
+            formats={['webp']}
+            widths={[96, 150]}
+            quality={88}
+            sizes="48px"
+            alt={UPCOMING_THEME.emblemAlt}
+            loading="lazy"
+            decoding="async"
+            class="h-12 w-12 shrink-0 rounded-full border border-ouro/60 bg-asfalto object-cover"
+          />
+          <div class="flex flex-wrap items-baseline gap-2">
+            <span
+              class="font-display text-3xl font-black tracking-wide text-ouro uppercase"
+            >
+              {SITE_METADATA.shortName}
+            </span>
+            <span
+              class="font-mono text-xs font-medium tracking-wider text-poeira uppercase"
+            >
+              {SITE_METADATA.city} - {SITE_METADATA.state} • {SITE_METADATA.region}
+            </span>
+          </div>
         </div>
 
         <h2 class="font-sans text-base font-bold text-algodao">
@@ -111,8 +127,8 @@ const verifiedSocialLinks = [
         &copy; {currentYear} {SITE_METADATA.name} ({SITE_METADATA.shortName}) —{' '}
         {SITE_METADATA.city}, Alagoas. Todos os direitos reservados.
       </p>
-      <p class="font-mono tracking-wider uppercase">
-        Sol de barro, piso de rua, batida no sertão
+      <p class="font-mono tracking-wider text-ouro uppercase">
+        {UPCOMING_THEME.fullTheme}
       </p>
     </div>
   </div>

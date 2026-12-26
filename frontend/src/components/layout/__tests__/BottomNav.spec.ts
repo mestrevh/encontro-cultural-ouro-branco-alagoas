@@ -32,7 +32,7 @@ describe('SPEC 03 — T4: BottomNav Mobile Thumb-Zone (R5, R7b, R8, E2, I1, I2)'
         { label: 'Início', href: '/' },
         { label: 'Modalidades', href: '/modalidades' },
         { label: 'História', href: '/historia/2017' },
-        { label: 'Info', href: '/programacao' },
+        { label: 'Programação', href: '/programacao' },
       ];
 
       expectedDestinations.forEach(({ label, href }, index) => {
@@ -42,7 +42,7 @@ describe('SPEC 03 — T4: BottomNav Mobile Thumb-Zone (R5, R7b, R8, E2, I1, I2)'
         expect(link.getAttribute('href')).toBe(href);
         expect(linkClasses).toMatch(/\bmin-h-12\b/);
         expect(linkClasses).toContain('px-1');
-        expect(linkClasses).toContain('text-[11px]');
+        expect(linkClasses).toContain('text-[10px]');
         expect(linkClasses).toContain('sm:text-xs');
         expect(link.querySelector('button')).toBeNull();
       });
@@ -72,12 +72,12 @@ describe('SPEC 03 — T4: BottomNav Mobile Thumb-Zone (R5, R7b, R8, E2, I1, I2)'
       const inicio = within(nav).getByRole('link', { name: 'Início' });
       const modalidades = within(nav).getByRole('link', { name: 'Modalidades' });
       const historia = within(nav).getByRole('link', { name: 'História' });
-      const info = within(nav).getByRole('link', { name: 'Info' });
+      const programacao = within(nav).getByRole('link', { name: 'Programação' });
 
       expect(historia.getAttribute('aria-current')).toBe('page');
       expect(inicio.getAttribute('aria-current')).toBeNull();
       expect(modalidades.getAttribute('aria-current')).toBeNull();
-      expect(info.getAttribute('aria-current')).toBeNull();
+      expect(programacao.getAttribute('aria-current')).toBeNull();
     } finally {
       await cleanup();
     }
@@ -96,19 +96,19 @@ describe('SPEC 03 — T4: BottomNav Mobile Thumb-Zone (R5, R7b, R8, E2, I1, I2)'
       const inicio = within(nav).getByRole('link', { name: 'Início' });
       const modalidades = within(nav).getByRole('link', { name: 'Modalidades' });
       const historia = within(nav).getByRole('link', { name: 'História' });
-      const info = within(nav).getByRole('link', { name: 'Info' });
+      const programacao = within(nav).getByRole('link', { name: 'Programação' });
 
       expect(modalidades.getAttribute('href')).toBe('/modalidades');
       expect(modalidades.getAttribute('aria-current')).toBe('page');
       expect(inicio.getAttribute('aria-current')).toBeNull();
       expect(historia.getAttribute('aria-current')).toBeNull();
-      expect(info.getAttribute('aria-current')).toBeNull();
+      expect(programacao.getAttribute('aria-current')).toBeNull();
     } finally {
       await cleanup();
     }
   });
 
-  it('marca Info (/programacao) como ativo em /programacao e não usa hex/inline style (R5, R8, I1, I2)', async () => {
+  it('marca Programação (/programacao) como ativo em /programacao e não usa hex/inline style (SPEC 18 R1, R8, I1, I2)', async () => {
     const { getByRole, cleanup } = await renderAstro(BottomNav, {
       request: new Request('https://encontroculturalob.com.br/programacao'),
     });
@@ -118,8 +118,8 @@ describe('SPEC 03 — T4: BottomNav Mobile Thumb-Zone (R5, R7b, R8, E2, I1, I2)'
         name: 'Navegação rápida mobile',
       });
 
-      const info = within(nav).getByRole('link', { name: 'Info' });
-      expect(info.getAttribute('aria-current')).toBe('page');
+      const programacao = within(nav).getByRole('link', { name: 'Programação' });
+      expect(programacao.getAttribute('aria-current')).toBe('page');
 
       const source = fs.readFileSync(bottomNavSourcePath, 'utf-8');
       expect(source).not.toMatch(/#[0-9a-fA-F]{3,8}\b/);
