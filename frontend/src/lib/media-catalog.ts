@@ -98,6 +98,9 @@ export function createEditionSchema<TImage extends z.ZodTypeAny>(imageField: TIm
       chapterLabel: cleanTextSchema(5).optional(),
       storyParagraphs: z.array(cleanTextSchema(15)).min(1).optional(),
       storyStatus: z.enum(EDITION_STORY_STATUSES).default('rascunho_base'),
+      eventDate: cleanTextSchema(4).optional(),
+      eventLocation: cleanTextSchema(5).optional(),
+      nextEditionHook: cleanTextSchema(10).optional(),
     })
     .superRefine((data, ctx) => {
       if (data.photoCount + data.videoCount === 0) {
