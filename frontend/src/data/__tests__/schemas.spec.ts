@@ -54,9 +54,9 @@ describe('SPEC 04 — T3: Validação Zod de Content Collections & Verdade Cultu
     expect(combinedText).not.toMatch(/folcl[oó]ric/i);
   });
 
-  it('valida todos os 59 itens de gallery.json contra galleryItemJsonSchema com alts descritivos e IDs únicos', () => {
+  it('valida todos os 72 itens de gallery.json contra galleryItemJsonSchema com alts descritivos e IDs únicos', () => {
     const rawItems = JSON.parse(fs.readFileSync(contentGalleryFile, 'utf-8')) as unknown[];
-    expect(rawItems).toHaveLength(59);
+    expect(rawItems).toHaveLength(72);
 
     const ids = new Set<string>();
     const parsedItems = rawItems.map((raw) => {
@@ -201,7 +201,7 @@ describe('SPEC 04 — T3: Validação Zod de Content Collections & Verdade Cultu
         parsed.storyParagraphs?.length,
         `${file} deve definir ao menos 1 parágrafo narrativo`
       ).toBeGreaterThanOrEqual(1);
-      expect(parsed.storyStatus).toBe('rascunho_base');
+      expect(parsed.storyStatus).toBe('historia_completa');
     }
 
     // Compatibilidade retroativa: JSON legado sem campos narrativos continua válido

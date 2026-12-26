@@ -41,6 +41,10 @@
 | **11** | [11-renomeacao-batalhas-para-modalidades.md](./11-renomeacao-batalhas-para-modalidades.md) | Onda 5 — Evolução Editorial & Experiência | `SPEC 03`, `SPEC 05`, `SPEC 07`, `SPEC 08` | `feature/spec-09-10-11-carrossel-historia-modalidades` | `Concluída` |
 | **12** | [12-auditoria-multiagente-ux-a11y-4g-conformidade.md](./12-auditoria-multiagente-ux-a11y-4g-conformidade.md) | Onda 5 — Auditoria, 4G, WCAG & Higiene | `SPEC 01`–`11` | `feature/spec-09-10-11-carrossel-historia-modalidades` | `Concluída` |
 | **13** | [13-historia-por-ano-substitui-acervo.md](./13-historia-por-ano-substitui-acervo.md) | Onda 5 — História por Ano | `SPEC 03`, `SPEC 04`, `SPEC 10`, `SPEC 12` | `feature/spec-09-10-11-carrossel-historia-modalidades` | `Concluída` |
+| **14** | [14-historia-2017-primeira-edicao.md](./14-historia-2017-primeira-edicao.md) | Onda 6 — Histórias Completas por Edição | `SPEC 04`, `SPEC 06`, `SPEC 08`, `SPEC 10`, `SPEC 12`, `SPEC 13` | `feature/spec-14-17-historias-edicoes` | `Concluída` |
+| **15** | [15-historia-2018-segunda-edicao.md](./15-historia-2018-segunda-edicao.md) | Onda 6 — Histórias Completas por Edição | `SPEC 04`, `SPEC 06`, `SPEC 08`, `SPEC 10`, `SPEC 12`, `SPEC 13` | `feature/spec-14-17-historias-edicoes` | `Concluída` |
+| **16** | [16-historia-2019-terceira-edicao.md](./16-historia-2019-terceira-edicao.md) | Onda 6 — Histórias Completas por Edição | `SPEC 04`, `SPEC 06`, `SPEC 08`, `SPEC 10`, `SPEC 12`, `SPEC 13` | `feature/spec-14-17-historias-edicoes` | `Concluída` |
+| **17** | [17-historia-2020-quarta-edicao.md](./17-historia-2020-quarta-edicao.md) | Onda 6 — Histórias Completas por Edição | `SPEC 04`, `SPEC 06`, `SPEC 08`, `SPEC 10`, `SPEC 12`, `SPEC 13` | `feature/spec-14-17-historias-edicoes` | `Concluída` |
 
 ---
 
@@ -95,3 +99,6 @@ flowchart LR
 
 ### Onda 5 — Evolução Editorial & Auditoria Multiagente (`SPEC 09` -> `SPEC 12`)
 - **Meta:** Entregar o carrossel fotográfico WAI-ARIA no Hero (`SPEC 09`), transformar `/acervo` em História Viva cronológica `2017–2020 + Próxima Edição` (`SPEC 10`), consolidar `/modalidades` (`SPEC 11`) e eliminar todos os gargalos de Performance 4G, WCAG 2.1 AA/AAA, SEO e código legado auditados (`SPEC 12`).
+
+### Onda 6 — Histórias Completas por Edição (`SPEC 14` -> `SPEC 17`)
+- **Meta:** Transformar os 4 artefatos históricos reais (`.gemini/docs/artefacts/2017.md`–`2020.md`) em 4 páginas dedicadas (`/historia/2017`, `/historia/2018`, `/historia/2019`, `/historia/2020`) com narrativa cronológica em 3 momentos, fachadas YouTube/MP4 sob demanda, pódios oficiais (2019 e 2020), relíquias de cartaz/programação e apoiadores (2018–2020) e 72 registros reais catalogados (58 fotos + 14 vídeos).

@@ -34,7 +34,9 @@ function isElementHidden(element: HTMLElement): boolean {
 function extractPayloadFromTrigger(
   trigger: HTMLButtonElement
 ): LightboxPayload | null {
-  const card = trigger.closest<HTMLElement>('[data-archive-item]');
+  const card = trigger.closest<HTMLElement>(
+    '[data-archive-item], [data-story-media]'
+  );
   const tData = trigger.dataset;
   const cData = card?.dataset;
 
@@ -194,7 +196,9 @@ export function initMediaLightbox(
   const getVisibleTriggers = (): HTMLButtonElement[] =>
     Array.from(root.querySelectorAll<HTMLButtonElement>(TRIGGER_SELECTOR)).filter(
       (btn) => {
-        const card = btn.closest<HTMLElement>('[data-archive-item]');
+        const card = btn.closest<HTMLElement>(
+          '[data-archive-item], [data-story-media]'
+        );
         if (card && isElementHidden(card)) {
           return false;
         }
@@ -609,7 +613,8 @@ export function initMediaLightbox(
     const hashItem = root.getElementById(targetId);
     if (
       hashItem &&
-      hashItem.hasAttribute('data-archive-item') &&
+      (hashItem.hasAttribute('data-archive-item') ||
+        hashItem.hasAttribute('data-story-media')) &&
       !isElementHidden(hashItem)
     ) {
       const hashTrigger =

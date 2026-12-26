@@ -2,20 +2,25 @@
   "year": 2019,
   "ordinal": "3ª Edição",
   "title": "3º Encontro Cultural de Ouro Branco",
-  "subtitle": "Nordeste ECOB: Breaking 1vs1, 2vs2 e conexão interestadual",
-  "description": "Sob a marca Nordeste ECOB, a terceira edição expandiu fronteiras e conectou B-Boys e crews de Alagoas e Sergipe em Ouro Branco — com batalhas 2vs2, sessions técnicas, cyphers intensas e ampla documentação em vídeo.",
+  "subtitle": "Novos horizontes apareceram: conexões estaduais",
+  "description": "Realizado em 03 de fevereiro de 2019 na Quadra Poliesportiva de Ouro Branco - AL, o 3º Encontro Cultural de Ouro Branco abriu novos horizontes para a cena urbana no Sertão ao consolidar a conexão interestadual entre B-Boys e dançarinos de Alagoas e Sergipe. Com entrada gratuita das 9h às 17h, a edição reuniu mini campeonato de Free Step, apresentação de Futebol Freestyle, batalhas de Breaking 1vs1 e 2vs2 de alto nível, cyphers nos intervalos e premiação no Rap.",
   "coverImage": "../../assets/media/2019/principal.jpg",
   "highlights": [
-    "Conexão regional com representantes de Ouro Branco-AL, Inhapi-AL e Aracaju-SE",
-    "Batalhas 2vs2, recaps individuais e cyphers em 12 vídeos históricos",
-    "Identidade visual Nordeste ECOB e cobertura audiovisual comunitária"
+    "Conexão interestadual marcante entre representantes de Sergipe e Alagoas na Quadra Poliesportiva de Ouro Branco",
+    "Manhã dedicada ao Free Step (com a galera de Sergipe em mini campeonato) e apresentação de Futebol Freestyle (Wilas Freestyle)",
+    "Tarde intensa de batalhas de Breaking 1vs1 e 2vs2 com B-Boys de renome e cyphers em todas as paradas",
+    "Encerramento com apresentação da única representante do Rap, premiada com troféu comemorativo",
+    "Amplo registro audiovisual com 12 vídeos locais (1vs1, 2vs2 e cypher) e playlist oficial da Meet Up de Free Step"
   ],
-  "photoCount": 5,
+  "photoCount": 6,
   "videoCount": 12,
-  "chapterLabel": "Capítulo 03 • Nordeste ECOB",
-  "storyStatus": "rascunho_base",
+  "chapterLabel": "Capítulo 03 • Conexão Alagoas & Sergipe",
+  "storyStatus": "historia_completa",
+  "eventDate": "03 de fevereiro de 2019",
+  "eventLocation": "Quadra Poliesportiva de Ouro Branco — Ouro Branco, AL",
   "storyParagraphs": [
-    "Sob a marca Nordeste ECOB, a terceira edição em 2019 expandiu fronteiras e conectou B-Boys e crews de Ouro Branco-AL, Inhapi-AL e Aracaju-SE em um grande encontro regional de cultura Hip Hop.",
-    "As batalhas 1vs1 e 2vs2, sessions técnicas e cyphers intensas ganharam ampla cobertura audiovisual comunitária, preservada em 5 fotos e 12 vídeos históricos da cena sertaneja."
-  ]
+    "Realizado em 03 de fevereiro de 2019 na Quadra Poliesportiva de Ouro Branco - AL, o 3º Encontro Cultural de Ouro Branco abriu novos horizontes para a cena urbana no Sertão ao consolidar a conexão interestadual entre B-Boys e dançarinos de Alagoas e Sergipe.",
+    "Com entrada gratuita das 9h às 17h, a edição reuniu mini campeonato de Free Step, apresentação de Futebol Freestyle com Wilas Freestyle, batalhas de Breaking 1vs1 e 2vs2, cyphers espontâneas nos intervalos e a celebração da única representante do Rap no evento — tudo preservado em 6 fotos, 12 vídeos locais e na playlist oficial da Meet Up de Free Step."
+  ],
+  "nextEditionHook": "Depois de unir Alagoas e Sergipe em uma edição inesquecível de batalhas 1vs1, 2vs2, Free Step e Rap, o ECOB chegou a 2020 ainda mais maduro para sua quarta edição."
 }

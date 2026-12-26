@@ -2,20 +2,25 @@
   "year": 2017,
   "ordinal": "1ª Edição",
   "title": "1º Encontro Cultural de Ouro Branco",
-  "subtitle": "2017: Ano chave para o início desta grande história",
-  "description": "A primeira edição do Encontro Cultural de Ouro Branco - AL marcou o nascimento da cena organizada de Breaking, dança de rua e cultura Hip Hop no município, reunindo jovens da cidade na quadra para rodas abertas, divulgação comunitária e construção coletiva no Sertão Alagoano.",
+  "subtitle": "O início do encontro das culturas esquecidas no Sertão Alagoano",
+  "description": "Realizado em agosto de 2017 na Quadra Poliesportiva de Ouro Branco - AL, o 1º Encontro Cultural de Ouro Branco nasceu com o propósito de dar visibilidade a culturas urbanas ainda pouco conhecidas e pouco tradicionais no Sertão Alagoano. Reunindo apresentações de BMX, Futebol Freestyle, Free Step e Breaking, a edição inaugural foi além do palco: levou o objetivo de apresentar e ensinar essas expressões culturais para os jovens e moradores da região.",
   "coverImage": "../../assets/media/2017/evento.jpg",
   "highlights": [
-    "Estreia histórica do ECOB em Ouro Branco - AL",
-    "Primeira formação da turma e rodas abertas na quadra coberta",
-    "Divulgação comunitária protagonizada pelos próprios jovens da cena"
+    "Estreia histórica do ECOB em agosto de 2017 na Quadra Poliesportiva de Ouro Branco - AL",
+    "Apresentações de quatro culturas urbanas: BMX, Futebol Freestyle, Free Step e Breaking",
+    "Propósito educativo de apresentar e ensinar culturas não tradicionais no Sertão Alagoano",
+    "Forte mobilização e divulgação direta nas escolas do município",
+    "Consolidação da conexão entre Free Step e Breaking como a principal atração do encontro"
   ],
   "photoCount": 16,
   "videoCount": 0,
   "chapterLabel": "Capítulo 01 • A Semente no Sertão",
-  "storyStatus": "rascunho_base",
+  "storyStatus": "historia_completa",
+  "eventDate": "Agosto de 2017",
+  "eventLocation": "Quadra Poliesportiva de Ouro Branco — Ouro Branco, AL",
   "storyParagraphs": [
-    "Em 2017, o 1º Encontro Cultural de Ouro Branco marcou o nascimento da cena organizada de Breaking, dança de rua e cultura Hip Hop no município, reunindo jovens da cidade na quadra coberta para as primeiras rodas abertas.",
-    "Construído de forma coletiva no Sertão Alagoano, o encontro teve divulgação comunitária protagonizada pelos próprios participantes da cena e deixou 16 registros fotográficos que guardam o início desta história."
-  ]
+    "Realizado em agosto de 2017 na Quadra Poliesportiva de Ouro Branco - AL, o 1º Encontro Cultural de Ouro Branco nasceu com o propósito de dar visibilidade a culturas urbanas ainda pouco conhecidas e pouco tradicionais no Sertão Alagoano.",
+    "Reunindo apresentações de BMX, Futebol Freestyle, Free Step e Breaking, a edição inaugural foi além do palco: levou o objetivo de apresentar e ensinar essas expressões culturais para os jovens e moradores da região."
+  ],
+  "nextEditionHook": "Com o sucesso da estreia em agosto de 2017 e as novas conexões formadas em torno do Free Step e do Breaking, o ECOB ganhou fôlego para crescer ainda mais na segunda edição."
 }

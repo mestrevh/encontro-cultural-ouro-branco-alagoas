@@ -1,6 +1,5 @@
 ---
 import type { ImageMetadata } from 'astro';
-import { getCollection } from 'astro:content';
 import { Picture, getImage } from 'astro:assets';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Badge from '@/components/ui/Badge.astro';
@@ -11,11 +10,7 @@ import ArchiveGrid, {
 import MediaLightbox from '@/components/media/MediaLightbox.astro';
 import SectionWrapper from '@/components/ui/SectionWrapper.astro';
 import { SITE_METADATA } from '@/data/site';
-import {
-  countMediaByType,
-  sortGalleryItems,
-  type EditionStoryStatus,
-} from '@/lib/media-catalog';
+import { countMediaByType } from '@/lib/media-catalog';
 import {
   IMAGE_PRESETS,
   getObjectPositionForImage,
@@ -34,7 +29,14 @@ export interface EditionSummary {
   videoCount: number;
   chapterLabel?: string;
   storyParagraphs?: readonly string[];
-  storyStatus?: EditionStoryStatus;
+  eventDate?: string;
+  eventLocation?: string;
+  nextEditionHook?: string;
+}
+
+export interface QuickLink {
+  label: string;
+  href: string;
 }
 
 export interface Props {
@@ -43,44 +45,30 @@ export interface Props {
   prevEdition?: { year: number; ordinal: string; title: string };
   nextEdition?: { year: number; ordinal: string; title: string };
   allYears: readonly number[];
+  eventDate: string;
+  eventLocation: string;
+  quickLinks: readonly QuickLink[];
+  nextHookLabel?: string;
+  nextHookText?: string;
+  heroMediaMode?: 'cover' | 'custom';
+  motto?: string;
 }
 
-export async function getStaticPaths() {
-  const editionsAsc = (await getCollection('editions'))
-    .map((entry) => entry.data)
-    .sort((a, b) => a.year - b.year);
+const {
+  edition,
+  items,
+  prevEdition,
+  nextEdition,
+  allYears,
+  eventDate,
+  eventLocation,
+  quickLinks,
+  nextHookLabel,
+  nextHookText,
+  heroMediaMode = 'cover',
+  motto,
+} = Astro.props;
 
-  const allGallery = sortGalleryItems(
-    (await getCollection('gallery')).map((entry) => entry.data)
-  );
-  const allYears = editionsAsc.map((edition) => edition.year);
-
-  return editionsAsc.map((edition, index) => {
-    const editionItems = allGallery.filter(
-      (item) => item.year === edition.year
-    );
-    const prev = index > 0 ? editionsAsc[index - 1] : undefined;
-    const next =
-      index < editionsAsc.length - 1 ? editionsAsc[index + 1] : undefined;
-
-    return {
-      params: { year: String(edition.year) },
-      props: {
-        edition,
-        items: editionItems,
-        prevEdition: prev
-          ? { year: prev.year, ordinal: prev.ordinal, title: prev.title }
-          : undefined,
-        nextEdition: next
-          ? { year: next.year, ordinal: next.ordinal, title: next.title }
-          : undefined,
-        allYears,
-      },
-    };
-  });
-}
-
-const { edition, items, prevEdition, nextEdition, allYears } = Astro.props;
 const mediaCounts = countMediaByType(items);
 
 const optimizedOg = await getImage({
@@ -100,11 +88,14 @@ const pageTitle = `${edition.title} (${edition.year}) | História ${SITE_METADAT
 const pageDescription = `${edition.subtitle}. ${edition.description}`;
 const photoLabel = mediaCounts.photos === 1 ? 'foto' : 'fotos';
 const videoLabel = mediaCounts.videos === 1 ? 'vídeo' : 'vídeos';
+const mediaCountText =
+  mediaCounts.videos > 0
+    ? `${mediaCounts.photos} ${photoLabel} • ${mediaCounts.videos} ${videoLabel}`
+    : `${mediaCounts.photos} ${photoLabel}`;
 const storyParagraphs =
   edition.storyParagraphs && edition.storyParagraphs.length > 0
     ? edition.storyParagraphs
     : [edition.description];
-const storyStatus: EditionStoryStatus = edition.storyStatus ?? 'rascunho_base';
 ---
 
 <BaseLayout
@@ -122,11 +113,11 @@ const storyStatus: EditionStoryStatus = edition.storyStatus ?? 'rascunho_base';
     surface="asfalto"
     grain
     ariaLabelledby="edition-hero-heading"
-    class="pt-6 pb-10 sm:pt-10 sm:pb-12"
+    class="pt-5 pb-10 sm:pt-8 sm:pb-12"
   >
     <div class="flex flex-col gap-6 lg:gap-8">
       <div
-        class="flex flex-col gap-3 border-b border-grafite pb-5 sm:flex-row sm:items-center sm:justify-between"
+        class="flex flex-col gap-3 border-b border-grafite pb-4 sm:flex-row sm:items-center sm:justify-between"
       >
         <nav
           aria-label="Alternar edição por ano"
@@ -158,17 +149,34 @@ const storyStatus: EditionStoryStatus = edition.storyStatus ?? 'rascunho_base';
             Próxima Edição
           </a>
         </nav>
+
+        {
+          quickLinks.length > 0 && (
+            <nav
+              aria-label="Atalhos desta edição"
+              class="flex items-center gap-2 overflow-x-auto snap-x snap-mandatory pb-1 sm:overflow-visible sm:pb-0"
+            >
+              {quickLinks.map((link) => (
+                <a
+                  href={link.href}
+                  class="inline-flex min-h-12 shrink-0 snap-start items-center justify-center rounded-full border border-grafite bg-pedra px-3.5 py-2 font-mono text-xs font-bold tracking-wider whitespace-nowrap text-poeira uppercase transition-colors hover:border-ouro hover:text-ouro focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro"
+                >
+                  {link.label}
+                </a>
+              ))}
+            </nav>
+          )
+        }
       </div>
 
       <div class="grid grid-cols-1 items-start gap-6 lg:grid-cols-12 lg:gap-10">
         <div class="flex flex-col gap-4 lg:col-span-7">
-          <div class="flex flex-wrap items-center gap-2.5">
+          <div class="flex flex-wrap items-center gap-2">
             <Badge tone="ouro">
               {`${edition.ordinal} • ${edition.year}`}
             </Badge>
-            <Badge tone="neutro">
-              {`${mediaCounts.photos} ${photoLabel} • ${mediaCounts.videos} ${videoLabel}`}
-            </Badge>
+            <Badge tone="neutro">{eventDate}</Badge>
+            <Badge tone="neutro">{mediaCountText}</Badge>
           </div>
 
           {
@@ -190,21 +198,37 @@ const storyStatus: EditionStoryStatus = edition.storyStatus ?? 'rascunho_base';
             {edition.subtitle}
           </p>
 
+          <p class="flex items-start gap-2 font-mono text-xs leading-relaxed tracking-wider text-poeira uppercase">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+              class="mt-0.5 shrink-0 text-terracota"
+            >
+              <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+            <span>{eventLocation}</span>
+          </p>
+
+          {
+            motto && (
+              <blockquote class="border-l-2 border-ouro/70 bg-pedra/70 px-4 py-2.5 font-sans text-sm font-medium text-algodao/95 italic sm:text-base">
+                “{motto}”
+              </blockquote>
+            )
+          }
+
           <div class="space-y-3 text-sm leading-relaxed text-algodao/90 sm:text-base">
             {storyParagraphs.map((paragraph) => <p>{paragraph}</p>)}
           </div>
-
-          {
-            storyStatus === 'rascunho_base' && (
-              <p
-                data-story-status="rascunho_base"
-                class="rounded-sm border border-dashed border-grafite bg-pedra px-3.5 py-2.5 font-mono text-xs leading-relaxed text-poeira"
-              >
-                História em construção • Este capítulo receberá o relato
-                completo da organização.
-              </p>
-            )
-          }
 
           <ul class="space-y-2 border-y border-grafite py-4">
             {
@@ -261,37 +285,60 @@ const storyStatus: EditionStoryStatus = edition.storyStatus ?? 'rascunho_base';
           </div>
         </div>
 
-        <div
-          class="overflow-hidden rounded-md border border-grafite bg-pedra lg:col-span-5"
-        >
-          <div class="aspect-[4/3] w-full overflow-hidden">
-            <Picture
-              src={edition.coverImage}
-              formats={[...IMAGE_PRESETS.cover.formats]}
-              widths={coverWidths}
-              quality={IMAGE_PRESETS.cover.quality}
-              sizes={IMAGE_PRESETS.cover.sizes}
-              alt={`Foto de capa histórica da ${edition.ordinal} (${edition.year}) — ${edition.title}`}
-              loading="eager"
-              fetchpriority="high"
-              decoding="sync"
-              class:list={['h-full w-full object-cover', coverObjectPos]}
-            />
-          </div>
+        <div class="lg:col-span-5">
+          {
+            heroMediaMode === 'custom' ? (
+              <slot name="hero-media" />
+            ) : (
+              <div class="overflow-hidden rounded-md border border-grafite bg-pedra">
+                <div class="aspect-[4/3] w-full overflow-hidden">
+                  <Picture
+                    src={edition.coverImage}
+                    formats={[...IMAGE_PRESETS.cover.formats]}
+                    widths={coverWidths}
+                    quality={IMAGE_PRESETS.cover.quality}
+                    sizes={IMAGE_PRESETS.cover.sizes}
+                    alt={`Foto de capa histórica da ${edition.ordinal} (${edition.year}) — ${edition.title}`}
+                    loading="eager"
+                    fetchpriority="high"
+                    decoding="sync"
+                    class:list={['h-full w-full object-cover', coverObjectPos]}
+                  />
+                </div>
+              </div>
+            )
+          }
         </div>
       </div>
     </div>
   </SectionWrapper>
 
+  <slot />
+
   <SectionWrapper
+    id="galeria"
     surface="pedra"
     bordered
     ariaLabelledby="edition-gallery-heading"
-    class="pt-8 pb-12 sm:pt-10"
+    class="scroll-mt-20 pt-8 pb-12 sm:pt-10"
   >
-    <h2 id="edition-gallery-heading" class="sr-only">
-      {`Registros históricos da edição ${edition.year}`}
-    </h2>
+    <div class="mb-6 flex flex-col gap-1.5">
+      <p
+        class="font-mono text-xs font-bold tracking-widest text-ouro uppercase"
+      >
+        Acervo Completo • {edition.year}
+      </p>
+      <h2
+        id="edition-gallery-heading"
+        class="font-display text-3xl leading-none font-black tracking-tight text-algodao uppercase sm:text-4xl"
+      >
+        {`Registros históricos da edição ${edition.year}`}
+      </h2>
+      <p class="text-sm text-poeira">
+        Toque em qualquer foto ou vídeo para ampliar e navegar em tela cheia.
+      </p>
+    </div>
+
     <div data-archive-root="" class="flex flex-col gap-6 sm:gap-8">
       <ArchiveFilters
         totalCount={items.length}
@@ -304,10 +351,56 @@ const storyStatus: EditionStoryStatus = edition.storyStatus ?? 'rascunho_base';
     </div>
   </SectionWrapper>
 
-  <SectionWrapper
-    surface="asfalto"
-    class="pt-8 pb-12 sm:pt-10 sm:pb-16"
-  >
+  {
+    nextHookText && (
+      <SectionWrapper
+        surface="asfalto"
+        bordered
+        ariaLabelledby="next-hook-heading"
+        class="py-8 sm:py-10"
+      >
+        <div class="flex flex-col gap-4 rounded-md border border-dashed border-ouro/50 bg-pedra p-5 sm:flex-row sm:items-center sm:justify-between sm:p-7">
+          <div class="space-y-1.5">
+            <p class="font-mono text-xs font-bold tracking-widest text-ouro uppercase">
+              {nextHookLabel ??
+                (nextEdition
+                  ? `Gancho para ${nextEdition.year}`
+                  : 'Próximo Capítulo')}
+            </p>
+            <h2
+              id="next-hook-heading"
+              class="font-display text-2xl leading-tight font-black text-algodao uppercase sm:text-3xl"
+            >
+              {nextEdition
+                ? `Continue a história em ${nextEdition.year}`
+                : 'A história continua na Próxima Edição'}
+            </h2>
+            <p class="max-w-2xl text-sm leading-relaxed text-algodao/90 sm:text-base">
+              {nextHookText}
+            </p>
+          </div>
+
+          <a
+            href={
+              nextEdition
+                ? `/historia/${nextEdition.year}`
+                : '/historia/proxima-edicao'
+            }
+            class="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-md border border-ouro bg-ouro px-5 py-3 font-sans text-sm font-bold tracking-wide text-tinta transition-colors hover:bg-ouro/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro"
+          >
+            <span>
+              {nextEdition
+                ? `Ir para ${nextEdition.year}`
+                : 'Ver Próxima Edição'}
+            </span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </SectionWrapper>
+    )
+  }
+
+  <SectionWrapper surface="asfalto" class="pt-8 pb-12 sm:pt-10 sm:pb-16">
     <nav
       aria-label="Navegação entre edições"
       class="grid grid-cols-1 divide-y divide-grafite border-y border-grafite sm:grid-cols-3 sm:divide-x sm:divide-y-0"
@@ -382,8 +475,14 @@ const storyStatus: EditionStoryStatus = edition.storyStatus ?? 'rascunho_base';
       initShareTriggers,
       registerShareTriggersLifecycle,
     } from '@/lib/web-share';
+    import {
+      initYouTubeFacades,
+      registerYouTubeFacadeLifecycle,
+    } from '@/lib/youtube-facade';
 
     registerShareTriggersLifecycle();
     initShareTriggers();
+    registerYouTubeFacadeLifecycle();
+    initYouTubeFacades();
   </script>
 </BaseLayout>

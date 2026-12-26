@@ -1,0 +1,322 @@
+---
+import { getCollection } from 'astro:content';
+import { getImage } from 'astro:assets';
+import EditionShell from '@/components/historia/EditionShell.astro';
+import PodiumGrid, {
+  type PodiumCategory,
+} from '@/components/historia/PodiumGrid.astro';
+import PosterRelicSection, {
+  type JudgeGroup,
+} from '@/components/historia/PosterRelicSection.astro';
+import StoryChapterCard from '@/components/historia/StoryChapterCard.astro';
+import YouTubeFacade from '@/components/historia/YouTubeFacade.astro';
+import VideoFacade from '@/components/media/VideoFacade.astro';
+import SectionWrapper from '@/components/ui/SectionWrapper.astro';
+import { IMAGE_PRESETS, getLightboxWidth } from '@/lib/image-presets';
+import { sortGalleryItems } from '@/lib/media-catalog';
+
+import freestepImg from '@/assets/media/2018/freestep.jpg';
+import freestep1Img from '@/assets/media/2018/freestep1.jpg';
+import breakingImg from '@/assets/media/2018/breaking.jpg';
+import cartazImg from '@/assets/media/2018/cartaz-2018.jpg';
+
+const allEditions = (await getCollection('editions'))
+  .map((entry) => entry.data)
+  .sort((a, b) => a.year - b.year);
+
+const edition = allEditions.find((entry) => entry.year === 2018);
+if (!edition) {
+  throw new Error('Edição 2018 não encontrada na coleção editions.');
+}
+
+const allYears = allEditions.map((entry) => entry.year);
+const prevEdition = allEditions.find((entry) => entry.year === 2017);
+const nextEdition = allEditions.find((entry) => entry.year === 2019);
+
+const editionItems = sortGalleryItems(
+  (await getCollection('gallery'))
+    .map((entry) => entry.data)
+    .filter((item) => item.year === 2018)
+);
+
+const videoItems = await Promise.all(
+  editionItems
+    .filter(
+      (item) => item.type === 'video' && item.videoSrc && item.posterImage
+    )
+    .map(async (vid) => {
+      const optimizedPoster = await getImage({
+        src: vid.posterImage!,
+        format: IMAGE_PRESETS.lightbox.format,
+        width: getLightboxWidth(vid.posterImage!.width, 960),
+        quality: IMAGE_PRESETS.poster.quality,
+      });
+      return {
+        ...vid,
+        lightboxPosterSrc: optimizedPoster.src,
+      };
+    })
+);
+
+const quickLinks = [
+  { label: 'História', href: '#historia' },
+  { label: 'Playlist', href: '#playlist' },
+  { label: 'Campeões', href: '#campeoes' },
+  { label: 'Cartaz & Apoio', href: '#cartaz' },
+  { label: 'Galeria', href: '#galeria' },
+] as const;
+
+const podiumCategories: readonly PodiumCategory[] = [
+  {
+    modality: 'Free Step — 1ª Meet Up',
+    first: 'Devanio Soares',
+  },
+  {
+    modality: 'Breaking 1vs1',
+    first: 'João Elmir',
+  },
+];
+
+const judgesGroups: readonly JudgeGroup[] = [
+  {
+    label: 'Breaking',
+    names: [
+      'Bboy Paulinho (TSB-Crew / Arcoverde - PE)',
+      'Bboy Cicero (Fênix Flava Crew / Inhapi - AL)',
+    ],
+  },
+  {
+    label: 'Free Step',
+    names: [
+      'Deeh Soares (Free Step / Ouro Branco - AL)',
+      'Vitor Hugo (Free Step / Ouro Branco - AL)',
+    ],
+  },
+  {
+    label: 'Football Freestyle',
+    names: ['Ciel (FT-Freestyle / Inhapi - AL)'],
+  },
+];
+
+const supporters = [
+  'Extilo Extremo',
+  'Ouro Mercado',
+  'Mercado São Luiz',
+  'GG-Construções',
+  'Lanchonete Doce Delícia',
+  'Dário Frutas e Verduras',
+  'Aky-Games',
+  'Denis Cabeleireiro',
+  'Brandão Supermercado',
+  'Mercadinho Compre Bem',
+] as const;
+---
+
+<EditionShell
+  edition={edition}
+  items={editionItems}
+  prevEdition={prevEdition}
+  nextEdition={nextEdition}
+  allYears={allYears}
+  eventDate={edition.eventDate ?? 'Agosto de 2018'}
+  eventLocation={edition.eventLocation ??
+    'Quadra Poliesportiva de Ouro Branco — Ouro Branco, AL'}
+  quickLinks={quickLinks}
+  nextHookLabel="Gancho para 2019"
+  nextHookText={edition.nextEditionHook}
+>
+  <SectionWrapper
+    id="playlist"
+    surface="pedra"
+    bordered
+    ariaLabelledby="playlist-heading"
+    class="scroll-mt-20 py-10 sm:py-12"
+  >
+    <div class="flex flex-col gap-5 sm:gap-6">
+      <div class="space-y-2">
+        <p class="font-mono text-xs font-bold tracking-widest text-ouro uppercase">
+          Arquivo em Vídeo • YouTube
+        </p>
+        <h2
+          id="playlist-heading"
+          class="font-display text-3xl leading-[0.95] font-black tracking-tight text-algodao uppercase sm:text-4xl lg:text-5xl"
+        >
+          1ª Meet Up de Free Step
+        </h2>
+        <p class="max-w-3xl text-sm leading-relaxed text-algodao/90 sm:text-base">
+          Reviva a playlist oficial da primeira Meet Up de Free Step de Ouro
+          Branco - AL. O player carrega apenas quando você tocar, economizando
+          dados móveis no 4G.
+        </p>
+      </div>
+
+      <YouTubeFacade
+        title="Meet Up de Free Step — 2º ECOB (Playlist Oficial)"
+        description="Playlist oficial da 1ª Meet Up de Free Step de Ouro Branco - AL realizada durante a manhã da 2ª Edição em agosto de 2018."
+        playlistId="PLYfD2v0csARw"
+        youtubeUrl="https://youtube.com/playlist?list=PLYfD2v0csARw&si=1CAu_Zu763GjxVEv"
+        posterImage={freestep1Img}
+        posterAlt="Participantes e premiados da 1ª Meet Up de Free Step na quadra do 2º Encontro Cultural de Ouro Branco em 2018"
+        badgeLabel="Playlist Oficial"
+        ctaLabel="Abrir playlist no YouTube"
+      />
+    </div>
+  </SectionWrapper>
+
+  <SectionWrapper
+    id="historia"
+    surface="asfalto"
+    bordered
+    ariaLabelledby="historia-heading"
+    class="scroll-mt-20 py-10 sm:py-12"
+  >
+    <div class="flex flex-col gap-6 sm:gap-8">
+      <div class="space-y-2">
+        <p class="font-mono text-xs font-bold tracking-widest text-ouro uppercase">
+          Linha do Tempo do Dia • 3 Momentos
+        </p>
+        <h2
+          id="historia-heading"
+          class="font-display text-3xl leading-[0.95] font-black tracking-tight text-algodao uppercase sm:text-4xl lg:text-5xl"
+        >
+          Como foi o 2º Encontro Cultural
+        </h2>
+        <p class="max-w-3xl text-sm leading-relaxed text-poeira sm:text-base">
+          Da manhã de Free Step às batalhas regionais de Breaking e à cypher de
+          encerramento na Quadra Poliesportiva de Ouro Branco.
+        </p>
+      </div>
+
+      <div class="flex flex-col gap-5 sm:gap-6">
+        <StoryChapterCard
+          id="momento-01-manha"
+          stepLabel="1º Momento"
+          timeLabel="Manhã"
+          title="A 1ª Meet Up de Free Step de Ouro Branco"
+          paragraphs={[
+            'A segunda edição ficou marcada pelo início das tradicionais batalhas e rachas do Encontro Cultural. Logo na parte da manhã, a Quadra Poliesportiva recebeu a 1ª Meet Up de Free Step de Ouro Branco - AL, reunindo 8 participantes em disputas que deram o tom competitivo, celebraram a evolução da cena local de Free Step e consagraram Devanio Soares como campeão.',
+          ]}
+          layout="lado_a_lado"
+          photos={[
+            {
+              id: 'story-2018-freestep-premiacao',
+              image: freestepImg,
+              alt: 'Premiação da 1ª Meet Up de Free Step no 2º Encontro Cultural de Ouro Branco (2018), com destaque para o campeão Devanio Soares',
+              title: 'Premiação da 1ª Meet Up de Free Step (2018)',
+              caption:
+                'Premiação da 1ª Meet Up de Free Step no 2º Encontro Cultural de Ouro Branco (2018), com destaque para o campeão Devanio Soares.',
+              credits: 'Acervo ECOB',
+              year: 2018,
+            },
+          ]}
+        />
+
+        <StoryChapterCard
+          id="momento-02-tarde"
+          stepLabel="2º Momento"
+          timeLabel="Tarde"
+          title="Batalhas de Breaking 1vs1 e Kids + Chegada de Outras Regiões"
+          paragraphs={[
+            'Na parte da tarde, o centro da quadra foi tomado pelas batalhas de Breaking, com disputas nas modalidades Breaking 1vs1 — vencida por João Elmir — e Kids. Pela primeira vez na história do ECOB, o encontro ultrapassou as fronteiras do município, recebendo B-Boys convidados de outras regiões — como Inhapi (AL) e Pernambuco — e elevando o nível técnico e a troca cultural na roda.',
+          ]}
+          layout="destaque"
+        >
+          <div slot="media" class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            {
+              videoItems.map((vid) => (
+                <div
+                  data-story-media=""
+                  data-media-id={`story-${vid.id}`}
+                  data-type="video"
+                  data-year="2018"
+                  data-media-year="2018"
+                  data-lightbox-src={vid.videoSrc}
+                  data-lightbox-poster={vid.lightboxPosterSrc}
+                  data-media-title={vid.title}
+                  data-media-alt={vid.alt}
+                  data-media-caption={vid.caption}
+                  data-media-credits={vid.credits}
+                  data-media-instagram={vid.instagramUrl}
+                >
+                  <VideoFacade
+                    id={`story-${vid.id}`}
+                    videoSrc={vid.videoSrc!}
+                    posterImage={vid.posterImage!}
+                    title={vid.title}
+                    alt={vid.alt}
+                    year={2018}
+                    aspect="4/3"
+                    showYearBadge={false}
+                  />
+                </div>
+              ))
+            }
+          </div>
+        </StoryChapterCard>
+
+        <StoryChapterCard
+          id="momento-03-encerramento"
+          stepLabel="3º Momento"
+          timeLabel="Encerramento"
+          title="A Cypher Insana de Fechamento"
+          paragraphs={[
+            'Para fechar o dia com chave de ouro, o encontro terminou com uma cypher eletrizante reunindo duas equipes junto aos demais participantes. Foi um momento de pura energia, batalhas espontâneas e muita dança no centro da roda, encerrando a edição de 2018 como um marco inesquecível para quem esteve presente.',
+          ]}
+          layout="lado_a_lado"
+          photos={[
+            {
+              id: 'story-2018-cypher-encerramento',
+              image: breakingImg,
+              alt: 'Roda de Breaking com os participantes reunidos na Quadra Poliesportiva de Ouro Branco durante a cypher de 2018',
+              title: 'Cypher de encerramento do 2º ECOB (2018)',
+              caption:
+                'Roda de Breaking com os participantes reunidos na Quadra Poliesportiva de Ouro Branco durante a cypher de 2018.',
+              credits: 'Acervo ECOB',
+              year: 2018,
+            },
+          ]}
+        />
+      </div>
+    </div>
+  </SectionWrapper>
+
+  <PodiumGrid
+    id="campeoes"
+    surface="pedra"
+    heading="Campeões Registrados de 2018"
+    subheading="Vencedores oficiais preservados na memória da 2ª Edição do Encontro Cultural de Ouro Branco."
+    categories={podiumCategories}
+  />
+
+  <PosterRelicSection
+    id="cartaz"
+    surface="asfalto"
+    eyebrow="Seção 04 • Relíquia do Acervo"
+    heading="O Cartaz Oficial & Quem Apoiou o 2º ECOB"
+    intro="O cartaz oficial do 2º Encontro Cultural de Ouro Branco preserva em detalhes a dimensão que o evento ganhou em 2018: programação o dia inteiro (das 9h às 17h), entrada gratuita para a comunidade, disputas 1x1 com premiação em troféus, medalhas, brindes e dinheiro e uma bancada de jurados conectando Ouro Branco (AL), Inhapi (AL) e Arcoverde (PE)."
+    metaBadges={[
+      '9h às 17h',
+      'Entrada gratuita',
+      'Breaking',
+      'Batalha Kids',
+      'Football Freestyle',
+      'Free Step',
+    ]}
+    posters={[
+      {
+        id: 'story-2018-cartaz-oficial',
+        image: cartazImg,
+        alt: 'Cartaz oficial de divulgação do 2º Encontro Cultural de Ouro Branco (2018), com modalidades, jurados e apoiadores locais',
+        title: 'Cartaz Oficial — 2º Encontro Cultural de Ouro Branco (2018)',
+        caption:
+          'Cartaz oficial de divulgação do 2º Encontro Cultural de Ouro Branco (2018), com modalidades, jurados e apoiadores locais.',
+        credits: 'Acervo ECOB (Instagram @encontro_cultural_ob)',
+        instagramUrl: 'https://www.instagram.com/p/Bswjpv_BRtp/',
+        year: 2018,
+      },
+    ]}
+    judgesGroups={judgesGroups}
+    supporters={supporters}
+    supportersNote="Cada nome registrado no rodapé do cartaz representa o comércio de Ouro Branco que acreditou na cultura urbana e ajudou a manter um dia inteiro de evento aberto e gratuito para a população. Esse legado inspira novos apoiadores a caminharem junto com o ECOB na próxima edição."
+  />
+</EditionShell>

@@ -81,7 +81,7 @@ describe('SPEC 05 & SPEC 08 — T1 & T5: Landing Page / Home ECOB 100% Dark Stre
       );
       expect(manifesto?.textContent).toContain('4 Edições');
       expect(manifesto?.textContent).toContain('2017–2020');
-      expect(manifesto?.textContent).toContain('59 Registros');
+      expect(manifesto?.textContent).toContain('72 Registros');
       expect(manifesto?.textContent).toContain('Nordeste em Roda');
       const manifestoDlGroups = Array.from(
         manifesto?.querySelectorAll('dl > div') ?? []
