@@ -12,7 +12,7 @@ export interface Props {
 const currentPath = Astro.props.currentPath ?? Astro.url.pathname;
 ---
 
-<header class="sticky top-0 z-40 w-full">
+<header class="sticky top-0 z-[60] w-full">
   <div
     class="w-full overflow-x-clip border-b border-grafite bg-asfalto/95 backdrop-blur-md"
   >
@@ -174,7 +174,7 @@ const currentPath = Astro.props.currentPath ?? Astro.url.pathname;
     aria-label="Menu de navegação"
     hidden
     aria-hidden="true"
-    class="fixed inset-x-0 top-16 bottom-0 z-40 hidden overflow-y-auto border-t border-grafite bg-asfalto/98 px-4 pt-5 pb-[calc(5rem+env(safe-area-inset-bottom))] backdrop-blur-md md:hidden"
+    class="fixed inset-x-0 top-0 bottom-0 z-[60] hidden overflow-y-auto bg-asfalto px-4 pt-[calc(1rem+env(safe-area-inset-top))] pb-[calc(5rem+env(safe-area-inset-bottom))] md:hidden"
   >
     <div class="mx-auto flex w-full max-w-md flex-col gap-4">
       <div class="flex items-center justify-between border-b border-grafite pb-3">
@@ -216,36 +216,43 @@ const currentPath = Astro.props.currentPath ?? Astro.url.pathname;
             );
             if (item.children && item.children.length > 0) {
               return (
-                <div class="flex flex-col py-1">
+                <div class="flex flex-col py-2">
                   <span
                     class:list={[
-                      'flex min-h-12 items-center px-4 py-3 text-base font-bold',
+                      'flex min-h-10 items-center px-4 py-1.5 text-base font-bold',
                       isActive ? 'text-ouro' : 'text-algodao',
                     ]}
                   >
                     {item.label}
                   </span>
-                  <div class="flex flex-col border-l-2 border-grafite pl-3 ml-4 mb-2">
-                    {item.children.map((child) => {
+                  <div class="grid grid-cols-2 gap-2 px-4 pt-1 pb-2">
+                    {item.children.map((child, childIndex) => {
                       const isChildActive = isActiveNavPath(
                         currentPath,
                         child.href
                       );
+                      const isLastOdd =
+                        childIndex === item.children!.length - 1 &&
+                        item.children!.length % 2 === 1;
                       return (
                         <a
                           href={child.href}
                           aria-current={isChildActive ? 'page' : undefined}
                           class:list={[
-                            'flex min-h-12 items-center justify-between px-3 py-2.5 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro',
+                            'flex min-h-12 items-center justify-between rounded-sm border px-3.5 py-2 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro',
+                            isLastOdd ? 'col-span-2' : '',
                             isChildActive
-                              ? 'bg-pedra/70 text-ouro'
-                              : 'text-algodao/85 hover:text-ouro',
+                              ? 'border-ouro bg-ouro text-tinta'
+                              : 'border-grafite bg-pedra text-algodao/90 hover:border-ouro hover:text-ouro',
                           ]}
                         >
                           <span>{child.label}</span>
                           <span
                             aria-hidden="true"
-                            class="font-mono text-xs text-poeira"
+                            class:list={[
+                              'font-mono text-xs',
+                              isChildActive ? 'text-tinta' : 'text-poeira',
+                            ]}
                           >
                             →
                           </span>

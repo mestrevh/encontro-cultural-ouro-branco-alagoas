@@ -82,7 +82,8 @@ describe('SPEC 03 — T3: Header (R3, R7b, R8, I1, I2)', () => {
       expect(separatorSlash?.getAttribute('aria-hidden')).toBe('true');
       expect(separatorSlash?.className).toContain('text-poeira/60');
 
-      // SPEC 12 (R5): Drawer mobile WCAG dialog inicia fechado e cobre até bottom-0 sem fresta sobre a BottomNav
+      // SPEC 12 (R5) & SPEC 18 (Fix Drawer Mobile): Drawer mobile cobre tela cheia (top-0 bottom-0 z-[60]) acima da BottomNav sem vazar conteúdo no topo
+      expect(header.getAttribute('class') ?? '').toContain('z-[60]');
       const drawer = container.querySelector(`#${controlsId}`);
       expect(drawer).not.toBeNull();
       expect(drawer?.getAttribute('role')).toBe('dialog');
@@ -91,7 +92,10 @@ describe('SPEC 03 — T3: Header (R3, R7b, R8, I1, I2)', () => {
       expect(drawer?.hasAttribute('hidden')).toBe(true);
       expect(drawer?.getAttribute('aria-hidden')).toBe('true');
       expect(drawer?.getAttribute('class') ?? '').toMatch(/\bmd:hidden\b/);
+      expect(drawer?.getAttribute('class') ?? '').toMatch(/\btop-0\b/);
+      expect(drawer?.getAttribute('class') ?? '').not.toMatch(/\btop-16\b/);
       expect(drawer?.getAttribute('class') ?? '').toMatch(/\bbottom-0\b/);
+      expect(drawer?.getAttribute('class') ?? '').toContain('z-[60]');
       expect(drawer?.getAttribute('class') ?? '').toContain(
         'pb-[calc(5rem+env(safe-area-inset-bottom))]'
       );
