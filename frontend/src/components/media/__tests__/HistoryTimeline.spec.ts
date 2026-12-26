@@ -62,10 +62,9 @@ describe('SPEC 10 — T3: HistoryTimeline.astro (R3, R4, I2, I4, I5)', () => {
         }
         expect(img?.getAttribute('decoding')).toBe('async');
 
-        // Nota editorial honesta de narrativa expansível (rascunho_base)
+        // As 4 edições agora têm história completa -> nota de rascunho não é exibida
         const statusNote = itemEl.querySelector('[data-story-status="rascunho_base"]');
-        expect(statusNote).not.toBeNull();
-        expect(statusNote?.textContent).toMatch(/História em construção/i);
+        expect(statusNote).toBeNull();
 
         const chapterLink = within(itemEl).getByRole('link', {
           name: new RegExp(`Explorar capítulo de ${year}`, 'i'),
@@ -98,15 +97,14 @@ describe('SPEC 10 — T3: HistoryTimeline.astro (R3, R4, I2, I4, I5)', () => {
     }
   });
 
-  it('oculta a nota de rascunho quando storyStatus é historia_completa (E2) e exibe data + inscrição em edicao_anunciada', async () => {
+  it('exibe a nota de rascunho quando storyStatus é rascunho_base e exibe data + inscrição em edicao_anunciada', async () => {
     const editions = (await getCollection('editions')).map((entry) => ({
       ...entry.data,
       ...(entry.data.year === 2017
         ? {
-            storyStatus: 'historia_completa' as const,
+            storyStatus: 'rascunho_base' as const,
             storyParagraphs: [
-              'Relato definitivo escrito pela organização sobre o 1º ECOB em Ouro Branco.',
-              'Segundo parágrafo completo preservando a memória de 2017.',
+              'Relato provisório em construção sobre o 1º ECOB em Ouro Branco.',
             ],
           }
         : {}),
@@ -137,11 +135,11 @@ describe('SPEC 10 — T3: HistoryTimeline.astro (R3, R4, I2, I4, I5)', () => {
       const chapter2017 = container.querySelector('#capitulo-2017');
       expect(chapter2017).not.toBeNull();
       expect(chapter2017?.textContent).toContain(
-        'Relato definitivo escrito pela organização sobre o 1º ECOB em Ouro Branco.'
+        'Relato provisório em construção sobre o 1º ECOB em Ouro Branco.'
       );
       expect(
         chapter2017?.querySelector('[data-story-status="rascunho_base"]')
-      ).toBeNull();
+      ).not.toBeNull();
 
       const upcoming = container.querySelector('#capitulo-proxima-edicao');
       expect(upcoming).not.toBeNull();

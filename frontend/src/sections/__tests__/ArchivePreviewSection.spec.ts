@@ -45,7 +45,7 @@ describe('SPEC 05 — T5: ArchivePreviewSection (R1, R2, R3, I3, I4)', () => {
       }
 
       const archiveCta = getByRole('link', {
-        name: /Conhecer a Hist[oó]ria \(59 registros\)/i,
+        name: /Conhecer a Hist[oó]ria \(72 registros\)/i,
       });
       expect(archiveCta.getAttribute('href')).toBe('/historia/2017');
       expect(archiveCta.className).toContain('w-full');
