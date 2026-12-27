@@ -366,8 +366,25 @@ const pageDescription = `${UPCOMING_THEME.fullTheme}. ${upcoming.description}`;
         <p class="text-sm leading-relaxed text-algodao/90 sm:text-base">
           Quer colocar sua marca, comércio ou instituição ao lado da cultura
           urbana gratuita em Ouro Branco - AL? Os espaços abaixo estão abertos
-          para a próxima edição.
+          para a próxima edição — entre em contato pelo Instagram oficial do
+          ECOB.
         </p>
+        {
+          SITE_METADATA.instagramUrl && (
+            <div class="pt-2">
+              <a
+                href={SITE_METADATA.instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-md border border-ouro bg-ouro px-5 py-3 font-sans text-sm font-bold tracking-wide text-tinta transition-colors hover:bg-ouro/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro sm:w-auto"
+              >
+                <span>Falar no Instagram @encontro_cultural_ob</span>
+                <span aria-hidden="true">↗</span>
+                <span class="sr-only"> (abre em nova aba)</span>
+              </a>
+            </div>
+          )
+        }
       </div>
 
       <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">

@@ -93,11 +93,18 @@ describe('SPEC 13 & SPEC 18 — Página /historia/proxima-edicao (Batalha de Our
       const dialog = document.querySelector('dialog[data-media-lightbox]');
       expect(dialog).not.toBeNull();
 
-      // Seção de apoio e patrocínio presente
+      // Seção de apoio e patrocínio presente com canal oficial Instagram (@encontro_cultural_ob)
       const supportSection = main.querySelector('section#apoiar');
       expect(supportSection).not.toBeNull();
       expect(supportSection?.textContent).toMatch(/Apoio|Patroc[ií]nio/i);
       expect(supportSection?.querySelectorAll('[data-sponsorship-slot]')).toHaveLength(4);
+      const supportIgLink = supportSection?.querySelector<HTMLAnchorElement>(
+        'a[href="https://www.instagram.com/encontro_cultural_ob/"]'
+      );
+      expect(supportIgLink).not.toBeNull();
+      expect(supportIgLink?.getAttribute('target')).toBe('_blank');
+      expect(supportIgLink?.getAttribute('rel')).toContain('noopener');
+      expect(supportIgLink?.textContent).toMatch(/\(abre em nova aba\)/i);
     } finally {
       await cleanup();
     }

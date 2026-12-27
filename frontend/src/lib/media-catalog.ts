@@ -194,8 +194,13 @@ export function createModalitySchema<TImage extends z.ZodTypeAny>(imageField: TI
       .string()
       .trim()
       .regex(/^[a-z0-9-]+$/, 'slug deve usar letras minúsculas, números e hífens.'),
-    name: cleanTextSchema(3),
+    name: cleanTextSchema(2),
     format: cleanTextSchema(2),
+    category: z.enum(['battle', 'culture']).default('battle'),
+    editionCount: z.number().int().min(1).max(4).default(1),
+    editionYearsLabel: cleanTextSchema(4).optional(),
+    order: z.number().int().min(1).default(99),
+    featuredInHome: z.boolean().default(false),
     tagline: cleanTextSchema(10),
     description: cleanTextSchema(20),
     rules: z.array(cleanTextSchema(10)).min(3),
