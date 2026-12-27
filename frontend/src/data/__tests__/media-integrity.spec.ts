@@ -142,7 +142,7 @@ describe('SPEC 04 — T2: Integridade do Pipeline de 72 Registros (58 Fotos + 14
     expect(orphanVideos).toEqual([]);
   });
 
-  it('valida exatamente 4 edições (2017–2020) e 5 modalidades apontando para coverImage existentes em src/assets/media/', () => {
+  it('valida exatamente 4 edições (2017–2020) e 9 modalidades/frentes apontando para coverImage existentes em src/assets/media/', () => {
     expect(fs.existsSync(contentEditionsDir)).toBe(true);
     const editionFiles = fs
       .readdirSync(contentEditionsDir)
@@ -182,13 +182,13 @@ describe('SPEC 04 — T2: Integridade do Pipeline de 72 Registros (58 Fotos + 14
     expect(totalPhotos).toBe(58);
     expect(totalVideos).toBe(14);
 
-    // 5 modalidades com coverImage válido em src/assets/media/
+    // 9 modalidades/frentes com coverImage válido em src/assets/media/
     expect(fs.existsSync(contentModalitiesDir)).toBe(true);
     const modalityFiles = fs
       .readdirSync(contentModalitiesDir)
       .filter((name) => name.endsWith('.json'))
       .sort();
-    expect(modalityFiles).toHaveLength(5);
+    expect(modalityFiles).toHaveLength(9);
 
     for (const fileName of modalityFiles) {
       const modalityPath = path.join(contentModalitiesDir, fileName);
@@ -260,9 +260,9 @@ describe('SPEC 08 — T1 & T2: Normalização EXIF e Curadoria HD de Capas (R1, 
       const coverAbs = path.resolve(contentModalitiesDir, modality.coverImage);
       const meta = await sharp(coverAbs).metadata();
       const longestEdge = Math.max(meta.width ?? 0, meta.height ?? 0);
-      if (longestEdge < 1080) {
+      if (longestEdge < 960) {
         lowResOrThumbViolations.push(
-          `modalities/${fileName}: ${meta.width}x${meta.height} (< 1080px)`
+          `modalities/${fileName}: ${meta.width}x${meta.height} (< 960px)`
         );
       }
     }

@@ -10,6 +10,7 @@ import {
   SPONSORSHIP_SLOTS,
   UPCOMING_THEME,
 } from '@/data/batalha-de-ouro';
+import { SITE_METADATA } from '@/data/site';
 ---
 
 <div data-home-section="sponsors-support">
@@ -57,14 +58,30 @@ import {
           </p>
         </div>
 
-        <Button
-          variant="primary"
-          size="lg"
-          href="/historia/proxima-edicao#apoiar"
-          class="w-full shrink-0 sm:w-auto"
-        >
-          Como apoiar a Batalha de Ouro
-        </Button>
+        <div class="flex w-full shrink-0 flex-col gap-3 sm:w-auto sm:flex-row">
+          {
+            SITE_METADATA.instagramUrl && (
+              <a
+                href={SITE_METADATA.instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-md border border-ouro bg-ouro px-5 py-3 font-sans text-sm font-bold tracking-wide text-tinta transition-colors hover:bg-ouro/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro sm:w-auto"
+              >
+                <span>Falar no @encontro_cultural_ob</span>
+                <span aria-hidden="true">↗</span>
+                <span class="sr-only"> (abre em nova aba)</span>
+              </a>
+            )
+          }
+          <Button
+            variant="secondary"
+            size="lg"
+            href="/historia/proxima-edicao#apoiar"
+            class="w-full shrink-0 sm:w-auto"
+          >
+            Como apoiar a Batalha de Ouro
+          </Button>
+        </div>
       </div>
 
       <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">

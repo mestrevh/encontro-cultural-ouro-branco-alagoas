@@ -15,16 +15,24 @@ const legacyArtistasPath = path.resolve(__dirname, '../artistas.astro');
 const legacyArtistasSpecPath = path.resolve(__dirname, './artistas.spec.ts');
 const publicRedirectsPath = path.resolve(__dirname, '../../../public/_redirects');
 
-const EXPECTED_MODALITY_SLUGS = [
+const EXPECTED_BATTLE_SLUGS = [
   'breaking-1vs1',
-  'breaking-2vs2',
-  'batalha-kids',
-  'free-step',
   'cyphers',
+  'free-step',
+  'breaking-2vs2',
+  'all-style-dance',
+  'batalha-kids',
+] as const;
+
+const EXPECTED_CULTURE_SLUGS = ['rap-mcs', 'conhecimento', 'dj'] as const;
+
+const EXPECTED_MODALITY_SLUGS = [
+  ...EXPECTED_BATTLE_SLUGS,
+  ...EXPECTED_CULTURE_SLUGS,
 ] as const;
 
 describe('SPEC 07, SPEC 08 & SPEC 11 — /modalidades 100% Dark Street, Código da Roda e Redirects 301', () => {
-  it('renderiza /modalidades com exatamente 1 <h1> "Modalidades do ECOB", canonical /modalidades, 5 modalidades reais (preservando "Batalha Kids"), Código da Roda em Dark Street e CTA "Assistir vídeos das batalhas" (R3, R5, E4, I4, I5)', async () => {
+  it('renderiza /modalidades com 1 <h1>, 2 blocos (Batalhas & Danças + Cultura Hip Hop & Conhecimento), 9 frentes por recorrência, zero Grafite sem evidência e Código da Roda Dark Street (SPEC 11 & SPEC 19)', async () => {
     const { getAllByRole, getByRole, document, html, cleanup } =
       await renderAstro(ModalidadesPage, {
         request: new Request('https://encontroculturalob.com.br/modalidades'),
@@ -62,20 +70,19 @@ describe('SPEC 07, SPEC 08 & SPEC 11 — /modalidades 100% Dark Street, Código 
       expect(codeAnchor).not.toBeNull();
       expect(codeAnchor?.className).toContain('min-h-12');
 
-      // R3, R5 & I4 + SPEC 12 (R1, R4): 5 modalidades com LCP eager/high na 1ª, lazy nas demais, e links filtrados com #galeria-completa
-      const expectedArchiveTags: Record<string, string> = {
-        'breaking-1vs1': '1vs1',
-        'breaking-2vs2': '2vs2',
-        'batalha-kids': 'kids',
-        'free-step': 'free-step',
-        cyphers: 'cypher',
-      };
+      // SPEC 19 (R2, R3): Bloco 1 — Batalhas & Danças (6 itens por frequência com Regras + Critérios)
+      const battlesSection = main.querySelector('section#batalhas-e-dancas');
+      expect(battlesSection).not.toBeNull();
+      const battleArticles = Array.from(
+        battlesSection?.querySelectorAll<HTMLElement>('article[id]') ?? []
+      );
+      expect(battleArticles.map((el) => el.id)).toEqual([
+        ...EXPECTED_BATTLE_SLUGS,
+      ]);
 
-      EXPECTED_MODALITY_SLUGS.forEach((slug, index) => {
-        const card = main.querySelector(`#${slug}`);
-        expect(card, `Bloco da modalidade #${slug} não encontrado`).not.toBeNull();
-        const img = card?.querySelector('img');
-        expect(img, `Imagem ausente em #${slug}`).not.toBeNull();
+      battleArticles.forEach((card, index) => {
+        const img = card.querySelector('img');
+        expect(img, `Imagem ausente em #${card.id}`).not.toBeNull();
         if (index === 0) {
           expect(img?.getAttribute('loading')).toBe('eager');
           expect(img?.getAttribute('fetchpriority')).toBe('high');
@@ -86,12 +93,40 @@ describe('SPEC 07, SPEC 08 & SPEC 11 — /modalidades 100% Dark Street, Código 
         expect(img?.getAttribute('decoding')).toBe('async');
         expect(img?.className).toContain('object-cover');
         expect(img?.className).toMatch(/\bobject-(center|top)\b/);
-        expect(card?.textContent).toMatch(/Regras/i);
-        expect(card?.textContent).toMatch(/Crit[eé]rios/i);
+        expect(card.textContent).toMatch(/Regras Objetivas/i);
+        expect(card.textContent).toMatch(/Crit[eé]rios de Avalia[cç][aã]o/i);
+      });
+
+      // SPEC 19 (R2, R3): Bloco 2 — Cultura Hip Hop & Conhecimento (3 itens sem jurados artificiais)
+      const cultureSection = main.querySelector(
+        'section#cultura-e-conhecimento'
+      );
+      expect(cultureSection).not.toBeNull();
+      const cultureArticles = Array.from(
+        cultureSection?.querySelectorAll<HTMLElement>('article[id]') ?? []
+      );
+      expect(cultureArticles.map((el) => el.id)).toEqual([
+        ...EXPECTED_CULTURE_SLUGS,
+      ]);
+
+      cultureArticles.forEach((card) => {
+        const img = card.querySelector('img');
+        expect(img, `Imagem ausente em #${card.id}`).not.toBeNull();
+        expect(img?.getAttribute('loading')).toBe('lazy');
+        expect(img?.getAttribute('decoding')).toBe('async');
+        expect(card.textContent).toMatch(/Como Acontece no ECOB/i);
+        expect(card.textContent).toMatch(/Evid[eê]ncias & Viv[eê]ncias Reais/i);
+        expect(card.textContent).not.toMatch(/Crit[eé]rios de Avalia[cç][aã]o/i);
       });
 
       const kidsBlock = main.querySelector('#batalha-kids');
       expect(kidsBlock?.textContent).toContain('Batalha Kids');
+      expect(main.querySelector('#all-style-dance')?.textContent).toContain(
+        'All Style Dance'
+      );
+      expect(main.querySelector('#dj')?.textContent).toContain('DJ Pytter');
+      // SPEC 19 (I1): Grafite não aparece em /modalidades por não ter evidência ainda
+      expect(main.textContent).not.toMatch(/grafite/i);
 
       // SPEC 08 (R6c / I7) & SPEC 11 (I5): Código da Roda em 100% Dark Street — ZERO bg-lambe em toda a página
       const codeSection = main.querySelector('section#codigo-da-roda');

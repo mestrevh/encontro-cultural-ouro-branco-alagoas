@@ -14,6 +14,11 @@ export interface ModalityCardItem {
   slug: string;
   name: string;
   format: string;
+  category?: 'battle' | 'culture';
+  editionCount?: number;
+  editionYearsLabel?: string;
+  order?: number;
+  featuredInHome?: boolean;
   tagline: string;
   coverImage: ImageMetadata;
 }
@@ -22,47 +27,19 @@ export interface Props {
   modalities: readonly ModalityCardItem[];
 }
 
-const CANONICAL_MODALITY_ORDER = [
-  'breaking-1vs1',
-  'breaking-2vs2',
-  'batalha-kids',
-  'free-step',
-  'cyphers',
-] as const;
-
 const { modalities } = Astro.props;
 
-const orderedModalities = [...modalities].sort((a, b) => {
-  const indexA = CANONICAL_MODALITY_ORDER.indexOf(
-    a.slug as (typeof CANONICAL_MODALITY_ORDER)[number]
-  );
-  const indexB = CANONICAL_MODALITY_ORDER.indexOf(
-    b.slug as (typeof CANONICAL_MODALITY_ORDER)[number]
-  );
-  const safeA = indexA === -1 ? Number.MAX_SAFE_INTEGER : indexA;
-  const safeB = indexB === -1 ? Number.MAX_SAFE_INTEGER : indexB;
-  return safeA - safeB;
-});
+const sortedModalities = [...modalities].sort(
+  (a, b) => (a.order ?? 99) - (b.order ?? 99)
+);
 
-function getBentoSpanClasses(index: number): string {
-  if (index === 0) {
-    return 'md:col-span-2 lg:col-span-3';
-  }
-  if (index === 1) {
-    return 'lg:col-span-3';
-  }
-  return 'lg:col-span-2';
-}
+const featuredOnly = sortedModalities.filter((m) => m.featuredInHome);
+const displayedModalities = (
+  featuredOnly.length > 0 ? featuredOnly : sortedModalities
+).slice(0, 6);
 
-function getBentoSizes(index: number): string {
-  if (index === 0) {
-    return '(max-width: 1023px) 100vw, 560px';
-  }
-  if (index === 1) {
-    return '(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 560px';
-  }
-  return '(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 368px';
-}
+const totalCount = sortedModalities.length;
+const bentoSizes = '(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 368px';
 ---
 
 <div data-home-section="modalities">
@@ -79,7 +56,7 @@ function getBentoSizes(index: number): string {
           <p
             class="font-mono text-xs font-bold tracking-widest text-ouro uppercase"
           >
-            Na Pista &amp; Na Roda • 5 Frentes
+            {`Na Pista & Na Roda • ${displayedModalities.length} Destaques (${totalCount} Frentes Reais)`}
           </p>
           <h2
             id="modalidades-heading"
@@ -95,7 +72,7 @@ function getBentoSizes(index: number): string {
           href="/modalidades"
           class="w-full shrink-0 sm:w-auto"
         >
-          Ver regras completas
+          {`Ver todas as modalidades (${totalCount})`}
         </Button>
       </div>
 
@@ -104,7 +81,7 @@ function getBentoSizes(index: number): string {
         class="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-5 lg:grid-cols-6"
       >
         {
-          orderedModalities.map((modality, index) => {
+          displayedModalities.map((modality, index) => {
             const widths = getResponsiveWidths(
               modality.coverImage.width,
               'bento'
@@ -113,13 +90,12 @@ function getBentoSizes(index: number): string {
               modality.coverImage.width,
               modality.coverImage.height
             );
+            const badgeTone =
+              modality.category === 'culture' ? 'terracota' : 'ouro';
 
             return (
               <article
-                class:list={[
-                  'group relative overflow-hidden rounded-md border border-grafite bg-pedra transition-colors duration-200 hover:border-ouro',
-                  getBentoSpanClasses(index),
-                ]}
+                class="group relative overflow-hidden rounded-md border border-grafite bg-pedra transition-colors duration-200 hover:border-ouro lg:col-span-2"
               >
                 <a
                   href={`/modalidades#${modality.slug}`}
@@ -131,7 +107,7 @@ function getBentoSizes(index: number): string {
                       formats={[...IMAGE_PRESETS.bento.formats]}
                       widths={widths}
                       quality={IMAGE_PRESETS.bento.quality}
-                      sizes={getBentoSizes(index)}
+                      sizes={bentoSizes}
                       alt={`Registro real da modalidade ${modality.name} no Encontro Cultural de Ouro Branco`}
                       loading="lazy"
                       decoding="async"
@@ -147,15 +123,15 @@ function getBentoSizes(index: number): string {
                   </div>
 
                   <div class="relative z-10 flex flex-col gap-2 p-5 sm:p-6">
-                    <div class="flex items-center justify-between gap-2">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
                       <Badge
-                        tone={index === 2 ? 'terracota' : 'ouro'}
+                        tone={badgeTone}
                         class="bg-asfalto/85 backdrop-blur-xs"
                       >
                         {modality.format}
                       </Badge>
-                      <span class="font-mono text-xs font-bold tracking-wider text-algodao/80 uppercase">
-                        0{index + 1}
+                      <span class="font-mono text-xs font-bold tracking-wider text-algodao/85 uppercase">
+                        {modality.editionYearsLabel ?? `0${index + 1}`}
                       </span>
                     </div>
 

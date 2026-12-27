@@ -18,8 +18,8 @@ export interface SiteMetadata {
 
 /**
  * Metadados oficiais do ECOB (Verdade Cultural):
- * - Não inventar handles de Instagram, números de WhatsApp, e-mails ou praças específicas.
- * - Canais sociais permanecem indefinidos até confirmação oficial do organizador.
+ * - Apenas o Instagram oficial (@encontro_cultural_ob) está confirmado e publicado.
+ * - WhatsApp e e-mail permanecem indefinidos até confirmação oficial do organizador.
  */
 export const SITE_METADATA: SiteMetadata = {
   name: 'Encontro Cultural de Ouro Branco',
@@ -35,7 +35,7 @@ export const SITE_METADATA: SiteMetadata = {
   defaultDescription:
     'Portal oficial e Arquivo Vivo do Encontro Cultural de Ouro Branco - Alagoas (ECOB). Breaking, Free Step, Cyphers e Cultura Hip Hop no coração do Sertão Alagoano.',
   defaultOgImage: '/favicon.svg',
-  instagramUrl: undefined,
+  instagramUrl: 'https://www.instagram.com/encontro_cultural_ob/',
   whatsappUrl: undefined,
   email: undefined,
 };

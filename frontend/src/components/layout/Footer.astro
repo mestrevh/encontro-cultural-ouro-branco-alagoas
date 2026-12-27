@@ -107,9 +107,15 @@ const verifiedSocialLinks = [
                           ? 'noopener noreferrer'
                           : undefined
                       }
-                      class="inline-flex min-h-12 min-w-12 items-center text-sm font-medium text-algodao/90 transition-colors hover:text-ouro focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro"
+                      class="inline-flex min-h-12 min-w-12 items-center gap-1.5 text-sm font-medium text-algodao/90 transition-colors hover:text-ouro focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro"
                     >
-                      {social.label}
+                      <span>{social.label}</span>
+                      {social.href.startsWith('http') && (
+                        <>
+                          <span aria-hidden="true">↗</span>
+                          <span class="sr-only"> (abre em nova aba)</span>
+                        </>
+                      )}
                     </a>
                   </li>
                 ))}

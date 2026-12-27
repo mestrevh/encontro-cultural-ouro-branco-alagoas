@@ -1,0 +1,24 @@
+{
+  "slug": "all-style-dance",
+  "name": "All Style Dance",
+  "format": "1vs1 Open Style",
+  "category": "battle",
+  "editionCount": 1,
+  "editionYearsLabel": "1 edição • 2020",
+  "order": 5,
+  "featuredInHome": false,
+  "tagline": "Versatilidade total no 1vs1: Hip Hop Dance, grooves e resposta livre a qualquer batida.",
+  "description": "Estreou oficialmente na 4ª Edição do ECOB em 04 de janeiro de 2020 (Hip Hop Dance / All Style 1vs1), consagrando Vertin em 1º lugar, Jonas Loopers em 2º e Bboy Garça em 3º, expandindo a pista para múltiplas linguagens das danças urbanas.",
+  "rules": [
+    "Disputa individual 1vs1 aberta a diferentes estilos de danças urbanas sobre faixas surpresas comandadas pelo DJ.",
+    "Entradas alternadas respeitando o tempo de cada round e a integridade do oponente na roda.",
+    "Em caso de empate na decisão dos jurados, realiza-se um round extra decisivo."
+  ],
+  "judgingCriteria": [
+    "Musicalidade, leitura de diferentes estilos musicais e groove",
+    "Versatilidade de vocabulário corporal e domínio técnico",
+    "Presença de pista, confiança e resposta criativa ao adversário",
+    "Originalidade e fluidez nas transições"
+  ],
+  "coverImage": "../../assets/media/2020/rap.jpg"
+}

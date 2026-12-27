@@ -57,12 +57,23 @@ describe('SPEC 03 — T5: Footer Real & Verdade Cultural (R6, R7, R7b, I1, I2)',
     }
   });
 
-  it('proíbe links 404 (/termos, /privacidade), href="#", redes sociais inventadas e textos fictícios (R7, I1, I2)', async () => {
-    const { container, cleanup } = await renderAstro(Footer);
+  it('exibe Instagram oficial (@encontro_cultural_ob) em Canais Oficiais, mantém WhatsApp/e-mail indefinidos e proíbe links 404 ou inventados (SPEC 19 R5, I2)', async () => {
+    const { getByRole, container, cleanup } = await renderAstro(Footer);
 
     try {
       const links = Array.from(container.querySelectorAll('a'));
-      expect(links.length).toBeGreaterThanOrEqual(5);
+      expect(links.length).toBeGreaterThanOrEqual(6);
+
+      const instagramLink = getByRole('link', {
+        name: /Instagram oficial do ECOB/i,
+      });
+      expect(instagramLink.getAttribute('href')).toBe(
+        'https://www.instagram.com/encontro_cultural_ob/'
+      );
+      expect(instagramLink.getAttribute('target')).toBe('_blank');
+      expect(instagramLink.getAttribute('rel')).toContain('noopener');
+      expect(instagramLink.getAttribute('rel')).toContain('noreferrer');
+      expect(instagramLink.textContent).toMatch(/\(abre em nova aba\)/i);
 
       for (const link of links) {
         const href = link.getAttribute('href') ?? '';
@@ -71,7 +82,7 @@ describe('SPEC 03 — T5: Footer Real & Verdade Cultural (R6, R7, R7b, I1, I2)',
         expect(href).not.toBe('/termos');
         expect(href).not.toBe('/privacidade');
         expect(href).not.toMatch(/^\/batalhas(?:#|\/|$)/);
-        expect(href).not.toMatch(/instagram\.com|facebook\.com|wa\.me|whatsapp/i);
+        expect(href).not.toMatch(/facebook\.com|wa\.me|whatsapp|mailto:/i);
         expect(link.querySelector('button')).toBeNull();
       }
 
@@ -87,8 +98,10 @@ describe('SPEC 03 — T5: Footer Real & Verdade Cultural (R6, R7, R7b, I1, I2)',
       expect(source).not.toMatch(/\bstyle\s*=/i);
       expect(source).not.toMatch(/bg-slate-|bg-blue-|text-blue-|from-blue-/);
 
-      // Verdade cultural: canais sociais permanecem indefinidos até confirmação oficial
-      expect(SITE_METADATA.instagramUrl).toBeUndefined();
+      // Verdade cultural (SPEC 19): apenas Instagram oficial ativo; WhatsApp e e-mail permanecem indefinidos
+      expect(SITE_METADATA.instagramUrl).toBe(
+        'https://www.instagram.com/encontro_cultural_ob/'
+      );
       expect(SITE_METADATA.whatsappUrl).toBeUndefined();
       expect(SITE_METADATA.email).toBeUndefined();
     } finally {

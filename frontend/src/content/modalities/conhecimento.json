@@ -1,0 +1,23 @@
+{
+  "slug": "conhecimento",
+  "name": "Conhecimento",
+  "format": "Workshops & Escolas",
+  "category": "culture",
+  "editionCount": 2,
+  "editionYearsLabel": "2 edições • 2017 e 2020",
+  "order": 8,
+  "featuredInHome": true,
+  "tagline": "O quinto elemento do Hip Hop na prática: escolas, workshops gratuitos e rodas de conversa.",
+  "description": "Desde 2017 o ECOB nasceu com propósito educativo, visitando escolas de Ouro Branco - AL para apresentar culturas urbanas no Sertão. Em 2020, o pilar ganhou força com workshops gratuitos de FitDance (Isadora Mendes), Breaking (RafaBreak) e roda de conversa na quadra.",
+  "rules": [
+    "Ações de divulgação e aproximação educativa em escolas do município para abrir portas à juventude local.",
+    "Workshops práticos e gratuitos conduzidos por artistas convidados antes das chaves da tarde.",
+    "Rodas de conversa abertas na quadra sobre história do Hip Hop, respeito, técnica e organização coletiva."
+  ],
+  "judgingCriteria": [
+    "2017: Visitas e divulgação educativa nas salas de aula das escolas de Ouro Branco - AL",
+    "2020: Workshop de FitDance com Isadora Mendes e Workshop de Breaking com RafaBreak (11h às 12h)",
+    "2020: Roda de conversa coletiva na quadra fortalecendo a troca entre gerações e crews"
+  ],
+  "coverImage": "../../assets/media/2020/acervo-06-B6850-yhjW0.jpg"
+}
