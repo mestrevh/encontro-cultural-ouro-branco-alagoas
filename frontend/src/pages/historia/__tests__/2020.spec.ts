@@ -200,7 +200,8 @@ describe('SPEC 17 — História Completa da 4ª Edição (2020)', () => {
       expect(container.querySelector('a[href="/historia/2019"]')).not.toBeNull();
       expect(
         container.querySelector('a[href="/historia/proxima-edicao"]')
-      ).not.toBeNull();
+      ).toBeNull();
+      expect(container.querySelector('a[href="/"]')).not.toBeNull();
 
       const ids = Array.from(container.querySelectorAll('[id]')).map(
         (el) => el.id

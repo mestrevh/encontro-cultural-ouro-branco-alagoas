@@ -182,13 +182,13 @@ describe('SPEC 04 — T2: Integridade do Pipeline de 72 Registros (58 Fotos + 14
     expect(totalPhotos).toBe(58);
     expect(totalVideos).toBe(14);
 
-    // 9 modalidades/frentes com coverImage válido em src/assets/media/
+    // 2 modalidades principais (breaking-1vs1 e breaking-2vs2) com coverImage válido em src/assets/media/
     expect(fs.existsSync(contentModalitiesDir)).toBe(true);
     const modalityFiles = fs
       .readdirSync(contentModalitiesDir)
       .filter((name) => name.endsWith('.json'))
       .sort();
-    expect(modalityFiles).toHaveLength(9);
+    expect(modalityFiles).toEqual(['breaking-1vs1.json', 'breaking-2vs2.json']);
 
     for (const fileName of modalityFiles) {
       const modalityPath = path.join(contentModalitiesDir, fileName);

@@ -1,125 +1,27 @@
 ---
 import { getCollection } from 'astro:content';
 import { getImage } from 'astro:assets';
+import coverImg from '@/assets/media/proxima-edicao/capa-proxima-edicao.jpg';
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import TickerMarquee from '@/components/ui/TickerMarquee.astro';
+import SectionWrapper from '@/components/ui/SectionWrapper.astro';
+import SchedulePoster from '@/components/schedule/SchedulePoster.astro';
 import HeroSection from '@/sections/HeroSection.astro';
-import NextEditionSpotlightSection from '@/sections/NextEditionSpotlightSection.astro';
-import ManifestoSection, {
-  type RealMetric,
-} from '@/sections/ManifestoSection.astro';
 import ModalitiesBentoSection from '@/sections/ModalitiesBentoSection.astro';
-import ArchivePreviewSection from '@/sections/ArchivePreviewSection.astro';
-import ScheduleHighlightSection from '@/sections/ScheduleHighlightSection.astro';
-import SponsorsSupportSection from '@/sections/SponsorsSupportSection.astro';
-import PracticalInfoSection from '@/sections/PracticalInfoSection.astro';
-import CommunityCtaSection from '@/sections/CommunityCtaSection.astro';
+import EventDirectInfoSection from '@/sections/EventDirectInfoSection.astro';
 import { EVENT_STATUS } from '@/data/event-status';
-import { resolveHeroSlides } from '@/data/hero-slides';
 import { SCHEDULE_SLOTS } from '@/data/schedule';
 import { SITE_METADATA } from '@/data/site';
-import {
-  countMediaByType,
-  sortEditionsDesc,
-  sortGalleryItems,
-} from '@/lib/media-catalog';
 
-const editions = sortEditionsDesc(
-  (await getCollection('editions')).map((entry) => entry.data)
-);
 const modalities = (await getCollection('modalities')).map(
   (entry) => entry.data
 );
-const gallery = sortGalleryItems(
-  (await getCollection('gallery')).map((entry) => entry.data)
-);
-
-const mediaCounts = countMediaByType(gallery);
-const editionYears = editions.map((edition) => edition.year);
-const minYear = Math.min(...editionYears);
-const maxYear = Math.max(...editionYears);
-
-const realMetrics: readonly RealMetric[] = [
-  {
-    value: `${editions.length} Edições`,
-    label: 'Documentadas',
-    detail: 'Quatro capítulos preservados no Arquivo Vivo',
-  },
-  {
-    value: `${minYear}–${maxYear}`,
-    label: 'Linha do Tempo',
-    detail: 'Memória real das quadras de Ouro Branco - AL',
-  },
-  {
-    value: `${mediaCounts.total} Registros`,
-    label: 'Acervo Histórico',
-    detail: `${mediaCounts.photos} fotos e ${mediaCounts.videos} vídeos reais`,
-  },
-  {
-    value: 'Nordeste em Roda',
-    label: 'Conexão Regional',
-    detail: 'Ouro Branco - AL, Inhapi - AL e Aracaju - SE',
-  },
-];
-
-// Curadoria HD de 5 fotos reais (2017–2020) para o carrossel do Hero (SPEC 09)
-const heroSlides = resolveHeroSlides(gallery);
-
-if (heroSlides.length === 0) {
-  throw new Error(
-    'Nenhuma foto real disponível na coleção gallery para o Hero.'
-  );
-}
 
 const optimizedOg = await getImage({
-  src: heroSlides[0].image,
+  src: coverImg,
   format: 'jpeg',
-  width: Math.min(heroSlides[0].image.width, 1200),
+  width: Math.min(coverImg.width, 1200),
   quality: 86,
 });
-
-// Prévia curada de 6 destaques mistos (4 fotos + 2 vídeos reais cobrindo 2017–2020)
-const CURATED_ARCHIVE_IDS = [
-  '2020-organizacao-roda-quadra',
-  '2019-vid-cypher-oficial',
-  '2019-premiados-terceira-edicao',
-  '2018-vid-battle-breaking-1vs1-01',
-  '2020-breaking-2vs2-campeoes',
-  '2017-evento-quadra-coberta-01',
-] as const;
-
-const curatedArchiveItems = (() => {
-  const byId = CURATED_ARCHIVE_IDS.map((id) =>
-    gallery.find((item) => item.id === id)
-  ).filter((item): item is (typeof gallery)[number] => item !== undefined);
-
-  if (byId.length >= 4 && byId.some((item) => item.type === 'video')) {
-    return byId;
-  }
-
-  const featuredPhotos = gallery
-    .filter((item) => item.type === 'image' && item.featured)
-    .slice(0, 4);
-  const featuredVideos = gallery
-    .filter((item) => item.type === 'video' && item.featured)
-    .slice(0, 2);
-  return [...featuredPhotos, ...featuredVideos];
-})();
-
-const TICKER_ITEMS = [
-  'BATALHA DE OURO',
-  'UMA LENDA NUNCA MORRE',
-  'BREAKING 1VS1',
-  'BATALHAS 2VS2',
-  'CYPHERS',
-  'ALL STYLE DANCE',
-  'FREE STEP',
-  'GRAFITE',
-  'RAP',
-  'DJ',
-  'CONHECIMENTO',
-  'OURO BRANCO - AL',
-];
 ---
 
 <BaseLayout
@@ -128,33 +30,24 @@ const TICKER_ITEMS = [
   ogImage={optimizedOg.src}
   canonicalPath="/"
 >
-  <HeroSection status={EVENT_STATUS} slides={heroSlides} />
+  <HeroSection status={EVENT_STATUS} />
 
-  <div data-home-section="ticker" class="overflow-x-clip">
-    <TickerMarquee
-      items={TICKER_ITEMS}
-      surface="ouro"
-      ariaLabel="Destaques culturais do Encontro Cultural de Ouro Branco"
-    />
+  <div data-home-section="schedule-poster">
+    <SectionWrapper
+      id="programacao"
+      surface="pedra"
+      bordered
+      ariaLabelledby="programacao-heading"
+    >
+      <SchedulePoster
+        status={EVENT_STATUS}
+        slots={SCHEDULE_SLOTS}
+        showPageLink={true}
+      />
+    </SectionWrapper>
   </div>
-
-  <NextEditionSpotlightSection />
-
-  <ManifestoSection metrics={realMetrics} />
 
   <ModalitiesBentoSection modalities={modalities} />
 
-  <ArchivePreviewSection
-    items={curatedArchiveItems}
-    totalRecords={mediaCounts.total}
-    years={[...editionYears].sort((a, b) => a - b)}
-  />
-
-  <ScheduleHighlightSection status={EVENT_STATUS} slots={SCHEDULE_SLOTS} />
-
-  <SponsorsSupportSection />
-
-  <PracticalInfoSection />
-
-  <CommunityCtaSection />
+  <EventDirectInfoSection />
 </BaseLayout>

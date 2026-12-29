@@ -29,34 +29,29 @@ export interface Props {
 
 const { modalities } = Astro.props;
 
-const sortedModalities = [...modalities].sort(
-  (a, b) => (a.order ?? 99) - (b.order ?? 99)
-);
+const sortedModalities = [...modalities]
+  .sort((a, b) => (a.order ?? 99) - (b.order ?? 99))
+  .slice(0, 2);
 
-const featuredOnly = sortedModalities.filter((m) => m.featuredInHome);
-const displayedModalities = (
-  featuredOnly.length > 0 ? featuredOnly : sortedModalities
-).slice(0, 6);
-
-const totalCount = sortedModalities.length;
-const bentoSizes = '(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 368px';
+const bentoSizes = '(max-width: 767px) 100vw, 540px';
 ---
 
 <div data-home-section="modalities">
   <SectionWrapper
     id="modalidades"
     surface="asfalto"
+    bordered
     ariaLabelledby="modalidades-heading"
   >
-    <div class="flex flex-col gap-8 lg:gap-10">
+    <div class="flex flex-col gap-6 lg:gap-8">
       <div
-        class="flex flex-col gap-4 border-b border-grafite pb-6 md:flex-row md:items-end md:justify-between"
+        class="flex flex-col gap-4 border-b border-grafite pb-5 md:flex-row md:items-end md:justify-between"
       >
         <div class="max-w-2xl space-y-2">
           <p
             class="font-mono text-xs font-bold tracking-widest text-ouro uppercase"
           >
-            {`Na Pista & Na Roda • ${displayedModalities.length} Destaques (${totalCount} Frentes Reais)`}
+            Batalhas Principais
           </p>
           <h2
             id="modalidades-heading"
@@ -72,30 +67,28 @@ const bentoSizes = '(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 368px';
           href="/modalidades"
           class="w-full shrink-0 sm:w-auto"
         >
-          {`Ver todas as modalidades (${totalCount})`}
+          Ver regras e critérios
         </Button>
       </div>
 
       <div
         data-bento-grid=""
-        class="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-5 lg:grid-cols-6"
+        class="grid grid-cols-1 gap-5 md:grid-cols-2"
       >
         {
-          displayedModalities.map((modality, index) => {
+          sortedModalities.map((modality) => {
             const widths = getResponsiveWidths(
               modality.coverImage.width,
-              'bento'
+              'cover'
             );
             const objectPos = getObjectPositionForImage(
               modality.coverImage.width,
               modality.coverImage.height
             );
-            const badgeTone =
-              modality.category === 'culture' ? 'terracota' : 'ouro';
 
             return (
               <article
-                class="group relative overflow-hidden rounded-md border border-grafite bg-pedra transition-colors duration-200 hover:border-ouro lg:col-span-2"
+                class="group relative overflow-hidden rounded-md border border-grafite bg-pedra transition-colors duration-200 hover:border-ouro"
               >
                 <a
                   href={`/modalidades#${modality.slug}`}
@@ -104,9 +97,9 @@ const bentoSizes = '(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 368px';
                   <div class="absolute inset-0 overflow-hidden">
                     <Picture
                       src={modality.coverImage}
-                      formats={[...IMAGE_PRESETS.bento.formats]}
+                      formats={[...IMAGE_PRESETS.cover.formats]}
                       widths={widths}
-                      quality={IMAGE_PRESETS.bento.quality}
+                      quality={IMAGE_PRESETS.cover.quality}
                       sizes={bentoSizes}
                       alt={`Registro real da modalidade ${modality.name} no Encontro Cultural de Ouro Branco`}
                       loading="lazy"
@@ -125,14 +118,16 @@ const bentoSizes = '(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 368px';
                   <div class="relative z-10 flex flex-col gap-2 p-5 sm:p-6">
                     <div class="flex flex-wrap items-center justify-between gap-2">
                       <Badge
-                        tone={badgeTone}
+                        tone="ouro"
                         class="bg-asfalto/85 backdrop-blur-xs"
                       >
                         {modality.format}
                       </Badge>
-                      <span class="font-mono text-xs font-bold tracking-wider text-algodao/85 uppercase">
-                        {modality.editionYearsLabel ?? `0${index + 1}`}
-                      </span>
+                      {modality.editionYearsLabel && (
+                        <span class="font-mono text-xs font-bold tracking-wider text-algodao/85 uppercase">
+                          {modality.editionYearsLabel}
+                        </span>
+                      )}
                     </div>
 
                     <h3 class="font-display text-3xl leading-none font-black tracking-tight text-algodao uppercase transition-colors group-hover:text-ouro sm:text-4xl">

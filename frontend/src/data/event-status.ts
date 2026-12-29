@@ -66,15 +66,15 @@ export function validateEventStatus(input: EventStatus): EventStatus {
  */
 export const EVENT_STATUS: EventStatus = validateEventStatus({
   state: 'acervo_preparacao',
-  badgeLabel: 'Batalha de Ouro • Próxima Edição em Preparação',
-  headline: 'Encontro Cultural de Ouro Branco',
+  badgeLabel: '5ª Edição • Batalha de Ouro',
+  headline: '5ª Edição — Batalha de Ouro',
   subheadline:
-    'Breaking, Free Step e Cultura Hip Hop no coração do Sertão Alagoano. Em preparação para a Batalha de Ouro — Uma Lenda Nunca Morre, explore a história de 2017 a 2020.',
+    'Encontro Cultural de Ouro Branco - AL. Breaking 1vs1, Breaking 2vs2 e Cultura Hip Hop no Sertão Alagoano — entrada gratuita.',
   locationName: 'Ouro Branco — Sertão Alagoano',
   cityState: 'Ouro Branco - AL',
   ctaPrimary: {
-    label: 'Conhecer a História',
-    href: '/historia/2017',
+    label: 'Ver Programação',
+    href: '/programacao',
   },
 });
 

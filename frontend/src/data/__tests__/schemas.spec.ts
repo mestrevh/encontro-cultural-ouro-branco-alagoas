@@ -76,12 +76,12 @@ describe('SPEC 04 — T3: Validação Zod de Content Collections & Verdade Cultu
     expect(photos2017).toHaveLength(16);
   });
 
-  it('valida todas as 9 modalidades/frentes com evidência real JSON contra modalityJsonSchema', () => {
+  it('valida exclusivamente as 2 modalidades principais (breaking-1vs1 e breaking-2vs2) contra modalityJsonSchema', () => {
     const modalityFiles = fs
       .readdirSync(contentModalitiesDir)
       .filter((f) => f.endsWith('.json'));
 
-    expect(modalityFiles).toHaveLength(9);
+    expect(modalityFiles).toHaveLength(2);
 
     const parsedModalities = modalityFiles.map((file) => {
       const raw = JSON.parse(
@@ -90,51 +90,13 @@ describe('SPEC 04 — T3: Validação Zod de Content Collections & Verdade Cultu
       return modalityJsonSchema.parse(raw);
     });
 
-    const slugs = parsedModalities.map((m) => m.slug).sort();
-    expect(slugs).toEqual([
-      'all-style-dance',
-      'batalha-kids',
+    const sorted = [...parsedModalities].sort((a, b) => a.order - b.order);
+    expect(sorted.map((m) => m.slug)).toEqual([
       'breaking-1vs1',
       'breaking-2vs2',
-      'conhecimento',
-      'cyphers',
-      'dj',
-      'free-step',
-      'rap-mcs',
     ]);
-    expect(slugs).not.toContain('grafite');
-
-    const battles = parsedModalities
-      .filter((m) => m.category === 'battle')
-      .sort((a, b) => a.order - b.order);
-    const cultures = parsedModalities
-      .filter((m) => m.category === 'culture')
-      .sort((a, b) => a.order - b.order);
-    const homeFeatured = parsedModalities
-      .filter((m) => m.featuredInHome)
-      .sort((a, b) => a.order - b.order);
-
-    expect(battles.map((m) => m.slug)).toEqual([
-      'breaking-1vs1',
-      'cyphers',
-      'free-step',
-      'breaking-2vs2',
-      'all-style-dance',
-      'batalha-kids',
-    ]);
-    expect(cultures.map((m) => m.slug)).toEqual([
-      'rap-mcs',
-      'conhecimento',
-      'dj',
-    ]);
-    expect(homeFeatured.map((m) => m.slug)).toEqual([
-      'breaking-1vs1',
-      'cyphers',
-      'free-step',
-      'breaking-2vs2',
-      'rap-mcs',
-      'conhecimento',
-    ]);
+    expect(sorted.every((m) => m.category === 'battle')).toBe(true);
+    expect(sorted.every((m) => m.featuredInHome)).toBe(true);
   });
 
   it('rejeita vídeo sem posterImage, foto sem image, alt curto ou nome cru de arquivo, ano inválido e conteúdo fictício', () => {

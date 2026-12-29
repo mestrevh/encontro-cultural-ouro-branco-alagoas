@@ -97,6 +97,10 @@ describe('SPEC 07 & SPEC 08 — T4 & T5: Página /sobre 100% Dark Street com Bra
       expect(credits?.textContent).toContain('JRproductions');
       expect(credits?.textContent).toContain('Jhonw Oficial');
       expect(credits?.textContent).toMatch(/Ouro Branco/i);
+      const historiaBtn = within(credits as HTMLElement).getByRole('link', {
+        name: /Conhecer a Hist[oó]ria/i,
+      });
+      expect(historiaBtn.getAttribute('href')).toBe('/historia');
 
       // I1: Zero dados fictícios, zero botões de ingresso, zero style inline
       expect(html).not.toMatch(/Comprar Ingressos|Garantir Ingresso/i);

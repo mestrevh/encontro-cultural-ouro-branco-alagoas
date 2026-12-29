@@ -25,9 +25,16 @@ export interface BottomNavItem {
 
 export const NAV_ITEMS: readonly NavItem[] = [
   {
-    label: 'Início',
+    label: '5ª Edição',
     href: '/',
     icon: 'home',
+    showInHeader: true,
+    showInBottomNav: true,
+  },
+  {
+    label: 'Programação',
+    href: '/programacao',
+    icon: 'calendar',
     showInHeader: true,
     showInBottomNav: true,
   },
@@ -40,25 +47,18 @@ export const NAV_ITEMS: readonly NavItem[] = [
   },
   {
     label: 'História',
-    href: '/historia/2017',
+    href: '/historia',
     activePrefix: '/historia',
     icon: 'archive',
     showInHeader: true,
     showInBottomNav: true,
     children: [
+      { label: 'Linha do Tempo', href: '/historia' },
       { label: '2017', href: '/historia/2017' },
       { label: '2018', href: '/historia/2018' },
       { label: '2019', href: '/historia/2019' },
       { label: '2020', href: '/historia/2020' },
-      { label: 'Próxima Edição', href: '/historia/proxima-edicao' },
     ],
-  },
-  {
-    label: 'Programação',
-    href: '/programacao',
-    icon: 'calendar',
-    showInHeader: true,
-    showInBottomNav: true,
   },
   {
     label: 'Sobre',

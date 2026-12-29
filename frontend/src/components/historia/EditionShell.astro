@@ -123,6 +123,12 @@ const storyParagraphs =
           aria-label="Alternar edição por ano"
           class="flex items-center gap-2 overflow-x-auto snap-x snap-mandatory pb-1 sm:overflow-visible sm:pb-0"
         >
+          <a
+            href="/historia"
+            class="inline-flex min-h-12 shrink-0 snap-start items-center justify-center rounded-sm border border-grafite bg-pedra px-4 py-2 font-mono text-xs font-bold tracking-wider text-algodao uppercase transition-colors hover:border-ouro hover:text-ouro focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro"
+          >
+            Todas
+          </a>
           {
             allYears.map((yr) => {
               const isCurrent = yr === edition.year;
@@ -142,12 +148,6 @@ const storyParagraphs =
               );
             })
           }
-          <a
-            href="/historia/proxima-edicao"
-            class="inline-flex min-h-12 shrink-0 snap-start items-center justify-center rounded-sm border border-dashed border-mandacaru/60 bg-mandacaru/10 px-4 py-2 font-mono text-xs font-bold tracking-wider whitespace-nowrap text-mandacaru uppercase transition-colors hover:border-mandacaru hover:bg-mandacaru/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mandacaru"
-          >
-            Próxima Edição
-          </a>
         </nav>
 
         {
@@ -373,7 +373,7 @@ const storyParagraphs =
             >
               {nextEdition
                 ? `Continue a história em ${nextEdition.year}`
-                : 'A história continua na Próxima Edição'}
+                : 'Acompanhe a 5ª Edição — Batalha de Ouro'}
             </h2>
             <p class="max-w-2xl text-sm leading-relaxed text-algodao/90 sm:text-base">
               {nextHookText}
@@ -381,17 +381,13 @@ const storyParagraphs =
           </div>
 
           <a
-            href={
-              nextEdition
-                ? `/historia/${nextEdition.year}`
-                : '/historia/proxima-edicao'
-            }
+            href={nextEdition ? `/historia/${nextEdition.year}` : '/'}
             class="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-md border border-ouro bg-ouro px-5 py-3 font-sans text-sm font-bold tracking-wide text-tinta transition-colors hover:bg-ouro/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro"
           >
             <span>
               {nextEdition
                 ? `Ir para ${nextEdition.year}`
-                : 'Ver Próxima Edição'}
+                : 'Ver 5ª Edição'}
             </span>
             <span aria-hidden="true">→</span>
           </a>
@@ -452,14 +448,14 @@ const storyParagraphs =
             </a>
           ) : (
             <a
-              href="/historia/proxima-edicao"
-              class="flex min-h-14 flex-col justify-center text-right transition-colors hover:text-mandacaru focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mandacaru"
+              href="/"
+              class="flex min-h-14 flex-col justify-center text-right transition-colors hover:text-ouro focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro"
             >
-              <span class="font-mono text-xs tracking-wider text-mandacaru uppercase">
-                Capítulo 05 • Em preparação
+              <span class="font-mono text-xs tracking-wider text-ouro uppercase">
+                Edição Atual
               </span>
               <span class="font-display text-2xl font-black text-algodao uppercase">
-                Próxima Edição →
+                5ª Edição — Batalha de Ouro →
               </span>
             </a>
           )

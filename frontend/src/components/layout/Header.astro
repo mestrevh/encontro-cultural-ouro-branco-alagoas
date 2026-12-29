@@ -2,7 +2,11 @@
 import { Picture } from 'astro:assets';
 import emblemImg from '@/assets/media/perfil-instagram.jpg';
 import { UPCOMING_THEME } from '@/data/batalha-de-ouro';
-import { HEADER_NAV_ITEMS, isActiveNavPath } from '@/data/navigation';
+import {
+  HEADER_NAV_ITEMS,
+  isActiveNavPath,
+  normalizePathname,
+} from '@/data/navigation';
 import { SITE_METADATA } from '@/data/site';
 
 export interface Props {
@@ -94,10 +98,9 @@ const currentPath = Astro.props.currentPath ?? Astro.url.pathname;
                   </summary>
                   <ul class="absolute top-full left-0 z-50 mt-1 min-w-44 overflow-hidden rounded-md border border-grafite bg-pedra py-1 shadow-xl">
                     {item.children.map((child) => {
-                      const isChildActive = isActiveNavPath(
-                        currentPath,
-                        child.href
-                      );
+                      const isChildActive =
+                        normalizePathname(currentPath) ===
+                        normalizePathname(child.href);
                       return (
                         <li>
                           <a
@@ -227,10 +230,9 @@ const currentPath = Astro.props.currentPath ?? Astro.url.pathname;
                   </span>
                   <div class="grid grid-cols-2 gap-2 px-4 pt-1 pb-2">
                     {item.children.map((child, childIndex) => {
-                      const isChildActive = isActiveNavPath(
-                        currentPath,
-                        child.href
-                      );
+                      const isChildActive =
+                        normalizePathname(currentPath) ===
+                        normalizePathname(child.href);
                       const isLastOdd =
                         childIndex === item.children!.length - 1 &&
                         item.children!.length % 2 === 1;
