@@ -11,13 +11,12 @@ const indexPagePath = path.resolve(__dirname, '../index.astro');
 
 const EXPECTED_SECTION_ORDER = [
   'fifth-edition-hero',
-  'schedule-poster',
-  'modalities',
+  'sponsors-marquee',
   'event-info',
 ] as const;
 
-describe('SPEC 20 — T2: Página Inicial / (5ª Edição Enxuta em 4 Blocos Diretos)', () => {
-  it('renderiza exatamente 1 <h1>, os 4 blocos diretos sem AI slop, sem carrossel na Home, programação estilo cartaz e apenas Breaking 1vs1 e 2vs2', async () => {
+describe('SPEC 21 — T1: Página Inicial / (Hero + Botão Programação + Patrocinadores Marquee + Info Direta)', () => {
+  it('renderiza exatamente 1 <h1>, os 3 blocos diretos, botão Programação, faixa marquee de Patrocinadores e zero Código da Roda', async () => {
     const { getAllByRole, getByRole, document, html, cleanup } =
       await renderAstro(IndexPage);
 
@@ -37,33 +36,23 @@ describe('SPEC 20 — T2: Página Inicial / (5ª Edição Enxuta em 4 Blocos Dir
         sectionBlocks.map((el) => el.getAttribute('data-home-section'))
       ).toEqual([...EXPECTED_SECTION_ORDER]);
 
-      // Bloco 1: Hero direto sem carrossel
+      // Bloco 1: Hero direto com botão Programação
       const hero = main.querySelector('[data-home-section="fifth-edition-hero"]');
       expect(hero).not.toBeNull();
       expect(hero?.querySelector('[aria-roledescription="carousel"]')).toBeNull();
       expect(hero?.querySelectorAll('button')).toHaveLength(0);
-      expect(hero?.textContent).toMatch(/Uma Lenda Nunca Morre/i);
+      const progBtn = within(hero as HTMLElement).getByRole('link', {
+        name: /^Programa[cç][aã]o$/i,
+      });
+      expect(progBtn.getAttribute('href')).toBe('/programacao');
 
-      // Bloco 2: Programação estilo cartaz (08h-17h, previsão honesta)
-      const schedule = main.querySelector('[data-home-section="schedule-poster"]');
-      expect(schedule).not.toBeNull();
-      expect(schedule?.textContent).toMatch(/8h da Manh[ãa]/i);
-      expect(schedule?.textContent).toMatch(/12h.*Pausa/i);
-      expect(schedule?.textContent).toMatch(/5h da Tarde/i);
-      expect(schedule?.textContent).toMatch(/Previs[aã]o/i);
-      expect(schedule?.querySelector('time')).toBeNull();
+      // Bloco 2: Patrocinadores em marquee
+      const sponsors = main.querySelector('[data-home-section="sponsors-marquee"]');
+      expect(sponsors).not.toBeNull();
+      expect(sponsors?.querySelector('[data-sponsors-marquee]')).not.toBeNull();
+      expect(sponsors?.textContent).toMatch(/Patrocinadores/i);
 
-      // Bloco 3: Modalidades (apenas Breaking 1vs1 e Breaking 2vs2)
-      const modalities = main.querySelector('[data-home-section="modalities"]');
-      expect(modalities).not.toBeNull();
-      const modalityLinks = Array.from(
-        modalities?.querySelectorAll<HTMLAnchorElement>('[data-bento-grid] article a') ?? []
-      );
-      expect(modalityLinks).toHaveLength(2);
-      expect(modalityLinks[0].getAttribute('href')).toBe('/modalidades#breaking-1vs1');
-      expect(modalityLinks[1].getAttribute('href')).toBe('/modalidades#breaking-2vs2');
-
-      // Bloco 4: Localização + Apoio compacto com Instagram oficial
+      // Bloco 3: Informações Diretas com Instagram oficial
       const eventInfo = main.querySelector('[data-home-section="event-info"]');
       expect(eventInfo).not.toBeNull();
       expect(eventInfo?.textContent).toMatch(/Ouro Branco/i);
@@ -74,6 +63,12 @@ describe('SPEC 20 — T2: Página Inicial / (5ª Edição Enxuta em 4 Blocos Dir
       expect(igLink?.getAttribute('target')).toBe('_blank');
       expect(igLink?.getAttribute('rel')).toContain('noopener');
       expect(igLink?.textContent).toMatch(/\(abre em nova aba\)/i);
+
+      // Removidos da Home: programação detalhada, modalidades, código da roda
+      expect(main.querySelector('[data-home-section="schedule-poster"]')).toBeNull();
+      expect(main.querySelector('[data-home-section="modalities"]')).toBeNull();
+      expect(main.querySelector('[data-bento-grid]')).toBeNull();
+      expect(html).not.toMatch(/c[oó]digo da roda|codigo-da-roda/i);
 
       // og:image e twitter:image raster HTTPS
       const ogImage = document
@@ -88,14 +83,9 @@ describe('SPEC 20 — T2: Página Inicial / (5ª Edição Enxuta em 4 Blocos Dir
       expect(ogImage).not.toContain('favicon.svg');
       expect(twitterImage).toBe(ogImage);
 
-      // Zero AI slop legado
       expect(main.querySelectorAll('.bg-lambe')).toHaveLength(0);
       expect(html).not.toContain('bg-lambe');
-      expect(main.querySelector('[data-home-section="ticker"]')).toBeNull();
-      expect(main.querySelector('[data-home-section="manifesto"]')).toBeNull();
-      expect(main.querySelector('[data-home-section="archive-preview"]')).toBeNull();
 
-      // Zero links mortos, zero /batalhas, zero /historia/proxima-edicao
       const mainLinks = within(main).getAllByRole('link');
       for (const link of mainLinks) {
         const href = link.getAttribute('href') ?? '';
@@ -105,7 +95,6 @@ describe('SPEC 20 — T2: Página Inicial / (5ª Edição Enxuta em 4 Blocos Dir
         expect(href.trim()).not.toContain('/historia/proxima-edicao');
       }
 
-      // Zero <video>, zero <iframe>, zero <button>, zero style inline
       expect(document.querySelectorAll('video')).toHaveLength(0);
       expect(document.querySelectorAll('iframe')).toHaveLength(0);
       expect(main.querySelectorAll('button')).toHaveLength(0);

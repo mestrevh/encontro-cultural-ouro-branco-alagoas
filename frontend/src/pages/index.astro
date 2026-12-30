@@ -1,20 +1,12 @@
 ---
-import { getCollection } from 'astro:content';
 import { getImage } from 'astro:assets';
 import coverImg from '@/assets/media/proxima-edicao/capa-proxima-edicao.jpg';
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import SectionWrapper from '@/components/ui/SectionWrapper.astro';
-import SchedulePoster from '@/components/schedule/SchedulePoster.astro';
 import HeroSection from '@/sections/HeroSection.astro';
-import ModalitiesBentoSection from '@/sections/ModalitiesBentoSection.astro';
+import SponsorsMarqueeSection from '@/sections/SponsorsMarqueeSection.astro';
 import EventDirectInfoSection from '@/sections/EventDirectInfoSection.astro';
 import { EVENT_STATUS } from '@/data/event-status';
-import { SCHEDULE_SLOTS } from '@/data/schedule';
 import { SITE_METADATA } from '@/data/site';
-
-const modalities = (await getCollection('modalities')).map(
-  (entry) => entry.data
-);
 
 const optimizedOg = await getImage({
   src: coverImg,
@@ -32,22 +24,7 @@ const optimizedOg = await getImage({
 >
   <HeroSection status={EVENT_STATUS} />
 
-  <div data-home-section="schedule-poster">
-    <SectionWrapper
-      id="programacao"
-      surface="pedra"
-      bordered
-      ariaLabelledby="programacao-heading"
-    >
-      <SchedulePoster
-        status={EVENT_STATUS}
-        slots={SCHEDULE_SLOTS}
-        showPageLink={true}
-      />
-    </SectionWrapper>
-  </div>
-
-  <ModalitiesBentoSection modalities={modalities} />
+  <SponsorsMarqueeSection />
 
   <EventDirectInfoSection />
 </BaseLayout>

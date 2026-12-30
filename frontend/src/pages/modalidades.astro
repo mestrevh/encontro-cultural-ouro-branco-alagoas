@@ -12,33 +12,6 @@ import {
   getResponsiveWidths,
 } from '@/lib/image-presets';
 
-interface BattleCodeRule {
-  readonly number: string;
-  readonly title: string;
-  readonly description: string;
-}
-
-const BATTLE_CODE_RULES: readonly BattleCodeRule[] = [
-  {
-    number: '01',
-    title: 'Respeito na Cypher',
-    description:
-      'Zero agressão física ou invasão de espaço. A resposta acontece na dança, na musicalidade e no domínio do piso.',
-  },
-  {
-    number: '02',
-    title: 'Honra ao DJ, MC e Jurados',
-    description:
-      'Escute o breakbeat antes de entrar, siga a condução do MC e respeite a decisão da bancada.',
-  },
-  {
-    number: '03',
-    title: 'Comunidade Acima do Ego',
-    description:
-      'O abraço ao fim de cada round é lei. O ECOB conecta crews de Alagoas e do Nordeste em troca real.',
-  },
-];
-
 const modalities = (await getCollection('modalities'))
   .map((entry) => entry.data)
   .sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
@@ -55,7 +28,7 @@ const optimizedOg = leadModality?.coverImage
 
 const pageTitle = `Modalidades | ${SITE_METADATA.shortName} — ${SITE_METADATA.name} - ${SITE_METADATA.state}`;
 const pageDescription =
-  'Conheça as duas modalidades principais do Encontro Cultural de Ouro Branco - AL: Breaking 1vs1 e Breaking 2vs2, com regras objetivas, critérios de avaliação e Código da Roda.';
+  'Conheça as duas modalidades principais do Encontro Cultural de Ouro Branco - AL: Breaking 1vs1 e Breaking 2vs2, com regras objetivas e critérios de avaliação.';
 ---
 
 <BaseLayout
@@ -107,12 +80,6 @@ const pageDescription =
             </a>
           ))
         }
-        <a
-          href="#codigo-da-roda"
-          class="inline-flex min-h-12 items-center justify-center rounded-sm border border-ouro/50 bg-ouro/10 px-4 py-2 font-mono text-xs font-bold tracking-wider whitespace-nowrap text-ouro uppercase transition-colors hover:border-ouro hover:bg-ouro hover:text-tinta focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro"
-        >
-          Código da Roda
-        </a>
       </nav>
     </div>
   </SectionWrapper>
@@ -238,64 +205,24 @@ const pageDescription =
         })
       }
     </div>
-  </SectionWrapper>
 
-  <SectionWrapper
-    id="codigo-da-roda"
-    surface="asfalto"
-    bordered
-    ariaLabelledby="codigo-roda-heading"
-    class="scroll-mt-20"
-  >
-    <div class="flex flex-col gap-8">
-      <div class="max-w-3xl space-y-2 border-t-2 border-ouro pt-5">
-        <p class="font-mono text-xs font-bold tracking-widest text-ouro uppercase">
-          Conduta na Quadra
-        </p>
-        <h2
-          id="codigo-roda-heading"
-          class="font-display text-4xl leading-[0.94] font-black tracking-tight text-algodao uppercase sm:text-5xl"
-        >
-          Código da Roda
-        </h2>
-      </div>
-
-      <ol class="grid grid-cols-1 gap-6 border-t border-grafite pt-6 md:grid-cols-3">
-        {
-          BATTLE_CODE_RULES.map((rule) => (
-            <li class="flex flex-col gap-2 border-l-2 border-ouro/50 pl-4">
-              <span class="font-display text-3xl leading-none font-black text-ouro">
-                {rule.number}
-              </span>
-              <h3 class="font-display text-2xl leading-tight font-black tracking-tight text-algodao uppercase">
-                {rule.title}
-              </h3>
-              <p class="text-sm leading-relaxed text-poeira">
-                {rule.description}
-              </p>
-            </li>
-          ))
-        }
-      </ol>
-
-      <div class="flex flex-col gap-3 border-t border-grafite pt-6 sm:flex-row">
-        <Button
-          variant="primary"
-          size="lg"
-          href="/programacao"
-          class="w-full sm:w-auto"
-        >
-          Ver programação
-        </Button>
-        <Button
-          variant="secondary"
-          size="lg"
-          href="/historia"
-          class="w-full sm:w-auto"
-        >
-          Ver história (2017–2020)
-        </Button>
-      </div>
+    <div class="mt-10 flex flex-col gap-3 border-t border-grafite pt-8 sm:flex-row">
+      <Button
+        variant="primary"
+        size="lg"
+        href="/programacao"
+        class="w-full sm:w-auto"
+      >
+        Ver programação
+      </Button>
+      <Button
+        variant="secondary"
+        size="lg"
+        href="/historia"
+        class="w-full sm:w-auto"
+      >
+        Ver história (2017–2020)
+      </Button>
     </div>
   </SectionWrapper>
 </BaseLayout>

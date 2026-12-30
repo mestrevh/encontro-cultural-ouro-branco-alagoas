@@ -7,8 +7,8 @@ import Header from '../Header.astro';
 
 const headerSourcePath = path.resolve(__dirname, '../Header.astro');
 
-describe('SPEC 03 & SPEC 20 — T1: Header (R1, I1, I2)', () => {
-  it('exibe marca ECOB — Ouro Branco/AL, navegação na ordem 5ª Edição, Programação, Modalidades, História (2017–2020 sem Próxima Edição), Sobre e botão mobile >= 48px', async () => {
+describe('SPEC 03, SPEC 20 & SPEC 21 — T4: Header Fluido (R4)', () => {
+  it('exibe marca compacta ECOB (sem OURO BRANCO/AL), 5 links diretos clicáveis sem dropdown e botão mobile >= 48px', async () => {
     const { getByRole, container, cleanup } = await renderAstro(Header, {
       request: new Request('https://encontroculturalob.com.br/'),
     });
@@ -17,64 +17,49 @@ describe('SPEC 03 & SPEC 20 — T1: Header (R1, I1, I2)', () => {
       const header = getByRole('banner');
       expect(header.tagName.toLowerCase()).toBe('header');
 
-      const brandLink = getByRole('link', { name: /ecob.*ouro branco\/al/i });
+      const brandLink = getByRole('link', { name: /^ECOB$/i });
       expect(brandLink.getAttribute('href')).toBe('/');
       const brandEmblem = brandLink.querySelector('picture img');
       expect(brandEmblem).not.toBeNull();
+      expect(brandLink.textContent).not.toMatch(/Ouro Branco\/AL/i);
 
       const desktopNav = getByRole('navigation', {
         name: /navegação principal/i,
       });
 
-      const directLinks = Array.from(
-        desktopNav.querySelectorAll(':scope > a')
-      ).map((a) => ({
-        name: a.textContent?.trim(),
-        href: a.getAttribute('href'),
-      }));
+      // Zero <details> dropdown
+      expect(desktopNav.querySelectorAll('details')).toHaveLength(0);
 
-      expect(directLinks).toEqual([
+      const expectedLinks = [
         { name: '5ª Edição', href: '/' },
         { name: 'Programação', href: '/programacao' },
         { name: 'Modalidades', href: '/modalidades' },
+        { name: 'História', href: '/historia' },
         { name: 'Sobre', href: '/sobre' },
-      ]);
-
-      // Ordem visual completa dos filhos diretos da nav desktop
-      const topLevelLabels = Array.from(desktopNav.children).map((el) =>
-        el.tagName.toLowerCase() === 'details'
-          ? el.querySelector('summary')?.textContent?.trim()
-          : el.textContent?.trim()
-      );
-      expect(topLevelLabels).toEqual([
-        '5ª Edição',
-        'Programação',
-        'Modalidades',
-        'História',
-        'Sobre',
-      ]);
-
-      const historyChildren = [
-        { name: 'Linha do Tempo', href: '/historia' },
-        { name: '2017', href: '/historia/2017' },
-        { name: '2018', href: '/historia/2018' },
-        { name: '2019', href: '/historia/2019' },
-        { name: '2020', href: '/historia/2020' },
       ];
 
-      const summary = desktopNav.querySelector('details summary');
-      expect(summary?.textContent?.trim()).toBe('História');
-      const dropdownLinks = Array.from(
-        desktopNav.querySelectorAll('details ul a')
-      ).map((a) => ({
-        name: a.textContent?.trim(),
-        href: a.getAttribute('href'),
-      }));
-      expect(dropdownLinks).toEqual(historyChildren);
-      expect(container.textContent).not.toMatch(/Pr[oó]xima Edi[cç][aã]o/i);
-
       const navLinks = within(desktopNav).getAllByRole('link');
-      expect(navLinks).toHaveLength(directLinks.length + historyChildren.length);
+      expect(
+        navLinks.map((a) => ({
+          name: a.textContent?.trim(),
+          href: a.getAttribute('href'),
+        }))
+      ).toEqual(expectedLinks);
+
+      // Drawer mobile com os mesmos 5 links diretos (oculto inicialmente via hidden/aria-hidden)
+      const drawerNav = getByRole('navigation', {
+        name: /menu mobile/i,
+        hidden: true,
+      });
+      const drawerLinks = within(drawerNav).getAllByRole('link', {
+        hidden: true,
+      });
+      expect(
+        drawerLinks.map((a) => ({
+          name: a.querySelector('span')?.textContent?.trim(),
+          href: a.getAttribute('href'),
+        }))
+      ).toEqual(expectedLinks);
 
       const menuButton = getByRole('button', { name: 'Abrir menu' });
       expect(menuButton.getAttribute('type')).toBe('button');
@@ -83,16 +68,6 @@ describe('SPEC 03 & SPEC 20 — T1: Header (R1, I1, I2)', () => {
       expect(controlsId).toBeTruthy();
       expect(menuButton.className).toMatch(/\bmin-h-12\b/);
       expect(menuButton.className).toMatch(/\bmin-w-12\b/);
-      expect(menuButton.className).toContain('border-poeira/35');
-
-      expect(brandEmblem?.getAttribute('class') ?? '').toContain(
-        'motion-safe:group-hover:scale-105'
-      );
-      const separatorSlash = Array.from(brandLink.querySelectorAll('span')).find(
-        (span) => span.textContent?.trim() === '/'
-      );
-      expect(separatorSlash).not.toBeUndefined();
-      expect(separatorSlash?.getAttribute('aria-hidden')).toBe('true');
 
       expect(header.getAttribute('class') ?? '').toContain('z-[60]');
       const drawer = container.querySelector(`#${controlsId}`);
@@ -108,7 +83,7 @@ describe('SPEC 03 & SPEC 20 — T1: Header (R1, I1, I2)', () => {
     }
   });
 
-  it('marca aria-current="page" apenas em 2019 (não em /historia) e no summary História quando em /historia/2019', async () => {
+  it('marca aria-current="page" no link História quando em /historia/2019', async () => {
     const { getByRole, container, cleanup } = await renderAstro(Header, {
       request: new Request('https://encontroculturalob.com.br/historia/2019'),
     });
@@ -118,35 +93,22 @@ describe('SPEC 03 & SPEC 20 — T1: Header (R1, I1, I2)', () => {
         name: /navegação principal/i,
       });
 
-      const historySummary = desktopNav.querySelector('details summary');
-      expect(historySummary?.getAttribute('aria-current')).toBe('page');
-      expect(historySummary?.className).toContain('border-ouro');
-      expect(historySummary?.className).toContain('text-ouro');
-
-      const hubLink = desktopNav.querySelector(
-        'details ul a[href="/historia"]'
-      );
-      expect(hubLink?.getAttribute('aria-current')).toBeNull();
-
-      const yearLink = desktopNav.querySelector(
-        'details ul a[href="/historia/2019"]'
-      );
-      expect(yearLink?.getAttribute('aria-current')).toBe('page');
+      const historiaLink = within(desktopNav).getByRole('link', {
+        name: 'História',
+      });
+      expect(historiaLink.getAttribute('aria-current')).toBe('page');
+      expect(historiaLink.className).toContain('border-ouro');
+      expect(historiaLink.className).toContain('text-ouro');
 
       const homeLink = within(desktopNav).getByRole('link', {
         name: '5ª Edição',
       });
       expect(homeLink.getAttribute('aria-current')).toBeNull();
 
-      const drawerHub = container.querySelector(
+      const drawerHistoria = container.querySelector(
         '[data-mobile-menu-drawer] a[href="/historia"]'
       );
-      expect(drawerHub?.getAttribute('aria-current')).toBeNull();
-
-      const drawerYear = container.querySelector(
-        '[data-mobile-menu-drawer] a[href="/historia/2019"]'
-      );
-      expect(drawerYear?.getAttribute('aria-current')).toBe('page');
+      expect(drawerHistoria?.getAttribute('aria-current')).toBe('page');
     } finally {
       await cleanup();
     }

@@ -1,10 +1,5 @@
 export type NavIcon = 'home' | 'battle' | 'archive' | 'calendar' | 'info';
 
-export interface NavChildItem {
-  readonly label: string;
-  readonly href: string;
-}
-
 export interface NavItem {
   readonly label: string;
   readonly bottomNavLabel?: string;
@@ -13,7 +8,6 @@ export interface NavItem {
   readonly icon: NavIcon;
   readonly showInHeader: boolean;
   readonly showInBottomNav: boolean;
-  readonly children?: readonly NavChildItem[];
 }
 
 export interface BottomNavItem {
@@ -52,13 +46,6 @@ export const NAV_ITEMS: readonly NavItem[] = [
     icon: 'archive',
     showInHeader: true,
     showInBottomNav: true,
-    children: [
-      { label: 'Linha do Tempo', href: '/historia' },
-      { label: '2017', href: '/historia/2017' },
-      { label: '2018', href: '/historia/2018' },
-      { label: '2019', href: '/historia/2019' },
-      { label: '2020', href: '/historia/2020' },
-    ],
   },
   {
     label: 'Sobre',

@@ -1,12 +1,7 @@
 ---
 import { Picture } from 'astro:assets';
 import emblemImg from '@/assets/media/perfil-instagram.jpg';
-import { UPCOMING_THEME } from '@/data/batalha-de-ouro';
-import {
-  HEADER_NAV_ITEMS,
-  isActiveNavPath,
-  normalizePathname,
-} from '@/data/navigation';
+import { HEADER_NAV_ITEMS, isActiveNavPath } from '@/data/navigation';
 import { SITE_METADATA } from '@/data/site';
 
 export interface Props {
@@ -40,21 +35,10 @@ const currentPath = Astro.props.currentPath ?? Astro.url.pathname;
           class="h-9 w-9 shrink-0 rounded-full border border-ouro/60 bg-asfalto object-cover transition-transform duration-200 motion-safe:group-hover:scale-105 sm:h-10 sm:w-10"
         />
 
-        <span class="flex items-baseline gap-2">
-          <span
-            class="font-display text-2xl leading-none font-black tracking-wide text-ouro uppercase sm:text-3xl"
-          >
-            {SITE_METADATA.shortName}
-          </span>
-          <span
-            aria-hidden="true"
-            class="hidden font-mono text-xs text-poeira/60 sm:inline"
-          >/</span>
-          <span
-            class="font-mono text-xs font-medium tracking-wider text-poeira uppercase"
-          >
-            {SITE_METADATA.city}/{SITE_METADATA.state}
-          </span>
+        <span
+          class="font-display text-2xl leading-none font-black tracking-wide text-ouro uppercase sm:text-3xl"
+        >
+          {SITE_METADATA.shortName}
         </span>
       </a>
 
@@ -68,60 +52,6 @@ const currentPath = Astro.props.currentPath ?? Astro.url.pathname;
               currentPath,
               item.activePrefix ?? item.href
             );
-            if (item.children && item.children.length > 0) {
-              return (
-                <details class="relative" data-header-dropdown>
-                  <summary
-                    aria-current={isActive ? 'page' : undefined}
-                    class:list={[
-                      'inline-flex min-h-12 cursor-pointer list-none items-center gap-1.5 border-b-2 px-3 py-2 font-sans text-sm font-semibold tracking-wide transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro [&::-webkit-details-marker]:hidden',
-                      isActive
-                        ? 'border-ouro text-ouro'
-                        : 'border-transparent text-algodao/80 hover:border-ouro/40 hover:text-ouro',
-                    ]}
-                  >
-                    <span>{item.label}</span>
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      width="14"
-                      height="14"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="2"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      aria-hidden="true"
-                    >
-                      <path d="m6 9 6 6 6-6" />
-                    </svg>
-                  </summary>
-                  <ul class="absolute top-full left-0 z-50 mt-1 min-w-44 overflow-hidden rounded-md border border-grafite bg-pedra py-1 shadow-xl">
-                    {item.children.map((child) => {
-                      const isChildActive =
-                        normalizePathname(currentPath) ===
-                        normalizePathname(child.href);
-                      return (
-                        <li>
-                          <a
-                            href={child.href}
-                            aria-current={isChildActive ? 'page' : undefined}
-                            class:list={[
-                              'flex min-h-12 items-center px-4 py-2 font-sans text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro',
-                              isChildActive
-                                ? 'bg-asfalto text-ouro'
-                                : 'text-algodao/90 hover:bg-asfalto/70 hover:text-ouro',
-                            ]}
-                          >
-                            {child.label}
-                          </a>
-                        </li>
-                      );
-                    })}
-                  </ul>
-                </details>
-              );
-            }
             return (
               <a
                 href={item.href}
@@ -182,9 +112,9 @@ const currentPath = Astro.props.currentPath ?? Astro.url.pathname;
     <div class="mx-auto flex w-full max-w-md flex-col gap-4">
       <div class="flex items-center justify-between border-b border-grafite pb-3">
         <span
-          class="font-mono text-xs font-bold tracking-widest text-ouro uppercase"
+          class="font-display text-2xl leading-none font-black tracking-wide text-ouro uppercase"
         >
-          {SITE_METADATA.shortName} • Navegação
+          {SITE_METADATA.shortName}
         </span>
         <button
           type="button"
@@ -217,54 +147,6 @@ const currentPath = Astro.props.currentPath ?? Astro.url.pathname;
               currentPath,
               item.activePrefix ?? item.href
             );
-            if (item.children && item.children.length > 0) {
-              return (
-                <div class="flex flex-col py-2">
-                  <span
-                    class:list={[
-                      'flex min-h-10 items-center px-4 py-1.5 text-base font-bold',
-                      isActive ? 'text-ouro' : 'text-algodao',
-                    ]}
-                  >
-                    {item.label}
-                  </span>
-                  <div class="grid grid-cols-2 gap-2 px-4 pt-1 pb-2">
-                    {item.children.map((child, childIndex) => {
-                      const isChildActive =
-                        normalizePathname(currentPath) ===
-                        normalizePathname(child.href);
-                      const isLastOdd =
-                        childIndex === item.children!.length - 1 &&
-                        item.children!.length % 2 === 1;
-                      return (
-                        <a
-                          href={child.href}
-                          aria-current={isChildActive ? 'page' : undefined}
-                          class:list={[
-                            'flex min-h-12 items-center justify-between rounded-sm border px-3.5 py-2 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro',
-                            isLastOdd ? 'col-span-2' : '',
-                            isChildActive
-                              ? 'border-ouro bg-ouro text-tinta'
-                              : 'border-grafite bg-pedra text-algodao/90 hover:border-ouro hover:text-ouro',
-                          ]}
-                        >
-                          <span>{child.label}</span>
-                          <span
-                            aria-hidden="true"
-                            class:list={[
-                              'font-mono text-xs',
-                              isChildActive ? 'text-tinta' : 'text-poeira',
-                            ]}
-                          >
-                            →
-                          </span>
-                        </a>
-                      );
-                    })}
-                  </div>
-                </div>
-              );
-            }
             return (
               <a
                 href={item.href}
@@ -288,12 +170,6 @@ const currentPath = Astro.props.currentPath ?? Astro.url.pathname;
           })
         }
       </nav>
-
-      <p
-        class="border-t border-grafite pt-4 font-mono text-xs tracking-wider text-poeira uppercase"
-      >
-        {UPCOMING_THEME.editionTitle} • {SITE_METADATA.city} - {SITE_METADATA.state}
-      </p>
     </div>
   </div>
 </header>
@@ -306,42 +182,4 @@ const currentPath = Astro.props.currentPath ?? Astro.url.pathname;
 
   registerMobileDrawerLifecycle();
   initMobileDrawer();
-
-  function setupHeaderDropdowns() {
-    const doc = document;
-    const boundKey = '__ecobHeaderDropdownsBound';
-    if ((doc as unknown as Record<string, boolean>)[boundKey]) {
-      return;
-    }
-    (doc as unknown as Record<string, boolean>)[boundKey] = true;
-
-    const closeOpenDropdowns = (target?: Node | null) => {
-      for (const dd of doc.querySelectorAll<HTMLDetailsElement>(
-        '[data-header-dropdown][open]'
-      )) {
-        if (!target || !dd.contains(target)) {
-          dd.open = false;
-        }
-      }
-    };
-
-    doc.addEventListener('click', (event) => {
-      const target = event.target as Node | null;
-      if (target instanceof Element && target.closest('[data-header-dropdown] a[href]')) {
-        closeOpenDropdowns();
-        return;
-      }
-      closeOpenDropdowns(target);
-    });
-    doc.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape') {
-        closeOpenDropdowns();
-      }
-    });
-    doc.addEventListener('astro:before-swap', () => {
-      closeOpenDropdowns();
-    });
-  }
-
-  setupHeaderDropdowns();
 </script>

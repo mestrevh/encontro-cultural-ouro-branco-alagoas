@@ -1,103 +1,28 @@
 ---
-import { getCollection } from 'astro:content';
 import { Picture, getImage } from 'astro:assets';
+import emblemImg from '@/assets/media/perfil-instagram.jpg';
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import Badge from '@/components/ui/Badge.astro';
 import Button from '@/components/ui/Button.astro';
 import SectionWrapper from '@/components/ui/SectionWrapper.astro';
-import { EVENT_STATUS } from '@/data/event-status';
+import { UPCOMING_THEME } from '@/data/batalha-de-ouro';
 import { SITE_METADATA } from '@/data/site';
-import { countMediaByType } from '@/lib/media-catalog';
-import {
-  IMAGE_PRESETS,
-  getObjectPositionForImage,
-  getResponsiveWidths,
-} from '@/lib/image-presets';
 
-const editionsAsc = (await getCollection('editions'))
-  .map((entry) => entry.data)
-  .sort((a, b) => a.year - b.year);
+const optimizedOg = await getImage({
+  src: emblemImg,
+  format: 'jpeg',
+  width: Math.min(emblemImg.width, 1200),
+  quality: 86,
+});
 
-const gallery = (await getCollection('gallery')).map((entry) => entry.data);
-const modalities = (await getCollection('modalities')).map(
-  (entry) => entry.data
-);
-const mediaCounts = countMediaByType(gallery);
-
-const emblemEntry = gallery.find(
-  (item) =>
-    item.id === '2019-identidade-nordeste-ecob' &&
-    item.type === 'image' &&
-    item.image
-);
-
-const firstEdition = editionsAsc[0];
-const optimizedOg = firstEdition?.coverImage
-  ? await getImage({
-      src: firstEdition.coverImage,
-      format: 'jpeg',
-      width: Math.min(firstEdition.coverImage.width, 1200),
-      quality: 86,
-    })
-  : undefined;
-
-const MANIFESTO_PILLARS = [
-  {
-    number: '01',
-    title: 'Juventude Protagonista no Sertão',
-    description:
-      'Desde 2017, o ECOB prova que Breaking e Free Step nascem, respiram e se multiplicam no chão quente do Sertão Alagoano.',
-  },
-  {
-    number: '02',
-    title: 'Quadra Aberta para Famílias',
-    description:
-      'Com Batalha Kids e rodas abertas, a quadra vira espaço de pertencimento, disciplina artística e respeito entre gerações.',
-  },
-  {
-    number: '03',
-    title: 'Ponte Cultural no Nordeste',
-    description:
-      'O selo Nordeste ECOB consolidou intercâmbio real entre Ouro Branco - AL, Inhapi - AL e Aracaju - SE mantendo a raiz comunitária.',
-  },
-] as const;
-
-const COMMUNITY_CREDITS = [
-  {
-    role: 'Realização Comunitária',
-    name: 'Comunidade Cultural de Ouro Branco - AL',
-    description:
-      'Organizadores locais, B-Boys, B-Girls, Ouro Free Dancers e famílias que constroem o encontro na quadra da cidade.',
-  },
-  {
-    role: 'Identidade Visual & Edição',
-    name: 'JRproductions',
-    description:
-      'Criação da marca Nordeste ECOB e edição de vídeos históricos da 3ª Edição (2019).',
-  },
-  {
-    role: 'Captação Audiovisual',
-    name: 'Jhonw Oficial',
-    description:
-      'Captação em vídeo das cyphers e batalhas do 3º Encontro Cultural de Ouro Branco (2019).',
-  },
-  {
-    role: 'Crews & Intercâmbio',
-    name: 'Cena Hip Hop de Alagoas e Sergipe',
-    description:
-      'Eletro Break Crew, Break Foster, Abstract Style (Inhapi - AL) e representantes de Aracaju - SE.',
-  },
-] as const;
-
-const pageTitle = `Sobre o ECOB | História, Manifesto e Créditos — ${SITE_METADATA.city} - ${SITE_METADATA.state}`;
+const pageTitle = `Sobre o ECOB | ${SITE_METADATA.city} - ${SITE_METADATA.state}`;
 const pageDescription =
-  'Conheça a história verdadeira do Encontro Cultural de Ouro Branco - Alagoas desde 2017, a linha do tempo das 4 edições, o manifesto do Sertão Alagoano e os créditos comunitários.';
+  'Conheça o Encontro Cultural de Ouro Branco - Alagoas (ECOB), movimento independente de Breaking e Cultura Hip Hop desde 2017 no Sertão Alagoano.';
 ---
 
 <BaseLayout
   title={pageTitle}
   description={pageDescription}
-  ogImage={optimizedOg?.src}
+  ogImage={optimizedOg.src}
   canonicalPath="/sobre"
   jsonLd={{
     '@type': 'AboutPage',
@@ -107,350 +32,92 @@ const pageDescription =
 >
   <SectionWrapper
     surface="asfalto"
-    grain
     ariaLabelledby="sobre-hero-heading"
-    class="pt-8 pb-12 sm:pt-12 sm:pb-16"
+    class="flex min-h-[68dvh] items-center py-12 sm:py-16"
   >
-    <div class="flex flex-col gap-8 lg:gap-10">
-      <div class="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
-        <div class="flex flex-col gap-5 lg:col-span-8">
-          <div class="flex flex-wrap items-center gap-2.5">
-            <Badge tone="ouro">Desde 2017 • Ouro Branco - AL</Badge>
-            <Badge tone="neutro">{EVENT_STATUS.badgeLabel}</Badge>
-          </div>
+    <div class="mx-auto flex w-full max-w-2xl flex-col items-center gap-6 text-center">
+      <Picture
+        src={emblemImg}
+        formats={['webp']}
+        widths={[150, 300]}
+        quality={90}
+        sizes="128px"
+        alt={`Logo oficial do ECOB — ${UPCOMING_THEME.emblemAlt}`}
+        loading="eager"
+        fetchpriority="high"
+        decoding="sync"
+        class="h-28 w-28 rounded-full border-2 border-ouro bg-pedra object-cover sm:h-32 sm:w-32"
+      />
 
-          <h1
-            id="sobre-hero-heading"
-            class="font-display text-5xl leading-[0.92] font-black tracking-tight text-balance text-algodao uppercase sm:text-6xl lg:text-7xl"
+      {
+        SITE_METADATA.instagramUrl && (
+          <a
+            href={SITE_METADATA.instagramUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex min-h-12 items-center justify-center gap-2.5 rounded-full border border-ouro/60 bg-pedra px-5 py-2.5 font-mono text-sm font-bold tracking-wider text-ouro transition-colors hover:border-ouro hover:bg-ouro hover:text-tinta focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro"
           >
-            Sobre o <span class="text-ouro">Encontro Cultural</span> de Ouro
-            Branco
-          </h1>
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+              <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+            </svg>
+            <span>@encontro_cultural_ob</span>
+            <span class="sr-only"> (abre em nova aba)</span>
+          </a>
+        )
+      }
 
-          <blockquote
-            class="border-l-4 border-ouro pl-4 font-display text-2xl leading-tight font-bold tracking-wide text-ouro uppercase sm:pl-5 sm:text-3xl"
-          >
-            “2017: Ano chave para o início desta grande história”
-          </blockquote>
+      <div class="space-y-3">
+        <h1
+          id="sobre-hero-heading"
+          class="font-display text-5xl leading-[0.92] font-black tracking-tight text-algodao uppercase sm:text-6xl"
+        >
+          Sobre o <span class="text-ouro">ECOB</span>
+        </h1>
 
-          <p class="max-w-2xl text-base leading-relaxed text-algodao/90 sm:text-lg">
-            O <strong>Encontro Cultural de Ouro Branco - Alagoas (ECOB)</strong>{' '}
-            nasceu em 2017 como movimento independente de{' '}
-            <strong>Breaking</strong>, <strong>Free Step</strong> e{' '}
-            <strong>Cultura Hip Hop</strong> no <strong>Sertão Alagoano</strong>
-            . Em quatro edições — chegando ao alcance regional do selo{' '}
-            <strong>Nordeste ECOB</strong> — conectou crews de Alagoas e Sergipe
-            no chão da quadra.
-          </p>
-        </div>
-
-        {
-          emblemEntry?.image && (
-            <figure class="flex flex-col items-center lg:col-span-4 lg:items-end">
-              <div class="w-36 overflow-hidden rounded-md border border-ouro/40 bg-pedra sm:w-44">
-                <div class="aspect-square w-full overflow-hidden">
-                  <Picture
-                    src={emblemEntry.image}
-                    formats={[...IMAGE_PRESETS.cover.formats]}
-                    widths={getResponsiveWidths(
-                      emblemEntry.image.width,
-                      [176, 352, 528]
-                    )}
-                    quality={IMAGE_PRESETS.cover.quality}
-                    sizes="(max-width: 640px) 144px, 176px"
-                    alt="Brasão oficial Nordeste ECOB — Encontro Cultural de Ouro Branco criado por JRproductions"
-                    loading="eager"
-                    fetchpriority="high"
-                    decoding="sync"
-                    class="h-full w-full object-cover object-center"
-                  />
-                </div>
-              </div>
-              <figcaption class="mt-2.5 text-center font-mono text-xs tracking-wider text-poeira uppercase lg:text-right">
-                Brasão Oficial • Nordeste ECOB — JRproductions
-              </figcaption>
-            </figure>
-          )
-        }
-      </div>
-
-      <dl
-        class="grid grid-cols-2 border-y border-grafite sm:grid-cols-4 sm:divide-x sm:divide-grafite"
-      >
-        <div class="border-b border-grafite/70 py-4 pr-4 sm:border-b-0 sm:px-5 sm:first:pl-0">
-          <dt class="font-mono text-xs tracking-wider text-poeira uppercase">
-            Edições
-          </dt>
-          <dd
-            class="mt-1 font-display text-4xl leading-none font-black text-ouro"
-          >
-            {editionsAsc.length}
-          </dd>
-          <dd class="mt-1 font-mono text-xs text-poeira">2017–2020</dd>
-        </div>
-
-        <div class="border-b border-grafite/70 py-4 sm:border-b-0 sm:px-5">
-          <dt class="font-mono text-xs tracking-wider text-poeira uppercase">
-            Fotos Reais
-          </dt>
-          <dd
-            class="mt-1 font-display text-4xl leading-none font-black text-ouro"
-          >
-            {mediaCounts.photos}
-          </dd>
-          <dd class="mt-1 font-mono text-xs text-poeira">Acervo HD</dd>
-        </div>
-
-        <div class="py-4 pr-4 sm:px-5">
-          <dt class="font-mono text-xs tracking-wider text-poeira uppercase">
-            Vídeos
-          </dt>
-          <dd
-            class="mt-1 font-display text-4xl leading-none font-black text-ouro"
-          >
-            {mediaCounts.videos}
-          </dd>
-          <dd class="mt-1 font-mono text-xs text-poeira">EC 2018 &amp; 2019</dd>
-        </div>
-
-        <div class="py-4 sm:px-5 sm:last:pr-0">
-          <dt class="font-mono text-xs tracking-wider text-poeira uppercase">
-            Modalidades
-          </dt>
-          <dd
-            class="mt-1 font-display text-4xl leading-none font-black text-ouro"
-          >
-            {modalities.length}
-          </dd>
-          <dd class="mt-1 font-mono text-xs text-poeira">Breaking 1vs1 &amp; 2vs2</dd>
-        </div>
-      </dl>
-    </div>
-  </SectionWrapper>
-
-  <SectionWrapper
-    id="linha-do-tempo"
-    surface="pedra"
-    bordered
-    ariaLabelledby="timeline-heading"
-    class="scroll-mt-20"
-  >
-    <div class="flex flex-col gap-8 lg:gap-10">
-      <div class="max-w-3xl space-y-2">
-        <p class="font-mono text-xs font-bold tracking-widest text-ouro uppercase">
-          Caminhada 2017 → 2020
+        <p class="text-base leading-relaxed text-algodao/90 sm:text-lg">
+          O <strong>Encontro Cultural de Ouro Branco - AL</strong> nasceu em{' '}
+          <strong>2017</strong> como movimento independente dedicado ao{' '}
+          <strong>Breaking</strong> e à <strong>Cultura Hip Hop</strong> no
+          Sertão Alagoano.
         </p>
-        <h2
-          id="timeline-heading"
-          class="font-display text-4xl leading-[0.94] font-black tracking-tight text-algodao uppercase sm:text-5xl lg:text-6xl"
-        >
-          Linha do Tempo das Edições
-        </h2>
-      </div>
 
-      <ol class="flex flex-col divide-y divide-grafite border-t border-grafite">
-        {
-          editionsAsc.map((edition) => {
-            const widths = getResponsiveWidths(
-              edition.coverImage.width,
-              'cover'
-            );
-            const objectPos = getObjectPositionForImage(
-              edition.coverImage.width,
-              edition.coverImage.height
-            );
-
-            return (
-              <li class="py-8 first:pt-8 last:pb-0 lg:py-12">
-                <article class="grid grid-cols-1 items-start gap-6 md:grid-cols-12 lg:gap-10">
-                  <div class="overflow-hidden rounded-md border border-grafite bg-asfalto md:col-span-5">
-                    <div class="aspect-[4/3] w-full overflow-hidden">
-                      <Picture
-                        src={edition.coverImage}
-                        formats={[...IMAGE_PRESETS.cover.formats]}
-                        widths={widths}
-                        quality={IMAGE_PRESETS.cover.quality}
-                        sizes={IMAGE_PRESETS.cover.sizes}
-                        alt={`Registro histórico da ${edition.ordinal} do Encontro Cultural de Ouro Branco (${edition.year})`}
-                        loading="lazy"
-                        decoding="async"
-                        class:list={['h-full w-full object-cover', objectPos]}
-                      />
-                    </div>
-                  </div>
-
-                  <div class="flex flex-col justify-between gap-5 md:col-span-7">
-                    <div class="space-y-3">
-                      <div class="flex flex-wrap items-center justify-between gap-2">
-                        <Badge tone="ouro">
-                          {`${edition.ordinal} • ${edition.year}`}
-                        </Badge>
-                        <span class="font-mono text-xs text-poeira uppercase">
-                          {edition.videoCount > 0
-                            ? `${edition.photoCount} fotos • ${edition.videoCount} vídeos`
-                            : `${edition.photoCount} fotos`}
-                        </span>
-                      </div>
-
-                      <h3 class="font-display text-3xl leading-none font-black tracking-tight text-algodao uppercase sm:text-4xl">
-                        {edition.title}
-                      </h3>
-
-                      <p class="font-sans text-sm font-semibold text-ouro sm:text-base">
-                        {edition.subtitle}
-                      </p>
-
-                      <p class="text-sm leading-relaxed text-poeira sm:text-base">
-                        {edition.description}
-                      </p>
-
-                      <ul class="space-y-1.5 border-t border-grafite/80 pt-3 text-sm text-algodao/90">
-                        {edition.highlights.map((highlight) => (
-                          <li class="flex items-start gap-2">
-                            <span
-                              aria-hidden="true"
-                              class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-ouro"
-                            />
-                            <span>{highlight}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-
-                    <div class="pt-1">
-                      <a
-                        href={`/historia/${edition.year}`}
-                        class="inline-flex min-h-12 items-center gap-2 border-b-2 border-ouro pb-1 font-mono text-xs font-bold tracking-wider text-ouro uppercase transition-colors hover:border-algodao hover:text-algodao focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro"
-                      >
-                        <span>{`Explorar história de ${edition.year}`}</span>
-                        <span aria-hidden="true">→</span>
-                      </a>
-                    </div>
-                  </div>
-                </article>
-              </li>
-            );
-          })
-        }
-      </ol>
-    </div>
-  </SectionWrapper>
-
-  <SectionWrapper
-    id="manifesto"
-    surface="asfalto"
-    grain
-    ariaLabelledby="manifesto-sobre-heading"
-    class="scroll-mt-20"
-  >
-    <div class="flex flex-col gap-8 lg:gap-10">
-      <div class="max-w-3xl space-y-3 border-t-2 border-ouro pt-6">
-        <Badge tone="ouro">Manifesto Cultural • Sertão Alagoano</Badge>
-        <h2
-          id="manifesto-sobre-heading"
-          class="font-display text-4xl leading-[0.94] font-black tracking-tight text-algodao uppercase sm:text-5xl lg:text-6xl"
-        >
-          Sol de Barro, Piso de Rua, Batida no Sertão
-        </h2>
-        <p class="text-base leading-relaxed text-poeira sm:text-lg">
-          Autoestima, arte acessível e memória viva para a juventude do Sertão
-          Alagoano.
+        <p class="text-sm leading-relaxed text-poeira sm:text-base">
+          Gratuito e construído pela comunidade, o evento conecta B-Boys,
+          B-Girls, famílias e parceiros locais em Ouro Branco - AL e segue vivo
+          rumo à 5ª Edição — Batalha de Ouro.
         </p>
       </div>
 
-      <div
-        class="grid grid-cols-1 divide-y divide-grafite border-y border-grafite md:grid-cols-3 md:divide-x md:divide-y-0"
-      >
-        {
-          MANIFESTO_PILLARS.map((pillar) => (
-            <article class="flex flex-col gap-3 py-6 md:px-6 md:first:pl-0 md:last:pr-0">
-              <span class="font-display text-4xl leading-none font-black text-ouro">
-                {pillar.number}
-              </span>
-              <h3 class="font-display text-2xl leading-tight font-black tracking-tight text-algodao uppercase sm:text-3xl">
-                {pillar.title}
-              </h3>
-              <p class="text-sm leading-relaxed text-poeira">
-                {pillar.description}
-              </p>
-            </article>
-          ))
-        }
-      </div>
-    </div>
-  </SectionWrapper>
-
-  <SectionWrapper
-    id="creditos"
-    surface="pedra"
-    bordered
-    ariaLabelledby="creditos-heading"
-    class="scroll-mt-20"
-  >
-    <div class="flex flex-col gap-8 lg:gap-10">
-      <div class="max-w-3xl space-y-2">
-        <p class="font-mono text-xs font-bold tracking-widest text-ouro uppercase">
-          Quem Constrói &amp; Preserva
-        </p>
-        <h2
-          id="creditos-heading"
-          class="font-display text-4xl leading-[0.94] font-black tracking-tight text-algodao uppercase sm:text-5xl"
+      <div class="flex w-full flex-col justify-center gap-3 pt-2 sm:w-auto sm:flex-row">
+        <Button
+          variant="primary"
+          size="lg"
+          href="/"
+          class="w-full sm:w-auto"
         >
-          Realização &amp; Créditos Comunitários
-        </h2>
-      </div>
-
-      <div
-        class="grid grid-cols-1 gap-x-10 gap-y-6 border-t border-grafite pt-6 md:grid-cols-2"
-      >
-        {
-          COMMUNITY_CREDITS.map((credit) => (
-            <article class="flex flex-col gap-2 border-l-2 border-ouro/50 pl-4 sm:pl-5">
-              <span class="font-mono text-xs font-bold tracking-widest text-ouro uppercase">
-                {credit.role}
-              </span>
-              <h3 class="font-display text-2xl leading-tight font-black tracking-tight text-algodao uppercase sm:text-3xl">
-                {credit.name}
-              </h3>
-              <p class="text-sm leading-relaxed text-poeira">
-                {credit.description}
-              </p>
-            </article>
-          ))
-        }
-      </div>
-
-      <div
-        class="flex flex-col items-start justify-between gap-4 border-t border-grafite pt-8 sm:flex-row sm:items-end"
-      >
-        <div class="space-y-1">
-          <h3 class="font-display text-3xl leading-none font-black text-algodao uppercase">
-            Continue Explorando o ECOB
-          </h3>
-          <p class="text-sm text-poeira sm:text-base">
-            Navegue pelos {mediaCounts.total} registros históricos ou conheça as
-            regras das modalidades.
-          </p>
-        </div>
-
-        <div class="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
-          <Button
-            variant="primary"
-            size="lg"
-            href="/historia"
-            class="w-full sm:w-auto"
-          >
-            Conhecer a História
-          </Button>
-          <Button
-            variant="secondary"
-            size="lg"
-            href="/modalidades"
-            class="w-full sm:w-auto"
-          >
-            Ver Modalidades
-          </Button>
-        </div>
+          Ver 5ª Edição
+        </Button>
+        <Button
+          variant="secondary"
+          size="lg"
+          href="/historia"
+          class="w-full sm:w-auto"
+        >
+          História 2017–2020
+        </Button>
       </div>
     </div>
   </SectionWrapper>

@@ -73,7 +73,7 @@ export const EVENT_STATUS: EventStatus = validateEventStatus({
   locationName: 'Ouro Branco — Sertão Alagoano',
   cityState: 'Ouro Branco - AL',
   ctaPrimary: {
-    label: 'Ver Programação',
+    label: 'Programação',
     href: '/programacao',
   },
 });

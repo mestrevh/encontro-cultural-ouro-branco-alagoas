@@ -17,7 +17,7 @@ describe('SPEC 04 — T4: Estado Oficial do Evento & Cronograma Transparente (R7
     expect(parsed.cityState).toBe('Ouro Branco - AL');
     expect(parsed.locationName).toContain('Ouro Branco');
     expect(parsed.ctaPrimary).toEqual({
-      label: 'Ver Programação',
+      label: 'Programação',
       href: '/programacao',
     });
 

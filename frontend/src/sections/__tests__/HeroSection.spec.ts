@@ -51,7 +51,7 @@ describe('SPEC 20 — T2: HeroSection Direto da 5ª Edição (Sem Carrossel)', (
 
       // CTAs diretos
       const primaryCta = getByRole('link', {
-        name: EVENT_STATUS.ctaPrimary.label,
+        name: /^Programa[cç][aã]o$/i,
       });
       expect(primaryCta.getAttribute('href')).toBe('/programacao');
       expect(primaryCta.className).toContain('min-h-12');
