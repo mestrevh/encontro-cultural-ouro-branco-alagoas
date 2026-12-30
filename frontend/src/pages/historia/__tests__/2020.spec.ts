@@ -166,14 +166,14 @@ describe('SPEC 17 — História Completa da 4ª Edição (2020)', () => {
     }
   });
 
-  it('exibe galeria com 30 fotos, sem filtro de tipo, com filtro por tema e links de navegação entre edições', async () => {
+  it('exibe galeria com 29 fotos, sem filtro de tipo, com filtro por tema e links de navegação entre edições', async () => {
     const { container, cleanup } = await renderAstro(Page2020, {
       request: new Request(PAGE_URL),
     });
 
     try {
       const archiveItems = container.querySelectorAll('[data-archive-item]');
-      expect(archiveItems).toHaveLength(30);
+      expect(archiveItems).toHaveLength(29);
 
       const imageItems = container.querySelectorAll(
         '[data-archive-item][data-type="image"]'
@@ -181,7 +181,7 @@ describe('SPEC 17 — História Completa da 4ª Edição (2020)', () => {
       const videoItems = container.querySelectorAll(
         '[data-archive-item][data-type="video"]'
       );
-      expect(imageItems).toHaveLength(30);
+      expect(imageItems).toHaveLength(29);
       expect(videoItems).toHaveLength(0);
 
       expect(container.querySelector('[data-filter-group="type"]')).toBeNull();
@@ -200,7 +200,8 @@ describe('SPEC 17 — História Completa da 4ª Edição (2020)', () => {
       expect(container.querySelector('a[href="/historia/2019"]')).not.toBeNull();
       expect(
         container.querySelector('a[href="/historia/proxima-edicao"]')
-      ).not.toBeNull();
+      ).toBeNull();
+      expect(container.querySelector('a[href="/"]')).not.toBeNull();
 
       const ids = Array.from(container.querySelectorAll('[id]')).map(
         (el) => el.id

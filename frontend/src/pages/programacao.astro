@@ -1,11 +1,11 @@
 ---
-import { getCollection } from 'astro:content';
-import { Picture, getImage } from 'astro:assets';
-import emblemImg from '@/assets/media/perfil-instagram.jpg';
+import { getImage } from 'astro:assets';
+import coverImg from '@/assets/media/proxima-edicao/capa-proxima-edicao.jpg';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Badge from '@/components/ui/Badge.astro';
 import Button from '@/components/ui/Button.astro';
 import SectionWrapper from '@/components/ui/SectionWrapper.astro';
+import SchedulePoster from '@/components/schedule/SchedulePoster.astro';
 import { UPCOMING_THEME } from '@/data/batalha-de-ouro';
 import { EVENT_STATUS, type EventStatus } from '@/data/event-status';
 import { SCHEDULE_SLOTS, type ScheduleSlot } from '@/data/schedule';
@@ -21,35 +21,22 @@ const status: EventStatus = Astro.props.status ?? EVENT_STATUS;
 const slots: readonly ScheduleSlot[] = Astro.props.slots ?? SCHEDULE_SLOTS;
 
 const isAnnounced = status.state === 'edicao_anunciada';
-const confirmedSlots = slots.filter((slot) => slot.confirmed);
 const formattedDate =
   status.state === 'edicao_anunciada'
     ? formatEventDatePtBr(status.confirmedDateIso)
     : undefined;
 
-const CATEGORY_LABELS: Record<ScheduleSlot['category'], string> = {
-  abertura: 'Abertura',
-  batalha: 'Batalhas',
-  cypher: 'Cypher',
-  oficina: 'Vivência',
-  encerramento: 'Encerramento',
-};
-
-const editions = (await getCollection('editions')).map((entry) => entry.data);
-const latestEdition = [...editions].sort((a, b) => b.year - a.year)[0];
-const optimizedOg = latestEdition?.coverImage
-  ? await getImage({
-      src: latestEdition.coverImage,
-      format: 'jpeg',
-      width: Math.min(latestEdition.coverImage.width, 1200),
-      quality: 86,
-    })
-  : undefined;
+const optimizedOg = await getImage({
+  src: coverImg,
+  format: 'jpeg',
+  width: Math.min(coverImg.width, 1200),
+  quality: 86,
+});
 
 const pageTitle = `Programação | ${SITE_METADATA.shortName} — ${SITE_METADATA.name}`;
 const pageDescription = isAnnounced
   ? `Programação oficial confirmada da ${status.nextEditionNumber}ª Edição do Encontro Cultural de Ouro Branco - AL.`
-  : 'Em breve teremos mais informações sobre a programação da próxima edição do Encontro Cultural de Ouro Branco - AL.';
+  : 'Previsão de programação hora a hora da 5ª Edição do Encontro Cultural de Ouro Branco - AL (Batalha de Ouro), sujeita a confirmação oficial.';
 
 const pageJsonLd: Record<string, unknown> =
   status.state === 'edicao_anunciada'
@@ -80,179 +67,90 @@ const pageJsonLd: Record<string, unknown> =
 <BaseLayout
   title={pageTitle}
   description={pageDescription}
-  ogImage={optimizedOg?.src}
+  ogImage={optimizedOg.src}
   canonicalPath="/programacao"
   jsonLd={pageJsonLd}
 >
-  {
-    status.state === 'edicao_anunciada' && formattedDate ? (
-      <>
-        <SectionWrapper
-          surface="asfalto"
-          grain
-          ariaLabelledby="programacao-hero-heading"
-          class="pt-10 pb-12 sm:pt-14 sm:pb-16"
-        >
-          <div class="flex flex-col gap-6 border-t-2 border-ouro pt-6">
-            <div class="flex flex-wrap items-center gap-2.5">
-              <Badge tone="mandacaru" pulse>
-                {`${status.nextEditionNumber}ª Edição Confirmada • ${status.cityState}`}
-              </Badge>
-            </div>
+  <SectionWrapper
+    surface="asfalto"
+    ariaLabelledby="programacao-hero-heading"
+    class="pt-8 pb-8 sm:pt-12 sm:pb-10"
+  >
+    <div class="flex flex-col gap-5 border-t-2 border-ouro pt-6">
+      <div class="flex flex-wrap items-center gap-2.5">
+        <Badge tone={isAnnounced ? 'mandacaru' : 'ouro'} pulse={isAnnounced}>
+          {status.badgeLabel}
+        </Badge>
+        <Badge tone="neutro">{UPCOMING_THEME.fullTheme}</Badge>
+      </div>
 
-            <div class="max-w-3xl space-y-4">
-              <h1
-                id="programacao-hero-heading"
-                class="font-display text-5xl leading-[0.92] font-black tracking-tight text-balance text-algodao uppercase sm:text-6xl lg:text-7xl"
-              >
-                Programação <span class="text-ouro">Oficial</span>
-              </h1>
-
-              <p class="text-base leading-relaxed text-algodao/90 sm:text-lg">
-                A{' '}
-                <strong class="text-ouro">
-                  {status.nextEditionNumber}ª Edição
-                </strong>{' '}
-                acontece em{' '}
-                <strong class="text-algodao">{status.locationName}</strong> no
-                dia{' '}
-                <time
-                  datetime={status.confirmedDateIso}
-                  class="font-bold text-ouro underline decoration-ouro/60 underline-offset-4"
-                >
-                  {formattedDate}
-                </time>
-                .
-              </p>
-
-              <div class="flex flex-col gap-3 pt-2 sm:flex-row">
-                <Button
-                  variant="primary"
-                  size="lg"
-                  href={status.registrationUrl}
-                  target="_blank"
-                  class="w-full sm:w-auto"
-                >
-                  {status.ctaPrimary.label}
-                </Button>
-                <Button
-                  variant="secondary"
-                  size="lg"
-                  href="/historia/2017"
-                  class="w-full sm:w-auto"
-                >
-                  Explorar Arquivo Vivo
-                </Button>
-              </div>
-            </div>
-          </div>
-        </SectionWrapper>
-
-        <SectionWrapper
-          id="cronograma"
-          surface="pedra"
-          bordered
-          ariaLabelledby="cronograma-heading"
-        >
-          <div class="flex flex-col gap-6">
-            <h2
-              id="cronograma-heading"
-              class="font-display text-4xl leading-[0.94] font-black tracking-tight text-algodao uppercase sm:text-5xl"
-            >
-              {`Horários da ${status.nextEditionNumber}ª Edição`}
-            </h2>
-
-            {confirmedSlots.length > 0 ? (
-              <ol class="divide-y divide-grafite border-y border-grafite">
-                {confirmedSlots.map((slot) => (
-                  <li class="flex flex-col gap-2 py-5 md:flex-row md:items-baseline md:gap-8">
-                    <span class="w-40 shrink-0 font-mono text-base font-bold tracking-wider text-ouro">
-                      {slot.startTime}
-                      {slot.endTime ? `–${slot.endTime}` : ''}
-                    </span>
-                    <div class="flex-1 space-y-1">
-                      <div class="flex flex-wrap items-center gap-2">
-                        <h3 class="font-display text-2xl leading-tight font-black tracking-tight text-algodao uppercase sm:text-3xl">
-                          {slot.title}
-                        </h3>
-                        <Badge
-                          tone={
-                            slot.category === 'batalha' ? 'terracota' : 'neutro'
-                          }
-                        >
-                          {CATEGORY_LABELS[slot.category]}
-                        </Badge>
-                      </div>
-                      <p class="text-sm leading-relaxed text-poeira sm:text-base">
-                        {slot.description}
-                      </p>
-                    </div>
-                  </li>
-                ))}
-              </ol>
-            ) : (
-              <p class="border-y border-grafite py-6 text-base font-medium text-poeira">
-                Horários detalhados serão publicados em breve.
-              </p>
-            )}
-          </div>
-        </SectionWrapper>
-      </>
-    ) : (
-      <SectionWrapper
-        surface="asfalto"
-        grain
-        ariaLabelledby="programacao-hero-heading"
-        class="flex min-h-[62dvh] items-center py-16 sm:py-24"
+      <h1
+        id="programacao-hero-heading"
+        class="font-display text-5xl leading-[0.92] font-black tracking-tight text-balance text-algodao uppercase sm:text-6xl lg:text-7xl"
       >
-        <div class="mx-auto flex w-full max-w-3xl flex-col items-start gap-6 border-t-2 border-ouro pt-8">
-          <div class="flex flex-wrap items-center gap-3">
-            <Picture
-              src={emblemImg}
-              formats={['webp']}
-              widths={[96, 150]}
-              quality={88}
-              sizes="48px"
-              alt={UPCOMING_THEME.emblemAlt}
-              loading="eager"
-              decoding="async"
-              class="h-12 w-12 shrink-0 rounded-full border border-ouro/60 bg-pedra object-cover"
-            />
-            <Badge tone="ouro">{UPCOMING_THEME.fullTheme}</Badge>
-          </div>
+        Programação <span class="text-ouro">5ª Edição</span>
+      </h1>
 
-          <h1
-            id="programacao-hero-heading"
-            class="font-display text-5xl leading-[0.92] font-black tracking-tight text-algodao uppercase sm:text-6xl lg:text-7xl"
-          >
-            Programação
-          </h1>
+      <p class="max-w-2xl text-base leading-relaxed text-poeira sm:text-lg">
+        {
+          isAnnounced && formattedDate ? (
+            <>
+              Confirmada em <strong class="text-algodao">{status.locationName}</strong>{' '}
+              no dia{' '}
+              <time
+                datetime={status.confirmedDateIso}
+                class="font-bold text-ouro underline decoration-ouro/60 underline-offset-4"
+              >
+                {formattedDate}
+              </time>
+              .
+            </>
+          ) : (
+            'Roteiro previsto hora a hora das 08h às 17h no formato tradicional do ECOB em Ouro Branco - AL. Horários e data oficial sujeitos a confirmação.'
+          )
+        }
+      </p>
 
-          <p class="max-w-xl text-lg leading-relaxed font-medium text-poeira sm:text-xl">
-            Em breve teremos mais informações sobre a programação da próxima
-            edição.
-          </p>
-
-          <div class="flex w-full flex-col gap-3 pt-2 sm:w-auto sm:flex-row">
+      <div class="flex flex-col gap-3 pt-1 sm:flex-row sm:flex-wrap">
+        {
+          isAnnounced && status.registrationUrl && (
             <Button
               variant="primary"
               size="lg"
-              href="/historia/proxima-edicao"
+              href={status.registrationUrl}
+              target="_blank"
               class="w-full sm:w-auto"
             >
-              Ver Próxima Edição
+              {status.ctaPrimary.label}
             </Button>
-            <Button
-              variant="secondary"
-              size="lg"
-              href="/historia/2017"
-              class="w-full sm:w-auto"
-            >
-              Explorar o Arquivo Vivo
-            </Button>
-          </div>
-        </div>
-      </SectionWrapper>
-    )
-  }
+          )
+        }
+        <Button
+          variant={isAnnounced ? 'secondary' : 'primary'}
+          size="lg"
+          href="/modalidades"
+          class="w-full sm:w-auto"
+        >
+          Ver Modalidades (1vs1 &amp; 2vs2)
+        </Button>
+        <Button
+          variant="secondary"
+          size="lg"
+          href="/historia"
+          class="w-full sm:w-auto"
+        >
+          Conhecer a História
+        </Button>
+      </div>
+    </div>
+  </SectionWrapper>
+
+  <SectionWrapper
+    id="cronograma"
+    surface="pedra"
+    bordered
+    ariaLabelledby="programacao-heading"
+  >
+    <SchedulePoster status={status} slots={slots} />
+  </SectionWrapper>
 </BaseLayout>

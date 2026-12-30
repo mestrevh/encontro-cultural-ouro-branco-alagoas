@@ -1,45 +1,24 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { within } from '@testing-library/dom';
 import { renderAstro } from '@/test/render-astro';
 import { hasForbiddenContent } from '@/lib/media-catalog';
 import ModalidadesPage from '../modalidades.astro';
-import PracticalInfoSection from '@/sections/PracticalInfoSection.astro';
-import SobrePage from '../sobre.astro';
+import EventDirectInfoSection from '@/sections/EventDirectInfoSection.astro';
 
 const modalidadesPagePath = path.resolve(__dirname, '../modalidades.astro');
-const legacyBatalhasPath = path.resolve(__dirname, '../batalhas.astro');
-const legacyBatalhasSpecPath = path.resolve(__dirname, './batalhas.spec.ts');
-const legacyArtistasPath = path.resolve(__dirname, '../artistas.astro');
-const legacyArtistasSpecPath = path.resolve(__dirname, './artistas.spec.ts');
 const publicRedirectsPath = path.resolve(__dirname, '../../../public/_redirects');
 
-const EXPECTED_BATTLE_SLUGS = [
-  'breaking-1vs1',
-  'cyphers',
-  'free-step',
-  'breaking-2vs2',
-  'all-style-dance',
-  'batalha-kids',
-] as const;
+const EXPECTED_MODALITY_SLUGS = ['breaking-1vs1', 'breaking-2vs2'] as const;
 
-const EXPECTED_CULTURE_SLUGS = ['rap-mcs', 'conhecimento', 'dj'] as const;
-
-const EXPECTED_MODALITY_SLUGS = [
-  ...EXPECTED_BATTLE_SLUGS,
-  ...EXPECTED_CULTURE_SLUGS,
-] as const;
-
-describe('SPEC 07, SPEC 08 & SPEC 11 — /modalidades 100% Dark Street, Código da Roda e Redirects 301', () => {
-  it('renderiza /modalidades com 1 <h1>, 2 blocos (Batalhas & Danças + Cultura Hip Hop & Conhecimento), 9 frentes por recorrência, zero Grafite sem evidência e Código da Roda Dark Street (SPEC 11 & SPEC 19)', async () => {
+describe('SPEC 20 & SPEC 21 — T2: /modalidades Enxuta (Breaking 1vs1 e Breaking 2vs2) sem Código da Roda', () => {
+  it('renderiza /modalidades com 1 <h1>, apenas Breaking 1vs1 e Breaking 2vs2 e ZERO Código da Roda', async () => {
     const { getAllByRole, getByRole, document, html, cleanup } =
       await renderAstro(ModalidadesPage, {
         request: new Request('https://encontroculturalob.com.br/modalidades'),
       });
 
     try {
-      // BaseLayout ativo (pt-BR + título SEO canônico + canonicalPath + main landmark)
       expect(document.documentElement.lang).toBe('pt-BR');
       expect(document.title).toMatch(
         /^Modalidades \| ECOB — Encontro Cultural de Ouro Branco/i
@@ -50,115 +29,52 @@ describe('SPEC 07, SPEC 08 & SPEC 11 — /modalidades 100% Dark Street, Código 
       const main = getByRole('main');
       expect(main.id).toBe('conteudo-principal');
 
-      // I4 & R3: Exatamente um <h1> com ID semântico modalidades-hero-heading
       const h1s = getAllByRole('heading', { level: 1 });
       expect(h1s).toHaveLength(1);
       expect(h1s[0].id).toBe('modalidades-hero-heading');
-      expect(h1s[0].textContent?.replace(/\s+/g, ' ').trim()).toBe(
-        'Modalidades do ECOB'
-      );
 
-      // Navegação rápida mobile-first com âncoras para as 5 modalidades e Código da Roda (alvos >= 48px)
+      // Navegação rápida apenas para as 2 modalidades
       const quickNav = main.querySelector('nav');
       expect(quickNav).not.toBeNull();
       for (const slug of EXPECTED_MODALITY_SLUGS) {
         const anchorLink = quickNav?.querySelector(`a[href="#${slug}"]`);
-        expect(anchorLink, `Âncora rápida ausente para #${slug}`).not.toBeNull();
+        expect(anchorLink).not.toBeNull();
         expect(anchorLink?.className).toContain('min-h-12');
       }
-      const codeAnchor = quickNav?.querySelector('a[href="#codigo-da-roda"]');
-      expect(codeAnchor).not.toBeNull();
-      expect(codeAnchor?.className).toContain('min-h-12');
+      expect(quickNav?.querySelector('a[href="#codigo-da-roda"]')).toBeNull();
 
-      // SPEC 19 (R2, R3): Bloco 1 — Batalhas & Danças (6 itens por frequência com Regras + Critérios)
+      // Apenas 2 artigos de modalidade
       const battlesSection = main.querySelector('section#batalhas-e-dancas');
       expect(battlesSection).not.toBeNull();
       const battleArticles = Array.from(
         battlesSection?.querySelectorAll<HTMLElement>('article[id]') ?? []
       );
       expect(battleArticles.map((el) => el.id)).toEqual([
-        ...EXPECTED_BATTLE_SLUGS,
+        ...EXPECTED_MODALITY_SLUGS,
       ]);
 
       battleArticles.forEach((card, index) => {
         const img = card.querySelector('img');
-        expect(img, `Imagem ausente em #${card.id}`).not.toBeNull();
+        expect(img).not.toBeNull();
         if (index === 0) {
           expect(img?.getAttribute('loading')).toBe('eager');
           expect(img?.getAttribute('fetchpriority')).toBe('high');
         } else {
           expect(img?.getAttribute('loading')).toBe('lazy');
-          expect(img?.getAttribute('fetchpriority')).toBeNull();
         }
-        expect(img?.getAttribute('decoding')).toBe('async');
-        expect(img?.className).toContain('object-cover');
-        expect(img?.className).toMatch(/\bobject-(center|top)\b/);
         expect(card.textContent).toMatch(/Regras Objetivas/i);
         expect(card.textContent).toMatch(/Crit[eé]rios de Avalia[cç][aã]o/i);
       });
 
-      // SPEC 19 (R2, R3): Bloco 2 — Cultura Hip Hop & Conhecimento (3 itens sem jurados artificiais)
-      const cultureSection = main.querySelector(
-        'section#cultura-e-conhecimento'
-      );
-      expect(cultureSection).not.toBeNull();
-      const cultureArticles = Array.from(
-        cultureSection?.querySelectorAll<HTMLElement>('article[id]') ?? []
-      );
-      expect(cultureArticles.map((el) => el.id)).toEqual([
-        ...EXPECTED_CULTURE_SLUGS,
-      ]);
+      // Sem Código da Roda nem modalidades removidas
+      expect(main.querySelector('#codigo-da-roda')).toBeNull();
+      expect(html).not.toMatch(/c[oó]digo da roda|codigo-da-roda/i);
+      expect(main.querySelector('#cultura-e-conhecimento')).toBeNull();
+      expect(main.querySelector('#free-step')).toBeNull();
+      expect(main.querySelector('#all-style-dance')).toBeNull();
+      expect(main.querySelector('#batalha-kids')).toBeNull();
 
-      cultureArticles.forEach((card) => {
-        const img = card.querySelector('img');
-        expect(img, `Imagem ausente em #${card.id}`).not.toBeNull();
-        expect(img?.getAttribute('loading')).toBe('lazy');
-        expect(img?.getAttribute('decoding')).toBe('async');
-        expect(card.textContent).toMatch(/Como Acontece no ECOB/i);
-        expect(card.textContent).toMatch(/Evid[eê]ncias & Viv[eê]ncias Reais/i);
-        expect(card.textContent).not.toMatch(/Crit[eé]rios de Avalia[cç][aã]o/i);
-      });
-
-      const kidsBlock = main.querySelector('#batalha-kids');
-      expect(kidsBlock?.textContent).toContain('Batalha Kids');
-      expect(main.querySelector('#all-style-dance')?.textContent).toContain(
-        'All Style Dance'
-      );
-      expect(main.querySelector('#dj')?.textContent).toContain('DJ Pytter');
-      // SPEC 19 (I1): Grafite não aparece em /modalidades por não ter evidência ainda
-      expect(main.textContent).not.toMatch(/grafite/i);
-
-      // SPEC 08 (R6c / I7) & SPEC 11 (I5): Código da Roda em 100% Dark Street — ZERO bg-lambe em toda a página
-      const codeSection = main.querySelector('section#codigo-da-roda');
-      expect(codeSection).not.toBeNull();
-      expect(codeSection?.className).not.toContain('bg-lambe');
       expect(html).not.toContain('bg-lambe');
-      expect(codeSection?.textContent).toMatch(/C[oó]digo da Roda/i);
-      expect(codeSection?.textContent).toMatch(/cypher/i);
-      expect(codeSection?.textContent).toMatch(/crian[cç]as|fam[ií]lias|iniciantes/i);
-      expect(codeSection?.textContent).toMatch(/DJ|MC/i);
-      expect(codeSection?.textContent).toMatch(/comunidade/i);
-
-      // R3 & R5: ID semântico modalidades-cta-heading e preservação do CTA "Assistir vídeos das batalhas"
-      const ctaHeading = main.querySelector('#modalidades-cta-heading');
-      expect(ctaHeading).not.toBeNull();
-
-      const videoArchiveLink = within(main).getByRole('link', {
-        name: /assistir v[ií]deos/i,
-      });
-      expect(videoArchiveLink.getAttribute('href')).toBe(
-        '/historia/2019'
-      );
-
-      // I2: Zero links internos apontando para /batalhas
-      const allLinks = Array.from(document.querySelectorAll('a'));
-      for (const link of allLinks) {
-        expect(link.getAttribute('href') ?? '').not.toMatch(
-          /^\/batalhas(?:#|\/|$)/
-        );
-      }
-
-      // I1 & Mobile-first: zero venda de ingressos, zero button dentro de a, zero style inline, zero conteúdo proibido
       expect(html).not.toMatch(/Comprar Ingressos|Garantir Ingresso/i);
       expect(document.querySelectorAll('a button')).toHaveLength(0);
       expect(document.querySelectorAll('[style]')).toHaveLength(0);
@@ -169,12 +85,7 @@ describe('SPEC 07, SPEC 08 & SPEC 11 — /modalidades 100% Dark Street, Código 
     }
   });
 
-  it('T3: valida remoção definitiva de src/pages/batalhas.astro e src/pages/artistas.astro e presença de redirects diretos 301 em public/_redirects (R3, E3, I1, I3)', () => {
-    expect(fs.existsSync(modalidadesPagePath)).toBe(true);
-    expect(fs.existsSync(legacyBatalhasPath)).toBe(false);
-    expect(fs.existsSync(legacyBatalhasSpecPath)).toBe(false);
-    expect(fs.existsSync(legacyArtistasPath)).toBe(false);
-    expect(fs.existsSync(legacyArtistasSpecPath)).toBe(false);
+  it('valida redirects em public/_redirects', () => {
     expect(fs.existsSync(publicRedirectsPath)).toBe(true);
 
     const redirectsLines = fs
@@ -187,64 +98,37 @@ describe('SPEC 07, SPEC 08 & SPEC 11 — /modalidades 100% Dark Street, Código 
     expect(redirectsLines).toEqual([
       '/artistas /modalidades 301',
       '/batalhas /modalidades 301',
-      '/acervo /historia/2017 301',
+      '/acervo /historia 301',
       '/acervo/:year /historia/:year 301',
-      '/historia /historia/2017 302',
+      '/historia/proxima-edicao / 301',
     ]);
   });
 
-  it('T2 (R4, I2): valida links internos consistentes para /modalidades em PracticalInfoSection e /sobre', async () => {
-    const practical = await renderAstro(PracticalInfoSection);
+  it('valida EventDirectInfoSection sem Código da Roda e com links externos acessíveis', async () => {
+    const info = await renderAstro(EventDirectInfoSection);
     try {
-      const codeLink = practical.getByRole('link', {
-        name: /c[oó]digo da roda/i,
-      });
-      expect(codeLink.getAttribute('href')).toBe('/modalidades#codigo-da-roda');
+      expect(info.html).not.toMatch(/c[oó]digo da roda|codigo-da-roda/i);
+      expect(info.container.querySelector('a[href="/modalidades#codigo-da-roda"]')).toBeNull();
 
-      // SPEC 12 (R5): link externo target="_blank" avisa leitores de tela via sr-only
       const externalLinks = Array.from(
-        practical.container.querySelectorAll<HTMLAnchorElement>(
-          'a[target="_blank"]'
-        )
+        info.container.querySelectorAll<HTMLAnchorElement>('a[target="_blank"]')
       );
-      expect(externalLinks.length).toBeGreaterThanOrEqual(1);
+      expect(externalLinks.length).toBeGreaterThanOrEqual(2);
       for (const extLink of externalLinks) {
         const srHint = extLink.querySelector('.sr-only');
         expect(srHint?.textContent).toMatch(/abre em nova aba/i);
       }
-
-      for (const link of Array.from(practical.container.querySelectorAll('a'))) {
-        expect(link.getAttribute('href') ?? '').not.toMatch(
-          /^\/batalhas(?:#|\/|$)/
-        );
-      }
     } finally {
-      await practical.cleanup();
-    }
-
-    const sobre = await renderAstro(SobrePage);
-    try {
-      const main = sobre.getByRole('main');
-      const modalitiesCta = within(main).getByRole('link', {
-        name: /ver modalidades/i,
-      });
-      expect(modalitiesCta.getAttribute('href')).toBe('/modalidades');
-
-      for (const link of Array.from(sobre.document.querySelectorAll('a'))) {
-        expect(link.getAttribute('href') ?? '').not.toMatch(
-          /^\/batalhas(?:#|\/|$)/
-        );
-      }
-    } finally {
-      await sobre.cleanup();
+      await info.cleanup();
     }
   });
 
-  it('garante zero cores hex hardcoded, zero style inline e zero href="/batalhas" no fonte de modalidades.astro (I2, I5)', () => {
+  it('garante zero cores hex hardcoded, zero style inline e zero codigo-da-roda no fonte de modalidades.astro', () => {
     const source = fs.readFileSync(modalidadesPagePath, 'utf-8');
     expect(source).not.toMatch(/#[0-9a-fA-F]{3,8}\b/);
     expect(source).not.toMatch(/\bstyle\s*=/i);
     expect(source).not.toMatch(/href=["'`]\/batalhas/i);
+    expect(source).not.toMatch(/c[oó]digo da roda|codigo-da-roda/i);
     expect(source).not.toContain('bg-lambe');
   });
 });

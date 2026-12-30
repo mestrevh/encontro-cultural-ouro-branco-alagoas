@@ -41,7 +41,7 @@ export const FAQ_ITEMS: readonly FaqItem[] = [
     id: 'modalidades-ecob',
     question: 'Quais modalidades fazem parte do Encontro Cultural?',
     answer:
-      'O histórico do ECOB reúne cinco frentes principais: Breaking 1vs1, Breaking 2vs2, Batalha Kids, Free Step e Cyphers abertas. Cada modalidade valoriza fundação, musicalidade, originalidade e respeito na roda.',
+      'A 5ª Edição destaca as duas modalidades principais de Breaking do encontro: Breaking 1vs1 e Breaking 2vs2. Cada modalidade valoriza fundação, musicalidade, originalidade e respeito na roda.',
     category: 'batalhas',
   },
   {

@@ -1,0 +1,74 @@
+---
+import { getCollection } from 'astro:content';
+import { getImage } from 'astro:assets';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import HistoryTimeline from '@/components/media/HistoryTimeline.astro';
+import SectionWrapper from '@/components/ui/SectionWrapper.astro';
+import HistoryCarouselSection from '@/sections/HistoryCarouselSection.astro';
+import { resolveHeroSlides } from '@/data/hero-slides';
+import { buildHistoryTimeline } from '@/data/history-timeline';
+import { SITE_METADATA } from '@/data/site';
+import { sortGalleryItems } from '@/lib/media-catalog';
+
+const editions = (await getCollection('editions')).map((entry) => entry.data);
+const gallery = sortGalleryItems(
+  (await getCollection('gallery')).map((entry) => entry.data)
+);
+
+const heroSlides = resolveHeroSlides(gallery);
+if (heroSlides.length === 0) {
+  throw new Error(
+    'Nenhuma foto real disponível na coleção gallery para o carrossel de História.'
+  );
+}
+
+const chapters = buildHistoryTimeline(editions);
+const allYears = chapters.map((chapter) => chapter.year);
+
+const optimizedOg = await getImage({
+  src: heroSlides[0].image,
+  format: 'jpeg',
+  width: Math.min(heroSlides[0].image.width, 1200),
+  quality: 86,
+});
+
+const pageTitle = `História (2017–2020) | ${SITE_METADATA.shortName} — ${SITE_METADATA.name}`;
+const pageDescription =
+  'Linha do tempo completa das quatro edições do Encontro Cultural de Ouro Branco - AL (2017, 2018, 2019 e 2020) com fotos, vídeos e pódios oficiais.';
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={pageDescription}
+  ogImage={optimizedOg.src}
+  canonicalPath="/historia"
+  jsonLd={{
+    '@type': 'CollectionPage',
+    name: pageTitle,
+    description: pageDescription,
+  }}
+>
+  <HistoryCarouselSection slides={heroSlides} years={allYears} />
+
+  <SectionWrapper
+    id="linha-do-tempo"
+    surface="asfalto"
+    bordered
+    ariaLabelledby="historia-timeline-heading"
+    class="py-10 sm:py-14"
+  >
+    <div class="mb-8 space-y-2">
+      <p class="font-mono text-xs font-bold tracking-widest text-ouro uppercase">
+        Edições Documentadas • 2017 → 2020
+      </p>
+      <h2
+        id="historia-timeline-heading"
+        class="font-display text-4xl leading-[0.94] font-black tracking-tight text-algodao uppercase sm:text-5xl"
+      >
+        Linha do Tempo
+      </h2>
+    </div>
+
+    <HistoryTimeline chapters={chapters} />
+  </SectionWrapper>
+</BaseLayout>

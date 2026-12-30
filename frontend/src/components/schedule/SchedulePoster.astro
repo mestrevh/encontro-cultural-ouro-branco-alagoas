@@ -1,0 +1,169 @@
+---
+import Badge from '@/components/ui/Badge.astro';
+import Button from '@/components/ui/Button.astro';
+import { EVENT_STATUS, type EventStatus } from '@/data/event-status';
+import { SCHEDULE_SLOTS, type ScheduleSlot } from '@/data/schedule';
+import { formatEventDatePtBr } from '@/lib/format-date';
+
+export interface Props {
+  status?: EventStatus;
+  slots?: readonly ScheduleSlot[];
+  showPageLink?: boolean;
+}
+
+const {
+  status = EVENT_STATUS,
+  slots = SCHEDULE_SLOTS,
+  showPageLink = false,
+} = Astro.props;
+
+const isAnnounced = status.state === 'edicao_anunciada';
+const activeSlots = isAnnounced
+  ? slots.filter((slot) => slot.confirmed)
+  : slots;
+
+const morningSlots = activeSlots.filter((slot) => slot.period === 'manha');
+const pauseSlots = activeSlots.filter((slot) => slot.period === 'pausa');
+const afternoonSlots = activeSlots.filter((slot) => slot.period === 'tarde');
+
+const formattedDate =
+  status.state === 'edicao_anunciada'
+    ? formatEventDatePtBr(status.confirmedDateIso)
+    : undefined;
+---
+
+<div class="flex flex-col gap-6 lg:gap-8">
+  <div
+    class="flex flex-col gap-4 border-b border-grafite pb-5 md:flex-row md:items-end md:justify-between"
+  >
+    <div class="space-y-2.5">
+      <div class="flex flex-wrap items-center gap-2">
+        {
+          isAnnounced ? (
+            <Badge tone="mandacaru" pulse>
+              {`${status.nextEditionNumber}ª Edição Confirmada`}
+            </Badge>
+          ) : (
+            <Badge tone="ouro">Previsão • Horários sujeitos a confirmação</Badge>
+          )
+        }
+        <span class="font-mono text-xs font-bold tracking-wider text-poeira uppercase">
+          {
+            isAnnounced && formattedDate ? (
+              <time datetime={status.confirmedDateIso}>{formattedDate}</time>
+            ) : (
+              'Data oficial: Em breve'
+            )
+          }
+        </span>
+      </div>
+
+      <h2
+        id="programacao-heading"
+        class="font-display text-4xl leading-[0.94] font-black tracking-tight text-algodao uppercase sm:text-5xl lg:text-6xl"
+      >
+        Programação do Evento
+      </h2>
+
+      <p class="max-w-2xl text-sm leading-relaxed text-poeira sm:text-base">
+        {
+          isAnnounced
+            ? `Grade oficial confirmada para ${status.locationName}.`
+            : 'Previsão de roteiro hora a hora no formato tradicional do Encontro Cultural — das 8h da manhã às 5h da tarde.'
+        }
+      </p>
+    </div>
+
+    {
+      showPageLink && (
+        <Button
+          variant="secondary"
+          size="md"
+          href="/programacao"
+          class="w-full shrink-0 sm:w-auto"
+        >
+          Ver programação completa
+        </Button>
+      )
+    }
+  </div>
+
+  {
+    isAnnounced && activeSlots.length === 0 ? (
+      <p class="rounded-md border border-grafite bg-asfalto p-6 text-base font-medium text-poeira">
+        Horários detalhados serão publicados em breve.
+      </p>
+    ) : (
+      <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8">
+        <div class="flex flex-col gap-5 rounded-md border border-grafite bg-asfalto p-5 sm:p-6">
+          <div class="flex items-baseline justify-between gap-3 border-b border-ouro/40 pb-3">
+            <h3 class="font-display text-3xl leading-none font-black tracking-tight text-ouro uppercase sm:text-4xl">
+              Início — 8h da Manhã
+            </h3>
+            <span class="font-mono text-xs font-bold tracking-wider text-poeira uppercase">
+              Manhã
+            </span>
+          </div>
+
+          <ol class="divide-y divide-grafite">
+            {morningSlots.map((slot) => (
+              <li class="flex items-baseline gap-4 py-3.5 first:pt-0 last:pb-0">
+                <span class="w-24 shrink-0 font-mono text-sm font-bold tracking-wider text-ouro uppercase sm:w-28 sm:text-base">
+                  {slot.timeLabel}
+                </span>
+                <div class="min-w-0 flex-1 space-y-0.5">
+                  <p class="font-display text-2xl leading-tight font-black tracking-tight text-algodao uppercase">
+                    {slot.title}
+                  </p>
+                  <p class="text-xs leading-relaxed text-poeira sm:text-sm">
+                    {slot.description}
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ol>
+
+          {pauseSlots.map((slot) => (
+            <div class="flex items-center justify-between gap-4 rounded-sm border border-terracota/50 bg-pedra px-4 py-3">
+              <span class="font-mono text-sm font-bold tracking-wider text-terracota uppercase">
+                {slot.timeLabel} — {slot.title}
+              </span>
+              <span class="font-mono text-xs text-poeira uppercase">
+                Intervalo
+              </span>
+            </div>
+          ))}
+        </div>
+
+        <div class="flex flex-col gap-5 rounded-md border border-grafite bg-asfalto p-5 sm:p-6">
+          <div class="flex items-baseline justify-between gap-3 border-b border-terracota/40 pb-3">
+            <h3 class="font-display text-3xl leading-none font-black tracking-tight text-terracota uppercase sm:text-4xl">
+              Finalizando — 5h da Tarde
+            </h3>
+            <span class="font-mono text-xs font-bold tracking-wider text-poeira uppercase">
+              Tarde
+            </span>
+          </div>
+
+          <ol class="divide-y divide-grafite">
+            {afternoonSlots.map((slot) => (
+              <li class="flex items-baseline gap-4 py-3.5 first:pt-0 last:pb-0">
+                <span class="w-24 shrink-0 font-mono text-sm font-bold tracking-wider text-ouro uppercase sm:w-28 sm:text-base">
+                  {slot.timeLabel}
+                </span>
+                <div class="min-w-0 flex-1 space-y-0.5">
+                  <p class="font-display text-2xl leading-tight font-black tracking-tight text-algodao uppercase">
+                    {slot.title}
+                  </p>
+                  <p class="text-xs leading-relaxed text-poeira sm:text-sm">
+                    {slot.description}
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+    )
+  }
+</div>

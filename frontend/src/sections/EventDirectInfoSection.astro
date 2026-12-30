@@ -1,0 +1,95 @@
+---
+import SectionWrapper from '@/components/ui/SectionWrapper.astro';
+import { SITE_METADATA } from '@/data/site';
+---
+
+<div data-home-section="event-info">
+  <SectionWrapper
+    id="informacoes-evento"
+    surface="pedra"
+    bordered
+    ariaLabelledby="info-evento-heading"
+  >
+    <div class="flex flex-col gap-6">
+      <h2
+        id="info-evento-heading"
+        class="font-display text-3xl leading-[0.95] font-black tracking-tight text-algodao uppercase sm:text-4xl"
+      >
+        Informações Diretas
+      </h2>
+
+      <div
+        class="grid grid-cols-1 divide-y divide-grafite border-y border-grafite md:grid-cols-2 md:divide-x md:divide-y-0"
+      >
+        <div class="flex flex-col justify-between gap-4 py-5 md:pr-8">
+          <div class="space-y-2">
+            <p class="font-mono text-xs font-bold tracking-widest text-ouro uppercase">
+              Local &amp; Acesso
+            </p>
+            <h3 class="font-display text-2xl leading-tight font-black text-algodao uppercase sm:text-3xl">
+              Ouro Branco — Sertão Alagoano
+            </h3>
+            <p class="text-sm leading-relaxed text-poeira sm:text-base">
+              Acesso pela rodovia AL-130 (via Santana do Ipanema e Maravilha).
+              Evento comunitário com entrada gratuita para participantes, crews e
+              famílias.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap gap-4">
+            <a
+              href="https://www.google.com/maps/search/?api=1&query=Ouro+Branco,+AL"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex min-h-12 items-center gap-1.5 font-mono text-xs font-bold tracking-wider text-ouro uppercase transition-colors hover:text-algodao focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro"
+            >
+              <span>Abrir no Google Maps</span>
+              <span aria-hidden="true">↗</span>
+              <span class="sr-only"> (abre em nova aba)</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="flex flex-col justify-between gap-4 py-5 md:pl-8">
+          <div class="space-y-2">
+            <p class="font-mono text-xs font-bold tracking-widest text-ouro uppercase">
+              Atualizações &amp; Apoio
+            </p>
+            <h3 class="font-display text-2xl leading-tight font-black text-algodao uppercase sm:text-3xl">
+              Canal Oficial no Instagram
+            </h3>
+            <p class="text-sm leading-relaxed text-poeira sm:text-base">
+              Confirmação da data da 5ª Edição, inscrições e apoio local passam
+              diretamente pelo perfil oficial do ECOB.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap gap-4">
+            {
+              SITE_METADATA.instagramUrl && (
+                <a
+                  href={SITE_METADATA.instagramUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex min-h-12 items-center gap-1.5 font-mono text-xs font-bold tracking-wider text-ouro uppercase transition-colors hover:text-algodao focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro"
+                >
+                  <span>@encontro_cultural_ob</span>
+                  <span aria-hidden="true">↗</span>
+                  <span class="sr-only"> (abre em nova aba)</span>
+                </a>
+              )
+            }
+
+            <a
+              href="/historia"
+              class="inline-flex min-h-12 items-center gap-1.5 font-mono text-xs font-bold tracking-wider text-algodao/90 uppercase transition-colors hover:text-ouro focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro"
+            >
+              <span>História 2017–2020</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </SectionWrapper>
+</div>

@@ -33,19 +33,25 @@ describe('SPEC 03 — T5: Footer Real & Verdade Cultural (R6, R7, R7b, I1, I2)',
       expect(text).toMatch(/Breaking/i);
       expect(text).toMatch(/Free Step/i);
 
-      // Navegação interna com as 5 rotas reais
+      // Navegação interna com as 5 rotas reais na nova ordem (SPEC 20)
       const nav = within(footer).getByRole('navigation');
       const expectedRoutes = [
-        { name: 'Início', href: '/' },
-        { name: 'Modalidades', href: '/modalidades' },
-        { name: 'História', href: '/historia/2017' },
+        { name: '5ª Edição', href: '/' },
         { name: 'Programação', href: '/programacao' },
+        { name: 'Modalidades', href: '/modalidades' },
+        { name: 'História', href: '/historia' },
         { name: 'Sobre', href: '/sobre' },
       ];
 
-      for (const { name, href } of expectedRoutes) {
-        const link = within(nav).getByRole('link', { name });
-        expect(link.getAttribute('href')).toBe(href);
+      const navLinks = within(nav).getAllByRole('link');
+      expect(
+        navLinks.map((l) => ({
+          name: l.textContent?.trim(),
+          href: l.getAttribute('href'),
+        }))
+      ).toEqual(expectedRoutes);
+
+      for (const link of navLinks) {
         expect(link.getAttribute('class') ?? '').toMatch(/\bmin-h-12\b/);
         expect(link.getAttribute('class') ?? '').toMatch(/\bmin-w-12\b/);
       }
