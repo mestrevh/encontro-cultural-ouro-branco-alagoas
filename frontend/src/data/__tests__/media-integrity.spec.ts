@@ -49,7 +49,7 @@ function listFilesRecursive(dir: string): string[] {
   return files;
 }
 
-describe('SPEC 04 — T2: Integridade do Pipeline de 72 Registros (58 Fotos + 14 Vídeos) (R2, R3, R4, E1, I1, I2, I3)', () => {
+describe('SPEC 04 — T2: Integridade do Pipeline de 71 Registros (57 Fotos + 14 Vídeos) (R2, R3, R4, E1, I1, I2, I3)', () => {
   it('mantém exatamente 14 vídeos MP4 (< 25 MiB) e ZERO imagens raster em frontend/public/media/', () => {
     expect(fs.existsSync(publicMediaDir)).toBe(true);
     const publicFiles = listFilesRecursive(publicMediaDir);
@@ -74,7 +74,7 @@ describe('SPEC 04 — T2: Integridade do Pipeline de 72 Registros (58 Fotos + 14
     }
   });
 
-  it('possui exatamente 58 imagens de edição (2017–2020) em frontend/src/assets/media/ e 72 registros (58 fotos + 14 vídeos) com zero arquivos órfãos', () => {
+  it('possui exatamente 57 imagens de edição (2017–2020) em frontend/src/assets/media/ e 71 registros (57 fotos + 14 vídeos) com zero arquivos órfãos', () => {
     expect(fs.existsSync(srcAssetsMediaDir)).toBe(true);
     expect(fs.existsSync(contentGalleryFile)).toBe(true);
 
@@ -83,12 +83,12 @@ describe('SPEC 04 — T2: Integridade do Pipeline de 72 Registros (58 Fotos + 14
       (f) => !IMAGE_EXTENSIONS.has(path.extname(f).toLowerCase())
     );
     expect(nonImageFiles).toEqual([]);
-    // 58 fotos catalogadas nas 4 edições (2017–2020) + 2 assets editoriais institucionais (perfil + capa próxima edição)
+    // 57 fotos catalogadas nas 4 edições (2017–2020) + 2 assets editoriais institucionais (perfil + capa próxima edição)
     const editionFolderRegex = /[\\/]assets[\\/]media[\\/](2017|2018|2019|2020)[\\/]/;
     const assetFiles = allAssetFiles.filter((f) => editionFolderRegex.test(f));
     const editorialAssets = allAssetFiles.filter((f) => !editionFolderRegex.test(f));
-    expect(allAssetFiles).toHaveLength(60);
-    expect(assetFiles).toHaveLength(58);
+    expect(allAssetFiles).toHaveLength(59);
+    expect(assetFiles).toHaveLength(57);
     expect(editorialAssets).toHaveLength(2);
 
     const galleryItems = JSON.parse(
@@ -98,8 +98,8 @@ describe('SPEC 04 — T2: Integridade do Pipeline de 72 Registros (58 Fotos + 14
     const photoItems = galleryItems.filter((item) => item.type === 'image');
     const videoItems = galleryItems.filter((item) => item.type === 'video');
 
-    expect(galleryItems).toHaveLength(72);
-    expect(photoItems).toHaveLength(58);
+    expect(galleryItems).toHaveLength(71);
+    expect(photoItems).toHaveLength(57);
     expect(videoItems).toHaveLength(14);
 
     const galleryBaseDir = path.dirname(contentGalleryFile);
@@ -130,8 +130,8 @@ describe('SPEC 04 — T2: Integridade do Pipeline de 72 Registros (58 Fotos + 14
       referencedVideos.add(resolvedVideo);
     }
 
-    // Todos os 58 assets das edições (2017–2020) referenciados, zero órfãos
-    expect(referencedAssets.size).toBe(58);
+    // Todos os 57 assets das edições (2017–2020) referenciados, zero órfãos
+    expect(referencedAssets.size).toBe(57);
     const orphanAssets = assetFiles.filter((filePath) => !referencedAssets.has(filePath));
     expect(orphanAssets).toEqual([]);
 
@@ -179,7 +179,7 @@ describe('SPEC 04 — T2: Integridade do Pipeline de 72 Registros (58 Fotos + 14
       totalVideos += edition.videoCount;
     }
 
-    expect(totalPhotos).toBe(58);
+    expect(totalPhotos).toBe(57);
     expect(totalVideos).toBe(14);
 
     // 2 modalidades principais (breaking-1vs1 e breaking-2vs2) com coverImage válido em src/assets/media/
@@ -205,7 +205,7 @@ describe('SPEC 08 — T1 & T2: Normalização EXIF e Curadoria HD de Capas (R1, 
     const assetFiles = listFilesRecursive(srcAssetsMediaDir).filter((filePath) =>
       IMAGE_EXTENSIONS.has(path.extname(filePath).toLowerCase())
     );
-    expect(assetFiles).toHaveLength(60);
+    expect(assetFiles).toHaveLength(59);
 
     const rotatedFiles: string[] = [];
 
