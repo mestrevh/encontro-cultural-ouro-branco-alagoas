@@ -123,7 +123,7 @@ describe('SPEC 14 — História Completa da 1ª Edição (2017)', () => {
     }
   });
 
-  it('exibe seção #fotos com 14 fotos sem filtros/tags, sem seção #videos e navegação para 2018', async () => {
+  it('exibe seção #fotos com 12 fotos sem filtros/tags, sem seção #videos e navegação para 2018', async () => {
     const { container, getByRole, html, cleanup } = await renderAstro(Page2017, {
       request: new Request(PAGE_URL),
     });
@@ -139,7 +139,7 @@ describe('SPEC 14 — História Completa da 1ª Edição (2017)', () => {
       const archiveItems = Array.from(
         fotosSection?.querySelectorAll('[data-archive-item]') ?? []
       );
-      expect(archiveItems).toHaveLength(14);
+      expect(archiveItems).toHaveLength(12);
       expect(
         archiveItems.every((item) => item.getAttribute('data-type') === 'image')
       ).toBe(true);

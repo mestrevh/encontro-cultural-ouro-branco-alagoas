@@ -114,11 +114,11 @@ describe('SPEC 09, SPEC 20 & SPEC 24 — T4: HistoryCarouselSection (Carrossel l
   it('resolveHeroSlides faz fallback seguro quando faltam IDs curados na galeria', async () => {
     const gallery = await getRealHeroGallery();
     const partialGallery = gallery.filter(
-      (item) => item.id !== '2018-freestep-premiados-quadra'
+      (item) => item.id !== '2018-breaking-batalha-02'
     );
     const partialSlides = resolveHeroSlides(partialGallery);
     expect(partialSlides).toHaveLength(4);
-    expect(partialSlides[0].id).toBe('2020-rap-celebracao-noturna');
+    expect(partialSlides[0].id).toBe('2017-evento-quadra-coberta-02');
 
     expect(resolveHeroSlides([])).toEqual([]);
   });

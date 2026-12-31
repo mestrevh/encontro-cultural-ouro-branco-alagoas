@@ -29,10 +29,16 @@ export interface HeroSlideGallerySource {
 
 export const HERO_SLIDE_CURATION = [
   {
-    id: '2020-rap-celebracao-noturna',
-    year: 2020,
-    editionLabel: '4ª Edição (2020)',
-    caption: 'Celebração das Crews na 4ª Edição',
+    id: '2017-evento-quadra-coberta-02',
+    year: 2017,
+    editionLabel: '1ª Edição (2017)',
+    caption: 'Origem do Movimento na Quadra Coberta',
+  },
+  {
+    id: '2018-breaking-batalha-02',
+    year: 2018,
+    editionLabel: '2ª Edição (2018)',
+    caption: 'Breaking 1vs1 em Ação na Quadra',
   },
   {
     id: '2019-premiados-terceira-edicao',
@@ -41,22 +47,16 @@ export const HERO_SLIDE_CURATION = [
     caption: 'Premiados & Brasão Encontro Cultural OB',
   },
   {
-    id: '2018-freestep-premiados-quadra',
-    year: 2018,
-    editionLabel: '2ª Edição (2018)',
-    caption: 'Free Step, Breaking & Nova Geração',
+    id: '2020-rap-encontro-noturno-02',
+    year: 2020,
+    editionLabel: '4ª Edição (2020)',
+    caption: 'Celebração das Crews na 4ª Edição',
   },
   {
-    id: '2017-evento-quadra-coberta-01',
-    year: 2017,
-    editionLabel: '1ª Edição (2017)',
-    caption: 'Origem do Movimento na Quadra Coberta',
-  },
-  {
-    id: '2017-evento-quadra-coberta-02',
-    year: 2017,
-    editionLabel: '1ª Edição (2017)',
-    caption: 'Roda Aberta & Encontro na Quadra Coberta',
+    id: '2020-organizacao-familias-crews',
+    year: 2020,
+    editionLabel: '4ª Edição (2020)',
+    caption: 'Organização, Famílias e Crews do Sertão',
   },
 ] as const satisfies readonly HeroSlideCurationEntry[];
 

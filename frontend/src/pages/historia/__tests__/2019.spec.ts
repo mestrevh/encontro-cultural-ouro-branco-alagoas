@@ -142,7 +142,7 @@ describe('SPEC 16 — Página /historia/2019 (3ª Edição)', () => {
     }
   });
 
-  it('exibe o cartaz oficial com jurados corrigidos, omite Oz Tenório, exibe 18 registros na galeria, navegação e respeita invariantes Dark Street (R5, R6, E2, I1, I2, I3, I4)', async () => {
+  it('exibe o cartaz oficial com jurados corrigidos, omite Oz Tenório, exibe 16 registros na galeria, navegação e respeita invariantes Dark Street (R5, R6, E2, I1, I2, I3, I4)', async () => {
     const { container, document, html, cleanup } = await renderAstro(Page2019, {
       request: new Request(PAGE_URL),
     });
@@ -181,7 +181,7 @@ describe('SPEC 16 — Página /historia/2019 (3ª Edição)', () => {
       expect(cartazText).toContain('Bboy Borracha');
       expect(cartazText).toContain('Bboy Joedson');
 
-      // Seções separadas: #fotos (18 fotos) e #videos (12 vídeos) sem filtros/tags
+      // Seções separadas: #fotos (16 fotos) e #videos (12 vídeos) sem filtros/tags
       expect(html).not.toMatch(/Cap[ií]tulo\s+0\d/i);
       expect(container.querySelector('[data-archive-filters]')).toBeNull();
       expect(container.querySelectorAll('[data-filter-group="type"]')).toHaveLength(0);
@@ -193,7 +193,7 @@ describe('SPEC 16 — Página /historia/2019 (3ª Edição)', () => {
       expect(videosSection).toBeTruthy();
       expect(
         fotosSection?.querySelectorAll('[data-archive-item][data-type="image"]')
-      ).toHaveLength(18);
+      ).toHaveLength(16);
       expect(
         videosSection?.querySelectorAll('[data-archive-item][data-type="video"]')
       ).toHaveLength(12);

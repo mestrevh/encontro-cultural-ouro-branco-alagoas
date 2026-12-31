@@ -75,6 +75,16 @@ Incorporar o acervo completo de fotos (53 referências do Instagram com deduplic
   - Numerar sequencialmente a partir de `06.jpg` apenas as fotos genuinamente novas, com normalização EXIF (`orientation === 1`).
 - Atualizar `gallery.json`, `editions/2018.json` e `editions/2019.json` mantendo zero `ECOB` visível e zero `Oz Tenório` em 2019.
 
+### R10 — Curadoria do Carrossel de `/historia`, Limpeza de Duplicatas e Renumeração Contígua
+- Atualizar `HERO_SLIDE_CURATION` (usado na página `/historia` em `HistoryCarouselSection.astro`) com as 5 fotos escolhidas na ordem exata:
+  1. `2017/02.jpg` (renumerada para `2017/01.jpg`, ID `2017-evento-quadra-coberta-02`)
+  2. `2018/02.jpg` (ID `2018-breaking-batalha-02`)
+  3. `2019/03.jpg` (renumerada para `2019/02.jpg`, ID `2019-premiados-terceira-edicao`)
+  4. `2020/22.jpg` (renumerada para `2020/19.jpg`, ID `2020-rap-encontro-noturno-02`)
+  5. `2020/17.jpg` (renumerada para `2020/15.jpg`, ID `2020-organizacao-familias-crews`)
+- Sincronizar as 4 exclusões realizadas pelo usuário (`2017/01.jpg`, `2017/07.jpg`, `2019/02.webp`, `2019/04.webp`) e remover os 3 disparos quase idênticos de 2020 (`2020/08.jpg`, `2020/15.jpg`, `2020/21.jpg`).
+- Garantir numeração contígua `01..NN` sem lacunas em todas as pastas históricas (`2017`: `01..12`, `2018`: `01..06`, `2019`: `01..15`, `2020`: `01..69`), totalizando **106 fotos de edição**, **23 vídeos** e **129 itens** em `gallery.json`.
+
 ---
 
 ## Exemplos (`E*`)

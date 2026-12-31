@@ -171,7 +171,7 @@ describe('SPEC 17 — História Completa da 4ª Edição (2020)', () => {
     }
   });
 
-  it('exibe #fotos com 74 fotos e #videos com 9 vídeos (Workshop, Jurado, Breaking 1vs1/2vs2, Rap), sem filtros/tags e sem Capítulo 0X', async () => {
+  it('exibe #fotos com 71 fotos e #videos com 9 vídeos (Workshop, Jurado, Breaking 1vs1/2vs2, Rap), sem filtros/tags e sem Capítulo 0X', async () => {
     const { container, html, cleanup } = await renderAstro(Page2020, {
       request: new Request(PAGE_URL),
     });
@@ -189,7 +189,7 @@ describe('SPEC 17 — História Completa da 4ª Edição (2020)', () => {
 
       expect(
         fotosSection?.querySelectorAll('[data-archive-item][data-type="image"]')
-      ).toHaveLength(74);
+      ).toHaveLength(71);
       const videoItems = videosSection?.querySelectorAll(
         '[data-archive-item][data-type="video"]'
       );
