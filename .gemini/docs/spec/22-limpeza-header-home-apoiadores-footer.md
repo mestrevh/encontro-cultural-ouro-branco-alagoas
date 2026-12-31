@@ -4,7 +4,7 @@
 - **Onda:** Onda 8 — Refinamento Editorial Anti-Repetição
 - **Dependências:** `SPEC 20`, `SPEC 21`
 - **Branch:** `feature/spec-22-limpeza-header-home-apoiadores-footer`
-- **Prompts de Origem:** `.gemini/prompts/66.md`, `.gemini/prompts/67.md`, `.gemini/prompts/68.md`, `.gemini/prompts/69.md`, `.gemini/prompts/70.md`, `.gemini/prompts/72.md`
+- **Prompts de Origem:** `.gemini/prompts/66.md`, `.gemini/prompts/67.md`, `.gemini/prompts/68.md`, `.gemini/prompts/69.md`, `.gemini/prompts/70.md`, `.gemini/prompts/72.md`, `.gemini/prompts/73.md`
 
 ---
 
@@ -65,7 +65,7 @@ Eliminar repetições visuais e textuais na navegação global e na página inic
   - Nenhum texto visível, título `<title>`, `alt`, `aria-label`, legenda, crédito ou descrição de página/conteúdo deve exibir a sigla `ECOB` (preservando o monograma `ECOB` exclusivamente em `frontend/public/favicon.svg`).
   - Onde `Encontro Cultural de Ouro Branco` já estiver presente na mesma frase/campo, remove-se `ECOB`; onde `ECOB` aparecer isolado, substitui-se por `Encontro Cultural de Ouro Branco - Alagoas`.
 - **R8 (Página `/sobre` com Organizadores):**
-  - Remover a logo circular e o link `@encontro_cultural_ob` do corpo de `/sobre`.
+  - Remover a logo circular, o link `@encontro_cultural_ob` e os botões redundantes `Ver 5ª Edição` e `História 2017–2020` do corpo de `/sobre`.
   - Adicionar a seção **Organizadores** com dois botões em pílula: Instagram `https://www.instagram.com/bboyjuniorgs_/` (`@bboyjuniorgs_`) e e-mail `mailto:viih.torugo@gmail.com` (`viih.torugo@gmail.com`).
 
 ---

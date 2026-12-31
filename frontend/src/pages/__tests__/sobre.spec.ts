@@ -9,7 +9,7 @@ import SobrePage from '../sobre.astro';
 const sobrePagePath = path.resolve(__dirname, '../sobre.astro');
 
 describe('SPEC 21 & SPEC 22 — T3: Página /sobre Simplificada com Organizadores (R8)', () => {
-  it('renderiza exatamente 1 <h1>, sem logo e sem @encontro_cultural_ob no corpo, exibindo Organizadores (@bboyjuniorgs_ e viih.torugo@gmail.com) e links para / e /historia', async () => {
+  it('renderiza exatamente 1 <h1>, sem logo, sem @encontro_cultural_ob e sem botões para / ou /historia no corpo, exibindo Organizadores (@bboyjuniorgs_ e viih.torugo@gmail.com)', async () => {
     const { getAllByRole, getByRole, document, html, cleanup } =
       await renderAstro(SobrePage);
 
@@ -69,9 +69,9 @@ describe('SPEC 21 & SPEC 22 — T3: Página /sobre Simplificada com Organizadore
       expect(main.textContent).toMatch(/Ouro Branco\s*-\s*AL/i);
       expect(main.textContent).toContain('2017');
 
-      // Links diretos para 5ª Edição e História
-      expect(main.querySelector('a[href="/"]')).not.toBeNull();
-      expect(main.querySelector('a[href="/historia"]')).not.toBeNull();
+      // Sem botões redundantes para 5ª Edição ou História no corpo de /sobre
+      expect(main.querySelector('a[href="/"]')).toBeNull();
+      expect(main.querySelector('a[href="/historia"]')).toBeNull();
 
       // Sem seções longas repetidas nem Código da Roda
       expect(main.querySelector('#linha-do-tempo')).toBeNull();

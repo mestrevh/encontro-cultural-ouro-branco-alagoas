@@ -2,7 +2,6 @@
 import { getImage } from 'astro:assets';
 import emblemImg from '@/assets/media/perfil-instagram.jpg';
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import Button from '@/components/ui/Button.astro';
 import SectionWrapper from '@/components/ui/SectionWrapper.astro';
 
 const optimizedOg = await getImage({
@@ -110,25 +109,6 @@ const pageDescription =
             <span>viih.torugo@gmail.com</span>
           </a>
         </div>
-      </div>
-
-      <div class="flex w-full flex-col justify-center gap-3 pt-2 sm:w-auto sm:flex-row">
-        <Button
-          variant="primary"
-          size="lg"
-          href="/"
-          class="w-full sm:w-auto"
-        >
-          Ver 5ª Edição
-        </Button>
-        <Button
-          variant="secondary"
-          size="lg"
-          href="/historia"
-          class="w-full sm:w-auto"
-        >
-          História 2017–2020
-        </Button>
       </div>
     </div>
   </SectionWrapper>
