@@ -50,6 +50,7 @@
 | **20** | [20-reestruturacao-editorial-5a-edicao.md](./20-reestruturacao-editorial-5a-edicao.md) | Onda 8 — Reestruturação Editorial Anti-AI-Slop | `SPEC 01`–`19` | `feature/spec-20-reestruturacao-editorial-5a-edicao` | `Concluída` |
 | **21** | [21-home-patrocinadores-marquee-e-sobre-simples.md](./21-home-patrocinadores-marquee-e-sobre-simples.md) | Onda 8 — Home Patrocinadores Marquee & /sobre Simples | `SPEC 20` | `feature/spec-20-reestruturacao-editorial-5a-edicao` | `Concluída` |
 | **22** | [22-limpeza-header-home-apoiadores-footer.md](./22-limpeza-header-home-apoiadores-footer.md) | Onda 8 — Limpeza de Header, Título/Favicon, Hero, Apoiadores, Acesso e Footer | `SPEC 20`, `SPEC 21` | `feature/spec-22-limpeza-header-home-apoiadores-footer` | `Concluída` |
+| **23** | [23-paleta-de-cores-por-edicao.md](./23-paleta-de-cores-por-edicao.md) | Onda 8 — Paletas de Cores Armazenadas por Edição Histórica | `SPEC 02`, `SPEC 14`–`17`, `SPEC 22` | `feature/spec-22-limpeza-header-home-apoiadores-footer` | `Concluída` |
 
 ---
 

@@ -22,6 +22,7 @@ describe('SPEC 21 & SPEC 22 — T1: Página Inicial / (Hero Centralizado + Apoia
 
     try {
       expect(document.documentElement.lang).toBe('pt-BR');
+      expect(document.documentElement.getAttribute('data-edition-theme')).toBeNull();
       expect(document.title).toBe('Encontro Cultural de Ouro Branco - AL');
 
       const main = getByRole('main');

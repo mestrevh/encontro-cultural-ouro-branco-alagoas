@@ -17,6 +17,7 @@ describe('SPEC 20 — T4: Hub /historia com Carrossel e 4 Edições (Sem Próxim
 
     try {
       expect(document.documentElement.lang).toBe('pt-BR');
+      expect(document.documentElement.getAttribute('data-edition-theme')).toBeNull();
       const canonical = document.querySelector('link[rel="canonical"]');
       expect(canonical?.getAttribute('href')).toMatch(/\/historia$/);
 

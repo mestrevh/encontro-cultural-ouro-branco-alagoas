@@ -14,6 +14,9 @@ describe('SPEC 14 — História Completa da 1ª Edição (2017)', () => {
       await renderAstro(Page2017, { request: new Request(PAGE_URL) });
 
     try {
+      expect(document.documentElement.getAttribute('data-edition-theme')).toBe(
+        '2017'
+      );
       const h1s = getAllByRole('heading', { level: 1 });
       expect(h1s).toHaveLength(1);
       expect(h1s[0].textContent?.trim()).toBe(
