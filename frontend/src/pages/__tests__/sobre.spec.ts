@@ -65,9 +65,23 @@ describe('SPEC 21 & SPEC 22 — T3: Página /sobre Simplificada com Organizadore
       expect(emailLink.className).toContain('min-h-12');
       expect(emailLink.querySelector('svg')).not.toBeNull();
 
-      // Texto conciso em Ouro Branco - AL
-      expect(main.textContent).toMatch(/Ouro Branco\s*-\s*AL/i);
-      expect(main.textContent).toContain('2017');
+      // Texto institucional mesclado em um único parágrafo sem repetir Ouro Branco - AL
+      const paragraphs = main.querySelectorAll('p');
+      expect(paragraphs).toHaveLength(1);
+      const paragraphText = paragraphs[0].textContent ?? '';
+      expect(paragraphText).toMatch(
+        /Encontro Cultural de Ouro Branco\s*-\s*AL/i
+      );
+      expect(paragraphText).toContain('2017');
+      expect(paragraphText).toMatch(/Breaking/i);
+      expect(paragraphText).toMatch(/Cultura Hip Hop/i);
+      expect(paragraphText).toMatch(/Sertão Alagoano/i);
+      expect(paragraphText).toMatch(/B-Boys/i);
+      expect(paragraphText).toMatch(/B-Girls/i);
+      expect(paragraphText).toMatch(/5ª Edição\s*—\s*Batalha de Ouro/i);
+      expect(
+        paragraphText.match(/Ouro Branco\s*-\s*AL/gi) ?? []
+      ).toHaveLength(1);
 
       // Sem botões redundantes para 5ª Edição ou História no corpo de /sobre
       expect(main.querySelector('a[href="/"]')).toBeNull();
