@@ -153,7 +153,7 @@ describe('SPEC 15 — Página /historia/2018 (2ª Edição)', () => {
     }
   });
 
-  it('T3: renderiza Seção 04 (#cartaz) com cartaz, 5 jurados e 10 apoiadores antes da galeria e gancho para 2019, galeria com 8 itens e conformidade Dark Street', async () => {
+  it('T3: renderiza Seção 04 (#cartaz) com cartaz, 5 jurados e 10 apoiadores antes de #fotos e #videos (sem filtros/tags) e conformidade Dark Street', async () => {
     const { container, getAllByRole, html, cleanup } = await renderAstro(
       Page2018,
       {
@@ -162,21 +162,26 @@ describe('SPEC 15 — Página /historia/2018 (2ª Edição)', () => {
     );
 
     try {
+      expect(html).not.toMatch(/Cap[ií]tulo\s+0\d/i);
+      expect(container.querySelector('[data-archive-filters]')).toBeNull();
+
       const historiaSection = container.querySelector('#historia');
       const campeoesSection = container.querySelector('#campeoes');
       const cartazSection = container.querySelector('#cartaz');
-      const galeriaSection = container.querySelector('#galeria');
+      const fotosSection = container.querySelector('#fotos');
+      const videosSection = container.querySelector('#videos');
       const nextHookSection = container.querySelector(
-        '[aria-labelledby="next-hook-heading"]'
+        'nav[aria-label="Navegação entre edições"]'
       );
 
       expect(historiaSection).not.toBeNull();
       expect(campeoesSection).not.toBeNull();
       expect(cartazSection).not.toBeNull();
-      expect(galeriaSection).not.toBeNull();
+      expect(fotosSection).not.toBeNull();
+      expect(videosSection).not.toBeNull();
       expect(nextHookSection).not.toBeNull();
 
-      // Ordem do DOM: #historia -> #campeoes -> #cartaz -> #galeria -> gancho 2019
+      // Ordem do DOM: #historia -> #campeoes -> #cartaz -> #fotos -> #videos -> transição
       const DOCUMENT_POSITION_FOLLOWING = 4;
       expect(
         historiaSection!.compareDocumentPosition(campeoesSection!) &
@@ -187,11 +192,15 @@ describe('SPEC 15 — Página /historia/2018 (2ª Edição)', () => {
           DOCUMENT_POSITION_FOLLOWING
       ).toBe(DOCUMENT_POSITION_FOLLOWING);
       expect(
-        cartazSection!.compareDocumentPosition(galeriaSection!) &
+        cartazSection!.compareDocumentPosition(fotosSection!) &
           DOCUMENT_POSITION_FOLLOWING
       ).toBe(DOCUMENT_POSITION_FOLLOWING);
       expect(
-        galeriaSection!.compareDocumentPosition(nextHookSection!) &
+        fotosSection!.compareDocumentPosition(videosSection!) &
+          DOCUMENT_POSITION_FOLLOWING
+      ).toBe(DOCUMENT_POSITION_FOLLOWING);
+      expect(
+        videosSection!.compareDocumentPosition(nextHookSection!) &
           DOCUMENT_POSITION_FOLLOWING
       ).toBe(DOCUMENT_POSITION_FOLLOWING);
 
@@ -225,28 +234,15 @@ describe('SPEC 15 — Página /historia/2018 (2ª Edição)', () => {
         expect(cartazText).toContain(supporter);
       }
 
-      // Galeria completa: 8 itens (6 fotos + 2 vídeos)
-      const archiveItems = Array.from(
-        container.querySelectorAll('[data-archive-item]')
-      );
-      expect(archiveItems).toHaveLength(8);
+      // Seções separadas: 6 fotos em #fotos e 2 vídeos em #videos (zero filtros/tags)
       expect(
-        container.querySelectorAll('[data-archive-item][data-type="image"]')
+        fotosSection?.querySelectorAll('[data-archive-item][data-type="image"]')
       ).toHaveLength(6);
       expect(
-        container.querySelectorAll('[data-archive-item][data-type="video"]')
+        videosSection?.querySelectorAll('[data-archive-item][data-type="video"]')
       ).toHaveLength(2);
-
-      // Filtros de tipo ativos (all, image, video)
-      expect(
-        container.querySelector('[data-filter-group="type"][data-filter-value="all"]')
-      ).not.toBeNull();
-      expect(
-        container.querySelector('[data-filter-group="type"][data-filter-value="image"]')
-      ).not.toBeNull();
-      expect(
-        container.querySelector('[data-filter-group="type"][data-filter-value="video"]')
-      ).not.toBeNull();
+      expect(container.querySelectorAll('[data-filter-group="type"]')).toHaveLength(0);
+      expect(container.querySelectorAll('[data-filter-group="tag"]')).toHaveLength(0);
 
       // Navegação entre edições (2017 e 2019)
       const allLinks = getAllByRole('link');

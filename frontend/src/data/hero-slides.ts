@@ -53,10 +53,10 @@ export const HERO_SLIDE_CURATION = [
     caption: 'Origem do Movimento na Quadra Coberta',
   },
   {
-    id: '2017-evento-piso-quadra',
+    id: '2017-evento-quadra-coberta-02',
     year: 2017,
     editionLabel: '1ª Edição (2017)',
-    caption: 'Microfone Aberto & Roda no Piso da Quadra',
+    caption: 'Roda Aberta & Encontro na Quadra Coberta',
   },
 ] as const satisfies readonly HeroSlideCurationEntry[];
 

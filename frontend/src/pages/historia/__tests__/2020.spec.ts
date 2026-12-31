@@ -171,28 +171,36 @@ describe('SPEC 17 — História Completa da 4ª Edição (2020)', () => {
     }
   });
 
-  it('exibe galeria com 29 fotos, sem filtro de tipo, com filtro por tema e links de navegação entre edições', async () => {
-    const { container, cleanup } = await renderAstro(Page2020, {
+  it('exibe #fotos com 74 fotos e #videos com 9 vídeos (Workshop, Jurado, Breaking 1vs1/2vs2, Rap), sem filtros/tags e sem Capítulo 0X', async () => {
+    const { container, html, cleanup } = await renderAstro(Page2020, {
       request: new Request(PAGE_URL),
     });
 
     try {
-      const archiveItems = container.querySelectorAll('[data-archive-item]');
-      expect(archiveItems).toHaveLength(29);
+      expect(html).not.toMatch(/Cap[ií]tulo\s+0\d/i);
+      expect(container.querySelector('[data-archive-filters]')).toBeNull();
+      expect(container.querySelector('[data-filter-group="type"]')).toBeNull();
+      expect(container.querySelector('[data-filter-group="tag"]')).toBeNull();
 
-      const imageItems = container.querySelectorAll(
-        '[data-archive-item][data-type="image"]'
-      );
-      const videoItems = container.querySelectorAll(
+      const fotosSection = container.querySelector('#fotos');
+      const videosSection = container.querySelector('#videos');
+      expect(fotosSection).not.toBeNull();
+      expect(videosSection).not.toBeNull();
+
+      expect(
+        fotosSection?.querySelectorAll('[data-archive-item][data-type="image"]')
+      ).toHaveLength(74);
+      const videoItems = videosSection?.querySelectorAll(
         '[data-archive-item][data-type="video"]'
       );
-      expect(imageItems).toHaveLength(29);
-      expect(videoItems).toHaveLength(0);
+      expect(videoItems).toHaveLength(9);
 
-      expect(container.querySelector('[data-filter-group="type"]')).toBeNull();
-      expect(
-        container.querySelectorAll('[data-filter-group="tag"]').length
-      ).toBeGreaterThan(0);
+      const videosText = videosSection?.textContent ?? '';
+      expect(videosText).toContain('Workshop');
+      expect(videosText).toContain('Jurado');
+      expect(videosText).toContain('Breaking 1vs1');
+      expect(videosText).toContain('Breaking 2vs2');
+      expect(videosText).toContain('Rap');
 
       const quickNav = container.querySelector(
         'nav[aria-label="Atalhos desta edição"]'
@@ -200,7 +208,9 @@ describe('SPEC 17 — História Completa da 4ª Edição (2020)', () => {
       expect(quickNav?.querySelector('a[href="#historia"]')).not.toBeNull();
       expect(quickNav?.querySelector('a[href="#podio"]')).not.toBeNull();
       expect(quickNav?.querySelector('a[href="#cartaz"]')).not.toBeNull();
-      expect(quickNav?.querySelector('a[href="#galeria"]')).not.toBeNull();
+      expect(quickNav?.querySelector('a[href="#fotos"]')).not.toBeNull();
+      expect(quickNav?.querySelector('a[href="#videos"]')).not.toBeNull();
+      expect(quickNav?.querySelector('a[href="#galeria"]')).toBeNull();
 
       expect(container.querySelector('a[href="/historia/2019"]')).not.toBeNull();
       expect(

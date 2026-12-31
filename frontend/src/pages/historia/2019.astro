@@ -16,9 +16,9 @@ import SectionWrapper from '@/components/ui/SectionWrapper.astro';
 import { sortEditionsDesc, sortGalleryItems } from '@/lib/media-catalog';
 import { IMAGE_PRESETS, getLightboxWidth } from '@/lib/image-presets';
 
-import principalImg from '@/assets/media/2019/principal.jpg';
-import principal1Img from '@/assets/media/2019/principal1.webp';
-import breakingImg from '@/assets/media/2019/breaking.jpg';
+import principalImg from '@/assets/media/2019/03.jpg';
+import principal1Img from '@/assets/media/2019/04.webp';
+import breakingImg from '@/assets/media/2019/01.jpg';
 import cartazImg from '@/assets/media/2019/cartaz-2019.jpg';
 
 const TARGET_YEAR = 2019;
@@ -82,7 +82,8 @@ const quickLinks = [
   { label: 'Playlist', href: '#playlist' },
   { label: 'Pódio', href: '#podio' },
   { label: 'Cartaz', href: '#cartaz' },
-  { label: 'Galeria', href: '#galeria' },
+  { label: 'Fotos', href: '#fotos' },
+  { label: 'Vídeos', href: '#videos' },
 ] as const;
 
 const podiumCategories: readonly PodiumCategory[] = [
@@ -350,10 +351,9 @@ const judgesGroups: readonly JudgeGroup[] = [
   <PosterRelicSection
     id="cartaz"
     eyebrow="Relíquia do Acervo"
-    heading="Cartaz Oficial do 3º Encontro Cultural de Ouro Branco - Alagoas (2019)"
-    intro="O cartaz oficial de divulgação do 3º Encontro Cultural de Ouro Branco documenta a estrutura completa planejada para o dia inteiro de programação (das 9h às 17h, com entrada gratuita), trazendo as batalhas de B-Boys (1vs1 e em equipe), Batalhas de Free Step (Racha Show), Cypher MC's e apresentações especiais de Wilas Freestyle (Futebol Freestyle) e Matheus JG BMX."
+    heading="Cartaz Oficial"
+    intro="O cartaz oficial de divulgação do 3º Encontro Cultural de Ouro Branco documenta a estrutura completa planejada para o dia inteiro de programação (das 9h às 17h, com entrada gratuita), trazendo as batalhas de B-Boys (1vs1 e em equipe), Batalhas de Free Step (Racha Show Free Step), Cypher MC's e apresentações especiais de Wilas Freestyle (Futebol Freestyle) e Matheus JG BMX."
     posters={posterItems}
-    metaBadges={posterMetaBadges}
     judgesGroups={judgesGroups}
     surface="asfalto"
   />

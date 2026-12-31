@@ -28,10 +28,16 @@ export interface ArchiveGridItem {
 export interface Props {
   items: readonly ArchiveGridItem[];
   showYearBadge?: boolean;
+  showTypeLabel?: boolean;
   class?: string;
 }
 
-const { items, showYearBadge = true, class: className } = Astro.props;
+const {
+  items,
+  showYearBadge = true,
+  showTypeLabel = true,
+  class: className,
+} = Astro.props;
 
 interface PreparedArchiveItem extends ArchiveGridItem {
   lightboxSrc: string;
@@ -175,9 +181,11 @@ const preparedItems: PreparedArchiveItem[] = await Promise.all(
                 <span class="line-clamp-2 font-sans text-xs leading-snug font-bold text-algodao transition-colors group-hover:text-ouro sm:text-sm">
                   {item.title}
                 </span>
-                <span class="font-mono text-xs tracking-wider text-poeira uppercase">
-                  Foto
-                </span>
+                {showTypeLabel && (
+                  <span class="font-mono text-xs tracking-wider text-poeira uppercase">
+                    Foto
+                  </span>
+                )}
               </span>
             </button>
           ) : null}

@@ -70,14 +70,14 @@ const cleanUrlSchema = z
 export const assetImagePathSchema = z
   .string()
   .regex(
-    /^\.\.\/\.\.\/assets\/media\/(2017|2018|2019|2020)\/[A-Za-z0-9._-]+\.(jpg|jpeg|png|webp|avif)$/i,
+    /^\.\.\/\.\.\/assets\/media\/(2017|2018|2019|2020)\/(?:posters\/)?[A-Za-z0-9._-]+\.(jpg|jpeg|png|webp|avif)$/i,
     'Caminho de imagem deve apontar para ../../assets/media/<ano>/<arquivo>.'
   );
 
 export const publicVideoSrcSchema = z
   .string()
   .regex(
-    /^\/media\/(2018|2019)\/[A-Za-z0-9._-]+\.mp4$/,
+    /^\/media\/(2018|2019|2020)\/[A-Za-z0-9._-]+\.mp4$/,
     'videoSrc deve apontar para /media/<ano>/<arquivo>.mp4.'
   );
 

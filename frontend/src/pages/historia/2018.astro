@@ -15,9 +15,9 @@ import SectionWrapper from '@/components/ui/SectionWrapper.astro';
 import { IMAGE_PRESETS, getLightboxWidth } from '@/lib/image-presets';
 import { sortGalleryItems } from '@/lib/media-catalog';
 
-import freestepImg from '@/assets/media/2018/freestep.jpg';
-import freestep1Img from '@/assets/media/2018/freestep1.jpg';
-import breakingImg from '@/assets/media/2018/breaking.jpg';
+import freestepImg from '@/assets/media/2018/04.jpg';
+import freestep1Img from '@/assets/media/2018/05.jpg';
+import breakingImg from '@/assets/media/2018/01.jpg';
 import cartazImg from '@/assets/media/2018/cartaz-2018.jpg';
 
 const allEditions = (await getCollection('editions'))
@@ -63,7 +63,8 @@ const quickLinks = [
   { label: 'Playlist', href: '#playlist' },
   { label: 'Campeões', href: '#campeoes' },
   { label: 'Cartaz & Apoio', href: '#cartaz' },
-  { label: 'Galeria', href: '#galeria' },
+  { label: 'Fotos', href: '#fotos' },
+  { label: 'Vídeos', href: '#videos' },
 ] as const;
 
 const podiumCategories: readonly PodiumCategory[] = [
@@ -291,17 +292,9 @@ const supporters = [
   <PosterRelicSection
     id="cartaz"
     surface="asfalto"
-    eyebrow="Seção 04 • Relíquia do Acervo"
+    eyebrow="Relíquia do Acervo"
     heading="O Cartaz Oficial & Quem Apoiou o 2º Encontro Cultural de Ouro Branco - Alagoas"
-    intro="O cartaz oficial do 2º Encontro Cultural de Ouro Branco preserva em detalhes a dimensão que o evento ganhou em 2018: programação o dia inteiro (das 9h às 17h), entrada gratuita para a comunidade, disputas 1x1 com premiação em troféus, medalhas, brindes e dinheiro e uma bancada de jurados conectando Ouro Branco (AL), Inhapi (AL) e Arcoverde (PE)."
-    metaBadges={[
-      '9h às 17h',
-      'Entrada gratuita',
-      'Breaking',
-      'Batalha Kids',
-      'Football Freestyle',
-      'Free Step',
-    ]}
+    intro="O cartaz oficial do 2º Encontro Cultural de Ouro Branco preserva em detalhes a dimensão que o evento ganhou em 2018: programação o dia inteiro (das 9h às 17h), entrada gratuita para a comunidade, disputas 1x1 com premiação em troféus, medalhas, brindes e dinheiro nas modalidades Breaking, Batalha Kids, Football Freestyle e Free Step, e uma bancada de jurados conectando Ouro Branco (AL), Inhapi (AL) e Arcoverde (PE)."
     posters={[
       {
         id: 'story-2018-cartaz-oficial',

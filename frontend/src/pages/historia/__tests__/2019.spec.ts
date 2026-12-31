@@ -12,6 +12,7 @@ describe('SPEC 16 — Página /historia/2019 (3ª Edição)', () => {
   it('renderiza exatamente 1 <h1>, data 03 de fevereiro de 2019, subtítulo, YouTubeFacade e zero <iframe> inicial (R1, R2, I2)', async () => {
     const {
       getAllByRole,
+      getAllByText,
       getByRole,
       getByText,
       container,
@@ -32,7 +33,7 @@ describe('SPEC 16 — Página /historia/2019 (3ª Edição)', () => {
         '3º Encontro Cultural de Ouro Branco'
       );
 
-      expect(getByText('03 de fevereiro de 2019')).toBeTruthy();
+      expect(getAllByText(/03 de fevereiro de 2019/i).length).toBeGreaterThanOrEqual(1);
       expect(
         getByText('Novos horizontes apareceram: conexões estaduais')
       ).toBeTruthy();
@@ -180,25 +181,22 @@ describe('SPEC 16 — Página /historia/2019 (3ª Edição)', () => {
       expect(cartazText).toContain('Bboy Borracha');
       expect(cartazText).toContain('Bboy Joedson');
 
-      // Galeria com 18 registros (6 fotos + 12 vídeos) e filtro de tipo
-      const archiveItems = Array.from(
-        container.querySelectorAll<HTMLElement>('[data-archive-item]')
-      );
-      expect(archiveItems).toHaveLength(18);
+      // Seções separadas: #fotos (6 fotos) e #videos (12 vídeos) sem filtros/tags
+      expect(html).not.toMatch(/Cap[ií]tulo\s+0\d/i);
+      expect(container.querySelector('[data-archive-filters]')).toBeNull();
+      expect(container.querySelectorAll('[data-filter-group="type"]')).toHaveLength(0);
+      expect(container.querySelectorAll('[data-filter-group="tag"]')).toHaveLength(0);
+
+      const fotosSection = container.querySelector('#fotos');
+      const videosSection = container.querySelector('#videos');
+      expect(fotosSection).toBeTruthy();
+      expect(videosSection).toBeTruthy();
       expect(
-        archiveItems.filter((item) => item.dataset.type === 'image')
+        fotosSection?.querySelectorAll('[data-archive-item][data-type="image"]')
       ).toHaveLength(6);
       expect(
-        archiveItems.filter((item) => item.dataset.type === 'video')
+        videosSection?.querySelectorAll('[data-archive-item][data-type="video"]')
       ).toHaveLength(12);
-
-      for (const value of ['all', 'image', 'video']) {
-        expect(
-          container.querySelector(
-            `button[data-filter-group="type"][data-filter-value="${value}"]`
-          )
-        ).toBeTruthy();
-      }
 
       // Navegação entre anos e atalhos rápidos
       expect(container.querySelector('a[href="/historia/2018"]')).toBeTruthy();
@@ -208,10 +206,12 @@ describe('SPEC 16 — Página /historia/2019 (3ª Edição)', () => {
         '#playlist',
         '#podio',
         '#cartaz',
-        '#galeria',
+        '#fotos',
+        '#videos',
       ]) {
         expect(container.querySelector(`a[href="${anchor}"]`)).toBeTruthy();
       }
+      expect(container.querySelector('a[href="#galeria"]')).toBeNull();
 
       // Sem IDs duplicados no DOM
       const ids = Array.from(document.querySelectorAll('[id]')).map(

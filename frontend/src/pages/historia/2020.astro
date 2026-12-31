@@ -15,12 +15,12 @@ import PosterRelicSection, {
 import SectionWrapper from '@/components/ui/SectionWrapper.astro';
 import { sortEditionsDesc, sortGalleryItems } from '@/lib/media-catalog';
 
-import acervo06Img from '@/assets/media/2020/allstyle-1.jpg';
-import organizacaoImg from '@/assets/media/2020/organizacao.jpg';
-import acervo04Img from '@/assets/media/2020/dj-1.jpg';
-import acervo08Img from '@/assets/media/2020/breaking-1.jpg';
-import breaking2vs2Img from '@/assets/media/2020/breaking2vs2.jpg';
-import rap4Img from '@/assets/media/2020/rap4.jpg';
+import acervo06Img from '@/assets/media/2020/01.jpg';
+import organizacaoImg from '@/assets/media/2020/14.jpg';
+import acervo04Img from '@/assets/media/2020/11.jpg';
+import acervo08Img from '@/assets/media/2020/03.jpg';
+import breaking2vs2Img from '@/assets/media/2020/10.jpg';
+import rap4Img from '@/assets/media/2020/21.jpg';
 import cartazImg from '@/assets/media/2020/cartaz-2020.jpg';
 import programacaoImg from '@/assets/media/2020/programacao-2020.jpg';
 
@@ -46,7 +46,8 @@ const quickLinks = [
   { label: 'História', href: '#historia' },
   { label: 'Pódio', href: '#podio' },
   { label: 'Cartaz & Prog.', href: '#cartaz' },
-  { label: 'Galeria', href: '#galeria' },
+  { label: 'Fotos', href: '#fotos' },
+  { label: 'Vídeos', href: '#videos' },
 ] as const;
 
 const morningPhotos: readonly StoryPhoto[] = [
@@ -292,10 +293,9 @@ const judgesGroups: readonly JudgeGroup[] = [
   <PosterRelicSection
     id="cartaz"
     surface="asfalto"
-    eyebrow="Relíquia do Acervo • 2020"
+    eyebrow="Relíquia do Acervo"
     heading="Cartaz Oficial & Programação Completa"
-    intro="Com inscrições gratuitas e apoio da Prefeitura Municipal de Ouro Branco, o 4º Encontro Cultural de Ouro Branco - Alagoas apresentou sua estrutura mais completa até então, com programação contínua das 08h00 às 17h00."
-    metaBadges={['04/01/2020', 'Inscrições gratuitas', '08h00 às 17h00']}
+    intro="Com inscrições gratuitas e apoio da Prefeitura Municipal de Ouro Branco, o 4º Encontro Cultural de Ouro Branco - Alagoas apresentou em 04/01/2020 sua estrutura mais completa até então, com programação contínua das 08h00 às 17h00."
     posters={posters}
     scheduleItems={scheduleItems}
     officialDj="DJ Pytter"

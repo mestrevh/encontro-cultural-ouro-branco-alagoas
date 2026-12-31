@@ -123,26 +123,29 @@ describe('SPEC 14 — História Completa da 1ª Edição (2017)', () => {
     }
   });
 
-  it('exibe galeria com 16 fotos filtráveis por tema (sem filtro de tipo) e navegação para 2018', async () => {
-    const { container, getByRole, cleanup } = await renderAstro(Page2017, {
+  it('exibe seção #fotos com 14 fotos sem filtros/tags, sem seção #videos e navegação para 2018', async () => {
+    const { container, getByRole, html, cleanup } = await renderAstro(Page2017, {
       request: new Request(PAGE_URL),
     });
 
     try {
+      expect(html).not.toMatch(/Cap[ií]tulo\s+0\d/i);
+      expect(container.querySelector('[data-archive-filters]')).toBeNull();
+      expect(container.querySelector('#videos')).toBeNull();
+
+      const fotosSection = container.querySelector('#fotos');
+      expect(fotosSection).toBeTruthy();
+
       const archiveItems = Array.from(
-        container.querySelectorAll('[data-archive-item]')
+        fotosSection?.querySelectorAll('[data-archive-item]') ?? []
       );
-      expect(archiveItems).toHaveLength(16);
+      expect(archiveItems).toHaveLength(14);
       expect(
         archiveItems.every((item) => item.getAttribute('data-type') === 'image')
       ).toBe(true);
 
-      expect(
-        container.querySelectorAll('[data-filter-group="type"]')
-      ).toHaveLength(0);
-      expect(
-        container.querySelectorAll('[data-filter-group="tag"]').length
-      ).toBeGreaterThan(0);
+      expect(container.querySelectorAll('[data-filter-group="type"]')).toHaveLength(0);
+      expect(container.querySelectorAll('[data-filter-group="tag"]')).toHaveLength(0);
 
       const yearNav = container.querySelector(
         'nav[aria-label="Alternar edição por ano"]'
@@ -157,7 +160,8 @@ describe('SPEC 14 — História Completa da 1ª Edição (2017)', () => {
         'nav[aria-label="Atalhos desta edição"]'
       );
       expect(quickNav?.querySelector('a[href="#historia"]')).toBeTruthy();
-      expect(quickNav?.querySelector('a[href="#galeria"]')).toBeTruthy();
+      expect(quickNav?.querySelector('a[href="#fotos"]')).toBeTruthy();
+      expect(quickNav?.querySelector('a[href="#galeria"]')).toBeNull();
 
       const shareButton = getByRole('button', { name: /Compartilhar edição/i });
       expect(shareButton).toBeTruthy();
