@@ -15,12 +15,9 @@ import PosterRelicSection, {
 import SectionWrapper from '@/components/ui/SectionWrapper.astro';
 import { sortEditionsDesc, sortGalleryItems } from '@/lib/media-catalog';
 
-import acervo06Img from '@/assets/media/2020/01.jpg';
-import organizacaoImg from '@/assets/media/2020/13.jpg';
-import acervo04Img from '@/assets/media/2020/10.jpg';
-import acervo08Img from '@/assets/media/2020/03.jpg';
-import breaking2vs2Img from '@/assets/media/2020/09.jpg';
-import rap4Img from '@/assets/media/2020/19.jpg';
+import momento1Img from '@/assets/media/2020/45.jpg';
+import momento2Img from '@/assets/media/2020/61.jpg';
+import momento3Img from '@/assets/media/2020/48.jpg';
 import cartazImg from '@/assets/media/2020/cartaz-2020.jpg';
 import programacaoImg from '@/assets/media/2020/programacao-2020.jpg';
 
@@ -52,22 +49,12 @@ const quickLinks = [
 
 const morningPhotos: readonly StoryPhoto[] = [
   {
-    id: 'story-2020-manha-workshop',
-    image: acervo06Img,
-    alt: 'Participantes reunidos durante aula e vivência de dança na manhã do 4º Encontro Cultural de Ouro Branco - Alagoas em 2020',
-    title: 'Workshops & Dança na Quadra (2020)',
+    id: 'story-2020-manha-workshops',
+    image: momento1Img,
+    alt: 'Participantes reunidos em roda na quadra durante os workshops e showcases da manhã do 4º Encontro Cultural de Ouro Branco (2020)',
+    title: 'Showcases & Workshops na Quadra (2020)',
     caption:
-      'Momentos de workshop, aprendizado e troca cultural na Quadra Poliesportiva durante a manhã do 4º Encontro Cultural de Ouro Branco - Alagoas (2020)',
-    credits: 'Acervo Encontro Cultural de Ouro Branco - Alagoas',
-    year: 2020,
-  },
-  {
-    id: 'story-2020-manha-organizacao',
-    image: organizacaoImg,
-    alt: 'Organização e troca cultural entre participantes na Quadra Poliesportiva de Ouro Branco em 2020',
-    title: 'Organização & Showcases da Manhã (2020)',
-    caption:
-      'Acolhimento das crews, showcases e oficinas gratuitas conduzidas na abertura do 4º Encontro Cultural de Ouro Branco - Alagoas (2020)',
+      'Roda de formação e troca cultural durante a manhã do 4º Encontro Cultural de Ouro Branco - Alagoas (2020)',
     credits: 'Acervo Encontro Cultural de Ouro Branco - Alagoas',
     year: 2020,
   },
@@ -75,32 +62,12 @@ const morningPhotos: readonly StoryPhoto[] = [
 
 const afternoonPhotos: readonly StoryPhoto[] = [
   {
-    id: 'story-2020-tarde-dj',
-    image: acervo04Img,
-    alt: 'DJ Pytter comandando as pick-ups na quadra durante o 4º Encontro Cultural de Ouro Branco - Alagoas em 2020',
-    title: 'DJ Pytter no Comando (2020)',
+    id: 'story-2020-tarde-batalhas',
+    image: momento2Img,
+    alt: 'Dançarinos e B-Boys reunidos na quadra durante as batalhas da tarde no 4º Encontro Cultural de Ouro Branco (2020)',
+    title: 'Batalhas de Breaking, All Style & Rimas (2020)',
     caption:
-      'DJ Pytter conduzindo o som ao vivo na quadra durante as batalhas do 4º Encontro Cultural de Ouro Branco - Alagoas (2020)',
-    credits: 'Acervo Encontro Cultural de Ouro Branco - Alagoas',
-    year: 2020,
-  },
-  {
-    id: 'story-2020-tarde-breaking',
-    image: acervo08Img,
-    alt: 'Bboy em ação durante as batalhas de Breaking na tarde do 4º Encontro Cultural de Ouro Branco - Alagoas em 2020',
-    title: 'Breaking em Ação (2020)',
-    caption:
-      'Energia das disputas de Breaking 1vs1 e 2vs2 na Quadra Poliesportiva em Ouro Branco',
-    credits: 'Acervo Encontro Cultural de Ouro Branco - Alagoas',
-    year: 2020,
-  },
-  {
-    id: 'story-2020-tarde-2vs2',
-    image: breaking2vs2Img,
-    alt: 'Disputa de Breaking 2vs2 cercada pelo público na quadra durante o 4º Encontro Cultural de Ouro Branco - Alagoas em 2020',
-    title: 'Batalhas 2vs2, All Style & Rimas (2020)',
-    caption:
-      'Tarde marcada pelo Breaking 1vs1 e 2vs2, estreia do All Style Dance e Cypher de MC’s',
+      'Tarde comandada por DJ Pytter com batalhas de Breaking 1vs1, 2vs2, All Style Dance e Cypher de MC’s',
     credits: 'Acervo Encontro Cultural de Ouro Branco - Alagoas',
     year: 2020,
   },
@@ -109,11 +76,11 @@ const afternoonPhotos: readonly StoryPhoto[] = [
 const closingPhotos: readonly StoryPhoto[] = [
   {
     id: 'story-2020-encerramento-praca',
-    image: rap4Img,
-    alt: 'Participantes do Rap, All Style Dance e Breaking reunidos à noite na praça no encerramento do 4º Encontro Cultural de Ouro Branco - Alagoas em 2020',
+    image: momento3Img,
+    alt: 'Premiados com suas placas e troféus reunidos à noite na praça no encerramento do 4º Encontro Cultural de Ouro Branco (2020)',
     title: 'Encerramento na Praça (2020)',
     caption:
-      'Participantes do Rap, All Style Dance e Breaking reunidos à noite na praça no encerramento do 4º Encontro Cultural de Ouro Branco - Alagoas (2020)',
+      'Celebração noturna na praça reunindo participantes do Rap, All Style Dance e Breaking (2020)',
     credits: 'Acervo Encontro Cultural de Ouro Branco - Alagoas',
     year: 2020,
   },
@@ -148,7 +115,8 @@ const posters: readonly PosterRelicItem[] = [
     title: 'Cartaz Oficial — 4º Encontro Cultural de Ouro Branco - Alagoas (2020)',
     caption:
       'Cartaz oficial do 4º Encontro Cultural de Ouro Branco (04 de janeiro de 2020)',
-    credits: 'Acervo Encontro Cultural de Ouro Branco - Alagoas (Instagram @encontro_cultural_ob)',
+    credits:
+      'Acervo Encontro Cultural de Ouro Branco - Alagoas (Instagram @encontro_cultural_ob)',
     instagramUrl: 'https://www.instagram.com/p/B5AWis8BbKE/',
     year: 2020,
   },
@@ -156,10 +124,12 @@ const posters: readonly PosterRelicItem[] = [
     id: 'story-2020-programacao-oficial',
     image: programacaoImg,
     alt: 'Arte da programação oficial do 4º Encontro Cultural de Ouro Branco com horários de 08h00 às 17h00',
-    title: 'Programação Oficial — 4º Encontro Cultural de Ouro Branco - Alagoas (2020)',
+    title:
+      'Programação Oficial — 4º Encontro Cultural de Ouro Branco - Alagoas (2020)',
     caption:
       'Grade de programação oficial das 08h00 às 17h00 do 4º Encontro Cultural de Ouro Branco (2020)',
-    credits: 'Acervo Encontro Cultural de Ouro Branco - Alagoas (Instagram @encontro_cultural_ob)',
+    credits:
+      'Acervo Encontro Cultural de Ouro Branco - Alagoas (Instagram @encontro_cultural_ob)',
     instagramUrl: 'https://www.instagram.com/p/B5EioIqBsDQ/',
     year: 2020,
   },
@@ -225,17 +195,17 @@ const judgesGroups: readonly JudgeGroup[] = [
     <div class="flex flex-col gap-6 sm:gap-8">
       <div class="space-y-2">
         <p class="font-mono text-xs font-bold tracking-widest text-ouro uppercase">
-          Narrativa em 3 Momentos
+          Narrativa Cronológica • 3 Momentos
         </p>
         <h2
           id="historia-2020-heading"
           class="font-display text-3xl leading-[0.95] font-black tracking-tight text-algodao uppercase sm:text-4xl lg:text-5xl"
         >
-          Como foi a maior edição do Encontro Cultural de Ouro Branco - Alagoas
+          Como foi a quarta edição
         </h2>
         <p class="max-w-3xl text-sm leading-relaxed text-poeira sm:text-base">
-          Do aprendizado nas oficinas da manhã ao encerramento coletivo na praça,
-          o 4º Encontro Cultural consolidou a força do Hip Hop no Sertão Alagoano.
+          Da manhã de oficinas gratuitas às batalhas comandadas por DJ Pytter e
+          ao encerramento na praça.
         </p>
       </div>
 
@@ -244,11 +214,10 @@ const judgesGroups: readonly JudgeGroup[] = [
           id="momento-manha"
           stepLabel="1º Momento"
           timeLabel="Manhã"
-          title="Aprendizado, Showcases & Workshops"
-          layout="lado_a_lado"
+          title="Showcases & Workshops"
+          layout="destaque"
           paragraphs={[
-            "Logo pela manhã, na Quadra Poliesportiva de Ouro Branco, o 4º Encontro Cultural de Ouro Branco - Alagoas abriu espaço para a formação e troca de conhecimento. Além da cypher inicial e dos showcases (Football Freestyle, Os Loopers, Tripulação D'Browns e Ouro Free Dancers), todos os presentes tiveram a oportunidade de aprender na prática com dois workshops marcantes.",
-            'Os momentos formativos reuniram FitDance, conduzido por Isadora Mendes, e Breaking, ministrado por RafaBreak — fortalecendo a base técnica e comunitária da cena local.',
+            'A manhã abriu com cypher e showcases das crews convidadas, seguida pelos workshops gratuitos de FitDance (Isadora Mendes) e Breaking (RafaBreak).',
           ]}
           photos={morningPhotos}
         />
@@ -257,11 +226,10 @@ const judgesGroups: readonly JudgeGroup[] = [
           id="momento-tarde"
           stepLabel="2º Momento"
           timeLabel="Tarde"
-          title="DJ Pytter no Comando, Batalhas de Breaking, All Style & Rimas"
-          layout="galeria"
+          title="DJ Pytter, Batalhas & Rimas"
+          layout="lado_a_lado"
           paragraphs={[
-            'Após a pausa do meio-dia, DJ Pytter assumiu o som e embalou a tarde mais disputada da história do encontro, fortalecendo as conexões entre crews e público.',
-            "A quadra recebeu as batalhas de Breaking 1vs1 e 2vs2, a estreia das disputas de All Style Dance (1vs1) e as batalhas de rima (Cypher de MC's) — elevando o nível artístico e consolidando a força da cultura Hip Hop no Sertão Alagoano.",
+            "Com DJ Pytter no comando das pick-ups, a tarde reuniu as disputas de Breaking 1vs1 e 2vs2, a estreia do All Style Dance e as batalhas de rima na Cypher de MC's.",
           ]}
           photos={afternoonPhotos}
         />
@@ -273,8 +241,7 @@ const judgesGroups: readonly JudgeGroup[] = [
           title="Rap, All Style & Celebração Coletiva"
           layout="destaque"
           paragraphs={[
-            'Quando o dia na quadra chegou ao fim, a energia do 4º Encontro Cultural de Ouro Branco - Alagoas ganhou as ruas e terminou na praça de Ouro Branco.',
-            'Reunindo participantes do Rap, do All Style Dance e do Breaking com seus troféus em mãos, o encerramento à noite fechou a quarta edição com motivação, irmandade e dança a céu aberto.',
+            'À noite, o público e os competidores do Rap, All Style Dance e Breaking seguiram para a praça de Ouro Branco, encerrando a maior edição até então.',
           ]}
           photos={closingPhotos}
         />
@@ -286,7 +253,7 @@ const judgesGroups: readonly JudgeGroup[] = [
     id="podio"
     surface="pedra"
     heading="Campeões & Pódio Oficial (2020)"
-    subheading="Classificação oficial das três modalidades disputadas no 4º Encontro Cultural de Ouro Branco."
+    subheading="Classificação oficial das três modalidades disputadas em 04 de janeiro de 2020."
     categories={podiumCategories}
   />
 
@@ -295,7 +262,7 @@ const judgesGroups: readonly JudgeGroup[] = [
     surface="asfalto"
     eyebrow="Relíquia do Acervo"
     heading="Cartaz Oficial & Programação Completa"
-    intro="Com inscrições gratuitas e apoio da Prefeitura Municipal de Ouro Branco, o 4º Encontro Cultural de Ouro Branco - Alagoas apresentou em 04/01/2020 sua estrutura mais completa até então, com programação contínua das 08h00 às 17h00."
+    intro="Com inscrições gratuitas e apoio da Prefeitura Municipal de Ouro Branco, a 4ª Edição contou com grade contínua das 08h00 às 17h00."
     posters={posters}
     scheduleItems={scheduleItems}
     officialDj="DJ Pytter"

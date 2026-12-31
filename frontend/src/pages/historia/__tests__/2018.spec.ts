@@ -79,6 +79,14 @@ describe('SPEC 15 — Página /historia/2018 (2ª Edição)', () => {
       expect(ytFacade?.getAttribute('data-youtube-playlist-id')).toBe(
         EXPECTED_PLAYLIST_ID
       );
+      expect(container.querySelector('#playlist')).toBeNull();
+      expect(container.querySelector('a[href="#playlist"]')).toBeNull();
+
+      const historiaSection = container.querySelector('#historia');
+      expect(historiaSection).not.toBeNull();
+      expect(
+        Boolean(ytFacade!.compareDocumentPosition(historiaSection!) & 4)
+      ).toBe(true);
 
       const ytLink = getByRole('link', { name: /Abrir playlist no YouTube/i });
       expect(ytLink.getAttribute('href')).toBe(EXPECTED_PLAYLIST_URL);
@@ -94,14 +102,16 @@ describe('SPEC 15 — Página /historia/2018 (2ª Edição)', () => {
     }
   });
 
-  it('T2: apresenta 3 momentos cronológicos em ordem, 2 VideoFacade no 2º momento e campeões registrados', async () => {
+  it('T2: apresenta 3 momentos cronológicos em ordem com 1 foto cada, ZERO vídeos embutidos em #historia e campeões registrados', async () => {
     const { container, cleanup } = await renderAstro(Page2018, {
       request: new Request('https://encontroculturalob.com.br/historia/2018'),
     });
 
     try {
+      const historiaSection = container.querySelector('#historia');
+      expect(historiaSection).not.toBeNull();
       const chapters = Array.from(
-        container.querySelectorAll('[data-story-chapter]')
+        historiaSection!.querySelectorAll('[data-story-chapter]')
       );
       expect(chapters).toHaveLength(3);
 
@@ -111,8 +121,11 @@ describe('SPEC 15 — Página /historia/2018 (2ª Edição)', () => {
       expect(firstText).toMatch(/1ª Meet Up de Free Step/i);
       expect(firstText).toMatch(/8 participantes/i);
       expect(firstText).toContain('Devanio Soares');
+      expect(
+        chapters[0].querySelectorAll('[data-story-media][data-type="image"]')
+      ).toHaveLength(1);
 
-      // 2º Momento (Tarde) com 2 VideoFacade embutidos via [data-story-media]
+      // 2º Momento (Tarde) — apenas 1 foto, sem vídeos embutidos (vídeos ficam em #videos)
       const secondText = chapters[1].textContent ?? '';
       expect(secondText).toMatch(/Tarde/i);
       expect(secondText).toMatch(/Breaking 1vs1/i);
@@ -120,21 +133,28 @@ describe('SPEC 15 — Página /historia/2018 (2ª Edição)', () => {
       expect(secondText).toContain('João Elmir');
       expect(secondText).toMatch(/Inhapi/i);
       expect(secondText).toMatch(/Pernambuco/i);
-
-      const storyVideoWrappers = chapters[1].querySelectorAll(
-        '[data-story-media][data-type="video"]'
-      );
-      expect(storyVideoWrappers).toHaveLength(2);
-      const storyVideoFacades = chapters[1].querySelectorAll(
-        '[data-story-media] button[data-video-facade]'
-      );
-      expect(storyVideoFacades).toHaveLength(2);
+      expect(
+        chapters[1].querySelectorAll('[data-story-media][data-type="image"]')
+      ).toHaveLength(1);
 
       // 3º Momento (Encerramento)
       const thirdText = chapters[2].textContent ?? '';
       expect(thirdText).toMatch(/Encerramento/i);
       expect(thirdText).toMatch(/cypher/i);
       expect(thirdText).toMatch(/duas equipes/i);
+      expect(
+        chapters[2].querySelectorAll('[data-story-media][data-type="image"]')
+      ).toHaveLength(1);
+
+      expect(
+        historiaSection!.querySelectorAll('[data-story-media][data-type="image"]')
+      ).toHaveLength(3);
+      expect(
+        historiaSection!.querySelectorAll('[data-story-media][data-type="video"]')
+      ).toHaveLength(0);
+      expect(
+        historiaSection!.querySelectorAll('button[data-video-facade]')
+      ).toHaveLength(0);
 
       // Seção #campeoes
       const campeoesSection = container.querySelector('#campeoes');

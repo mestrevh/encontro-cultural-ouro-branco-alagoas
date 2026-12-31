@@ -57,25 +57,27 @@ describe('SPEC 17 — História Completa da 4ª Edição (2020)', () => {
     }
   });
 
-  it('renderiza os 3 momentos cronológicos na ordem oficial (Manhã, Tarde, Encerramento na Praça)', async () => {
+  it('renderiza os 3 momentos cronológicos na ordem oficial (Manhã, Tarde, Encerramento na Praça) com 1 foto cada e zero vídeos embutidos', async () => {
     const { container, cleanup } = await renderAstro(Page2020, {
       request: new Request(PAGE_URL),
     });
 
     try {
-      const chapters = container.querySelectorAll('[data-story-chapter]');
+      const historiaSection = container.querySelector('#historia');
+      expect(historiaSection).not.toBeNull();
+      const chapters = historiaSection!.querySelectorAll('[data-story-chapter]');
       expect(chapters).toHaveLength(3);
 
       const morning = chapters[0].textContent ?? '';
       expect(morning).toMatch(/Manh[ãa]/i);
-      expect(morning).toContain('Football Freestyle');
-      expect(morning).toContain('Os Loopers');
-      expect(morning).toContain("Tripulação D'Browns");
-      expect(morning).toContain('Ouro Free Dancers');
+      expect(morning).toMatch(/showcases/i);
       expect(morning).toContain('FitDance');
       expect(morning).toContain('Isadora Mendes');
       expect(morning).toContain('Breaking');
       expect(morning).toContain('RafaBreak');
+      expect(
+        chapters[0].querySelectorAll('[data-story-media][data-type="image"]')
+      ).toHaveLength(1);
 
       const afternoon = chapters[1].textContent ?? '';
       expect(afternoon).toMatch(/Tarde/i);
@@ -85,12 +87,25 @@ describe('SPEC 17 — História Completa da 4ª Edição (2020)', () => {
       expect(afternoon).toContain('All Style Dance');
       expect(afternoon).toMatch(/batalhas de rima/i);
       expect(afternoon).toContain("Cypher de MC's");
+      expect(
+        chapters[1].querySelectorAll('[data-story-media][data-type="image"]')
+      ).toHaveLength(1);
 
       const closing = chapters[2].textContent ?? '';
       expect(closing).toMatch(/Pra[çc]a/i);
       expect(closing).toContain('Rap');
       expect(closing).toContain('All Style');
       expect(closing).toContain('Breaking');
+      expect(
+        chapters[2].querySelectorAll('[data-story-media][data-type="image"]')
+      ).toHaveLength(1);
+
+      expect(
+        historiaSection!.querySelectorAll('[data-story-media][data-type="image"]')
+      ).toHaveLength(3);
+      expect(
+        historiaSection!.querySelectorAll('button[data-video-facade]')
+      ).toHaveLength(0);
     } finally {
       await cleanup();
     }
@@ -158,6 +173,10 @@ describe('SPEC 17 — História Completa da 4ª Edição (2020)', () => {
         expect(posterText).toContain(slot);
       }
 
+      expect(posterText).toContain('Football Freestyle');
+      expect(posterText).toContain('Os Loopers');
+      expect(posterText).toContain("Tripulação D'Browns");
+      expect(posterText).toContain('Ouro Free Dancers');
       expect(posterText).toContain('DJ Pytter');
       expect(posterText).toContain('Prefeitura Municipal de Ouro Branco');
       expect(posterText).toContain('Junior GS');

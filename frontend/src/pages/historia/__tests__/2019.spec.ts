@@ -56,6 +56,14 @@ describe('SPEC 16 — Página /historia/2019 (3ª Edição)', () => {
         `[data-youtube-facade][data-youtube-playlist-id="${PLAYLIST_ID}"]`
       );
       expect(playlistFacade).toBeTruthy();
+      expect(container.querySelector('#playlist')).toBeNull();
+      expect(container.querySelector('a[href="#playlist"]')).toBeNull();
+
+      const historiaSection = container.querySelector('#historia');
+      expect(historiaSection).toBeTruthy();
+      expect(
+        Boolean(playlistFacade!.compareDocumentPosition(historiaSection!) & 4)
+      ).toBe(true);
 
       const playlistLink = playlistFacade?.querySelector<HTMLAnchorElement>(
         `a[href="${PLAYLIST_URL}"]`
@@ -72,14 +80,16 @@ describe('SPEC 16 — Página /historia/2019 (3ª Edição)', () => {
     }
   });
 
-  it('renderiza os 3 momentos cronológicos com VideoFacade no 2º momento e os 3 pódios oficiais completos (R3, R4, E1, I2)', async () => {
+  it('renderiza os 3 momentos cronológicos com 1 foto cada, ZERO vídeos embutidos em #historia e os 3 pódios oficiais completos (R3, R4, E1, I2)', async () => {
     const { container, cleanup } = await renderAstro(Page2019, {
       request: new Request(PAGE_URL),
     });
 
     try {
+      const historiaSection = container.querySelector('#historia');
+      expect(historiaSection).toBeTruthy();
       const chapters = Array.from(
-        container.querySelectorAll<HTMLElement>('[data-story-chapter]')
+        historiaSection!.querySelectorAll<HTMLElement>('[data-story-chapter]')
       );
       expect(chapters).toHaveLength(3);
 
@@ -89,24 +99,19 @@ describe('SPEC 16 — Página /historia/2019 (3ª Edição)', () => {
       expect(chapters[0].textContent).toMatch(/Sergipe/i);
       expect(chapters[0].textContent).toMatch(/Wilas Freestyle/i);
       expect(chapters[0].textContent).toMatch(/Devanio Soares/i);
+      expect(
+        chapters[0].querySelectorAll('[data-story-media][data-type="image"]')
+      ).toHaveLength(1);
 
-      // 2º Momento (Tarde) com vídeos embutidos sob demanda
+      // 2º Momento (Tarde) — apenas 1 foto, sem vídeos embutidos (vídeos ficam em #videos)
       expect(chapters[1].textContent).toMatch(/Tarde/i);
       expect(chapters[1].textContent).toMatch(/Breaking/i);
       expect(chapters[1].textContent).toMatch(/1vs1/i);
       expect(chapters[1].textContent).toMatch(/2vs2/i);
       expect(chapters[1].textContent).toMatch(/cypher/i);
-
-      const storyVideoWrappers = Array.from(
-        chapters[1].querySelectorAll<HTMLElement>('[data-story-media]')
-      );
-      expect(storyVideoWrappers).toHaveLength(3);
-      for (const wrapper of storyVideoWrappers) {
-        expect(
-          wrapper.querySelector('button[data-video-facade]')
-        ).toBeTruthy();
-      }
-      expect(chapters[1].querySelectorAll('video')).toHaveLength(0);
+      expect(
+        chapters[1].querySelectorAll('[data-story-media][data-type="image"]')
+      ).toHaveLength(1);
 
       // 3º Momento (Encerramento)
       expect(chapters[2].textContent).toMatch(/Encerramento/i);
@@ -114,6 +119,19 @@ describe('SPEC 16 — Página /historia/2019 (3ª Edição)', () => {
         /[uú]nica representante do Rap/i
       );
       expect(chapters[2].textContent).toMatch(/trof[eé]u comemorativo/i);
+      expect(
+        chapters[2].querySelectorAll('[data-story-media][data-type="image"]')
+      ).toHaveLength(1);
+
+      expect(
+        historiaSection!.querySelectorAll('[data-story-media][data-type="image"]')
+      ).toHaveLength(3);
+      expect(
+        historiaSection!.querySelectorAll('[data-story-media][data-type="video"]')
+      ).toHaveLength(0);
+      expect(
+        historiaSection!.querySelectorAll('button[data-video-facade]')
+      ).toHaveLength(0);
 
       // Seção #podio com os 3 pódios completos
       const podiumSection = container.querySelector('#podio');
@@ -203,7 +221,6 @@ describe('SPEC 16 — Página /historia/2019 (3ª Edição)', () => {
       expect(container.querySelector('a[href="/historia/2020"]')).toBeTruthy();
       for (const anchor of [
         '#historia',
-        '#playlist',
         '#podio',
         '#cartaz',
         '#fotos',
@@ -211,6 +228,7 @@ describe('SPEC 16 — Página /historia/2019 (3ª Edição)', () => {
       ]) {
         expect(container.querySelector(`a[href="${anchor}"]`)).toBeTruthy();
       }
+      expect(container.querySelector('a[href="#playlist"]')).toBeNull();
       expect(container.querySelector('a[href="#galeria"]')).toBeNull();
 
       // Sem IDs duplicados no DOM

@@ -1,6 +1,5 @@
 ---
 import { getCollection } from 'astro:content';
-import { getImage } from 'astro:assets';
 import EditionShell from '@/components/historia/EditionShell.astro';
 import PodiumGrid, {
   type PodiumCategory,
@@ -10,14 +9,12 @@ import PosterRelicSection, {
 } from '@/components/historia/PosterRelicSection.astro';
 import StoryChapterCard from '@/components/historia/StoryChapterCard.astro';
 import YouTubeFacade from '@/components/historia/YouTubeFacade.astro';
-import VideoFacade from '@/components/media/VideoFacade.astro';
 import SectionWrapper from '@/components/ui/SectionWrapper.astro';
-import { IMAGE_PRESETS, getLightboxWidth } from '@/lib/image-presets';
 import { sortGalleryItems } from '@/lib/media-catalog';
 
-import freestepImg from '@/assets/media/2018/04.jpg';
-import freestep1Img from '@/assets/media/2018/05.jpg';
-import breakingImg from '@/assets/media/2018/01.jpg';
+import momento1Img from '@/assets/media/2018/05.jpg';
+import momento2Img from '@/assets/media/2018/03.jpg';
+import momento3Img from '@/assets/media/2018/06.jpg';
 import cartazImg from '@/assets/media/2018/cartaz-2018.jpg';
 
 const allEditions = (await getCollection('editions'))
@@ -39,28 +36,8 @@ const editionItems = sortGalleryItems(
     .filter((item) => item.year === 2018)
 );
 
-const videoItems = await Promise.all(
-  editionItems
-    .filter(
-      (item) => item.type === 'video' && item.videoSrc && item.posterImage
-    )
-    .map(async (vid) => {
-      const optimizedPoster = await getImage({
-        src: vid.posterImage!,
-        format: IMAGE_PRESETS.lightbox.format,
-        width: getLightboxWidth(vid.posterImage!.width, 960),
-        quality: IMAGE_PRESETS.poster.quality,
-      });
-      return {
-        ...vid,
-        lightboxPosterSrc: optimizedPoster.src,
-      };
-    })
-);
-
 const quickLinks = [
   { label: 'História', href: '#historia' },
-  { label: 'Playlist', href: '#playlist' },
   { label: 'Campeões', href: '#campeoes' },
   { label: 'Cartaz & Apoio', href: '#cartaz' },
   { label: 'Fotos', href: '#fotos' },
@@ -125,44 +102,21 @@ const supporters = [
   quickLinks={quickLinks}
   nextHookLabel="Gancho para 2019"
   nextHookText={edition.nextEditionHook}
+  heroMediaMode="custom"
 >
-  <SectionWrapper
-    id="playlist"
-    surface="pedra"
-    bordered
-    ariaLabelledby="playlist-heading"
-    class="scroll-mt-20 py-10 sm:py-12"
-  >
-    <div class="flex flex-col gap-5 sm:gap-6">
-      <div class="space-y-2">
-        <p class="font-mono text-xs font-bold tracking-widest text-ouro uppercase">
-          Arquivo em Vídeo • YouTube
-        </p>
-        <h2
-          id="playlist-heading"
-          class="font-display text-3xl leading-[0.95] font-black tracking-tight text-algodao uppercase sm:text-4xl lg:text-5xl"
-        >
-          1ª Meet Up de Free Step
-        </h2>
-        <p class="max-w-3xl text-sm leading-relaxed text-algodao/90 sm:text-base">
-          Reviva a playlist oficial da primeira Meet Up de Free Step de Ouro
-          Branco - AL. O player carrega apenas quando você tocar, economizando
-          dados móveis no 4G.
-        </p>
-      </div>
-
-      <YouTubeFacade
-        title="Meet Up de Free Step — 2º Encontro Cultural de Ouro Branco - Alagoas (Playlist Oficial)"
-        description="Playlist oficial da 1ª Meet Up de Free Step de Ouro Branco - AL realizada durante a manhã da 2ª Edição em agosto de 2018."
-        playlistId="PLYfD2v0csARw"
-        youtubeUrl="https://youtube.com/playlist?list=PLYfD2v0csARw&si=1CAu_Zu763GjxVEv"
-        posterImage={freestep1Img}
-        posterAlt="Participantes e premiados da 1ª Meet Up de Free Step na quadra do 2º Encontro Cultural de Ouro Branco em 2018"
-        badgeLabel="Playlist Oficial"
-        ctaLabel="Abrir playlist no YouTube"
-      />
-    </div>
-  </SectionWrapper>
+  <div slot="hero-media" class="w-full">
+    <YouTubeFacade
+      title="Meet Up de Free Step — 2º Encontro Cultural de Ouro Branco - Alagoas (Playlist Oficial)"
+      description="Playlist oficial da 1ª Meet Up de Free Step de Ouro Branco - AL realizada na manhã da 2ª Edição em agosto de 2018."
+      playlistId="PLYfD2v0csARw"
+      youtubeUrl="https://youtube.com/playlist?list=PLYfD2v0csARw&si=1CAu_Zu763GjxVEv"
+      posterImage={momento1Img}
+      posterAlt="Participantes e premiados da 1ª Meet Up de Free Step na quadra do 2º Encontro Cultural de Ouro Branco em 2018"
+      badgeLabel="Playlist Oficial • 2018"
+      ctaLabel="Abrir playlist no YouTube"
+      eager={true}
+    />
+  </div>
 
   <SectionWrapper
     id="historia"
@@ -174,17 +128,17 @@ const supporters = [
     <div class="flex flex-col gap-6 sm:gap-8">
       <div class="space-y-2">
         <p class="font-mono text-xs font-bold tracking-widest text-ouro uppercase">
-          Linha do Tempo do Dia • 3 Momentos
+          Narrativa Cronológica • 3 Momentos
         </p>
         <h2
           id="historia-heading"
           class="font-display text-3xl leading-[0.95] font-black tracking-tight text-algodao uppercase sm:text-4xl lg:text-5xl"
         >
-          Como foi o 2º Encontro Cultural
+          Como foi a segunda edição
         </h2>
         <p class="max-w-3xl text-sm leading-relaxed text-poeira sm:text-base">
-          Da manhã de Free Step às batalhas regionais de Breaking e à cypher de
-          encerramento na Quadra Poliesportiva de Ouro Branco.
+          Da manhã de Free Step às primeiras batalhas regionais de Breaking e à
+          cypher de encerramento.
         </p>
       </div>
 
@@ -193,19 +147,19 @@ const supporters = [
           id="momento-01-manha"
           stepLabel="1º Momento"
           timeLabel="Manhã"
-          title="A 1ª Meet Up de Free Step de Ouro Branco"
+          title="1ª Meet Up de Free Step"
           paragraphs={[
-            'A segunda edição ficou marcada pelo início das tradicionais batalhas e rachas do Encontro Cultural. Logo na parte da manhã, a Quadra Poliesportiva recebeu a 1ª Meet Up de Free Step de Ouro Branco - AL, reunindo 8 participantes em disputas que deram o tom competitivo, celebraram a evolução da cena local de Free Step e consagraram Devanio Soares como campeão.',
+            'A manhã abriu o formato competitivo do evento com a 1ª Meet Up de Free Step de Ouro Branco, reunindo 8 participantes em disputas acirradas que consagraram Devanio Soares como campeão.',
           ]}
-          layout="lado_a_lado"
+          layout="destaque"
           photos={[
             {
-              id: 'story-2018-freestep-premiacao',
-              image: freestepImg,
-              alt: 'Premiação da 1ª Meet Up de Free Step no 2º Encontro Cultural de Ouro Branco (2018), com destaque para o campeão Devanio Soares',
-              title: 'Premiação da 1ª Meet Up de Free Step (2018)',
+              id: 'story-2018-freestep-quadra',
+              image: momento1Img,
+              alt: 'Premiados e participantes da 1ª Meet Up de Free Step reunidos na quadra do 2º Encontro Cultural de Ouro Branco em 2018',
+              title: 'Premiados da 1ª Meet Up de Free Step (2018)',
               caption:
-                'Premiação da 1ª Meet Up de Free Step no 2º Encontro Cultural de Ouro Branco (2018), com destaque para o campeão Devanio Soares.',
+                'Participantes e premiados da 1ª Meet Up de Free Step na quadra — 2º Encontro Cultural de Ouro Branco (2018)',
               credits: 'Acervo Encontro Cultural de Ouro Branco - Alagoas',
               year: 2018,
             },
@@ -216,62 +170,42 @@ const supporters = [
           id="momento-02-tarde"
           stepLabel="2º Momento"
           timeLabel="Tarde"
-          title="Batalhas de Breaking 1vs1 e Kids + Chegada de Outras Regiões"
+          title="Batalhas de Breaking 1vs1 e Kids & Intercâmbio Regional"
           paragraphs={[
-            'Na parte da tarde, o centro da quadra foi tomado pelas batalhas de Breaking, com disputas nas modalidades Breaking 1vs1 — vencida por João Elmir — e Kids. Pela primeira vez na história do Encontro Cultural de Ouro Branco - Alagoas, o encontro ultrapassou as fronteiras do município, recebendo B-Boys convidados de outras regiões — como Inhapi (AL) e Pernambuco — e elevando o nível técnico e a troca cultural na roda.',
+            'À tarde estrearam as batalhas oficiais de Breaking 1vs1 — com vitória de João Elmir — e Kids, recebendo pela primeira vez B-Boys convidados de Inhapi (AL) e Pernambuco na roda.',
           ]}
-          layout="destaque"
-        >
-          <div slot="media" class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          layout="lado_a_lado"
+          photos={[
             {
-              videoItems.map((vid) => (
-                <div
-                  data-story-media=""
-                  data-media-id={`story-${vid.id}`}
-                  data-type="video"
-                  data-year="2018"
-                  data-media-year="2018"
-                  data-lightbox-src={vid.videoSrc}
-                  data-lightbox-poster={vid.lightboxPosterSrc}
-                  data-media-title={vid.title}
-                  data-media-alt={vid.alt}
-                  data-media-caption={vid.caption}
-                  data-media-credits={vid.credits}
-                  data-media-instagram={vid.instagramUrl}
-                >
-                  <VideoFacade
-                    id={`story-${vid.id}`}
-                    videoSrc={vid.videoSrc!}
-                    posterImage={vid.posterImage!}
-                    title={vid.title}
-                    alt={vid.alt}
-                    year={2018}
-                    aspect="4/3"
-                    showYearBadge={false}
-                  />
-                </div>
-              ))
-            }
-          </div>
-        </StoryChapterCard>
+              id: 'story-2018-breaking-campeoes',
+              image: momento2Img,
+              alt: 'B-Boys premiados após as batalhas de Breaking 1vs1 e Kids no 2º Encontro Cultural de Ouro Branco em 2018',
+              title: 'Batalhas de Breaking 1vs1 e Kids (2018)',
+              caption:
+                'Premiados das disputas de Breaking 1vs1 e Kids com convidados de fora da cidade (2018)',
+              credits: 'Acervo Encontro Cultural de Ouro Branco - Alagoas',
+              year: 2018,
+            },
+          ]}
+        />
 
         <StoryChapterCard
           id="momento-03-encerramento"
           stepLabel="3º Momento"
           timeLabel="Encerramento"
-          title="A Cypher Insana de Fechamento"
+          title="Cypher de Fechamento"
           paragraphs={[
-            'Para fechar o dia com chave de ouro, o encontro terminou com uma cypher eletrizante reunindo duas equipes junto aos demais participantes. Foi um momento de pura energia, batalhas espontâneas e muita dança no centro da roda, encerrando a edição de 2018 como um marco inesquecível para quem esteve presente.',
+            'O dia terminou com uma cypher intensa reunindo duas equipes e demais dançarinos no centro da quadra, celebrando a troca entre as cidades presentes.',
           ]}
-          layout="lado_a_lado"
+          layout="destaque"
           photos={[
             {
               id: 'story-2018-cypher-encerramento',
-              image: breakingImg,
-              alt: 'Roda de Breaking com os participantes reunidos na Quadra Poliesportiva de Ouro Branco durante a cypher de 2018',
-              title: 'Cypher de encerramento do 2º Encontro Cultural de Ouro Branco - Alagoas (2018)',
+              image: momento3Img,
+              alt: 'Dupla de participantes com troféu após a cypher de encerramento do 2º Encontro Cultural de Ouro Branco (2018)',
+              title: 'Cypher de encerramento do 2º Encontro Cultural (2018)',
               caption:
-                'Roda de Breaking com os participantes reunidos na Quadra Poliesportiva de Ouro Branco durante a cypher de 2018.',
+                'Registro de encerramento após a cypher coletiva na Quadra Poliesportiva (2018)',
               credits: 'Acervo Encontro Cultural de Ouro Branco - Alagoas',
               year: 2018,
             },
@@ -285,7 +219,7 @@ const supporters = [
     id="campeoes"
     surface="pedra"
     heading="Campeões Registrados de 2018"
-    subheading="Vencedores oficiais preservados na memória da 2ª Edição do Encontro Cultural de Ouro Branco."
+    subheading="Vencedores oficiais preservados na memória da 2ª Edição."
     categories={podiumCategories}
   />
 
@@ -293,8 +227,8 @@ const supporters = [
     id="cartaz"
     surface="asfalto"
     eyebrow="Relíquia do Acervo"
-    heading="O Cartaz Oficial & Quem Apoiou o 2º Encontro Cultural de Ouro Branco - Alagoas"
-    intro="O cartaz oficial do 2º Encontro Cultural de Ouro Branco preserva em detalhes a dimensão que o evento ganhou em 2018: programação o dia inteiro (das 9h às 17h), entrada gratuita para a comunidade, disputas 1x1 com premiação em troféus, medalhas, brindes e dinheiro nas modalidades Breaking, Batalha Kids, Football Freestyle e Free Step, e uma bancada de jurados conectando Ouro Branco (AL), Inhapi (AL) e Arcoverde (PE)."
+    heading="Cartaz Oficial & Apoio Local"
+    intro="O cartaz oficial de 2018 documenta o evento das 9h às 17h com entrada gratuita, disputas 1x1 em Breaking, Batalha Kids, Football Freestyle e Free Step, bancada de jurados regional e o comércio local que apoiou o encontro."
     posters={[
       {
         id: 'story-2018-cartaz-oficial',
@@ -303,13 +237,14 @@ const supporters = [
         title: 'Cartaz Oficial — 2º Encontro Cultural de Ouro Branco (2018)',
         caption:
           'Cartaz oficial de divulgação do 2º Encontro Cultural de Ouro Branco (2018), com modalidades, jurados e apoiadores locais.',
-        credits: 'Acervo Encontro Cultural de Ouro Branco - Alagoas (Instagram @encontro_cultural_ob)',
+        credits:
+          'Acervo Encontro Cultural de Ouro Branco - Alagoas (Instagram @encontro_cultural_ob)',
         instagramUrl: 'https://www.instagram.com/p/Bswjpv_BRtp/',
         year: 2018,
       },
     ]}
     judgesGroups={judgesGroups}
     supporters={supporters}
-    supportersNote="Cada nome registrado no rodapé do cartaz representa o comércio de Ouro Branco que acreditou na cultura urbana e ajudou a manter um dia inteiro de evento aberto e gratuito para a população. Esse legado inspira novos apoiadores a caminharem junto com o Encontro Cultural de Ouro Branco - Alagoas na próxima edição."
+    supportersNote="Cada nome registrado no rodapé do cartaz representa o comércio local que manteve o evento aberto e gratuito para a comunidade."
   />
 </EditionShell>
