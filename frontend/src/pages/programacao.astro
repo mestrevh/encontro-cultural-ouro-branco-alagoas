@@ -36,7 +36,7 @@ const optimizedOg = await getImage({
 const pageTitle = `Programação | ${SITE_METADATA.name} - ${SITE_METADATA.state}`;
 const pageDescription = isAnnounced
   ? `Programação oficial confirmada da ${status.nextEditionNumber}ª Edição do Encontro Cultural de Ouro Branco - AL.`
-  : 'Previsão de programação hora a hora da 5ª Edição do Encontro Cultural de Ouro Branco - AL (Batalha de Ouro), sujeita a confirmação oficial.';
+  : 'Programação da 5ª Edição — Batalha de Ouro (Uma Lenda Nunca Morre) em breve.';
 
 const pageJsonLd: Record<string, unknown> =
   status.state === 'edicao_anunciada'
@@ -71,86 +71,100 @@ const pageJsonLd: Record<string, unknown> =
   canonicalPath="/programacao"
   jsonLd={pageJsonLd}
 >
-  <SectionWrapper
-    surface="asfalto"
-    ariaLabelledby="programacao-hero-heading"
-    class="pt-8 pb-8 sm:pt-12 sm:pb-10"
-  >
-    <div class="flex flex-col gap-5 border-t-2 border-ouro pt-6">
-      <div class="flex flex-wrap items-center gap-2.5">
-        <Badge tone={isAnnounced ? 'mandacaru' : 'ouro'} pulse={isAnnounced}>
-          {status.badgeLabel}
-        </Badge>
-        <Badge tone="neutro">{UPCOMING_THEME.fullTheme}</Badge>
-      </div>
+  {
+    isAnnounced ? (
+      <>
+        <SectionWrapper
+          surface="asfalto"
+          ariaLabelledby="programacao-hero-heading"
+          class="pt-8 pb-8 sm:pt-12 sm:pb-10"
+        >
+          <div class="flex flex-col gap-5 border-t-2 border-ouro pt-6">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <Badge tone="mandacaru" pulse>
+                {status.badgeLabel}
+              </Badge>
+              <Badge tone="neutro">{UPCOMING_THEME.fullTheme}</Badge>
+            </div>
 
-      <h1
-        id="programacao-hero-heading"
-        class="font-display text-5xl leading-[0.92] font-black tracking-tight text-balance text-algodao uppercase sm:text-6xl lg:text-7xl"
-      >
-        Programação <span class="text-ouro">5ª Edição</span>
-      </h1>
-
-      <p class="max-w-2xl text-base leading-relaxed text-poeira sm:text-lg">
-        {
-          isAnnounced && formattedDate ? (
-            <>
-              Confirmada em <strong class="text-algodao">{status.locationName}</strong>{' '}
-              no dia{' '}
-              <time
-                datetime={status.confirmedDateIso}
-                class="font-bold text-ouro underline decoration-ouro/60 underline-offset-4"
-              >
-                {formattedDate}
-              </time>
-              .
-            </>
-          ) : (
-            'Roteiro previsto hora a hora das 08h às 17h no formato tradicional do Encontro Cultural de Ouro Branco - Alagoas. Horários e data oficial sujeitos a confirmação.'
-          )
-        }
-      </p>
-
-      <div class="flex flex-col gap-3 pt-1 sm:flex-row sm:flex-wrap">
-        {
-          isAnnounced && status.registrationUrl && (
-            <Button
-              variant="primary"
-              size="lg"
-              href={status.registrationUrl}
-              target="_blank"
-              class="w-full sm:w-auto"
+            <h1
+              id="programacao-hero-heading"
+              class="font-display text-5xl leading-[0.92] font-black tracking-tight text-balance text-algodao uppercase sm:text-6xl lg:text-7xl"
             >
-              {status.ctaPrimary.label}
-            </Button>
-          )
-        }
-        <Button
-          variant={isAnnounced ? 'secondary' : 'primary'}
-          size="lg"
-          href="/modalidades"
-          class="w-full sm:w-auto"
-        >
-          Ver Modalidades (1vs1 &amp; 2vs2)
-        </Button>
-        <Button
-          variant="secondary"
-          size="lg"
-          href="/historia"
-          class="w-full sm:w-auto"
-        >
-          Conhecer a História
-        </Button>
-      </div>
-    </div>
-  </SectionWrapper>
+              Programação <span class="text-ouro">5ª Edição</span>
+            </h1>
 
-  <SectionWrapper
-    id="cronograma"
-    surface="pedra"
-    bordered
-    ariaLabelledby="programacao-heading"
-  >
-    <SchedulePoster status={status} slots={slots} />
-  </SectionWrapper>
+            {formattedDate && (
+              <p class="max-w-2xl text-base leading-relaxed text-poeira sm:text-lg">
+                Confirmada em{' '}
+                <strong class="text-algodao">{status.locationName}</strong> no
+                dia{' '}
+                <time
+                  datetime={status.confirmedDateIso}
+                  class="font-bold text-ouro underline decoration-ouro/60 underline-offset-4"
+                >
+                  {formattedDate}
+                </time>
+                .
+              </p>
+            )}
+
+            <div class="flex flex-col gap-3 pt-1 sm:flex-row sm:flex-wrap">
+              {status.registrationUrl && (
+                <Button
+                  variant="primary"
+                  size="lg"
+                  href={status.registrationUrl}
+                  target="_blank"
+                  class="w-full sm:w-auto"
+                >
+                  {status.ctaPrimary.label}
+                </Button>
+              )}
+              <Button
+                variant="secondary"
+                size="lg"
+                href="/modalidades"
+                class="w-full sm:w-auto"
+              >
+                Ver Modalidades (1vs1 &amp; 2vs2)
+              </Button>
+              <Button
+                variant="secondary"
+                size="lg"
+                href="/historia"
+                class="w-full sm:w-auto"
+              >
+                Conhecer a História
+              </Button>
+            </div>
+          </div>
+        </SectionWrapper>
+
+        <SectionWrapper
+          id="cronograma"
+          surface="pedra"
+          bordered
+          ariaLabelledby="programacao-heading"
+        >
+          <SchedulePoster status={status} slots={slots} />
+        </SectionWrapper>
+      </>
+    ) : (
+      <SectionWrapper
+        surface="asfalto"
+        ariaLabelledby="programacao-hero-heading"
+        class="flex min-h-[68dvh] items-center justify-center py-16"
+      >
+        <h1
+          id="programacao-hero-heading"
+          class="text-center font-display text-5xl leading-[0.95] font-black tracking-tight uppercase sm:text-6xl lg:text-7xl"
+        >
+          <span class="block text-algodao">EM BREVE...</span>{' '}
+          <span class="block text-ouro">BATALHA DE OURO</span>{' '}
+          <span class="block text-ouro">UMA LENDA NUNCA MORRE</span>
+        </h1>
+      </SectionWrapper>
+    )
+  }
 </BaseLayout>
