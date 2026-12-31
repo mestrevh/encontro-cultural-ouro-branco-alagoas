@@ -4,7 +4,7 @@
 - **Onda:** Onda 8 — Refinamento Editorial Anti-Repetição
 - **Dependências:** `SPEC 20`, `SPEC 21`
 - **Branch:** `feature/spec-22-limpeza-header-home-apoiadores-footer`
-- **Prompts de Origem:** `.gemini/prompts/66.md`, `.gemini/prompts/67.md`, `.gemini/prompts/68.md`, `.gemini/prompts/69.md`
+- **Prompts de Origem:** `.gemini/prompts/66.md`, `.gemini/prompts/67.md`, `.gemini/prompts/68.md`, `.gemini/prompts/69.md`, `.gemini/prompts/70.md`
 
 ---
 
@@ -38,6 +38,7 @@ Eliminar repetições visuais e textuais na navegação global e na página inic
 
 - **R1 (Header Centralizado + Dropdown História):**
   - Remover a logo circular e o texto `ECOB` do `Header.astro` (tanto na barra superior quanto no topo do drawer mobile).
+  - No celular (`< md`), exibir centralizado o nome da página atual (`5ª Edição`, `Programação`, `Modalidades`, `História`, `Sobre`, e `História - <ano>` nas rotas `/historia/2017`–`2020`).
   - Centralizar horizontalmente as 5 opções de navegação no desktop (`md:justify-center`).
   - Restaurar o acesso aos anos anteriores dentro de **História**: `Visão Geral` (`/historia`), `2017` (`/historia/2017`), `2018` (`/historia/2018`), `2019` (`/historia/2019`) e `2020` (`/historia/2020`), via `<details data-header-dropdown>` no desktop e grade de botões/links no drawer mobile (sem `Próxima Edição`).
   - O destaque ativo (`aria-current="page"`) para `Visão Geral` (`/historia`) deve corresponder exatamente a `/historia`, evitando marcar `Visão Geral` quando o usuário estiver em `/historia/2019`.

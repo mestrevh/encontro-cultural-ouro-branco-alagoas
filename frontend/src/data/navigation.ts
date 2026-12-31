@@ -113,3 +113,35 @@ export function isActiveNavPath(
     normalizedCurrent.startsWith(`${normalizedHref}/`)
   );
 }
+
+/**
+ * Retorna o rótulo da página atual para o cabeçalho mobile centralizado.
+ * Nas páginas de edição histórica (/historia/2017..2020), retorna "História - <ano>".
+ */
+export function getMobileHeaderLabel(pathname: string): string {
+  const normalized = normalizePathname(pathname);
+
+  for (const item of HEADER_NAV_ITEMS) {
+    if (item.children) {
+      const matchedChild = item.children.find(
+        (child) => normalizePathname(child.href) === normalized
+      );
+      if (matchedChild) {
+        return normalizePathname(matchedChild.href) ===
+          normalizePathname(item.href)
+          ? item.label
+          : `${item.label} - ${matchedChild.label}`;
+      }
+    }
+
+    if (normalizePathname(item.href) === normalized) {
+      return item.label;
+    }
+  }
+
+  if (normalized === '/404') {
+    return 'Página não encontrada';
+  }
+
+  return '5ª Edição';
+}

@@ -26,6 +26,13 @@ describe('SPEC 03, SPEC 20 & SPEC 22 — T4: Header Centralizado sem Logo/ECOB e
       const headerBar = header.querySelector('.md\\:justify-center');
       expect(headerBar).not.toBeNull();
 
+      // R1 (mobile): Indicador centralizado da página atual
+      const mobileTitle = header.querySelector('[data-mobile-page-title]');
+      expect(mobileTitle).not.toBeNull();
+      expect(mobileTitle?.className).toContain('md:hidden');
+      expect(mobileTitle?.className).toContain('text-center');
+      expect(mobileTitle?.textContent?.trim()).toBe('5ª Edição');
+
       const desktopNav = getByRole('navigation', {
         name: /navegação principal/i,
       });
@@ -152,6 +159,9 @@ describe('SPEC 03, SPEC 20 & SPEC 22 — T4: Header Centralizado sem Logo/ECOB e
         '[data-mobile-menu-drawer] a[href="/historia/2019"]'
       );
       expect(drawer2019?.getAttribute('aria-current')).toBe('page');
+
+      const mobileTitle = container.querySelector('[data-mobile-page-title]');
+      expect(mobileTitle?.textContent?.trim()).toBe('História - 2019');
     } finally {
       await cleanup();
     }
@@ -177,8 +187,37 @@ describe('SPEC 03, SPEC 20 & SPEC 22 — T4: Header Centralizado sem Logo/ECOB e
         '[data-mobile-menu-drawer] a[href="/modalidades"]'
       );
       expect(drawerModalidades?.getAttribute('aria-current')).toBe('page');
+
+      const mobileTitle = container.querySelector('[data-mobile-page-title]');
+      expect(mobileTitle?.textContent?.trim()).toBe('Modalidades');
     } finally {
       await cleanup();
+    }
+  });
+
+  it('exibe "História" em /historia e "História - 2017" em /historia/2017 no indicador mobile', async () => {
+    const hub = await renderAstro(Header, {
+      request: new Request('https://encontroculturalob.com.br/historia'),
+    });
+    try {
+      expect(
+        hub.container.querySelector('[data-mobile-page-title]')?.textContent?.trim()
+      ).toBe('História');
+    } finally {
+      await hub.cleanup();
+    }
+
+    const ed2017 = await renderAstro(Header, {
+      request: new Request('https://encontroculturalob.com.br/historia/2017'),
+    });
+    try {
+      expect(
+        ed2017.container
+          .querySelector('[data-mobile-page-title]')
+          ?.textContent?.trim()
+      ).toBe('História - 2017');
+    } finally {
+      await ed2017.cleanup();
     }
   });
 

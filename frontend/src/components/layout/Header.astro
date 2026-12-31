@@ -1,6 +1,7 @@
 ---
 import {
   HEADER_NAV_ITEMS,
+  getMobileHeaderLabel,
   isActiveNavPath,
   normalizePathname,
 } from '@/data/navigation';
@@ -11,6 +12,7 @@ export interface Props {
 
 const currentPath = Astro.props.currentPath ?? Astro.url.pathname;
 const normalizedCurrentPath = normalizePathname(currentPath);
+const mobilePageLabel = getMobileHeaderLabel(normalizedCurrentPath);
 
 function isChildItemActive(childHref: string, parentHref: string): boolean {
   const normalizedChild = normalizePathname(childHref);
@@ -27,8 +29,17 @@ function isChildItemActive(childHref: string, parentHref: string): boolean {
     class="w-full overflow-x-clip border-b border-grafite bg-asfalto/95 backdrop-blur-md"
   >
     <div
-      class="mx-auto flex h-16 w-full max-w-6xl items-center justify-end gap-3 px-4 sm:px-6 md:justify-center"
+      class="mx-auto grid h-16 w-full max-w-6xl grid-cols-[3rem_1fr_3rem] items-center gap-2 px-4 sm:px-6 md:flex md:items-center md:justify-center md:gap-3"
     >
+      <span aria-hidden="true" class="h-12 w-12 md:hidden" />
+
+      <span
+        data-mobile-page-title
+        class="min-w-0 truncate text-center font-display text-xl leading-none font-black tracking-wide text-ouro uppercase md:hidden"
+      >
+        {mobilePageLabel}
+      </span>
+
       <nav
         aria-label="Navegação principal"
         class="hidden md:flex md:items-stretch md:gap-1 lg:gap-2"
