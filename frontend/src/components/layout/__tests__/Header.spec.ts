@@ -3,6 +3,7 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { within } from '@testing-library/dom';
 import { renderAstro } from '@/test/render-astro';
+import { getMobileHeaderLabel, normalizePathname } from '@/data/navigation';
 import Header from '../Header.astro';
 
 const headerSourcePath = path.resolve(__dirname, '../Header.astro');
@@ -218,6 +219,52 @@ describe('SPEC 03, SPEC 20 & SPEC 22 — T4: Header Centralizado sem Logo/ECOB e
       ).toBe('História - 2017');
     } finally {
       await ed2017.cleanup();
+    }
+  });
+
+  it('normaliza rotas .html do build estático (format: file) e atualiza título mobile e aria-current', async () => {
+    expect(normalizePathname('/index.html')).toBe('/');
+    expect(normalizePathname('/programacao.html')).toBe('/programacao');
+    expect(normalizePathname('/historia/2020.html')).toBe('/historia/2020');
+    expect(normalizePathname('/404.html')).toBe('/404');
+
+    const cases: Array<[string, string]> = [
+      ['/index.html', '5ª Edição'],
+      ['/programacao.html', 'Programação'],
+      ['/modalidades.html', 'Modalidades'],
+      ['/sobre.html', 'Sobre'],
+      ['/historia.html', 'História'],
+      ['/historia/2017.html', 'História - 2017'],
+      ['/historia/2018.html', 'História - 2018'],
+      ['/historia/2019.html', 'História - 2019'],
+      ['/historia/2020.html', 'História - 2020'],
+      ['/404.html', 'Página não encontrada'],
+    ];
+    for (const [rawPath, expectedLabel] of cases) {
+      expect(getMobileHeaderLabel(rawPath)).toBe(expectedLabel);
+    }
+
+    const rendered = await renderAstro(Header, {
+      request: new Request('https://encontroculturalob.com.br/historia/2020.html'),
+    });
+    try {
+      expect(
+        rendered.container
+          .querySelector('[data-mobile-page-title]')
+          ?.textContent?.trim()
+      ).toBe('História - 2020');
+      expect(
+        rendered.container
+          .querySelector('details[data-header-dropdown] summary')
+          ?.getAttribute('aria-current')
+      ).toBe('page');
+      expect(
+        rendered.container
+          .querySelector('details[data-header-dropdown] a[href="/historia/2020"]')
+          ?.getAttribute('aria-current')
+      ).toBe('page');
+    } finally {
+      await rendered.cleanup();
     }
   });
 
