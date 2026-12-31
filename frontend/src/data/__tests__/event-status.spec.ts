@@ -12,13 +12,13 @@ describe('SPEC 04 — T4: Estado Oficial do Evento & Cronograma Transparente (R7
     const parsed = eventStatusSchema.parse(EVENT_STATUS);
 
     expect(parsed.state).toBe('acervo_preparacao');
+    expect(parsed.badgeLabel).toContain('5ª Edição');
     expect(parsed.badgeLabel).toContain('Batalha de Ouro');
-    expect(parsed.badgeLabel).toContain('Próxima Edição em Preparação');
     expect(parsed.cityState).toBe('Ouro Branco - AL');
     expect(parsed.locationName).toContain('Ouro Branco');
     expect(parsed.ctaPrimary).toEqual({
-      label: 'Conhecer a História',
-      href: '/historia/2017',
+      label: 'Programação',
+      href: '/programacao',
     });
 
     // Não pode inventar data futura confirmada nem link de inscrição falso
@@ -68,19 +68,23 @@ describe('SPEC 04 — T4: Estado Oficial do Evento & Cronograma Transparente (R7
     expect(missingDateAndRegistration.success).toBe(false);
   });
 
-  it('expõe estrutura típica transparente de um dia de ECOB em schedule.ts com confirmed: false', () => {
-    expect(SCHEDULE_SLOTS.length).toBeGreaterThanOrEqual(5);
+  it('expõe grade prevista hora a hora em schedule.ts com period, timeLabel e confirmed: false', () => {
+    expect(SCHEDULE_SLOTS.length).toBeGreaterThanOrEqual(6);
 
+    const periods = new Set<string>();
     const categories = new Set<string>();
     for (const slot of SCHEDULE_SLOTS) {
       const parsed = scheduleSlotSchema.parse(slot);
       expect(parsed.confirmed).toBe(false);
+      expect(parsed.timeLabel.length).toBeGreaterThanOrEqual(2);
+      periods.add(parsed.period);
       categories.add(parsed.category);
     }
 
+    expect(periods).toEqual(new Set(['manha', 'pausa', 'tarde']));
     expect(categories.has('abertura')).toBe(true);
-    expect(categories.has('cypher')).toBe(true);
     expect(categories.has('batalha')).toBe(true);
+    expect(categories.has('pausa')).toBe(true);
     expect(categories.has('encerramento')).toBe(true);
   });
 });

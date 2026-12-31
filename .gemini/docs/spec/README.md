@@ -46,6 +46,11 @@
 | **16** | [16-historia-2019-terceira-edicao.md](./16-historia-2019-terceira-edicao.md) | Onda 6 — Histórias Completas por Edição | `SPEC 04`, `SPEC 06`, `SPEC 08`, `SPEC 10`, `SPEC 12`, `SPEC 13` | `feature/spec-14-17-historias-edicoes` | `Concluída` |
 | **17** | [17-historia-2020-quarta-edicao.md](./17-historia-2020-quarta-edicao.md) | Onda 6 — Histórias Completas por Edição | `SPEC 04`, `SPEC 06`, `SPEC 08`, `SPEC 10`, `SPEC 12`, `SPEC 13` | `feature/spec-14-17-historias-edicoes` | `Concluída` |
 | **18** | [18-historia-proxima-edicao-batalha-de-ouro.md](./18-historia-proxima-edicao-batalha-de-ouro.md) | Onda 6 — Histórias Completas por Edição | `SPEC 04`, `SPEC 06`, `SPEC 08`, `SPEC 10`, `SPEC 13` | `feature/spec-18-proxima-edicao-batalha-de-ouro` | `Concluída` |
+| **19** | [19-modalidades-por-evidencia-e-instagram-oficial.md](./19-modalidades-por-evidencia-e-instagram-oficial.md) | Onda 7 — Catálogo por Evidência & Canal Oficial | `SPEC 03`, `SPEC 04`, `SPEC 05`, `SPEC 11`, `SPEC 14`–`18` | `feature/spec-19-modalidades-evidencia-instagram` | `Concluída` |
+| **20** | [20-reestruturacao-editorial-5a-edicao.md](./20-reestruturacao-editorial-5a-edicao.md) | Onda 8 — Reestruturação Editorial Anti-AI-Slop | `SPEC 01`–`19` | `feature/spec-20-reestruturacao-editorial-5a-edicao` | `Concluída` |
+| **21** | [21-home-patrocinadores-marquee-e-sobre-simples.md](./21-home-patrocinadores-marquee-e-sobre-simples.md) | Onda 8 — Home Patrocinadores Marquee & /sobre Simples | `SPEC 20` | `feature/spec-20-reestruturacao-editorial-5a-edicao` | `Concluída` |
+| **22** | [22-limpeza-header-home-apoiadores-footer.md](./22-limpeza-header-home-apoiadores-footer.md) | Onda 8 — Limpeza de Header, Título/Favicon, Hero, Apoiadores, Acesso e Footer | `SPEC 20`, `SPEC 21` | `feature/spec-22-limpeza-header-home-apoiadores-footer` | `Concluída` |
+| **23** | [23-paleta-de-cores-por-edicao.md](./23-paleta-de-cores-por-edicao.md) | Onda 8 — Paletas de Cores Armazenadas por Edição Histórica | `SPEC 02`, `SPEC 14`–`17`, `SPEC 22` | `feature/spec-22-limpeza-header-home-apoiadores-footer` | `Concluída` |
 
 ---
 

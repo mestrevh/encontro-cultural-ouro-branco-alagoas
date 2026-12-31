@@ -9,8 +9,8 @@ import ProgramacaoPage from '../programacao.astro';
 
 const programacaoPagePath = path.resolve(__dirname, '../programacao.astro');
 
-describe('SPEC 08 — T5: Página /programacao 100% Dark Street e Radicalmente Enxuta (R6b, R6c, E5, I6, I7)', () => {
-  it('renderiza exatamente 1 <h1> em modo acervo_preparacao com frase objetiva "em breve", CTA discreto para /acervo, ZERO grade simulada e ZERO bg-lambe', async () => {
+describe('SPEC 20 & SPEC 22 — T2: Página /programacao Minimalista Em Breve (R9)', () => {
+  it('renderiza exatamente 1 <h1> em 3 linhas (EM BREVE... branco, BATALHA DE OURO e UMA LENDA NUNCA MORRE dourado), sem cronograma ou botões no estado padrão', async () => {
     const { getAllByRole, getByRole, document, html, cleanup } =
       await renderAstro(ProgramacaoPage);
 
@@ -20,35 +20,31 @@ describe('SPEC 08 — T5: Página /programacao 100% Dark Street e Radicalmente E
       const main = getByRole('main');
       expect(main.id).toBe('conteudo-principal');
 
-      // Exatamente um <h1>
       const h1s = getAllByRole('heading', { level: 1 });
       expect(h1s).toHaveLength(1);
-      expect(h1s[0].textContent).toMatch(/Programa[cç][aã]o/i);
+      const lines = Array.from(h1s[0].querySelectorAll('span.block'));
+      expect(lines.map((el) => el.textContent?.trim())).toEqual([
+        'EM BREVE...',
+        'BATALHA DE OURO',
+        'UMA LENDA NUNCA MORRE',
+      ]);
+      expect(lines[0].className).toContain('text-algodao');
+      expect(lines[1].className).toContain('text-ouro');
+      expect(lines[2].className).toContain('text-ouro');
 
-      // R6c / I7: 100% Dark Street — ZERO bg-lambe
       expect(html).not.toContain('bg-lambe');
+      expect(html).not.toMatch(/\bECOB\b/);
 
-      // R6b / E5 / I6: Apenas frase direta informando que haverá mais informações em breve, SEM grade simulada nem blocos prolixos
-      expect(main.textContent).toMatch(
-        /em breve.*mais informa[cç][oõ]es.*programa[cç][aã]o|mais informa[cç][oõ]es.*programa[cç][aã]o.*em breve/i
-      );
-      expect(main.querySelector('ol')).toBeNull();
-      expect(main.querySelector('[data-guests-root]')).toBeNull();
-      expect(main.textContent).not.toMatch(/Grade de Referência|14:00|15:00/i);
+      expect(main.querySelector('#cronograma')).toBeNull();
+      expect(main.querySelectorAll('a')).toHaveLength(0);
+      expect(main.querySelectorAll('button')).toHaveLength(0);
+      expect(main.querySelector('time')).toBeNull();
 
-      // CTA discreto para explorar o Arquivo Vivo
-      const archiveLink = main.querySelector<HTMLAnchorElement>('a[href="/historia/2017"]');
-      expect(archiveLink).not.toBeNull();
-      expect(archiveLink?.className).toContain('min-h-12');
-
-      // JSON-LD WebPage limpo no estado acervo_preparacao (sem startDate nem areaServed)
       const jsonLdScript = document.querySelector('script[type="application/ld+json"]');
       const parsedJsonLd = JSON.parse(jsonLdScript?.textContent ?? '{}');
       expect(parsedJsonLd['@type']).toBe('WebPage');
       expect(parsedJsonLd.startDate).toBeUndefined();
-      expect(parsedJsonLd.areaServed).toBeUndefined();
 
-      // Invariantes de integridade e acessibilidade
       expect(html).not.toMatch(/Comprar Ingressos|Garantir Ingresso/i);
       expect(document.querySelectorAll('a button')).toHaveLength(0);
       expect(document.querySelectorAll('[style]')).toHaveLength(0);
@@ -59,77 +55,21 @@ describe('SPEC 08 — T5: Página /programacao 100% Dark Street e Radicalmente E
     }
   });
 
-  it('renderiza corretamente o estado edicao_anunciada em 100% Dark Street quando data e inscrição oficiais estão confirmadas', async () => {
+  it('renderiza corretamente o estado edicao_anunciada com JSON-LD Event e somente slots confirmed: true', async () => {
     const announcedStatus = validateEventStatus({
       state: 'edicao_anunciada',
       nextEditionNumber: 5,
       confirmedDateIso: '2027-01-17',
-      registrationUrl: 'https://encontroculturalob.com.br/inscricoes',
+      registrationUrl: 'https://inscricoes.encontroculturalob.com.br',
       badgeLabel: '5ª Edição Confirmada • Ouro Branco - AL',
-      headline: '5º Encontro Cultural de Ouro Branco',
+      headline: '5ª Edição — Batalha de Ouro',
       subheadline:
-        'Breaking 1vs1, 2vs2, Batalha Kids, Free Step e Cyphers no Sertão Alagoano.',
-      locationName: 'Quadra Coberta de Ouro Branco - AL',
+        'Breaking 1vs1 e Breaking 2vs2 na Quadra Poliesportiva de Ouro Branco - AL.',
+      locationName: 'Quadra Poliesportiva de Ouro Branco - AL',
       cityState: 'Ouro Branco - AL',
       ctaPrimary: {
         label: 'Fazer inscrição gratuita',
-        href: 'https://encontroculturalob.com.br/inscricoes',
-      },
-    });
-
-    const { getByRole, document, html, cleanup } = await renderAstro(ProgramacaoPage, {
-      props: { status: announcedStatus },
-    });
-
-    try {
-      expect(html).not.toContain('bg-lambe');
-      const main = getByRole('main');
-      expect(main.textContent).toContain('5ª Edição');
-      expect(main.textContent).toContain('17 de janeiro de 2027');
-      expect(main.textContent).toContain('Quadra Coberta de Ouro Branco - AL');
-
-      // SPEC 12 R3: slots padrão têm confirmed: false -> exibe mensagem honesta sem vazar horários não confirmados
-      expect(main.querySelector('ol')).toBeNull();
-      expect(main.textContent).toContain(
-        'Horários detalhados serão publicados em breve.'
-      );
-
-      // SPEC 12 R2: JSON-LD Event válido com startDate e isAccessibleForFree
-      const jsonLdScript = document.querySelector('script[type="application/ld+json"]');
-      const parsedJsonLd = JSON.parse(jsonLdScript?.textContent ?? '{}');
-      expect(parsedJsonLd['@type']).toBe('Event');
-      expect(parsedJsonLd.startDate).toBe('2027-01-17');
-      expect(parsedJsonLd.isAccessibleForFree).toBe(true);
-      expect(parsedJsonLd.location?.address?.addressLocality).toBe('Ouro Branco');
-      expect(parsedJsonLd.organizer?.['@type']).toBe('Organization');
-
-      const regLink = main.querySelector<HTMLAnchorElement>(
-        'a[href="https://encontroculturalob.com.br/inscricoes"]'
-      );
-      expect(regLink).not.toBeNull();
-      expect(regLink?.getAttribute('target')).toBe('_blank');
-      expect(regLink?.getAttribute('rel')).toContain('noopener');
-      expect(regLink?.getAttribute('rel')).toContain('noreferrer');
-    } finally {
-      await cleanup();
-    }
-  });
-
-  it('SPEC 12 — R3: em edicao_anunciada, renderiza somente slots com confirmed: true', async () => {
-    const announcedStatus = validateEventStatus({
-      state: 'edicao_anunciada',
-      nextEditionNumber: 5,
-      confirmedDateIso: '2027-01-17',
-      registrationUrl: 'https://encontroculturalob.com.br/inscricoes',
-      badgeLabel: '5ª Edição Confirmada • Ouro Branco - AL',
-      headline: '5º Encontro Cultural de Ouro Branco',
-      subheadline:
-        'Breaking 1vs1, 2vs2, Batalha Kids, Free Step e Cyphers no Sertão Alagoano.',
-      locationName: 'Quadra Coberta de Ouro Branco - AL',
-      cityState: 'Ouro Branco - AL',
-      ctaPrimary: {
-        label: 'Fazer inscrição gratuita',
-        href: 'https://encontroculturalob.com.br/inscricoes',
+        href: 'https://inscricoes.encontroculturalob.com.br',
       },
     });
 
@@ -137,17 +77,20 @@ describe('SPEC 08 — T5: Página /programacao 100% Dark Street e Radicalmente E
       {
         id: 'abertura-confirmada',
         dayLabel: 'Dia Oficial',
-        startTime: '15:00',
-        endTime: '16:00',
-        title: 'Credenciamento Oficial Confirmado',
-        category: 'abertura',
+        period: 'manha',
+        timeLabel: '08h',
+        startTime: '08:00',
+        title: 'Cypher Oficial Confirmada',
+        category: 'cypher',
         description: 'Recepção oficial das crews e aquecimento na quadra.',
         confirmed: true,
       },
       {
         id: 'slot-rascunho',
         dayLabel: 'Dia Oficial',
-        startTime: '18:00',
+        period: 'tarde',
+        timeLabel: '16h',
+        startTime: '16:00',
         title: 'Horário Ainda Não Confirmado',
         category: 'batalha',
         description: 'Este item não confirmado não pode vazar para o HTML.',
@@ -155,16 +98,26 @@ describe('SPEC 08 — T5: Página /programacao 100% Dark Street e Radicalmente E
       },
     ];
 
-    const { getByRole, cleanup } = await renderAstro(ProgramacaoPage, {
-      props: { status: announcedStatus, slots: mixedSlots },
-    });
+    const { getByRole, document, html, cleanup } = await renderAstro(
+      ProgramacaoPage,
+      {
+        props: { status: announcedStatus, slots: mixedSlots },
+      }
+    );
 
     try {
+      expect(html).not.toContain('bg-lambe');
+      expect(html).not.toMatch(/\bECOB\b/);
       const main = getByRole('main');
-      const items = main.querySelectorAll('ol li');
-      expect(items).toHaveLength(1);
-      expect(main.textContent).toContain('Credenciamento Oficial Confirmado');
+      expect(main.textContent).toContain('17 de janeiro de 2027');
+      expect(main.textContent).toContain('Cypher Oficial Confirmada');
       expect(main.textContent).not.toContain('Horário Ainda Não Confirmado');
+
+      const jsonLdScript = document.querySelector('script[type="application/ld+json"]');
+      const parsedJsonLd = JSON.parse(jsonLdScript?.textContent ?? '{}');
+      expect(parsedJsonLd['@type']).toBe('Event');
+      expect(parsedJsonLd.startDate).toBe('2027-01-17');
+      expect(parsedJsonLd.isAccessibleForFree).toBe(true);
     } finally {
       await cleanup();
     }

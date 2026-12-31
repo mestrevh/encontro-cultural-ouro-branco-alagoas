@@ -7,8 +7,8 @@ import BottomNav from '../BottomNav.astro';
 
 const bottomNavSourcePath = path.resolve(__dirname, '../BottomNav.astro');
 
-describe('SPEC 03 — T4: BottomNav Mobile Thumb-Zone (R5, R7b, R8, E2, I1, I2)', () => {
-  it('renderiza nav fixa na base mobile (md:hidden) com safe-area e exatamente 4 destinos com alvos >= 48px (R5, R7b, E2)', async () => {
+describe('SPEC 03 & SPEC 20 — T1: BottomNav Mobile Thumb-Zone (R1)', () => {
+  it('renderiza nav fixa na base mobile (md:hidden) com safe-area e 4 destinos na ordem 5ª Edição, Programação, Modalidades, História com alvos >= 48px', async () => {
     const { getByRole, container, cleanup } = await renderAstro(BottomNav, {
       request: new Request('https://encontroculturalob.com.br/'),
     });
@@ -29,10 +29,10 @@ describe('SPEC 03 — T4: BottomNav Mobile Thumb-Zone (R5, R7b, R8, E2, I1, I2)'
       expect(links).toHaveLength(4);
 
       const expectedDestinations = [
-        { label: 'Início', href: '/' },
-        { label: 'Modalidades', href: '/modalidades' },
-        { label: 'História', href: '/historia/2017' },
+        { label: '5ª Edição', href: '/' },
         { label: 'Programação', href: '/programacao' },
+        { label: 'Modalidades', href: '/modalidades' },
+        { label: 'História', href: '/historia' },
       ];
 
       expectedDestinations.forEach(({ label, href }, index) => {
@@ -47,7 +47,6 @@ describe('SPEC 03 — T4: BottomNav Mobile Thumb-Zone (R5, R7b, R8, E2, I1, I2)'
         expect(link.querySelector('button')).toBeNull();
       });
 
-      // Rota raiz marca apenas Início
       expect(links[0].getAttribute('aria-current')).toBe('page');
       expect(links[1].getAttribute('aria-current')).toBeNull();
       expect(links[2].getAttribute('aria-current')).toBeNull();
@@ -59,7 +58,7 @@ describe('SPEC 03 — T4: BottomNav Mobile Thumb-Zone (R5, R7b, R8, E2, I1, I2)'
     }
   });
 
-  it('marca aria-current="page" corretamente em subrotas como /historia/2019 (R8, E2)', async () => {
+  it('marca aria-current="page" corretamente em /historia e subrotas como /historia/2019', async () => {
     const { getByRole, cleanup } = await renderAstro(BottomNav, {
       request: new Request('https://encontroculturalob.com.br/historia/2019'),
     });
@@ -69,21 +68,21 @@ describe('SPEC 03 — T4: BottomNav Mobile Thumb-Zone (R5, R7b, R8, E2, I1, I2)'
         name: 'Navegação rápida mobile',
       });
 
-      const inicio = within(nav).getByRole('link', { name: 'Início' });
+      const quintaEdicao = within(nav).getByRole('link', { name: '5ª Edição' });
+      const programacao = within(nav).getByRole('link', { name: 'Programação' });
       const modalidades = within(nav).getByRole('link', { name: 'Modalidades' });
       const historia = within(nav).getByRole('link', { name: 'História' });
-      const programacao = within(nav).getByRole('link', { name: 'Programação' });
 
       expect(historia.getAttribute('aria-current')).toBe('page');
-      expect(inicio.getAttribute('aria-current')).toBeNull();
-      expect(modalidades.getAttribute('aria-current')).toBeNull();
+      expect(quintaEdicao.getAttribute('aria-current')).toBeNull();
       expect(programacao.getAttribute('aria-current')).toBeNull();
+      expect(modalidades.getAttribute('aria-current')).toBeNull();
     } finally {
       await cleanup();
     }
   });
 
-  it('marca Modalidades (/modalidades) com aria-current="page" quando na rota /modalidades (SPEC 11: R2, E2)', async () => {
+  it('marca Modalidades (/modalidades) com aria-current="page" quando na rota /modalidades', async () => {
     const { getByRole, cleanup } = await renderAstro(BottomNav, {
       request: new Request('https://encontroculturalob.com.br/modalidades'),
     });
@@ -93,22 +92,15 @@ describe('SPEC 03 — T4: BottomNav Mobile Thumb-Zone (R5, R7b, R8, E2, I1, I2)'
         name: 'Navegação rápida mobile',
       });
 
-      const inicio = within(nav).getByRole('link', { name: 'Início' });
       const modalidades = within(nav).getByRole('link', { name: 'Modalidades' });
-      const historia = within(nav).getByRole('link', { name: 'História' });
-      const programacao = within(nav).getByRole('link', { name: 'Programação' });
-
       expect(modalidades.getAttribute('href')).toBe('/modalidades');
       expect(modalidades.getAttribute('aria-current')).toBe('page');
-      expect(inicio.getAttribute('aria-current')).toBeNull();
-      expect(historia.getAttribute('aria-current')).toBeNull();
-      expect(programacao.getAttribute('aria-current')).toBeNull();
     } finally {
       await cleanup();
     }
   });
 
-  it('marca Programação (/programacao) como ativo em /programacao e não usa hex/inline style (SPEC 18 R1, R8, I1, I2)', async () => {
+  it('marca Programação (/programacao) como ativo em /programacao e não usa hex/inline style', async () => {
     const { getByRole, cleanup } = await renderAstro(BottomNav, {
       request: new Request('https://encontroculturalob.com.br/programacao'),
     });
@@ -129,7 +121,7 @@ describe('SPEC 03 — T4: BottomNav Mobile Thumb-Zone (R5, R7b, R8, E2, I1, I2)'
     }
   });
 
-  it('suporta trailing slash (/historia/) e evita falso positivo de prefixo parcial (/historia-extra) (R8)', async () => {
+  it('suporta trailing slash (/historia/) e evita falso positivo de prefixo parcial (/historia-extra)', async () => {
     const trailingSlashRender = await renderAstro(BottomNav, {
       request: new Request('https://encontroculturalob.com.br/historia/'),
     });

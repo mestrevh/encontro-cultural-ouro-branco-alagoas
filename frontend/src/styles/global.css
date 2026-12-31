@@ -84,6 +84,59 @@
   }
 }
 
+/* Paletas armazenadas por edição histórica (inspiradas nos cartazes reais) */
+html[data-edition-theme="2017"] {
+  --color-asfalto: hsl(194 20% 6%);
+  --color-pedra: hsl(194 18% 10%);
+  --color-grafite: hsl(194 18% 18%);
+  --color-algodao: hsl(190 25% 94%);
+  --color-poeira: hsl(192 14% 70%);
+  --color-ouro: hsl(188 74% 52%);
+  --color-terracota: hsl(354 84% 62%);
+  --color-mandacaru: hsl(162 68% 50%);
+  --color-tinta: hsl(194 25% 6%);
+  --color-barro-escuro: hsl(354 76% 42%);
+}
+
+html[data-edition-theme="2018"] {
+  --color-asfalto: hsl(48 16% 5%);
+  --color-pedra: hsl(48 14% 9%);
+  --color-grafite: hsl(48 16% 17%);
+  --color-algodao: hsl(52 50% 95%);
+  --color-poeira: hsl(48 18% 71%);
+  --color-ouro: hsl(52 96% 56%);
+  --color-terracota: hsl(8 90% 60%);
+  --color-mandacaru: hsl(95 76% 54%);
+  --color-tinta: hsl(48 20% 6%);
+  --color-barro-escuro: hsl(8 82% 42%);
+}
+
+html[data-edition-theme="2019"] {
+  --color-asfalto: hsl(162 18% 5%);
+  --color-pedra: hsl(162 16% 9%);
+  --color-grafite: hsl(162 16% 17%);
+  --color-algodao: hsl(155 24% 94%);
+  --color-poeira: hsl(158 14% 70%);
+  --color-ouro: hsl(154 82% 52%);
+  --color-terracota: hsl(348 88% 62%);
+  --color-mandacaru: hsl(182 78% 54%);
+  --color-tinta: hsl(162 28% 6%);
+  --color-barro-escuro: hsl(348 78% 42%);
+}
+
+html[data-edition-theme="2020"] {
+  --color-asfalto: hsl(356 22% 6%);
+  --color-pedra: hsl(356 20% 10%);
+  --color-grafite: hsl(356 20% 18%);
+  --color-algodao: hsl(0 25% 96%);
+  --color-poeira: hsl(356 14% 72%);
+  --color-ouro: hsl(357 90% 63%);
+  --color-terracota: hsl(48 96% 58%);
+  --color-mandacaru: hsl(14 90% 62%);
+  --color-tinta: hsl(356 30% 6%);
+  --color-barro-escuro: hsl(357 78% 44%);
+}
+
 .bg-grain {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   background-repeat: repeat;

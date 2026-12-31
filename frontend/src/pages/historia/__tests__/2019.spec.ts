@@ -23,6 +23,9 @@ describe('SPEC 16 — Página /historia/2019 (3ª Edição)', () => {
     });
 
     try {
+      expect(document.documentElement.getAttribute('data-edition-theme')).toBe(
+        '2019'
+      );
       const h1s = getAllByRole('heading', { level: 1 });
       expect(h1s).toHaveLength(1);
       expect(h1s[0].textContent?.trim()).toBe(

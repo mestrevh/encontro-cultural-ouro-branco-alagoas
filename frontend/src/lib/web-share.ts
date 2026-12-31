@@ -185,7 +185,7 @@ export function initShareTriggers(
         const title =
           trigger.dataset.shareTitle?.trim() ||
           root.title ||
-          'ECOB — Encontro Cultural de Ouro Branco - AL';
+          'Encontro Cultural de Ouro Branco - AL';
         const text = trigger.dataset.shareText?.trim() || undefined;
         const rawUrl = trigger.dataset.shareUrl?.trim();
         const resolvedUrl = rawUrl

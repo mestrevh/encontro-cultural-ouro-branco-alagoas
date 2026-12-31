@@ -8,7 +8,7 @@ import { modalityJsonSchema } from '@/lib/media-catalog';
 const contentModalitiesDir = path.resolve(__dirname, '../../content/modalities');
 
 describe('SPEC 04 — T5: Modalidades Reais, Destaques do Acervo e FAQs (R8)', () => {
-  it('contém exatamente as 5 modalidades reais do ECOB com regras e critérios de avaliação', () => {
+  it('contém exclusivamente as 2 modalidades principais do ECOB (SPEC 20)', () => {
     const files = fs
       .readdirSync(contentModalitiesDir)
       .filter((f) => f.endsWith('.json'));
@@ -20,13 +20,7 @@ describe('SPEC 04 — T5: Modalidades Reais, Destaques do Acervo e FAQs (R8)', (
     );
 
     const names = modalities.map((m) => m.name).sort();
-    expect(names).toEqual([
-      'Batalha Kids',
-      'Breaking 1vs1',
-      'Breaking 2vs2',
-      'Cyphers',
-      'Free Step',
-    ]);
+    expect(names).toEqual(['Breaking 1vs1', 'Breaking 2vs2']);
 
     for (const modality of modalities) {
       expect(modality.rules.length).toBeGreaterThanOrEqual(3);

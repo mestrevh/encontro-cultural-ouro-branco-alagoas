@@ -44,7 +44,7 @@ export const GUESTS: readonly Guest[] = [
     originCity: 'Ouro Branco - AL',
     editionYears: [2019],
     instagramHandle: '@mestrevh',
-    bio: 'Registrado em vídeo recap na 3ª Edição do ECOB (2019), representando a cena de Breaking de Ouro Branco no Sertão Alagoano.',
+    bio: 'Registrado em vídeo recap na 3ª Edição do Encontro Cultural de Ouro Branco - Alagoas (2019), representando a cena de Breaking no Sertão Alagoano.',
   },
   {
     id: 'joaoelmir',
@@ -63,7 +63,7 @@ export const GUESTS: readonly Guest[] = [
     originCity: 'Nordeste',
     editionYears: [2019],
     instagramHandle: '@bboybeat_eletro_break_crew',
-    bio: 'Integrante da Eletro Break Crew, destaque em foto e vídeo das batalhas da 3ª Edição do ECOB em 2019.',
+    bio: 'Integrante da Eletro Break Crew, destaque em foto e vídeo das batalhas da 3ª Edição do Encontro Cultural de Ouro Branco - Alagoas em 2019.',
   },
   {
     id: 'bboy-junior-gs',
@@ -72,7 +72,7 @@ export const GUESTS: readonly Guest[] = [
     originCity: 'Nordeste',
     editionYears: [2019],
     instagramHandle: '@bboyjuniorgs_official',
-    bio: 'Destaque em PowerStyle e StyleMove no acervo fotográfico e audiovisual da 3ª Edição do ECOB (2019).',
+    bio: 'Destaque em PowerStyle e StyleMove no acervo fotográfico e audiovisual da 3ª Edição do Encontro Cultural de Ouro Branco - Alagoas (2019).',
   },
   {
     id: 'bboy-clif-aracaju',
@@ -109,7 +109,7 @@ export const GUESTS: readonly Guest[] = [
     originCity: 'Nordeste',
     editionYears: [2019],
     instagramHandle: '@bboy_ciel',
-    bio: 'Registrado em carrossel de vídeos recap durante as rodas e batalhas da 3ª Edição do ECOB em 2019.',
+    bio: 'Registrado em carrossel de vídeos recap durante as rodas e batalhas da 3ª Edição do Encontro Cultural de Ouro Branco - Alagoas em 2019.',
   },
   {
     id: 'bboy-jefferson',
@@ -135,7 +135,7 @@ export const GUESTS: readonly Guest[] = [
     crew: 'Abstract Style',
     originCity: 'Inhapi - AL',
     editionYears: [2019],
-    bio: 'Representante do grupo Abstract Style de Inhapi - AL, registrado nas rodas da 3ª Edição do ECOB (2019).',
+    bio: 'Representante do grupo Abstract Style de Inhapi - AL, registrado nas rodas da 3ª Edição do Encontro Cultural de Ouro Branco - Alagoas (2019).',
   },
   {
     id: 'jrproductions',
@@ -143,7 +143,7 @@ export const GUESTS: readonly Guest[] = [
     role: 'destaque-acervo',
     originCity: 'Ouro Branco - AL',
     editionYears: [2019],
-    bio: 'Responsável pela criação da identidade visual Nordeste ECOB e pela edição de registros em vídeo da 3ª Edição (2019).',
+    bio: 'Responsável pela criação da identidade visual Nordeste (Encontro Cultural de Ouro Branco - Alagoas) e pela edição de registros em vídeo da 3ª Edição (2019).',
   },
   {
     id: 'jhonw-oficial',

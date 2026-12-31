@@ -47,7 +47,7 @@ describe('SPEC 01 & SPEC 12 — Página 404 100% Dark Street (R3, E5, I3, I5)', 
       expect(homeLink.getAttribute('href')).toBe('/');
 
       const acervoLink = mainQueries.getByRole('link', { name: /hist[oó]ria/i });
-      expect(acervoLink.getAttribute('href')).toBe('/historia/2017');
+      expect(acervoLink.getAttribute('href')).toBe('/historia');
     } finally {
       await cleanup();
     }

@@ -1,15 +1,14 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { within } from '@testing-library/dom';
 import { renderAstro } from '@/test/render-astro';
 import { SITE_METADATA } from '@/data/site';
 import Footer from '../Footer.astro';
 
 const footerSourcePath = path.resolve(__dirname, '../Footer.astro');
 
-describe('SPEC 03 — T5: Footer Real & Verdade Cultural (R6, R7, R7b, I1, I2)', () => {
-  it('renderiza identidade real do ECOB em Ouro Branco - AL e os 5 links internos válidos (R7, R7b)', async () => {
+describe('SPEC 03 & SPEC 22 — T5: Footer Minimalista com Instagram + YouTube SVG e Copyright 2017 (R6)', () => {
+  it('renderiza ícones de Instagram e YouTube oficiais e copyright © 2017, removendo logo, ECOB, navegação e lema extra', async () => {
     const { getByRole, container, cleanup } = await renderAstro(Footer);
 
     try {
@@ -24,31 +23,49 @@ describe('SPEC 03 — T5: Footer Real & Verdade Cultural (R6, R7, R7b, I1, I2)',
       expect(footerClasses).toContain('md:pb-0');
       expect(footerClasses).toContain('overflow-x-clip');
 
-      // Identidade real do ECOB
+      // Sem logo <img>, sem ECOB, sem <nav>, sem texto legado
+      expect(footer.querySelector('picture img')).toBeNull();
+      expect(footer.querySelector('nav')).toBeNull();
       const text = footer.textContent ?? '';
-      expect(text).toContain('Encontro Cultural de Ouro Branco');
-      expect(text).toContain('Ouro Branco');
-      expect(text).toMatch(/Alagoas|AL/);
-      expect(text).toMatch(/Hip Hop/i);
-      expect(text).toMatch(/Breaking/i);
-      expect(text).toMatch(/Free Step/i);
+      expect(text).not.toMatch(/\bECOB\b/);
+      expect(text).not.toMatch(/Free Step/i);
+      expect(text).not.toMatch(/Uma Lenda Nunca Morre/i);
+      expect(text).not.toMatch(/Navega[çc][aã]o/i);
 
-      // Navegação interna com as 5 rotas reais
-      const nav = within(footer).getByRole('navigation');
-      const expectedRoutes = [
-        { name: 'Início', href: '/' },
-        { name: 'Modalidades', href: '/modalidades' },
-        { name: 'História', href: '/historia/2017' },
-        { name: 'Programação', href: '/programacao' },
-        { name: 'Sobre', href: '/sobre' },
-      ];
+      // Copyright exato pedido na SPEC 22 R6
+      expect(text).toContain(
+        '© 2017 Encontro Cultural de Ouro Branco — Alagoas. Todos os direitos reservados.'
+      );
 
-      for (const { name, href } of expectedRoutes) {
-        const link = within(nav).getByRole('link', { name });
-        expect(link.getAttribute('href')).toBe(href);
-        expect(link.getAttribute('class') ?? '').toMatch(/\bmin-h-12\b/);
-        expect(link.getAttribute('class') ?? '').toMatch(/\bmin-w-12\b/);
-      }
+      // Ícone do Instagram clicável apontando para @encontro_cultural_ob
+      const instagramLink = getByRole('link', {
+        name: /Instagram oficial do Encontro Cultural de Ouro Branco/i,
+      });
+      expect(instagramLink.getAttribute('href')).toBe(
+        'https://www.instagram.com/encontro_cultural_ob/'
+      );
+      expect(instagramLink.getAttribute('target')).toBe('_blank');
+      expect(instagramLink.getAttribute('rel')).toContain('noopener');
+      expect(instagramLink.getAttribute('rel')).toContain('noreferrer');
+      expect(instagramLink.className).toMatch(/\bmin-h-12\b/);
+      expect(instagramLink.className).toMatch(/\bmin-w-12\b/);
+      expect(instagramLink.querySelector('svg')).not.toBeNull();
+      expect(instagramLink.textContent).toMatch(/\(abre em nova aba\)/i);
+
+      // Ícone do YouTube clicável apontando para @encontroculturalob7594
+      const youtubeLink = getByRole('link', {
+        name: /YouTube oficial do Encontro Cultural de Ouro Branco/i,
+      });
+      expect(youtubeLink.getAttribute('href')).toBe(
+        'https://www.youtube.com/@encontroculturalob7594'
+      );
+      expect(youtubeLink.getAttribute('target')).toBe('_blank');
+      expect(youtubeLink.getAttribute('rel')).toContain('noopener');
+      expect(youtubeLink.getAttribute('rel')).toContain('noreferrer');
+      expect(youtubeLink.className).toMatch(/\bmin-h-12\b/);
+      expect(youtubeLink.className).toMatch(/\bmin-w-12\b/);
+      expect(youtubeLink.querySelector('svg')).not.toBeNull();
+      expect(youtubeLink.textContent).toMatch(/\(abre em nova aba\)/i);
 
       expect(container.querySelectorAll('a button').length).toBe(0);
       expect(container.querySelectorAll('[style]').length).toBe(0);
@@ -57,22 +74,20 @@ describe('SPEC 03 — T5: Footer Real & Verdade Cultural (R6, R7, R7b, I1, I2)',
     }
   });
 
-  it('proíbe links 404 (/termos, /privacidade), href="#", redes sociais inventadas e textos fictícios (R7, I1, I2)', async () => {
+  it('mantém apenas os links oficiais de Instagram e YouTube, WhatsApp/e-mail indefinidos e zero código legado', async () => {
     const { container, cleanup } = await renderAstro(Footer);
 
     try {
       const links = Array.from(container.querySelectorAll('a'));
-      expect(links.length).toBeGreaterThanOrEqual(5);
+      expect(links).toHaveLength(2);
+      expect(links.map((l) => l.getAttribute('href'))).toEqual([
+        'https://www.instagram.com/encontro_cultural_ob/',
+        'https://www.youtube.com/@encontroculturalob7594',
+      ]);
 
       for (const link of links) {
         const href = link.getAttribute('href') ?? '';
-        expect(href).not.toBe('');
-        expect(href).not.toBe('#');
-        expect(href).not.toBe('/termos');
-        expect(href).not.toBe('/privacidade');
-        expect(href).not.toMatch(/^\/batalhas(?:#|\/|$)/);
-        expect(href).not.toMatch(/instagram\.com|facebook\.com|wa\.me|whatsapp/i);
-        expect(link.querySelector('button')).toBeNull();
+        expect(href).not.toMatch(/facebook\.com|wa\.me|whatsapp|mailto:/i);
       }
 
       const text = container.textContent ?? '';
@@ -87,8 +102,12 @@ describe('SPEC 03 — T5: Footer Real & Verdade Cultural (R6, R7, R7b, I1, I2)',
       expect(source).not.toMatch(/\bstyle\s*=/i);
       expect(source).not.toMatch(/bg-slate-|bg-blue-|text-blue-|from-blue-/);
 
-      // Verdade cultural: canais sociais permanecem indefinidos até confirmação oficial
-      expect(SITE_METADATA.instagramUrl).toBeUndefined();
+      expect(SITE_METADATA.instagramUrl).toBe(
+        'https://www.instagram.com/encontro_cultural_ob/'
+      );
+      expect(SITE_METADATA.youtubeUrl).toBe(
+        'https://www.youtube.com/@encontroculturalob7594'
+      );
       expect(SITE_METADATA.whatsappUrl).toBeUndefined();
       expect(SITE_METADATA.email).toBeUndefined();
     } finally {

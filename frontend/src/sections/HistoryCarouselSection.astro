@@ -1,0 +1,331 @@
+---
+import { Picture } from 'astro:assets';
+import Badge from '@/components/ui/Badge.astro';
+import {
+  formatHeroSlideCaption,
+  type HeroSlide,
+} from '@/data/hero-slides';
+import {
+  IMAGE_PRESETS,
+  getObjectPositionForImage,
+  getResponsiveWidths,
+} from '@/lib/image-presets';
+
+export interface Props {
+  slides: readonly HeroSlide[];
+  years?: readonly number[];
+}
+
+const { slides, years = [2017, 2018, 2019, 2020] } = Astro.props;
+
+if (slides.length === 0) {
+  throw new Error(
+    'HistoryCarouselSection requer ao menos um slide em `slides`.'
+  );
+}
+
+const hasCarousel = slides.length > 1;
+const firstSlide = slides[0];
+const firstSlideCaption = formatHeroSlideCaption(firstSlide);
+const initialCounter = `01 / ${String(slides.length).padStart(2, '0')}`;
+
+const preparedSlides = slides.map((slide, index) => ({
+  ...slide,
+  index,
+  isFirst: index === 0,
+  widths: getResponsiveWidths(slide.image.width, 'hero'),
+  objectPos: getObjectPositionForImage(slide.image.width, slide.image.height),
+  formattedCaption: formatHeroSlideCaption(slide),
+}));
+---
+
+<section
+  aria-labelledby="historia-hero-heading"
+  class="relative flex min-h-[72dvh] items-end overflow-x-clip bg-asfalto text-algodao sm:min-h-[78dvh]"
+>
+  <div
+    data-hero-carousel={hasCarousel ? '' : undefined}
+    data-autoplay-ms={hasCarousel ? '4500' : undefined}
+    role={hasCarousel ? 'region' : undefined}
+    aria-roledescription={hasCarousel ? 'carousel' : undefined}
+    aria-label={
+      hasCarousel
+        ? 'Fotos históricas do Encontro Cultural de Ouro Branco'
+        : undefined
+    }
+    class:list={[
+      'relative flex min-h-[72dvh] w-full items-end sm:min-h-[78dvh]',
+      hasCarousel && 'touch-pan-y',
+    ]}
+  >
+    {
+      hasCarousel && (
+        <p
+          data-carousel-status
+          aria-live="polite"
+          aria-atomic="true"
+          class="sr-only"
+        />
+      )
+    }
+
+    <div
+      class="pointer-events-none absolute inset-0 isolate overflow-hidden select-none"
+    >
+      {
+        hasCarousel ? (
+          <div class="relative h-full w-full">
+            {preparedSlides.map((slide) => (
+              <div
+                role="group"
+                aria-roledescription="slide"
+                aria-label={`Foto ${slide.index + 1} de ${preparedSlides.length}`}
+                data-carousel-slide={slide.index}
+                data-active={slide.isFirst ? 'true' : 'false'}
+                data-slide-caption={slide.formattedCaption}
+                hidden={slide.isFirst ? undefined : true}
+                inert={slide.isFirst ? undefined : true}
+                aria-hidden={slide.isFirst ? undefined : 'true'}
+                class:list={[
+                  'absolute inset-0 transition-opacity duration-700 ease-out motion-reduce:transition-none',
+                  slide.isFirst ? 'z-[1] opacity-100' : 'z-0 opacity-0',
+                ]}
+              >
+                <Picture
+                  src={slide.image}
+                  formats={[...IMAGE_PRESETS.hero.formats]}
+                  widths={slide.widths}
+                  quality={IMAGE_PRESETS.hero.quality}
+                  sizes={IMAGE_PRESETS.hero.sizes}
+                  alt={slide.alt}
+                  loading={slide.isFirst ? 'eager' : 'lazy'}
+                  fetchpriority={slide.isFirst ? 'high' : 'low'}
+                  decoding={slide.isFirst ? 'sync' : 'async'}
+                  class:list={['h-full w-full object-cover', slide.objectPos]}
+                />
+              </div>
+            ))}
+          </div>
+        ) : (
+          <Picture
+            src={preparedSlides[0].image}
+            formats={[...IMAGE_PRESETS.hero.formats]}
+            widths={preparedSlides[0].widths}
+            quality={IMAGE_PRESETS.hero.quality}
+            sizes={IMAGE_PRESETS.hero.sizes}
+            alt={preparedSlides[0].alt}
+            loading="eager"
+            fetchpriority="high"
+            decoding="sync"
+            class:list={[
+              'h-full w-full object-cover',
+              preparedSlides[0].objectPos,
+            ]}
+          />
+        )
+      }
+      <div
+        aria-hidden="true"
+        class="absolute inset-0 z-10 bg-gradient-to-t from-asfalto via-asfalto/45 to-asfalto/15"
+      />
+      <div aria-hidden="true" class="bg-grain absolute inset-0 z-10" />
+    </div>
+
+    <div
+      class="relative z-10 mx-auto flex w-full max-w-6xl flex-col gap-5 px-4 pt-20 pb-8 sm:gap-6 sm:px-6 sm:pt-28 sm:pb-12"
+    >
+      <div class="flex flex-wrap items-center gap-2.5">
+        <Badge tone="ouro" class="bg-asfalto/85 backdrop-blur-xs">
+          Arquivo Vivo • 2017–2020
+        </Badge>
+      </div>
+
+      <div class="max-w-3xl space-y-3">
+        <h1
+          id="historia-hero-heading"
+          class="font-display text-5xl leading-[0.92] font-black tracking-tight text-balance text-algodao uppercase sm:text-6xl lg:text-7xl"
+        >
+          História do <span class="text-ouro">Encontro Cultural de Ouro Branco - Alagoas</span>
+        </h1>
+        <p class="max-w-xl text-base leading-relaxed font-medium text-algodao/95 sm:text-lg">
+          Quatro edições documentadas na Quadra Poliesportiva de Ouro Branco - AL
+          (2017 a 2020) — fotos, vídeos, pódios e cartazes originais.
+        </p>
+      </div>
+
+      <nav
+        aria-label="Acessar edições por ano"
+        class="flex flex-wrap items-center gap-2"
+      >
+        {
+          years.map((year) => (
+            <a
+              href={`/historia/${year}`}
+              class="inline-flex min-h-12 items-center justify-center rounded-sm border border-ouro/60 bg-asfalto/85 px-4 py-2 font-mono text-xs font-bold tracking-wider text-algodao uppercase backdrop-blur-xs transition-colors hover:border-ouro hover:bg-ouro hover:text-tinta focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro"
+            >
+              {year}
+            </a>
+          ))
+        }
+      </nav>
+
+      {
+        hasCarousel && (
+          <div
+            data-carousel-controls
+            class="mt-1 flex flex-col gap-2 border-t border-algodao/15 pt-3.5 sm:flex-row sm:items-center sm:justify-between sm:gap-4"
+          >
+            <div class="flex min-w-0 items-center gap-2.5">
+              <span
+                data-carousel-counter
+                class="shrink-0 rounded border border-ouro/35 bg-asfalto/75 px-2 py-0.5 font-mono text-xs font-bold tracking-widest text-ouro tabular-nums backdrop-blur-sm"
+              >
+                {initialCounter}
+              </span>
+              <span aria-hidden="true" class="shrink-0 text-poeira/60">
+                ·
+              </span>
+              <span
+                data-carousel-caption
+                class="truncate font-mono text-xs font-medium tracking-wide text-algodao/85"
+              >
+                {firstSlideCaption}
+              </span>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 sm:shrink-0 sm:justify-end sm:gap-3">
+              <div
+                class="flex items-center"
+                role="group"
+                aria-label="Selecionar foto do carrossel"
+              >
+                {preparedSlides.map((slide) => (
+                  <button
+                    type="button"
+                    data-hero-carousel-control=""
+                    data-carousel-dot={slide.index}
+                    data-active={slide.isFirst ? 'true' : 'false'}
+                    aria-current={slide.isFirst ? 'true' : undefined}
+                    aria-label={`Ir para foto ${slide.index + 1} de ${preparedSlides.length}: ${slide.editionLabel}`}
+                    class="group inline-flex min-h-12 min-w-12 cursor-pointer items-center justify-center rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro"
+                  >
+                    <span
+                      data-carousel-dot-bar
+                      aria-hidden="true"
+                      class:list={[
+                        'block h-1.5 rounded-full transition-all duration-300 motion-reduce:transition-none',
+                        slide.isFirst
+                          ? 'w-7 bg-ouro'
+                          : 'w-2.5 bg-algodao/40 group-hover:bg-algodao/75',
+                      ]}
+                    />
+                  </button>
+                ))}
+              </div>
+
+              <div class="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  data-hero-carousel-control=""
+                  data-carousel-toggle
+                  aria-pressed="false"
+                  aria-label="Pausar apresentação automática de fotos"
+                  class="inline-flex min-h-12 min-w-12 cursor-pointer items-center justify-center rounded-md border border-poeira/40 bg-pedra/85 text-algodao backdrop-blur-sm transition-colors hover:border-ouro hover:text-ouro focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro"
+                >
+                  <svg
+                    data-carousel-icon-pause
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <rect x="6" y="4" width="4" height="16" />
+                    <rect x="14" y="4" width="4" height="16" />
+                  </svg>
+                  <svg
+                    data-carousel-icon-play
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                    class="hidden"
+                  >
+                    <polygon points="6 4 20 12 6 20 6 4" />
+                  </svg>
+                </button>
+
+                <button
+                  type="button"
+                  data-hero-carousel-control=""
+                  data-carousel-prev
+                  aria-label="Foto anterior"
+                  class="inline-flex min-h-12 min-w-12 cursor-pointer items-center justify-center rounded-md border border-poeira/40 bg-pedra/85 text-algodao backdrop-blur-sm transition-colors hover:border-ouro hover:text-ouro focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="m15 18-6-6 6-6" />
+                  </svg>
+                </button>
+
+                <button
+                  type="button"
+                  data-hero-carousel-control=""
+                  data-carousel-next
+                  aria-label="Próxima foto"
+                  class="inline-flex min-h-12 min-w-12 cursor-pointer items-center justify-center rounded-md border border-poeira/40 bg-pedra/85 text-algodao backdrop-blur-sm transition-colors hover:border-ouro hover:text-ouro focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="m9 18 6-6-6-6" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        )
+      }
+    </div>
+  </div>
+</section>
+
+<script>
+  import {
+    mountHeroCarousels,
+    registerHeroCarouselLifecycle,
+  } from '@/lib/hero-carousel';
+
+  registerHeroCarouselLifecycle();
+  mountHeroCarousels();
+</script>

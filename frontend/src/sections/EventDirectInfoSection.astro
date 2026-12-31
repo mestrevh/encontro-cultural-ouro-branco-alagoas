@@ -1,0 +1,47 @@
+---
+import SectionWrapper from '@/components/ui/SectionWrapper.astro';
+---
+
+<div data-home-section="event-info">
+  <SectionWrapper
+    id="informacoes-evento"
+    surface="pedra"
+    bordered
+    ariaLabelledby="info-evento-heading"
+  >
+    <div class="flex flex-col gap-6">
+      <h2
+        id="info-evento-heading"
+        class="font-display text-3xl leading-[0.95] font-black tracking-tight text-algodao uppercase sm:text-4xl"
+      >
+        Local &amp; Acesso
+      </h2>
+
+      <div class="flex flex-col justify-between gap-4 border-y border-grafite py-5">
+        <div class="space-y-2">
+          <h3 class="font-display text-2xl leading-tight font-black text-algodao uppercase sm:text-3xl">
+            Ouro Branco — Sertão Alagoano
+          </h3>
+          <p class="max-w-2xl text-sm leading-relaxed text-poeira sm:text-base">
+            Acesso pela rodovia AL-130 (via Santana do Ipanema e Maravilha).
+            Evento comunitário com entrada gratuita para participantes, crews e
+            famílias.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-4">
+          <a
+            href="https://www.google.com/maps/search/?api=1&query=Ouro+Branco,+AL"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex min-h-12 items-center gap-1.5 font-mono text-xs font-bold tracking-wider text-ouro uppercase transition-colors hover:text-algodao focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro"
+          >
+            <span>Abrir no Google Maps</span>
+            <span aria-hidden="true">↗</span>
+            <span class="sr-only"> (abre em nova aba)</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </SectionWrapper>
+</div>
