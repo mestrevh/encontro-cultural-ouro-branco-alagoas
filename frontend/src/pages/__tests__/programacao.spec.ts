@@ -9,8 +9,8 @@ import ProgramacaoPage from '../programacao.astro';
 
 const programacaoPagePath = path.resolve(__dirname, '../programacao.astro');
 
-describe('SPEC 20 — T2: Página /programacao estilo cartaz hora a hora (R3, I1, I3)', () => {
-  it('renderiza exatamente 1 <h1>, grade hora a hora 08h–17h com aviso de previsão, JSON-LD WebPage e links para /modalidades e /historia', async () => {
+describe('SPEC 20 & SPEC 22 — T2: Página /programacao Minimalista Em Breve (R9)', () => {
+  it('renderiza exatamente 1 <h1> em 3 linhas (EM BREVE... branco, BATALHA DE OURO e UMA LENDA NUNCA MORRE dourado), sem cronograma ou botões no estado padrão', async () => {
     const { getAllByRole, getByRole, document, html, cleanup } =
       await renderAstro(ProgramacaoPage);
 
@@ -22,24 +22,23 @@ describe('SPEC 20 — T2: Página /programacao estilo cartaz hora a hora (R3, I1
 
       const h1s = getAllByRole('heading', { level: 1 });
       expect(h1s).toHaveLength(1);
-      expect(h1s[0].textContent).toMatch(/Programa[cç][aã]o/i);
+      const lines = Array.from(h1s[0].querySelectorAll('span.block'));
+      expect(lines.map((el) => el.textContent?.trim())).toEqual([
+        'EM BREVE...',
+        'BATALHA DE OURO',
+        'UMA LENDA NUNCA MORRE',
+      ]);
+      expect(lines[0].className).toContain('text-algodao');
+      expect(lines[1].className).toContain('text-ouro');
+      expect(lines[2].className).toContain('text-ouro');
 
       expect(html).not.toContain('bg-lambe');
       expect(html).not.toMatch(/\bECOB\b/);
 
-      expect(main.textContent).toMatch(/Previs[aã]o/i);
-      expect(main.textContent).toMatch(/sujeitos a confirma[cç][aã]o/i);
-      expect(main.textContent).toMatch(/8h da Manh[ãa]/i);
-      expect(main.textContent).toMatch(/12h.*Pausa/i);
-      expect(main.textContent).toMatch(/5h da Tarde/i);
-      expect(main.textContent).toContain('Breaking 1vs1');
-      expect(main.textContent).toContain('Breaking 2vs2');
+      expect(main.querySelector('#cronograma')).toBeNull();
+      expect(main.querySelectorAll('a')).toHaveLength(0);
+      expect(main.querySelectorAll('button')).toHaveLength(0);
       expect(main.querySelector('time')).toBeNull();
-
-      const historiaLink = main.querySelector<HTMLAnchorElement>('a[href="/historia"]');
-      expect(historiaLink).not.toBeNull();
-      expect(historiaLink?.className).toContain('min-h-12');
-      expect(main.querySelector('a[href="/historia/proxima-edicao"]')).toBeNull();
 
       const jsonLdScript = document.querySelector('script[type="application/ld+json"]');
       const parsedJsonLd = JSON.parse(jsonLdScript?.textContent ?? '{}');

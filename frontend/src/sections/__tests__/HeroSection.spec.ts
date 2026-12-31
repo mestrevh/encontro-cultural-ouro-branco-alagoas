@@ -49,8 +49,15 @@ describe('SPEC 20 & SPEC 22 — T2: HeroSection Centralizado da 5ª Edição (R3
       );
       expect(emblemImg).not.toBeNull();
 
-      // Legenda da imagem apenas "Uma Lenda Nunca Morre"
-      const figcaption = container.querySelector('figure figcaption');
+      // Legenda da imagem apenas "Uma Lenda Nunca Morre" e imagem no topo no mobile
+      const figure = container.querySelector('figure');
+      expect(figure?.className).toContain('order-first');
+      expect(figure?.className).toContain('lg:order-2');
+      const textCol = h1s[0].parentElement;
+      expect(textCol?.className).toContain('order-2');
+      expect(textCol?.className).toContain('lg:order-1');
+
+      const figcaption = figure?.querySelector('figcaption');
       expect(figcaption?.textContent?.trim()).toBe('Uma Lenda Nunca Morre');
 
       // <dl> HTML5 válido com 4 quadrados (Data, Local, Entrada, Modalidades)
