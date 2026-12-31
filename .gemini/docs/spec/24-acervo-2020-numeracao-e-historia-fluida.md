@@ -62,6 +62,12 @@ Incorporar o acervo completo de fotos (53 referências do Instagram com deduplic
 ### R7 — Catálogo Numerado para Escolha Posterior
 - Produzir no walkthrough a tabela completa de mapeamento numérico de todas as fotos e vídeos (2017–2020, incluindo shortcodes e índices do Instagram) para permitir seleção rápida das imagens em cada seção.
 
+### R8 — Hero Carrossel Limpo e Letras com Contorno em `/historia`
+- Aplicar contorno escuro nas letras do título (`<h1>`, classe `.hero-title-outline`) e do subtítulo (`<p>`, classe `.hero-copy-outline`) em `global.css`, além de scrim escuro reforçado sobre as fotos para destacar a leitura.
+- Remover os controles sobre o carrossel: botões pausar/anterior/próxima (`||`, `<`, `>`), contador `01 / 05`, legenda truncada e seletor de pontos (`[data-carousel-dot]`).
+- Remover os botões de anos (`2017`–`2020`) de cima das fotos e posicionar a barra de anos (`<nav aria-label="Acessar edições por ano">`) **abaixo** do bloco do carrossel (`border-t border-grafite bg-pedra/95`).
+- Manter integralmente o autoplay automático a cada `4500ms` com crossfade `duration-700` via `hero-carousel.ts`.
+
 ---
 
 ## Exemplos (`E*`)
