@@ -11,23 +11,25 @@ const indexPagePath = path.resolve(__dirname, '../index.astro');
 
 const EXPECTED_SECTION_ORDER = [
   'fifth-edition-hero',
-  'sponsors-marquee',
+  'supporters-marquee',
   'event-info',
 ] as const;
 
-describe('SPEC 21 — T1: Página Inicial / (Hero + Botão Programação + Patrocinadores Marquee + Info Direta)', () => {
-  it('renderiza exatamente 1 <h1>, os 3 blocos diretos, botão Programação, faixa marquee de Patrocinadores e zero Código da Roda', async () => {
+describe('SPEC 21 & SPEC 22 — T1: Página Inicial / (Hero Centralizado + Apoiadores + Local & Acesso)', () => {
+  it('renderiza título sem ECOB, exatamente 1 <h1>, os 3 blocos limpos e zero Código da Roda', async () => {
     const { getAllByRole, getByRole, document, html, cleanup } =
       await renderAstro(IndexPage);
 
     try {
       expect(document.documentElement.lang).toBe('pt-BR');
+      expect(document.title).toBe('Encontro Cultural de Ouro Branco - AL');
+
       const main = getByRole('main');
       expect(main.id).toBe('conteudo-principal');
 
       const h1s = getAllByRole('heading', { level: 1 });
       expect(h1s).toHaveLength(1);
-      expect(h1s[0].textContent).toMatch(/5ª Edi[cç][aã]o.*Batalha de Ouro/i);
+      expect(h1s[0].textContent).toMatch(/5ª Edi[cç][aã]o.*Batalha.*de Ouro/i);
 
       const sectionBlocks = Array.from(
         main.querySelectorAll('[data-home-section]')
@@ -46,23 +48,35 @@ describe('SPEC 21 — T1: Página Inicial / (Hero + Botão Programação + Patro
       });
       expect(progBtn.getAttribute('href')).toBe('/programacao');
 
-      // Bloco 2: Patrocinadores em marquee
-      const sponsors = main.querySelector('[data-home-section="sponsors-marquee"]');
-      expect(sponsors).not.toBeNull();
-      expect(sponsors?.querySelector('[data-sponsors-marquee]')).not.toBeNull();
-      expect(sponsors?.textContent).toMatch(/Patrocinadores/i);
-
-      // Bloco 3: Informações Diretas com Instagram oficial
-      const eventInfo = main.querySelector('[data-home-section="event-info"]');
-      expect(eventInfo).not.toBeNull();
-      expect(eventInfo?.textContent).toMatch(/Ouro Branco/i);
-      const igLink = eventInfo?.querySelector<HTMLAnchorElement>(
+      // Bloco 2: Apoiadores em marquee
+      const supporters = main.querySelector(
+        '[data-home-section="supporters-marquee"]'
+      );
+      expect(supporters).not.toBeNull();
+      expect(supporters?.querySelector('section#apoiadores')).not.toBeNull();
+      expect(supporters?.querySelector('[data-sponsors-marquee]')).not.toBeNull();
+      expect(supporters?.textContent).toMatch(/Apoiadores/i);
+      const igLink = supporters?.querySelector<HTMLAnchorElement>(
         'a[href="https://www.instagram.com/encontro_cultural_ob/"]'
       );
       expect(igLink).not.toBeNull();
       expect(igLink?.getAttribute('target')).toBe('_blank');
       expect(igLink?.getAttribute('rel')).toContain('noopener');
       expect(igLink?.textContent).toMatch(/\(abre em nova aba\)/i);
+
+      // Bloco 3: Informações Diretas — apenas Local & Acesso
+      const eventInfo = main.querySelector('[data-home-section="event-info"]');
+      expect(eventInfo).not.toBeNull();
+      expect(eventInfo?.textContent).toMatch(/Local & Acesso/i);
+      expect(eventInfo?.textContent).toMatch(/Ouro Branco/i);
+      expect(eventInfo?.textContent).not.toMatch(/Atualiza[cç][oõ]es & Apoio/i);
+      expect(eventInfo?.querySelector('a[href="/historia"]')).toBeNull();
+      const mapsLink = eventInfo?.querySelector<HTMLAnchorElement>(
+        'a[href*="google.com/maps"]'
+      );
+      expect(mapsLink).not.toBeNull();
+      expect(mapsLink?.getAttribute('target')).toBe('_blank');
+      expect(mapsLink?.textContent).toMatch(/\(abre em nova aba\)/i);
 
       // Removidos da Home: programação detalhada, modalidades, código da roda
       expect(main.querySelector('[data-home-section="schedule-poster"]')).toBeNull();

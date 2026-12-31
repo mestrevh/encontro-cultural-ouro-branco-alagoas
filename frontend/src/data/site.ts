@@ -31,7 +31,7 @@ export const SITE_METADATA: SiteMetadata = {
   locale: 'pt_BR',
   language: 'pt-BR',
   url: 'https://encontroculturalob.com.br',
-  defaultTitle: 'ECOB — Encontro Cultural de Ouro Branco - AL',
+  defaultTitle: 'Encontro Cultural de Ouro Branco - AL',
   defaultDescription:
     'Portal oficial e Arquivo Vivo do Encontro Cultural de Ouro Branco - Alagoas (ECOB). Breaking, Free Step, Cyphers e Cultura Hip Hop no coração do Sertão Alagoano.',
   defaultOgImage: '/favicon.svg',

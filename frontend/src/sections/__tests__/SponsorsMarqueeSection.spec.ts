@@ -11,8 +11,8 @@ const sectionSourcePath = path.resolve(
   '../SponsorsMarqueeSection.astro'
 );
 
-describe('SPEC 21 — T1: SponsorsMarqueeSection (Patrocinadores em Marquee com Logos)', () => {
-  it('renderiza faixa marquee contínua de patrocinadores com espaços abertos honestos e CTA para @encontro_cultural_ob', async () => {
+describe('SPEC 21 & SPEC 22 — T1: SponsorsMarqueeSection (Apoiadores em Marquee + Botão Centralizado)', () => {
+  it('renderiza section#apoiadores com título centralizado "Apoiadores", carrossel marquee e botão centralizado para @encontro_cultural_ob', async () => {
     const { getByRole, container, html, cleanup } = await renderAstro(
       SponsorsMarqueeSection,
       {
@@ -21,8 +21,19 @@ describe('SPEC 21 — T1: SponsorsMarqueeSection (Patrocinadores em Marquee com 
     );
 
     try {
+      const section = container.querySelector('section#apoiadores');
+      expect(section).not.toBeNull();
+      expect(
+        container.querySelector('[data-home-section="supporters-marquee"]')
+      ).not.toBeNull();
+
       const heading = getByRole('heading', { level: 2 });
-      expect(heading.textContent?.trim()).toBe('Patrocinadores');
+      expect(heading.textContent?.trim()).toBe('Apoiadores');
+      expect(heading.className).toContain('text-center');
+
+      // Sem eyebrow nem texto extra no cabeçalho
+      expect(section?.textContent).not.toMatch(/Espa[çc]os Abertos para Anunciar/i);
+      expect(section?.textContent).not.toMatch(/Coloque a logo da sua marca/i);
 
       const marquee = container.querySelector('[data-sponsors-marquee]');
       expect(marquee).not.toBeNull();
@@ -34,7 +45,9 @@ describe('SPEC 21 — T1: SponsorsMarqueeSection (Patrocinadores em Marquee com 
       expect(marquee?.textContent).toContain('Sua logo aqui');
       expect(marquee?.textContent).toContain('Apoio Master');
 
-      const igLink = getByRole('link', { name: /@encontro_cultural_ob/i });
+      const igLink = getByRole('link', {
+        name: /Apoiar no @encontro_cultural_ob/i,
+      });
       expect(igLink.getAttribute('href')).toBe(
         'https://www.instagram.com/encontro_cultural_ob/'
       );
@@ -43,6 +56,7 @@ describe('SPEC 21 — T1: SponsorsMarqueeSection (Patrocinadores em Marquee com 
       expect(igLink.getAttribute('rel')).toContain('noreferrer');
       expect(igLink.textContent).toMatch(/\(abre em nova aba\)/i);
       expect(igLink.className).toContain('min-h-12');
+      expect(igLink.parentElement?.className).toContain('justify-center');
 
       expect(html).not.toContain('bg-lambe');
       expect(container.querySelectorAll('[style]')).toHaveLength(0);
@@ -51,7 +65,7 @@ describe('SPEC 21 — T1: SponsorsMarqueeSection (Patrocinadores em Marquee com 
     }
   });
 
-  it('renderiza <img> otimizada quando um patrocinador possui logo cadastrada', async () => {
+  it('renderiza <img> otimizada quando um apoiador possui logo cadastrada', async () => {
     const withLogo: readonly SponsorMarqueeItem[] = [
       {
         id: 'parceiro-ecob',
