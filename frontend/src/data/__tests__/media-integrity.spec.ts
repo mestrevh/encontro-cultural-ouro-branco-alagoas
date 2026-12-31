@@ -49,7 +49,7 @@ function listFilesRecursive(dir: string): string[] {
   return files;
 }
 
-describe('SPEC 04 & SPEC 24 — T2: Integridade do Pipeline de 123 Registros (100 Fotos + 23 Vídeos) (R1, R2)', () => {
+describe('SPEC 04 & SPEC 24 — T2: Integridade do Pipeline de 136 Registros (113 Fotos + 23 Vídeos) (R1, R2, R9)', () => {
   it('mantém exatamente 23 vídeos MP4 (< 25 MiB) numerados em 2018, 2019 e 2020 e ZERO imagens raster em frontend/public/media/', () => {
     expect(fs.existsSync(publicMediaDir)).toBe(true);
     const publicFiles = listFilesRecursive(publicMediaDir);
@@ -75,7 +75,7 @@ describe('SPEC 04 & SPEC 24 — T2: Integridade do Pipeline de 123 Registros (10
     }
   });
 
-  it('possui exatamente 100 fotos de edição + 9 posters de vídeo de 2020 + 2 assets institucionais e 123 registros com zero arquivos órfãos', () => {
+  it('possui exatamente 113 fotos de edição + 9 posters de vídeo de 2020 + 2 assets institucionais e 136 registros com zero arquivos órfãos', () => {
     expect(fs.existsSync(srcAssetsMediaDir)).toBe(true);
     expect(fs.existsSync(contentGalleryFile)).toBe(true);
 
@@ -84,7 +84,7 @@ describe('SPEC 04 & SPEC 24 — T2: Integridade do Pipeline de 123 Registros (10
       (f) => !IMAGE_EXTENSIONS.has(path.extname(f).toLowerCase())
     );
     expect(nonImageFiles).toEqual([]);
-    // 100 fotos das 4 edições (2017–2020) + 9 posters de vídeo em 2020/posters/ + 2 assets em proxima-edicao/
+    // 113 fotos das 4 edições (2017–2020) + 9 posters de vídeo em 2020/posters/ + 2 assets em proxima-edicao/
     const posterFolderRegex = /[\\/]assets[\\/]media[\\/]2020[\\/]posters[\\/]/;
     const editionFolderRegex = /[\\/]assets[\\/]media[\\/](2017|2018|2019|2020)[\\/]/;
     const posterFiles = allAssetFiles.filter((f) => posterFolderRegex.test(f));
@@ -93,8 +93,8 @@ describe('SPEC 04 & SPEC 24 — T2: Integridade do Pipeline de 123 Registros (10
     );
     const editorialAssets = allAssetFiles.filter((f) => !editionFolderRegex.test(f));
 
-    expect(allAssetFiles).toHaveLength(111);
-    expect(editionPhotoFiles).toHaveLength(100);
+    expect(allAssetFiles).toHaveLength(124);
+    expect(editionPhotoFiles).toHaveLength(113);
     expect(posterFiles).toHaveLength(9);
     expect(editorialAssets).toHaveLength(2);
 
@@ -118,8 +118,8 @@ describe('SPEC 04 & SPEC 24 — T2: Integridade do Pipeline de 123 Registros (10
     const photoItems = galleryItems.filter((item) => item.type === 'image');
     const videoItems = galleryItems.filter((item) => item.type === 'video');
 
-    expect(galleryItems).toHaveLength(123);
-    expect(photoItems).toHaveLength(100);
+    expect(galleryItems).toHaveLength(136);
+    expect(photoItems).toHaveLength(113);
     expect(videoItems).toHaveLength(23);
 
     const galleryBaseDir = path.dirname(contentGalleryFile);
@@ -150,8 +150,8 @@ describe('SPEC 04 & SPEC 24 — T2: Integridade do Pipeline de 123 Registros (10
       referencedVideos.add(resolvedVideo);
     }
 
-    // Todos os 109 assets de edição/poster referenciados, zero órfãos
-    expect(referencedAssets.size).toBe(109);
+    // Todos os 122 assets de edição/poster referenciados, zero órfãos
+    expect(referencedAssets.size).toBe(122);
     const orphanAssets = [...editionPhotoFiles, ...posterFiles].filter(
       (filePath) => !referencedAssets.has(filePath)
     );
@@ -201,7 +201,7 @@ describe('SPEC 04 & SPEC 24 — T2: Integridade do Pipeline de 123 Registros (10
       totalVideos += edition.videoCount;
     }
 
-    expect(totalPhotos).toBe(100);
+    expect(totalPhotos).toBe(113);
     expect(totalVideos).toBe(23);
 
     // 2 modalidades principais (breaking-1vs1 e breaking-2vs2) com coverImage válido em src/assets/media/
@@ -227,7 +227,7 @@ describe('SPEC 08 — T1 & T2: Normalização EXIF e Curadoria HD de Capas (R1, 
     const assetFiles = listFilesRecursive(srcAssetsMediaDir).filter((filePath) =>
       IMAGE_EXTENSIONS.has(path.extname(filePath).toLowerCase())
     );
-    expect(assetFiles).toHaveLength(111);
+    expect(assetFiles).toHaveLength(124);
 
     const rotatedFiles: string[] = [];
 

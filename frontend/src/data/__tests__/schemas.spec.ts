@@ -54,9 +54,9 @@ describe('SPEC 04 — T3: Validação Zod de Content Collections & Verdade Cultu
     expect(combinedText).not.toMatch(/folcl[oó]ric/i);
   });
 
-  it('valida todos os 123 itens de gallery.json contra galleryItemJsonSchema com alts descritivos e IDs únicos', () => {
+  it('valida todos os 136 itens de gallery.json contra galleryItemJsonSchema com alts descritivos e IDs únicos', () => {
     const rawItems = JSON.parse(fs.readFileSync(contentGalleryFile, 'utf-8')) as unknown[];
-    expect(rawItems).toHaveLength(123);
+    expect(rawItems).toHaveLength(136);
 
     const ids = new Set<string>();
     const parsedItems = rawItems.map((raw) => {
@@ -77,6 +77,12 @@ describe('SPEC 04 — T3: Validação Zod de Content Collections & Verdade Cultu
 
     const photos2017 = filterGalleryItems(parsedItems, { year: 2017, type: 'image' });
     expect(photos2017).toHaveLength(14);
+
+    const photos2018 = filterGalleryItems(parsedItems, { year: 2018, type: 'image' });
+    expect(photos2018).toHaveLength(7);
+
+    const photos2019 = filterGalleryItems(parsedItems, { year: 2019, type: 'image' });
+    expect(photos2019).toHaveLength(18);
   });
 
   it('valida exclusivamente as 2 modalidades principais (breaking-1vs1 e breaking-2vs2) contra modalityJsonSchema', () => {

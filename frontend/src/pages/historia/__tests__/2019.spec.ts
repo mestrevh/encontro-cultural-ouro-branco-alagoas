@@ -181,7 +181,7 @@ describe('SPEC 16 — Página /historia/2019 (3ª Edição)', () => {
       expect(cartazText).toContain('Bboy Borracha');
       expect(cartazText).toContain('Bboy Joedson');
 
-      // Seções separadas: #fotos (6 fotos) e #videos (12 vídeos) sem filtros/tags
+      // Seções separadas: #fotos (18 fotos) e #videos (12 vídeos) sem filtros/tags
       expect(html).not.toMatch(/Cap[ií]tulo\s+0\d/i);
       expect(container.querySelector('[data-archive-filters]')).toBeNull();
       expect(container.querySelectorAll('[data-filter-group="type"]')).toHaveLength(0);
@@ -193,7 +193,7 @@ describe('SPEC 16 — Página /historia/2019 (3ª Edição)', () => {
       expect(videosSection).toBeTruthy();
       expect(
         fotosSection?.querySelectorAll('[data-archive-item][data-type="image"]')
-      ).toHaveLength(6);
+      ).toHaveLength(18);
       expect(
         videosSection?.querySelectorAll('[data-archive-item][data-type="video"]')
       ).toHaveLength(12);

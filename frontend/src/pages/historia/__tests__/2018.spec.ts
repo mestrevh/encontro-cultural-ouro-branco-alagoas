@@ -234,10 +234,10 @@ describe('SPEC 15 — Página /historia/2018 (2ª Edição)', () => {
         expect(cartazText).toContain(supporter);
       }
 
-      // Seções separadas: 6 fotos em #fotos e 2 vídeos em #videos (zero filtros/tags)
+      // Seções separadas: 7 fotos em #fotos e 2 vídeos em #videos (zero filtros/tags)
       expect(
         fotosSection?.querySelectorAll('[data-archive-item][data-type="image"]')
-      ).toHaveLength(6);
+      ).toHaveLength(7);
       expect(
         videosSection?.querySelectorAll('[data-archive-item][data-type="video"]')
       ).toHaveLength(2);

@@ -68,6 +68,13 @@ Incorporar o acervo completo de fotos (53 referências do Instagram com deduplic
 - Remover os botões de anos (`2017`–`2020`) de cima das fotos e posicionar a barra de anos (`<nav aria-label="Acessar edições por ano">`) **abaixo** do bloco do carrossel (`border-t border-grafite bg-pedra/95`).
 - Manter integralmente o autoplay automático a cada `4500ms` com crossfade `duration-700` via `hero-carousel.ts`.
 
+### R9 — Expansão do Acervo de Fotos 2019 e 2018 (Sem Duplicatas)
+- Baixar as 12 referências do Instagram de 2019 e as 2 referências de 2018 (`Bs_f8fZBSez` e `Bswk3bjB1ft`).
+- Deduplicar rigorosamente contra o acervo já existente (por URL canônica, SHA-256 e similaridade perceptual dHash):
+  - `Bs_f8fZBSez` já corresponde a `2018/03.jpg` (`2018-breaking-campeoes-1vs1`); nunca duplicar o item na galeria, aplicando upgrade de resolução in-place apenas se a imagem baixada for maior.
+  - Numerar sequencialmente a partir de `06.jpg` apenas as fotos genuinamente novas, com normalização EXIF (`orientation === 1`).
+- Atualizar `gallery.json`, `editions/2018.json` e `editions/2019.json` mantendo zero `ECOB` visível e zero `Oz Tenório` em 2019.
+
 ---
 
 ## Exemplos (`E*`)
