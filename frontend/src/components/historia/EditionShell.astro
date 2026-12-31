@@ -9,6 +9,7 @@ import ArchiveGrid, {
 } from '@/components/media/ArchiveGrid.astro';
 import MediaLightbox from '@/components/media/MediaLightbox.astro';
 import SectionWrapper from '@/components/ui/SectionWrapper.astro';
+import { type EditionThemeKey } from '@/data/edition-palettes';
 import { SITE_METADATA } from '@/data/site';
 import { countMediaByType } from '@/lib/media-catalog';
 import {
@@ -32,6 +33,8 @@ export interface EditionSummary {
   eventDate?: string;
   eventLocation?: string;
   nextEditionHook?: string;
+  themeKey?: EditionThemeKey;
+  paletteName?: string;
 }
 
 export interface QuickLink {
@@ -84,7 +87,9 @@ const coverObjectPos = getObjectPositionForImage(
   edition.coverImage.height
 );
 
-const pageTitle = `${edition.title} (${edition.year}) | História ${SITE_METADATA.shortName}`;
+const pageTitle = `${edition.title} - Alagoas (${edition.year}) | História`;
+const editionTheme =
+  edition.themeKey ?? (String(edition.year) as EditionThemeKey);
 const pageDescription = `${edition.subtitle}. ${edition.description}`;
 const photoLabel = mediaCounts.photos === 1 ? 'foto' : 'fotos';
 const videoLabel = mediaCounts.videos === 1 ? 'vídeo' : 'vídeos';
@@ -103,6 +108,7 @@ const storyParagraphs =
   description={pageDescription}
   ogImage={optimizedOg.src}
   canonicalPath={`/historia/${edition.year}`}
+  editionTheme={editionTheme}
   jsonLd={{
     '@type': 'CollectionPage',
     name: pageTitle,
@@ -248,7 +254,7 @@ const storyParagraphs =
             <button
               type="button"
               data-share-trigger=""
-              data-share-title={`${edition.title} (${edition.year}) — História ECOB`}
+              data-share-title={`${edition.title} - Alagoas (${edition.year}) — História`}
               data-share-text={edition.subtitle}
               data-share-url={`/historia/${edition.year}`}
               class="inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-md border border-ouro bg-ouro px-5 py-3 font-sans text-sm font-bold tracking-wide text-tinta transition-colors hover:bg-ouro/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro"
@@ -428,7 +434,7 @@ const storyParagraphs =
           href="/sobre"
           class="flex min-h-14 w-full items-center justify-center text-center font-mono text-xs font-bold tracking-wider text-ouro uppercase transition-colors hover:text-algodao focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro"
         >
-          Sobre o ECOB
+          Sobre o Encontro Cultural de Ouro Branco - Alagoas
         </a>
       </div>
 

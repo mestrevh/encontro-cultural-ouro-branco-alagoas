@@ -1,14 +1,15 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { within } from '@testing-library/dom';
 import { renderAstro } from '@/test/render-astro';
 import { hasForbiddenContent } from '@/lib/media-catalog';
 import SobrePage from '../sobre.astro';
 
 const sobrePagePath = path.resolve(__dirname, '../sobre.astro');
 
-describe('SPEC 21 — T3: Página /sobre Simplificada e Centralizada', () => {
-  it('renderiza exatamente 1 <h1>, layout centralizado, logo oficial, link Instagram com @encontro_cultural_ob e links para / e /historia', async () => {
+describe('SPEC 21 & SPEC 22 — T3: Página /sobre Simplificada com Organizadores (R8)', () => {
+  it('renderiza exatamente 1 <h1>, sem logo e sem @encontro_cultural_ob no corpo, exibindo Organizadores (@bboyjuniorgs_ e viih.torugo@gmail.com) e links para / e /historia', async () => {
     const { getAllByRole, getByRole, document, html, cleanup } =
       await renderAstro(SobrePage);
 
@@ -20,26 +21,51 @@ describe('SPEC 21 — T3: Página /sobre Simplificada e Centralizada', () => {
 
       const h1s = getAllByRole('heading', { level: 1 });
       expect(h1s).toHaveLength(1);
-      expect(h1s[0].textContent).toMatch(/Sobre o ECOB/i);
-
-      // Layout centralizado com logo oficial
-      expect(main.querySelector('.text-center')).not.toBeNull();
-      const logoImg = main.querySelector<HTMLImageElement>('img[alt*="ECOB" i]');
-      expect(logoImg).not.toBeNull();
-
-      // Link Instagram centralizado com @encontro_cultural_ob
-      const igLink = getByRole('link', { name: /@encontro_cultural_ob/i });
-      expect(igLink.getAttribute('href')).toBe(
-        'https://www.instagram.com/encontro_cultural_ob/'
+      expect(h1s[0].textContent).toMatch(
+        /Sobre o Encontro Cultural de Ouro Branco - Alagoas/i
       );
-      expect(igLink.getAttribute('target')).toBe('_blank');
-      expect(igLink.getAttribute('rel')).toContain('noopener');
-      expect(igLink.getAttribute('rel')).toContain('noreferrer');
-      expect(igLink.textContent).toMatch(/\(abre em nova aba\)/i);
-      expect(igLink.className).toContain('min-h-12');
-      expect(igLink.querySelector('svg')).not.toBeNull();
 
-      // Texto conciso sobre o ECOB em Ouro Branco - AL
+      // Layout centralizado sem logo <img> e sem @encontro_cultural_ob no corpo
+      expect(main.querySelector('.text-center')).not.toBeNull();
+      expect(main.querySelector('img')).toBeNull();
+      expect(
+        main.querySelector(
+          'a[href="https://www.instagram.com/encontro_cultural_ob/"]'
+        )
+      ).toBeNull();
+      expect(html).not.toMatch(/\bECOB\b/);
+
+      // Bloco Organizadores com Instagram (@bboyjuniorgs_) e e-mail (viih.torugo@gmail.com)
+      const mainQueries = within(main);
+      const orgHeading = mainQueries.getByRole('heading', {
+        level: 2,
+        name: /^Organizadores$/i,
+      });
+      expect(orgHeading).toBeTruthy();
+
+      const igOrgLink = mainQueries.getByRole('link', {
+        name: /@bboyjuniorgs_/i,
+      });
+      expect(igOrgLink.getAttribute('href')).toBe(
+        'https://www.instagram.com/bboyjuniorgs_/'
+      );
+      expect(igOrgLink.getAttribute('target')).toBe('_blank');
+      expect(igOrgLink.getAttribute('rel')).toContain('noopener');
+      expect(igOrgLink.getAttribute('rel')).toContain('noreferrer');
+      expect(igOrgLink.textContent).toMatch(/\(abre em nova aba\)/i);
+      expect(igOrgLink.className).toContain('min-h-12');
+      expect(igOrgLink.querySelector('svg')).not.toBeNull();
+
+      const emailLink = mainQueries.getByRole('link', {
+        name: /viih\.torugo@gmail\.com/i,
+      });
+      expect(emailLink.getAttribute('href')).toBe(
+        'mailto:viih.torugo@gmail.com'
+      );
+      expect(emailLink.className).toContain('min-h-12');
+      expect(emailLink.querySelector('svg')).not.toBeNull();
+
+      // Texto conciso em Ouro Branco - AL
       expect(main.textContent).toMatch(/Ouro Branco\s*-\s*AL/i);
       expect(main.textContent).toContain('2017');
 

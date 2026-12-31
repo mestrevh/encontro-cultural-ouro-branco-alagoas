@@ -1,10 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <title>ECOB</title>
   <circle cx="64" cy="64" r="58" fill="#0F0E0C" stroke="#F5B82E" stroke-width="8" />
-  <rect x="33" y="41" width="22" height="46" rx="8" stroke="#F5B82E" stroke-width="10" />
+  <path fill="#F5B82E" d="M18 44H36V51H25V60.5H34V67.5H25V77H36V84H18V44Z" />
+  <path fill="#F5B82E" d="M60 51H49V77H60V84H48Q42 84 42 78V50Q42 44 48 44H60V51Z" />
+  <rect x="69.5" y="47.5" width="12" height="33" rx="4" stroke="#F5B82E" stroke-width="7" />
   <path
     fill="#F5B82E"
     fill-rule="evenodd"
     clip-rule="evenodd"
-    d="M68 36H89Q100 36 100 47V52Q100 60 93 62Q101 64 101 73V80Q101 92 89 92H68V36ZM78 46V57H86Q90 57 90 51.5Q90 46 86 46H78ZM78 67V82H87Q91 82 91 74.5Q91 67 87 67H78Z"
+    d="M91 44H103Q109 44 109 51V56Q109 61 105 63Q110 65 110 71V77Q110 84 103 84H91V44ZM98 51V60H102Q103 60 103 55.5Q103 51 102 51H98ZM98 67V77H102.5Q104 77 104 72Q104 67 102.5 67H98Z"
   />
 </svg>

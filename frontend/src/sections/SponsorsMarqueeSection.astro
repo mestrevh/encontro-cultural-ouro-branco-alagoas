@@ -11,56 +11,26 @@ export interface Props {
 const { sponsors = SPONSOR_SLOTS } = Astro.props;
 ---
 
-<div data-home-section="sponsors-marquee">
+<div data-home-section="supporters-marquee">
   <SectionWrapper
-    id="patrocinadores"
+    id="apoiadores"
     surface="pedra"
     bordered
-    ariaLabelledby="patrocinadores-heading"
+    ariaLabelledby="apoiadores-heading"
   >
     <div class="flex flex-col gap-6 lg:gap-8">
-      <div
-        class="flex flex-col gap-4 border-b border-grafite pb-5 md:flex-row md:items-end md:justify-between"
+      <h2
+        id="apoiadores-heading"
+        class="text-center font-display text-4xl leading-[0.94] font-black tracking-tight text-algodao uppercase sm:text-5xl"
       >
-        <div class="max-w-2xl space-y-2">
-          <p
-            class="font-mono text-xs font-bold tracking-widest text-ouro uppercase"
-          >
-            5ª Edição • Espaços Abertos para Anunciar
-          </p>
-          <h2
-            id="patrocinadores-heading"
-            class="font-display text-4xl leading-[0.94] font-black tracking-tight text-algodao uppercase sm:text-5xl"
-          >
-            Patrocinadores
-          </h2>
-          <p class="text-sm leading-relaxed text-poeira sm:text-base">
-            Coloque a logo da sua marca ou comércio ao lado da cultura Hip Hop
-            gratuita em Ouro Branco - AL.
-          </p>
-        </div>
-
-        {
-          SITE_METADATA.instagramUrl && (
-            <a
-              href={SITE_METADATA.instagramUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex min-h-12 w-full shrink-0 items-center justify-center gap-2 rounded-md border border-ouro bg-ouro px-5 py-3 font-sans text-sm font-bold tracking-wide text-tinta transition-colors hover:bg-ouro/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro sm:w-auto"
-            >
-              <span>Anunciar no @encontro_cultural_ob</span>
-              <span aria-hidden="true">↗</span>
-              <span class="sr-only"> (abre em nova aba)</span>
-            </a>
-          )
-        }
-      </div>
+        Apoiadores
+      </h2>
 
       <div
         data-sponsors-marquee=""
         class="relative w-full overflow-hidden py-2"
         role="region"
-        aria-label="Espaços e logos de patrocinadores do ECOB"
+        aria-label="Espaços e logos de apoiadores do Encontro Cultural de Ouro Branco - Alagoas"
       >
         <div class="flex w-full overflow-hidden">
           <ul
@@ -170,6 +140,23 @@ const { sponsors = SPONSOR_SLOTS } = Astro.props;
           </div>
         </div>
       </div>
+
+      {
+        SITE_METADATA.instagramUrl && (
+          <div class="flex justify-center">
+            <a
+              href={SITE_METADATA.instagramUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-md border border-ouro bg-ouro px-6 py-3 font-sans text-sm font-bold tracking-wide text-tinta transition-colors hover:bg-ouro/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro sm:w-auto"
+            >
+              <span>Apoiar no @encontro_cultural_ob</span>
+              <span aria-hidden="true">↗</span>
+              <span class="sr-only"> (abre em nova aba)</span>
+            </a>
+          </div>
+        )
+      }
     </div>
   </SectionWrapper>
 </div>

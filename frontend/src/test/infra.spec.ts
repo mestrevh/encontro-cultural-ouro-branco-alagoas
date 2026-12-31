@@ -259,6 +259,7 @@ describe('SPEC 01 — Infraestrutura, Build Astro 7/Vite 8 & Deploy Cloudflare S
 
       const content = fs.readFileSync(faviconPath, 'utf-8');
       expect(content).not.toContain('M50.4 78.5');
+      expect(content).toContain('<title>ECOB</title>');
       expect(content.toUpperCase()).toContain('#0F0E0C');
       expect(content.toUpperCase()).toContain('#F5B82E');
     });

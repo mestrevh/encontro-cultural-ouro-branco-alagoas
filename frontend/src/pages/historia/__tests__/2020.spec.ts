@@ -15,6 +15,11 @@ describe('SPEC 17 — História Completa da 4ª Edição (2020)', () => {
       });
 
     try {
+      expect(
+        container.ownerDocument.documentElement.getAttribute(
+          'data-edition-theme'
+        )
+      ).toBe('2020');
       const h1s = getAllByRole('heading', { level: 1 });
       expect(h1s).toHaveLength(1);
       expect(h1s[0].textContent?.trim()).toBe(

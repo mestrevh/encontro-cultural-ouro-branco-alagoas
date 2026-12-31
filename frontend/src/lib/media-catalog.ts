@@ -101,6 +101,8 @@ export function createEditionSchema<TImage extends z.ZodTypeAny>(imageField: TIm
       eventDate: cleanTextSchema(4).optional(),
       eventLocation: cleanTextSchema(5).optional(),
       nextEditionHook: cleanTextSchema(10).optional(),
+      themeKey: z.enum(['2017', '2018', '2019', '2020']).optional(),
+      paletteName: cleanTextSchema(5).optional(),
     })
     .superRefine((data, ctx) => {
       if (data.photoCount + data.videoCount === 0) {

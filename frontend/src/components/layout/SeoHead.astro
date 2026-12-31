@@ -40,14 +40,15 @@ const defaultLocation = {
   },
 };
 
-const sameAs = [SITE_METADATA.instagramUrl, SITE_METADATA.whatsappUrl].filter(
-  (value): value is string => typeof value === 'string' && value.length > 0
-);
+const sameAs = [
+  SITE_METADATA.instagramUrl,
+  SITE_METADATA.youtubeUrl,
+  SITE_METADATA.whatsappUrl,
+].filter((value): value is string => typeof value === 'string' && value.length > 0);
 
 const organizationJsonLd: Record<string, unknown> = {
   '@type': 'Organization',
   name: SITE_METADATA.name,
-  alternateName: SITE_METADATA.shortName,
   url: siteBase,
   description: SITE_METADATA.defaultDescription,
   image: ogImageUrl,

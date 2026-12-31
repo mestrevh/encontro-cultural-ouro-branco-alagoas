@@ -21,7 +21,7 @@ describe('SPEC 20 & SPEC 21 — T2: /modalidades Enxuta (Breaking 1vs1 e Breakin
     try {
       expect(document.documentElement.lang).toBe('pt-BR');
       expect(document.title).toMatch(
-        /^Modalidades \| ECOB — Encontro Cultural de Ouro Branco/i
+        /^Modalidades \| Encontro Cultural de Ouro Branco/i
       );
       const canonicalLink = document.querySelector('link[rel="canonical"]');
       expect(canonicalLink?.getAttribute('href')).toMatch(/\/modalidades$/);
@@ -79,6 +79,7 @@ describe('SPEC 20 & SPEC 21 — T2: /modalidades Enxuta (Breaking 1vs1 e Breakin
       expect(document.querySelectorAll('a button')).toHaveLength(0);
       expect(document.querySelectorAll('[style]')).toHaveLength(0);
       expect(document.body.className).toContain('overflow-x-clip');
+      expect(html).not.toMatch(/\bECOB\b/);
       expect(hasForbiddenContent(html)).toBe(false);
     } finally {
       await cleanup();
@@ -104,20 +105,22 @@ describe('SPEC 20 & SPEC 21 — T2: /modalidades Enxuta (Breaking 1vs1 e Breakin
     ]);
   });
 
-  it('valida EventDirectInfoSection sem Código da Roda e com links externos acessíveis', async () => {
+  it('valida EventDirectInfoSection apenas com Local & Acesso, sem Código da Roda e com link Google Maps acessível', async () => {
     const info = await renderAstro(EventDirectInfoSection);
     try {
       expect(info.html).not.toMatch(/c[oó]digo da roda|codigo-da-roda/i);
       expect(info.container.querySelector('a[href="/modalidades#codigo-da-roda"]')).toBeNull();
+      expect(info.container.textContent).toMatch(/Local & Acesso/i);
+      expect(info.container.textContent).not.toMatch(/Atualiza[cç][oõ]es & Apoio/i);
 
       const externalLinks = Array.from(
         info.container.querySelectorAll<HTMLAnchorElement>('a[target="_blank"]')
       );
-      expect(externalLinks.length).toBeGreaterThanOrEqual(2);
-      for (const extLink of externalLinks) {
-        const srHint = extLink.querySelector('.sr-only');
-        expect(srHint?.textContent).toMatch(/abre em nova aba/i);
-      }
+      expect(externalLinks).toHaveLength(1);
+      expect(externalLinks[0].getAttribute('href')).toContain('google.com/maps');
+      expect(externalLinks[0].getAttribute('rel')).toContain('noopener');
+      const srHint = externalLinks[0].querySelector('.sr-only');
+      expect(srHint?.textContent).toMatch(/abre em nova aba/i);
     } finally {
       await info.cleanup();
     }

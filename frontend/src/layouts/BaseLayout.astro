@@ -7,6 +7,7 @@ import SeoHead, {
 import Header from '@/components/layout/Header.astro';
 import Footer from '@/components/layout/Footer.astro';
 import BottomNav from '@/components/layout/BottomNav.astro';
+import { type EditionThemeKey } from '@/data/edition-palettes';
 import { SITE_METADATA } from '@/data/site';
 
 export interface Props extends SeoProps {
@@ -16,14 +17,28 @@ export interface Props extends SeoProps {
   canonicalPath?: string;
   noindex?: boolean;
   jsonLd?: Record<string, unknown>;
+  editionTheme?: EditionThemeKey;
 }
 
-const { title, description, ogImage, canonicalPath, noindex, jsonLd } =
-  Astro.props;
+const {
+  title,
+  description,
+  ogImage,
+  canonicalPath,
+  noindex,
+  jsonLd,
+  editionTheme,
+} = Astro.props;
+const htmlEditionTheme =
+  editionTheme && editionTheme !== '5a-edicao' ? editionTheme : undefined;
 ---
 
 <!doctype html>
-<html lang={SITE_METADATA.language} class="overflow-x-clip">
+<html
+  lang={SITE_METADATA.language}
+  data-edition-theme={htmlEditionTheme}
+  class="overflow-x-clip"
+>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />

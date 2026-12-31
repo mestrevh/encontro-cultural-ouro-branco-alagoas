@@ -7,8 +7,8 @@ import {
 } from '@/data/event-status';
 import HeroSection from '../HeroSection.astro';
 
-describe('SPEC 20 — T2: HeroSection Direto da 5ª Edição (Sem Carrossel)', () => {
-  it('renderiza Hero estático da 5ª Edição — Batalha de Ouro com 1 <h1>, arte oficial eager/high, brasão, <dl> válido, CTAs para /programacao e /historia e ZERO carrossel', async () => {
+describe('SPEC 20 & SPEC 22 — T2: HeroSection Centralizado da 5ª Edição (R3)', () => {
+  it('renderiza Hero limpo com logo centralizada, título em 2 linhas (5ª Edição / Batalha de Ouro), 4 quadrados <dl>, CTAs, legenda "Uma Lenda Nunca Morre" e zero ECOB', async () => {
     const { getAllByRole, getByRole, container, html, cleanup } =
       await renderAstro(HeroSection, {
         props: {
@@ -19,12 +19,23 @@ describe('SPEC 20 — T2: HeroSection Direto da 5ª Edição (Sem Carrossel)', (
     try {
       const h1s = getAllByRole('heading', { level: 1 });
       expect(h1s).toHaveLength(1);
-      expect(h1s[0].textContent).toMatch(/5ª Edi[cç][aã]o.*Batalha de Ouro/i);
 
-      expect(container.textContent).toMatch(/Uma Lenda Nunca Morre/i);
-      expect(container.textContent).toMatch(/A[ií]lon Silva/i);
+      // 2 linhas: 5ª Edição (branco/algodao), Batalha de Ouro (ouro)
+      const lines = Array.from(h1s[0].querySelectorAll('span.block'));
+      expect(lines.map((el) => el.textContent?.trim())).toEqual([
+        '5ª Edição',
+        'Batalha de Ouro',
+      ]);
+      expect(lines[0].className).toContain('text-algodao');
+      expect(lines[1].className).toContain('text-ouro');
+      expect(container.textContent).not.toMatch(/\bECOB\b/);
 
-      // Arte oficial e brasão
+      // Removidos: retângulos/badges, menção a Aílon Silva e subheadline abaixo do H1
+      expect(container.textContent).not.toMatch(/Em mem[oó]ria de A[ií]lon Silva/i);
+      expect(container.textContent).not.toContain(EVENT_STATUS.subheadline);
+      expect(container.textContent).not.toContain('5ª Edição • Batalha de Ouro');
+
+      // Arte oficial e brasão centralizado
       const artworkImg = container.querySelector<HTMLImageElement>(
         'img[alt*="Uma Lenda Nunca Morre" i]'
       );
@@ -38,7 +49,11 @@ describe('SPEC 20 — T2: HeroSection Direto da 5ª Edição (Sem Carrossel)', (
       );
       expect(emblemImg).not.toBeNull();
 
-      // <dl> HTML5 válido com 4 dados diretos (Data, Local, Entrada, Modalidades)
+      // Legenda da imagem apenas "Uma Lenda Nunca Morre"
+      const figcaption = container.querySelector('figure figcaption');
+      expect(figcaption?.textContent?.trim()).toBe('Uma Lenda Nunca Morre');
+
+      // <dl> HTML5 válido com 4 quadrados (Data, Local, Entrada, Modalidades)
       const dlGroups = Array.from(container.querySelectorAll('dl > div'));
       expect(dlGroups).toHaveLength(4);
       for (const group of dlGroups) {

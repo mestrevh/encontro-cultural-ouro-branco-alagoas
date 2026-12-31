@@ -1,11 +1,9 @@
 ---
-import { Picture, getImage } from 'astro:assets';
+import { getImage } from 'astro:assets';
 import emblemImg from '@/assets/media/perfil-instagram.jpg';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Button from '@/components/ui/Button.astro';
 import SectionWrapper from '@/components/ui/SectionWrapper.astro';
-import { UPCOMING_THEME } from '@/data/batalha-de-ouro';
-import { SITE_METADATA } from '@/data/site';
 
 const optimizedOg = await getImage({
   src: emblemImg,
@@ -14,9 +12,9 @@ const optimizedOg = await getImage({
   quality: 86,
 });
 
-const pageTitle = `Sobre o ECOB | ${SITE_METADATA.city} - ${SITE_METADATA.state}`;
+const pageTitle = `Sobre o Encontro Cultural de Ouro Branco - Alagoas`;
 const pageDescription =
-  'Conheça o Encontro Cultural de Ouro Branco - Alagoas (ECOB), movimento independente de Breaking e Cultura Hip Hop desde 2017 no Sertão Alagoano.';
+  'Conheça o Encontro Cultural de Ouro Branco - Alagoas, movimento independente de Breaking e Cultura Hip Hop desde 2017 no Sertão Alagoano.';
 ---
 
 <BaseLayout
@@ -36,26 +34,39 @@ const pageDescription =
     class="flex min-h-[68dvh] items-center py-12 sm:py-16"
   >
     <div class="mx-auto flex w-full max-w-2xl flex-col items-center gap-6 text-center">
-      <Picture
-        src={emblemImg}
-        formats={['webp']}
-        widths={[150, 300]}
-        quality={90}
-        sizes="128px"
-        alt={`Logo oficial do ECOB — ${UPCOMING_THEME.emblemAlt}`}
-        loading="eager"
-        fetchpriority="high"
-        decoding="sync"
-        class="h-28 w-28 rounded-full border-2 border-ouro bg-pedra object-cover sm:h-32 sm:w-32"
-      />
+      <div class="space-y-3">
+        <h1
+          id="sobre-hero-heading"
+          class="font-display text-5xl leading-[0.92] font-black tracking-tight text-algodao uppercase sm:text-6xl"
+        >
+          Sobre o <span class="text-ouro">Encontro Cultural de Ouro Branco - Alagoas</span>
+        </h1>
 
-      {
-        SITE_METADATA.instagramUrl && (
+        <p class="text-base leading-relaxed text-algodao/90 sm:text-lg">
+          O <strong>Encontro Cultural de Ouro Branco - AL</strong> nasceu em{' '}
+          <strong>2017</strong> como movimento independente dedicado ao{' '}
+          <strong>Breaking</strong> e à <strong>Cultura Hip Hop</strong> no
+          Sertão Alagoano.
+        </p>
+
+        <p class="text-sm leading-relaxed text-poeira sm:text-base">
+          Gratuito e construído pela comunidade, o evento conecta B-Boys,
+          B-Girls, famílias e parceiros locais em Ouro Branco - AL e segue vivo
+          rumo à 5ª Edição — Batalha de Ouro.
+        </p>
+      </div>
+
+      <div class="flex w-full flex-col items-center gap-3 border-t border-grafite pt-6">
+        <h2 class="font-mono text-xs font-bold tracking-widest text-ouro uppercase">
+          Organizadores
+        </h2>
+
+        <div class="flex w-full flex-col items-center justify-center gap-3 sm:w-auto sm:flex-row sm:flex-wrap">
           <a
-            href={SITE_METADATA.instagramUrl}
+            href="https://www.instagram.com/bboyjuniorgs_/"
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex min-h-12 items-center justify-center gap-2.5 rounded-full border border-ouro/60 bg-pedra px-5 py-2.5 font-mono text-sm font-bold tracking-wider text-ouro transition-colors hover:border-ouro hover:bg-ouro hover:text-tinta focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro"
+            class="inline-flex min-h-12 w-full items-center justify-center gap-2.5 rounded-full border border-ouro/60 bg-pedra px-5 py-2.5 font-mono text-sm font-bold tracking-wider text-ouro transition-colors hover:border-ouro hover:bg-ouro hover:text-tinta focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro sm:w-auto"
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -73,32 +84,32 @@ const pageDescription =
               <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
               <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
             </svg>
-            <span>@encontro_cultural_ob</span>
+            <span>@bboyjuniorgs_</span>
             <span class="sr-only"> (abre em nova aba)</span>
           </a>
-        )
-      }
 
-      <div class="space-y-3">
-        <h1
-          id="sobre-hero-heading"
-          class="font-display text-5xl leading-[0.92] font-black tracking-tight text-algodao uppercase sm:text-6xl"
-        >
-          Sobre o <span class="text-ouro">ECOB</span>
-        </h1>
-
-        <p class="text-base leading-relaxed text-algodao/90 sm:text-lg">
-          O <strong>Encontro Cultural de Ouro Branco - AL</strong> nasceu em{' '}
-          <strong>2017</strong> como movimento independente dedicado ao{' '}
-          <strong>Breaking</strong> e à <strong>Cultura Hip Hop</strong> no
-          Sertão Alagoano.
-        </p>
-
-        <p class="text-sm leading-relaxed text-poeira sm:text-base">
-          Gratuito e construído pela comunidade, o evento conecta B-Boys,
-          B-Girls, famílias e parceiros locais em Ouro Branco - AL e segue vivo
-          rumo à 5ª Edição — Batalha de Ouro.
-        </p>
+          <a
+            href="mailto:viih.torugo@gmail.com"
+            class="inline-flex min-h-12 w-full items-center justify-center gap-2.5 rounded-full border border-ouro/60 bg-pedra px-5 py-2.5 font-mono text-sm font-bold tracking-wider text-ouro transition-colors hover:border-ouro hover:bg-ouro hover:text-tinta focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro sm:w-auto"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <rect width="20" height="16" x="2" y="4" rx="2" />
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+            </svg>
+            <span>viih.torugo@gmail.com</span>
+          </a>
+        </div>
       </div>
 
       <div class="flex w-full flex-col justify-center gap-3 pt-2 sm:w-auto sm:flex-row">
