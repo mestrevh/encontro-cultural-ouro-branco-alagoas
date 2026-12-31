@@ -8,7 +8,7 @@ import {
 import HeroSection from '../HeroSection.astro';
 
 describe('SPEC 20 & SPEC 22 — T2: HeroSection Centralizado da 5ª Edição (R3)', () => {
-  it('renderiza Hero limpo com logo centralizada, título em 3 linhas (5ª Edição / Batalha / de Ouro), 4 quadrados <dl>, CTAs e legenda "Uma Lenda Nunca Morre"', async () => {
+  it('renderiza Hero limpo com logo centralizada, título em 2 linhas (5ª Edição / Batalha de Ouro), 4 quadrados <dl>, CTAs, legenda "Uma Lenda Nunca Morre" e zero ECOB', async () => {
     const { getAllByRole, getByRole, container, html, cleanup } =
       await renderAstro(HeroSection, {
         props: {
@@ -20,16 +20,15 @@ describe('SPEC 20 & SPEC 22 — T2: HeroSection Centralizado da 5ª Edição (R3
       const h1s = getAllByRole('heading', { level: 1 });
       expect(h1s).toHaveLength(1);
 
-      // 3 linhas: 5ª Edição (branco/algodao), Batalha (ouro), de Ouro (ouro)
+      // 2 linhas: 5ª Edição (branco/algodao), Batalha de Ouro (ouro)
       const lines = Array.from(h1s[0].querySelectorAll('span.block'));
       expect(lines.map((el) => el.textContent?.trim())).toEqual([
         '5ª Edição',
-        'Batalha',
-        'de Ouro',
+        'Batalha de Ouro',
       ]);
       expect(lines[0].className).toContain('text-algodao');
       expect(lines[1].className).toContain('text-ouro');
-      expect(lines[2].className).toContain('text-ouro');
+      expect(container.textContent).not.toMatch(/\bECOB\b/);
 
       // Removidos: retângulos/badges, menção a Aílon Silva e subheadline abaixo do H1
       expect(container.textContent).not.toMatch(/Em mem[oó]ria de A[ií]lon Silva/i);

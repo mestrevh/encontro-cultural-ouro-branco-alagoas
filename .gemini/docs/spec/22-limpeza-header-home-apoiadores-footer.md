@@ -4,7 +4,7 @@
 - **Onda:** Onda 8 — Refinamento Editorial Anti-Repetição
 - **Dependências:** `SPEC 20`, `SPEC 21`
 - **Branch:** `feature/spec-22-limpeza-header-home-apoiadores-footer`
-- **Prompts de Origem:** `.gemini/prompts/66.md`, `.gemini/prompts/67.md`
+- **Prompts de Origem:** `.gemini/prompts/66.md`, `.gemini/prompts/67.md`, `.gemini/prompts/68.md`, `.gemini/prompts/69.md`
 
 ---
 
@@ -47,7 +47,7 @@ Eliminar repetições visuais e textuais na navegação global e na página inic
 - **R3 (Hero `#inicio` Centralizado & Limpo):**
   - Remover os dois badges retangulares (`status.badgeLabel` e `Ouro Branco - AL`), o texto `"Uma Lenda Nunca Morre" • Em memória de Aílon Silva` e o parágrafo `{status.subheadline}`.
   - Centralizar a logo (`emblemImg`) na coluna principal do Hero.
-  - Exibir o `<h1>` centralizado em 3 linhas: `5ª Edição` (`text-algodao`), `Batalha` (`text-ouro`) e `de Ouro` (`text-ouro`).
+  - Exibir o `<h1>` centralizado em 2 linhas: `5ª Edição` (`text-algodao`) na primeira linha e `Batalha de Ouro` (`text-ouro`) na segunda linha.
   - Manter os 4 quadrados do `<dl>` (`Data`, `Local`, `Entrada`, `Modalidades`) e os botões de ação centralizados.
   - Na `<figcaption>` da imagem oficial, exibir apenas **`Uma Lenda Nunca Morre`** (`UPCOMING_THEME.tagline`).
 - **R4 (Seção `#apoiadores` Minimalista):**
@@ -57,15 +57,18 @@ Eliminar repetições visuais e textuais na navegação global e na página inic
   - Em `EventDirectInfoSection.astro`, remover a coluna `Atualizações & Apoio`, mantendo somente o bloco **`Local & Acesso`** com indicação de Ouro Branco — Sertão Alagoano (AL-130, entrada gratuita) e link acessível para o Google Maps.
 - **R6 (Footer Minimalista):**
   - Em `Footer.astro`, remover logo, `ECOB`, descrição institucional, `<nav>` de navegação e `Batalha de Ouro — Uma Lenda Nunca Morre`.
-  - Exibir apenas o ícone/logo SVG do Instagram clicável (`min-h-12 min-w-12`, `target="_blank"`, `rel="noopener noreferrer"`) apontando para `https://www.instagram.com/encontro_cultural_ob/` e o texto:
+  - Exibir os ícones/logos SVG clicáveis do **Instagram** (`https://www.instagram.com/encontro_cultural_ob/`) e do **YouTube** (`https://www.youtube.com/@encontroculturalob7594`) (`min-h-12 min-w-12`, `target="_blank"`, `rel="noopener noreferrer"`) e o texto:
     `© 2017 Encontro Cultural de Ouro Branco — Alagoas. Todos os direitos reservados.`
   - Preservar `pb-[calc(5rem+env(safe-area-inset-bottom))] md:pb-0` e `overflow-x-clip`.
+- **R7 (Remoção Global de `ECOB` na Interface):**
+  - Nenhum texto visível, título `<title>`, `alt`, `aria-label`, legenda, crédito ou descrição de página/conteúdo deve exibir a sigla `ECOB` (preservando o monograma `ECOB` exclusivamente em `frontend/public/favicon.svg`).
+  - Onde `Encontro Cultural de Ouro Branco` já estiver presente na mesma frase/campo, remove-se `ECOB`; onde `ECOB` aparecer isolado, substitui-se por `Encontro Cultural de Ouro Branco - Alagoas`.
 
 ---
 
 ## 5. Exemplos (User Stories)
 
-- **E1:** Ao abrir `/` no celular ou desktop, o visitante vê o menu centralizado sem logo repetida no topo, pode expandir `História` para ir direto a `2017`–`2020`, vê no Hero a logo centralizada acima do título em 3 linhas (`5ª Edição` / `Batalha` / `de Ouro`), os 4 quadrados e apenas `Uma Lenda Nunca Morre` na legenda da arte.
+- **E1:** Ao abrir `/` no celular ou desktop, o visitante vê o menu centralizado sem logo repetida no topo, pode expandir `História` para ir direto a `2017`–`2020`, vê no Hero a logo centralizada acima do título em 2 linhas (`5ª Edição` / `Batalha de Ouro`), os 4 quadrados e apenas `Uma Lenda Nunca Morre` na legenda da arte.
 - **E2:** Ao rolar a Home, vê a faixa `Apoiadores` centralizada com o carrossel e botão centralizado `Apoiar no @encontro_cultural_ob`, seguida apenas de `Local & Acesso` com link do Google Maps.
 - **E3:** No rodapé de qualquer página, encontra apenas o botão com ícone do Instagram oficial e o copyright `© 2017 Encontro Cultural de Ouro Branco — Alagoas. Todos os direitos reservados.`
 - **E4:** Na aba do navegador, lê `Encontro Cultural de Ouro Branco - AL` acompanhado do favicon com monograma `ECOB`.

@@ -115,6 +115,7 @@ describe('SPEC 21 & SPEC 22 — T1: Página Inicial / (Hero Centralizado + Apoia
       expect(document.querySelectorAll('a button')).toHaveLength(0);
       expect(document.querySelectorAll('[style]')).toHaveLength(0);
       expect(document.body.className).toContain('overflow-x-clip');
+      expect(html).not.toMatch(/\bECOB\b/);
       expect(hasForbiddenContent(html)).toBe(false);
     } finally {
       await cleanup();

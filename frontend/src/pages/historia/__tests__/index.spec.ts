@@ -61,6 +61,7 @@ describe('SPEC 20 — T4: Hub /historia com Carrossel e 4 Edições (Sem Próxim
       expect(document.querySelectorAll('iframe')).toHaveLength(0);
       expect(document.querySelectorAll('[style]')).toHaveLength(0);
       expect(html).not.toContain('bg-lambe');
+      expect(html).not.toMatch(/\bECOB\b/);
       expect(hasForbiddenContent(html)).toBe(false);
     } finally {
       await cleanup();

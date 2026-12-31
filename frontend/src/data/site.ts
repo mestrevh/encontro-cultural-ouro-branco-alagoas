@@ -12,6 +12,7 @@ export interface SiteMetadata {
   readonly defaultDescription: string;
   readonly defaultOgImage: string;
   readonly instagramUrl?: string;
+  readonly youtubeUrl?: string;
   readonly whatsappUrl?: string;
   readonly email?: string;
 }
@@ -33,9 +34,10 @@ export const SITE_METADATA: SiteMetadata = {
   url: 'https://encontroculturalob.com.br',
   defaultTitle: 'Encontro Cultural de Ouro Branco - AL',
   defaultDescription:
-    'Portal oficial e Arquivo Vivo do Encontro Cultural de Ouro Branco - Alagoas (ECOB). Breaking, Free Step, Cyphers e Cultura Hip Hop no coração do Sertão Alagoano.',
+    'Portal oficial e Arquivo Vivo do Encontro Cultural de Ouro Branco - Alagoas. Breaking, Free Step, Cyphers e Cultura Hip Hop no coração do Sertão Alagoano.',
   defaultOgImage: '/favicon.svg',
   instagramUrl: 'https://www.instagram.com/encontro_cultural_ob/',
+  youtubeUrl: 'https://www.youtube.com/@encontroculturalob7594',
   whatsappUrl: undefined,
   email: undefined,
 };

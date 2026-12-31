@@ -79,6 +79,7 @@ describe('SPEC 20 & SPEC 21 — T2: /modalidades Enxuta (Breaking 1vs1 e Breakin
       expect(document.querySelectorAll('a button')).toHaveLength(0);
       expect(document.querySelectorAll('[style]')).toHaveLength(0);
       expect(document.body.className).toContain('overflow-x-clip');
+      expect(html).not.toMatch(/\bECOB\b/);
       expect(hasForbiddenContent(html)).toBe(false);
     } finally {
       await cleanup();

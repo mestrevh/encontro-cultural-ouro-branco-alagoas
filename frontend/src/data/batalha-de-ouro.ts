@@ -45,7 +45,7 @@ export const SPONSORSHIP_SLOTS: readonly SponsorshipSlot[] = [
     availabilityLabel: 'Espaço aberto',
     title: 'Patrocínio Batalha de Ouro',
     description:
-      'Espaço reservado para apoiador principal da próxima edição, com presença na identidade visual, cartaz oficial e portal do ECOB.',
+      'Espaço reservado para apoiador principal da próxima edição, com presença na identidade visual, cartaz oficial e portal do Encontro Cultural de Ouro Branco - Alagoas.',
   },
   {
     index: '02',

@@ -7,8 +7,8 @@ import Footer from '../Footer.astro';
 
 const footerSourcePath = path.resolve(__dirname, '../Footer.astro');
 
-describe('SPEC 03 & SPEC 22 — T5: Footer Minimalista com Instagram SVG e Copyright 2017 (R6)', () => {
-  it('renderiza apenas ícone do Instagram oficial e copyright © 2017, removendo logo, ECOB, navegação e lema extra', async () => {
+describe('SPEC 03 & SPEC 22 — T5: Footer Minimalista com Instagram + YouTube SVG e Copyright 2017 (R6)', () => {
+  it('renderiza ícones de Instagram e YouTube oficiais e copyright © 2017, removendo logo, ECOB, navegação e lema extra', async () => {
     const { getByRole, container, cleanup } = await renderAstro(Footer);
 
     try {
@@ -52,6 +52,21 @@ describe('SPEC 03 & SPEC 22 — T5: Footer Minimalista com Instagram SVG e Copyr
       expect(instagramLink.querySelector('svg')).not.toBeNull();
       expect(instagramLink.textContent).toMatch(/\(abre em nova aba\)/i);
 
+      // Ícone do YouTube clicável apontando para @encontroculturalob7594
+      const youtubeLink = getByRole('link', {
+        name: /YouTube oficial do Encontro Cultural de Ouro Branco/i,
+      });
+      expect(youtubeLink.getAttribute('href')).toBe(
+        'https://www.youtube.com/@encontroculturalob7594'
+      );
+      expect(youtubeLink.getAttribute('target')).toBe('_blank');
+      expect(youtubeLink.getAttribute('rel')).toContain('noopener');
+      expect(youtubeLink.getAttribute('rel')).toContain('noreferrer');
+      expect(youtubeLink.className).toMatch(/\bmin-h-12\b/);
+      expect(youtubeLink.className).toMatch(/\bmin-w-12\b/);
+      expect(youtubeLink.querySelector('svg')).not.toBeNull();
+      expect(youtubeLink.textContent).toMatch(/\(abre em nova aba\)/i);
+
       expect(container.querySelectorAll('a button').length).toBe(0);
       expect(container.querySelectorAll('[style]').length).toBe(0);
     } finally {
@@ -59,16 +74,21 @@ describe('SPEC 03 & SPEC 22 — T5: Footer Minimalista com Instagram SVG e Copyr
     }
   });
 
-  it('mantém apenas o link do Instagram oficial, WhatsApp/e-mail indefinidos e zero código legado', async () => {
+  it('mantém apenas os links oficiais de Instagram e YouTube, WhatsApp/e-mail indefinidos e zero código legado', async () => {
     const { container, cleanup } = await renderAstro(Footer);
 
     try {
       const links = Array.from(container.querySelectorAll('a'));
-      expect(links).toHaveLength(1);
+      expect(links).toHaveLength(2);
+      expect(links.map((l) => l.getAttribute('href'))).toEqual([
+        'https://www.instagram.com/encontro_cultural_ob/',
+        'https://www.youtube.com/@encontroculturalob7594',
+      ]);
 
-      const href = links[0].getAttribute('href') ?? '';
-      expect(href).toBe('https://www.instagram.com/encontro_cultural_ob/');
-      expect(href).not.toMatch(/facebook\.com|wa\.me|whatsapp|mailto:/i);
+      for (const link of links) {
+        const href = link.getAttribute('href') ?? '';
+        expect(href).not.toMatch(/facebook\.com|wa\.me|whatsapp|mailto:/i);
+      }
 
       const text = container.textContent ?? '';
       expect(text).not.toMatch(/15ª\s*edição/i);
@@ -84,6 +104,9 @@ describe('SPEC 03 & SPEC 22 — T5: Footer Minimalista com Instagram SVG e Copyr
 
       expect(SITE_METADATA.instagramUrl).toBe(
         'https://www.instagram.com/encontro_cultural_ob/'
+      );
+      expect(SITE_METADATA.youtubeUrl).toBe(
+        'https://www.youtube.com/@encontroculturalob7594'
       );
       expect(SITE_METADATA.whatsappUrl).toBeUndefined();
       expect(SITE_METADATA.email).toBeUndefined();

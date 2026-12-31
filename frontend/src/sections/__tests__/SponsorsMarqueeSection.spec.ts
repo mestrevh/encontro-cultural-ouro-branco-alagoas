@@ -37,6 +37,10 @@ describe('SPEC 21 & SPEC 22 — T1: SponsorsMarqueeSection (Apoiadores em Marque
 
       const marquee = container.querySelector('[data-sponsors-marquee]');
       expect(marquee).not.toBeNull();
+      expect(marquee?.getAttribute('aria-label')).toContain(
+        'Encontro Cultural de Ouro Branco - Alagoas'
+      );
+      expect(html).not.toMatch(/\bECOB\b/);
       expect(marquee?.querySelector('.ecob-marquee-primary')).not.toBeNull();
       const duplicate = marquee?.querySelector('.ecob-marquee-duplicate');
       expect(duplicate).not.toBeNull();

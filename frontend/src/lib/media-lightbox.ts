@@ -472,7 +472,7 @@ export function initMediaLightbox(
       const shareUrl = `${view.location.origin}${view.location.pathname}${view.location.search}#${currentPayload.id}`;
       void shareContent(
         {
-          title: `${currentPayload.title} — ECOB ${currentPayload.year}`,
+          title: `${currentPayload.title} — Encontro Cultural de Ouro Branco - Alagoas (${currentPayload.year})`,
           text: currentPayload.caption ?? currentPayload.title,
           url: shareUrl,
         },

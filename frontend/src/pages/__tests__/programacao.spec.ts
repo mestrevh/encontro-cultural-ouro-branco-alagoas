@@ -25,6 +25,7 @@ describe('SPEC 20 — T2: Página /programacao estilo cartaz hora a hora (R3, I1
       expect(h1s[0].textContent).toMatch(/Programa[cç][aã]o/i);
 
       expect(html).not.toContain('bg-lambe');
+      expect(html).not.toMatch(/\bECOB\b/);
 
       expect(main.textContent).toMatch(/Previs[aã]o/i);
       expect(main.textContent).toMatch(/sujeitos a confirma[cç][aã]o/i);
@@ -107,6 +108,7 @@ describe('SPEC 20 — T2: Página /programacao estilo cartaz hora a hora (R3, I1
 
     try {
       expect(html).not.toContain('bg-lambe');
+      expect(html).not.toMatch(/\bECOB\b/);
       const main = getByRole('main');
       expect(main.textContent).toContain('17 de janeiro de 2027');
       expect(main.textContent).toContain('Cypher Oficial Confirmada');

@@ -20,12 +20,17 @@ describe('SPEC 21 — T3: Página /sobre Simplificada e Centralizada', () => {
 
       const h1s = getAllByRole('heading', { level: 1 });
       expect(h1s).toHaveLength(1);
-      expect(h1s[0].textContent).toMatch(/Sobre o ECOB/i);
+      expect(h1s[0].textContent).toMatch(
+        /Sobre o Encontro Cultural de Ouro Branco - Alagoas/i
+      );
 
       // Layout centralizado com logo oficial
       expect(main.querySelector('.text-center')).not.toBeNull();
-      const logoImg = main.querySelector<HTMLImageElement>('img[alt*="ECOB" i]');
+      const logoImg = main.querySelector<HTMLImageElement>(
+        'img[alt*="Encontro Cultural de Ouro Branco" i]'
+      );
       expect(logoImg).not.toBeNull();
+      expect(html).not.toMatch(/\bECOB\b/);
 
       // Link Instagram centralizado com @encontro_cultural_ob
       const igLink = getByRole('link', { name: /@encontro_cultural_ob/i });

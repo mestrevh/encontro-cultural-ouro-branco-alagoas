@@ -74,7 +74,8 @@ export function initYouTubeFacades(root: Document = document): () => void {
       }
 
       const title =
-        facade.dataset.youtubeTitle?.trim() || 'Vídeo do YouTube — ECOB';
+        facade.dataset.youtubeTitle?.trim() ||
+        'Vídeo do YouTube — Encontro Cultural de Ouro Branco - Alagoas';
 
       const snapshot = Array.from(stage.childNodes).map((node) =>
         node.cloneNode(true)
