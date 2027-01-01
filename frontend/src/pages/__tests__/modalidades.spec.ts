@@ -74,9 +74,10 @@ describe('SPEC 20, SPEC 21 & SPEC 27 — T2: /modalidades Simplificada (Hero 3 L
         const headings = Array.from(card.querySelectorAll('h4')).map((h) =>
           h.textContent?.trim()
         );
-        expect(headings).toEqual(['Regras', 'Jurados', 'Campeões']);
+        expect(headings).toEqual(['Regras', 'Jurados', 'Premiação', 'Campeões']);
         const text = card.textContent ?? '';
-        expect(text).toContain('Em breve...');
+        const pendingMatches = text.match(/Em breve\.\.\./g) ?? [];
+        expect(pendingMatches).toHaveLength(2);
         expect(text).toContain('2 entradas alternadas');
         expect(text).toMatch(/Respeitar o advers[aá]rio/i);
         expect(text).toMatch(/desclassifica[cç][aã]o/i);

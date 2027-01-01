@@ -1,3 +1,5 @@
+import { encode } from 'uqr';
+
 export interface PixPayloadInput {
   readonly key: string;
   readonly merchantName: string;
@@ -5,6 +7,13 @@ export interface PixPayloadInput {
   readonly amount?: number;
   readonly txid?: string;
   readonly description?: string;
+}
+
+export interface PixQrVector {
+  readonly viewBox: string;
+  readonly size: number;
+  readonly path: string;
+  readonly modules: readonly (readonly boolean[])[];
 }
 
 function formatTlv(id: string, value: string): string {
@@ -78,4 +87,39 @@ export function buildPixPayload(input: PixPayloadInput): string {
   ].join('');
 
   return `${body}${computeCrc16Ccitt(body)}`;
+}
+
+/**
+ * Codifica o payload Pix em matriz QR (ISO/IEC 18004, ECC M) e gera caminho vetorial SVG
+ * compacto com quiet zone de 4 módulos (sem cores hex ou atributos style inline).
+ */
+export function buildPixQrSvg(payload: string): PixQrVector {
+  const { data, size } = encode(payload, { ecc: 'M', border: 0 });
+  const quietZone = 4;
+  const totalSize = size + quietZone * 2;
+  const segments: string[] = [];
+
+  for (let y = 0; y < size; y += 1) {
+    const row = data[y] ?? [];
+    let x = 0;
+    while (x < size) {
+      if (!row[x]) {
+        x += 1;
+        continue;
+      }
+      const startX = x;
+      while (x < size && row[x]) {
+        x += 1;
+      }
+      const runWidth = x - startX;
+      segments.push(`M${startX + quietZone} ${y + quietZone}h${runWidth}v1h-${runWidth}z`);
+    }
+  }
+
+  return {
+    viewBox: `0 0 ${totalSize} ${totalSize}`,
+    size,
+    path: segments.join(''),
+    modules: data,
+  };
 }

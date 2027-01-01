@@ -17,14 +17,12 @@ const sectionSourcePath = path.resolve(
   '../SponsorsMarqueeSection.astro'
 );
 
-describe('SPEC 28 — T2: SponsorsMarqueeSection (Patrocinadores + Fita Amarela de Apoiadores via Pix)', () => {
-  it('renderiza Patrocinadores, fita amarela de Apoiadores e painel Pix com viih.torugo@gmail.com', async () => {
-    const { getByRole, container, html, cleanup } = await renderAstro(
-      SponsorsMarqueeSection,
-      {
+describe('SPEC 28 & SPEC 29 — T2: SponsorsMarqueeSection (Patrocinadores + Fita Amarela + Pix R$ 10,00 QR Code)', () => {
+  it('renderiza Patrocinadores, fita amarela e área Pix simplificada em R$ 10,00 com QR Code, botão Copia e Cola e aviso do Instagram', async () => {
+    const { getByRole, queryByRole, container, html, cleanup } =
+      await renderAstro(SponsorsMarqueeSection, {
         props: { sponsors: SPONSOR_SLOTS, supporters: SUPPORTERS_PIX },
-      }
-    );
+      });
 
     try {
       const section = container.querySelector('section#apoiadores');
@@ -59,18 +57,45 @@ describe('SPEC 28 — T2: SponsorsMarqueeSection (Patrocinadores + Fita Amarela 
       expect(ribbon?.textContent).toMatch(/PIX/i);
       expect(ribbon?.textContent).toMatch(/@encontro_cultural_ob/i);
 
-      // Área Pix (chave + botões de cópia + link do Instagram)
-      expect(section?.textContent).toContain(PIX_CONFIG.key);
-      expect(PIX_CONFIG.key).toBe('viih.torugo@gmail.com');
+      // Área Pix simplificada (R$ 10,00 fixo: QR Code + Copia e Cola + aviso Instagram)
+      const pixSupport = container.querySelector<HTMLElement>('[data-pix-support]');
+      expect(pixSupport).not.toBeNull();
 
-      const copyKeyBtn = getByRole('button', { name: /Copiar chave Pix/i });
-      expect(copyKeyBtn.className).toContain('min-h-12');
+      const pixPayload = pixSupport?.getAttribute('data-pix-payload') ?? '';
+      expect(pixPayload.startsWith('000201')).toBe(true);
+      expect(pixPayload).toContain(PIX_CONFIG.key);
+      expect(pixPayload).toContain('5303986540510.00');
+      expect(pixSupport?.textContent).toContain('R$ 10,00');
 
+      // Sem controles antigos (sem chave explícita, sem seletor de valores, sem botão "Copiar chave Pix")
+      expect(pixSupport?.textContent).not.toMatch(/Chave Pix/i);
+      expect(pixSupport?.textContent).not.toContain(PIX_CONFIG.key);
+      expect(
+        pixSupport?.querySelectorAll('[data-pix-amount-btn]')
+      ).toHaveLength(0);
+      expect(
+        queryByRole('button', { name: /Copiar chave Pix/i })
+      ).toBeNull();
+
+      // QR Code vetorial acessível
+      const qrImg = getByRole('img', {
+        name: /QR Code Pix.*R\$\s*10,00/i,
+      });
+      expect(qrImg.tagName.toLowerCase()).toBe('svg');
+      const qrPath = qrImg.querySelector('path');
+      expect(qrPath).not.toBeNull();
+      expect(qrPath?.getAttribute('d')?.startsWith('M')).toBe(true);
+
+      // Botão único Copia e Cola em R$ 10,00
       const copyCodeBtn = getByRole('button', {
-        name: /Copiar Pix Copia e Cola/i,
+        name: /Copiar Pix.*R\$\s*10,00/i,
       });
       expect(copyCodeBtn.className).toContain('min-h-12');
+      expect(copyCodeBtn.hasAttribute('data-copy-pix-code')).toBe(true);
 
+      // Aviso para enviar o comprovante no Instagram oficial
+      expect(pixSupport?.textContent).toMatch(/comprovante/i);
+      expect(pixSupport?.textContent).toMatch(/Instagram/i);
       const igLinks = container.querySelectorAll<HTMLAnchorElement>(
         '[data-pix-support] a[href="https://www.instagram.com/encontro_cultural_ob/"]'
       );
