@@ -90,7 +90,10 @@ export function normalizePathname(pathname: string): string {
   const withLeadingSlash = withoutQuery.startsWith('/')
     ? withoutQuery
     : `/${withoutQuery}`;
-  return withLeadingSlash.replace(/\/+$/, '') || '/';
+  const withoutHtml = withLeadingSlash
+    .replace(/\/index\.html$/i, '/')
+    .replace(/\.html$/i, '');
+  return withoutHtml.replace(/\/+$/, '') || '/';
 }
 
 /**

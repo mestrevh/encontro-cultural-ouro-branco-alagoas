@@ -1,26 +1,18 @@
 [
   {
-    "id": "2020-rap-celebracao-noturna",
-    "year": 2020,
-    "type": "image",
-    "title": "Celebração Noturna das Crews e Cultura Hip Hop — 4ª Edição",
-    "alt": "Participantes e premiados da 4ª Edição do Encontro Cultural de Ouro Branco - Alagoas reunidos à noite celebrando o Breaking, o Rap e o Free Step",
-    "image": "../../assets/media/2020/rap4.jpg",
-    "source": "local",
-    "date": "2020-01-04",
-    "tags": ["comunidade", "breaking", "identidade"],
-    "featured": true
-  },
-  {
     "id": "2020-breaking-2vs2-campeoes",
     "year": 2020,
     "type": "image",
     "title": "Campeões 1º Lugar Breaking 2vs2 — 4ª Edição",
     "alt": "Dupla da Ouro Free Dancers exibindo o quadro oficial de primeiro lugar na categoria Breaking 2vs2 da 4ª Edição do Encontro Cultural de Ouro Branco - Alagoas",
-    "image": "../../assets/media/2020/breaking2vs2.jpg",
+    "image": "../../assets/media/2020/09.jpg",
     "source": "local",
     "date": "2020-01-05",
-    "tags": ["breaking", "2vs2", "free-step"],
+    "tags": [
+      "breaking",
+      "2vs2",
+      "free-step"
+    ],
     "featured": true
   },
   {
@@ -29,10 +21,14 @@
     "type": "image",
     "title": "Premiação Breaking 2vs2 — Registro 1",
     "alt": "Dançarinos exibindo o quadro oficial de primeiro lugar na batalha Breaking 2vs2 da 4ª Edição em Ouro Branco - AL",
-    "image": "../../assets/media/2020/breaking2vs2-1.jpg",
+    "image": "../../assets/media/2020/06.jpg",
     "source": "local",
     "date": "2020-01-05",
-    "tags": ["breaking", "2vs2", "free-step"]
+    "tags": [
+      "breaking",
+      "2vs2",
+      "free-step"
+    ]
   },
   {
     "id": "2020-breaking-2vs2-premiacao-02",
@@ -40,21 +36,14 @@
     "type": "image",
     "title": "Premiação Breaking 2vs2 — Registro 2",
     "alt": "Integrantes celebrando a conquista do primeiro lugar em Breaking 2vs2 na 4ª Edição do Encontro Cultural de Ouro Branco",
-    "image": "../../assets/media/2020/breaking2vs2-2.jpg",
+    "image": "../../assets/media/2020/07.jpg",
     "source": "local",
     "date": "2020-01-05",
-    "tags": ["breaking", "2vs2", "comunidade"]
-  },
-  {
-    "id": "2020-breaking-2vs2-premiacao-03",
-    "year": 2020,
-    "type": "image",
-    "title": "Premiação Breaking 2vs2 — Registro 3",
-    "alt": "Vencedores e amigos posando com o quadro oficial de Breaking 2vs2 da 4ª Edição do Encontro Cultural",
-    "image": "../../assets/media/2020/breaking2vs2-3.jpg",
-    "source": "local",
-    "date": "2020-01-05",
-    "tags": ["breaking", "2vs2", "comunidade"]
+    "tags": [
+      "breaking",
+      "2vs2",
+      "comunidade"
+    ]
   },
   {
     "id": "2020-breaking-2vs2-premiacao-04",
@@ -62,10 +51,14 @@
     "type": "image",
     "title": "Premiação Breaking 2vs2 — Registro 4",
     "alt": "Registro descontraído dos premiados exibindo o troféu emoldurado de Breaking 2vs2 no 4º Encontro Cultural",
-    "image": "../../assets/media/2020/breaking2vs2-4.jpg",
+    "image": "../../assets/media/2020/08.jpg",
     "source": "local",
     "date": "2020-01-05",
-    "tags": ["breaking", "2vs2", "comunidade"]
+    "tags": [
+      "breaking",
+      "2vs2",
+      "comunidade"
+    ]
   },
   {
     "id": "2020-dj-discotecagem-pickups",
@@ -73,10 +66,14 @@
     "type": "image",
     "title": "DJ na Discotecagem ao Vivo — 4ª Edição",
     "alt": "DJ na mesa controladora com crachá da 4ª Edição do Encontro Cultural comandando os breakbeats na quadra de Ouro Branco - AL",
-    "image": "../../assets/media/2020/dj.jpg",
+    "image": "../../assets/media/2020/11.jpg",
     "source": "local",
     "date": "2020-01-05",
-    "tags": ["cypher", "bastidores", "comunidade"]
+    "tags": [
+      "cypher",
+      "bastidores",
+      "comunidade"
+    ]
   },
   {
     "id": "2020-organizacao-roda-quadra",
@@ -84,10 +81,14 @@
     "type": "image",
     "title": "Roda de Conversa e Organização na Quadra",
     "alt": "Participantes sentados em círculo na quadra durante roda de conversa e troca de vivências da 4ª Edição do Encontro Cultural de Ouro Branco - Alagoas",
-    "image": "../../assets/media/2020/organizacao.jpg",
+    "image": "../../assets/media/2020/13.jpg",
     "source": "local",
     "date": "2020-01-05",
-    "tags": ["comunidade", "cypher", "breaking"],
+    "tags": [
+      "comunidade",
+      "cypher",
+      "breaking"
+    ],
     "featured": true
   },
   {
@@ -96,43 +97,13 @@
     "type": "image",
     "title": "Camiseta Oficial da Organização — 4ª Edição",
     "alt": "Organizador de costas exibindo a camiseta oficial com o brasão Encontro Cultural OB preparada para a 4ª Edição",
-    "image": "../../assets/media/2020/organizacao.jpeg",
+    "image": "../../assets/media/2020/12.jpg",
     "source": "local",
     "date": "2020-01-01",
-    "tags": ["identidade", "bastidores"]
-  },
-  {
-    "id": "2020-organizacao-preparacao-01",
-    "year": 2020,
-    "type": "image",
-    "title": "Organização e Preparação da Crew — Registro 1",
-    "alt": "Organizadores e dançarinos reunidos na preparação comunitária para a 4ª Edição do Encontro Cultural de Ouro Branco",
-    "image": "../../assets/media/2020/organizacao1.jpg",
-    "source": "local",
-    "date": "2019-12-25",
-    "tags": ["bastidores", "comunidade"]
-  },
-  {
-    "id": "2020-organizacao-preparacao-02",
-    "year": 2020,
-    "type": "image",
-    "title": "Organização e Preparação da Crew — Registro 2",
-    "alt": "Integrantes da organização local posando juntos no encontro de articulação da 4ª Edição do Encontro Cultural de Ouro Branco - Alagoas",
-    "image": "../../assets/media/2020/organizacao2.jpg",
-    "source": "local",
-    "date": "2019-12-25",
-    "tags": ["bastidores", "comunidade"]
-  },
-  {
-    "id": "2020-organizacao-preparacao-03",
-    "year": 2020,
-    "type": "image",
-    "title": "Organização e Preparação da Crew — Registro 3",
-    "alt": "Selfie noturna da equipe organizadora nos preparativos finais do 4º Encontro Cultural em Ouro Branco - AL",
-    "image": "../../assets/media/2020/organizacao3.jpg",
-    "source": "local",
-    "date": "2019-12-25",
-    "tags": ["bastidores", "comunidade"]
+    "tags": [
+      "identidade",
+      "bastidores"
+    ]
   },
   {
     "id": "2020-organizacao-preparacao-04",
@@ -140,10 +111,13 @@
     "type": "image",
     "title": "Organização e Preparação da Crew — Registro 4",
     "alt": "Equipe local alinhando detalhes comunitários antes da realização da 4ª Edição do Encontro Cultural",
-    "image": "../../assets/media/2020/organizacao4.jpg",
+    "image": "../../assets/media/2020/14.jpg",
     "source": "local",
     "date": "2019-12-25",
-    "tags": ["bastidores", "comunidade"]
+    "tags": [
+      "bastidores",
+      "comunidade"
+    ]
   },
   {
     "id": "2020-organizacao-familias-crews",
@@ -151,21 +125,14 @@
     "type": "image",
     "title": "Organização, Famílias e Crews do Sertão",
     "alt": "Jovens dançarinos, crianças e familiares reunidos vestindo camisetas do sertão durante a 4ª Edição do Encontro Cultural de Ouro Branco - Alagoas",
-    "image": "../../assets/media/2020/organizacao5.jpg",
+    "image": "../../assets/media/2020/15.jpg",
     "source": "local",
     "date": "2020-01-05",
-    "tags": ["comunidade", "kids", "identidade"]
-  },
-  {
-    "id": "2020-rap-encontro-noturno-01",
-    "year": 2020,
-    "type": "image",
-    "title": "Cultura Hip Hop e Rap na Noite do Encontro Cultural de Ouro Branco - Alagoas — Registro 1",
-    "alt": "Participantes reunidos na área externa comemorando as apresentações noturnas da 4ª Edição do Encontro Cultural de Ouro Branco - Alagoas",
-    "image": "../../assets/media/2020/rap.jpg",
-    "source": "local",
-    "date": "2020-01-04",
-    "tags": ["comunidade", "cypher"]
+    "tags": [
+      "comunidade",
+      "kids",
+      "identidade"
+    ]
   },
   {
     "id": "2020-rap-entrega-placa-01",
@@ -173,21 +140,13 @@
     "type": "image",
     "title": "Crew com Placa Oficial da 4ª Edição — Registro 1",
     "alt": "Jovens participantes posando à noite com a placa oficial do Encontro Cultural 4ª Edição em Ouro Branco - AL",
-    "image": "../../assets/media/2020/rap1.jpg",
+    "image": "../../assets/media/2020/17.jpg",
     "source": "local",
     "date": "2020-01-04",
-    "tags": ["comunidade", "identidade"]
-  },
-  {
-    "id": "2020-rap-entrega-placa-02",
-    "year": 2020,
-    "type": "image",
-    "title": "Crew com Placa Oficial da 4ª Edição — Registro 2",
-    "alt": "Artistas e dançarinos celebrando juntos com o quadro oficial da 4ª Edição do Encontro Cultural à noite",
-    "image": "../../assets/media/2020/rap2.jpg",
-    "source": "local",
-    "date": "2020-01-04",
-    "tags": ["comunidade", "identidade"]
+    "tags": [
+      "comunidade",
+      "identidade"
+    ]
   },
   {
     "id": "2020-rap-entrega-placa-03",
@@ -195,10 +154,13 @@
     "type": "image",
     "title": "Crew com Placa Oficial da 4ª Edição — Registro 3",
     "alt": "Grupo de B-Boys, MCs e praticantes de Free Step posando com a placa oficial da 4ª Edição em Ouro Branco",
-    "image": "../../assets/media/2020/rap3.jpg",
+    "image": "../../assets/media/2020/18.jpg",
     "source": "local",
     "date": "2020-01-04",
-    "tags": ["comunidade", "breaking"]
+    "tags": [
+      "comunidade",
+      "breaking"
+    ]
   },
   {
     "id": "2020-rap-encontro-noturno-02",
@@ -206,10 +168,13 @@
     "type": "image",
     "title": "Cultura Hip Hop e Rap na Noite do Encontro Cultural de Ouro Branco - Alagoas — Registro 2",
     "alt": "Registro coletivo dos integrantes das crews durante a confraternização noturna da 4ª Edição do Encontro Cultural de Ouro Branco - Alagoas",
-    "image": "../../assets/media/2020/rap5.jpg",
+    "image": "../../assets/media/2020/19.jpg",
     "source": "local",
     "date": "2020-01-04",
-    "tags": ["comunidade", "cypher"]
+    "tags": [
+      "comunidade",
+      "cypher"
+    ]
   },
   {
     "id": "2019-premiados-terceira-edicao",
@@ -217,13 +182,17 @@
     "type": "image",
     "title": "Premiados da 3ª Edição — Encontro Cultural OB",
     "alt": "Oito B-Boys segurando troféus da 3ª Edição na quadra de Ouro Branco - AL com o selo oficial Encontro Cultural OB ao centro",
-    "image": "../../assets/media/2019/principal.jpg",
+    "image": "../../assets/media/2019/02.jpg",
     "source": "instagram",
     "shortcode": "BxTB3wRB0NF",
     "instagramUrl": "https://www.instagram.com/p/BxTB3wRB0NF/",
     "date": "2019-05-10",
     "caption": "Tbt❤️💥😉📸 #OuroBrancoAL",
-    "tags": ["breaking", "comunidade", "identidade"],
+    "tags": [
+      "breaking",
+      "comunidade",
+      "identidade"
+    ],
     "featured": true
   },
   {
@@ -232,35 +201,17 @@
     "type": "image",
     "title": "B-Boy Beat e B-Boy Junior GS na 3ª Edição",
     "alt": "B-Boy Beat e B-Boy Junior GS posando na quadra coberta durante o 3º Encontro Cultural de Ouro Branco em 2019",
-    "image": "../../assets/media/2019/breaking.jpg",
+    "image": "../../assets/media/2019/01.jpg",
     "source": "instagram",
     "shortcode": "Btd5ZYsh5Ay",
     "instagramUrl": "https://www.instagram.com/p/Btd5ZYsh5Ay/",
     "date": "2019-02-04",
     "caption": "Bboy Beat and Bboy Junior Gs\n3°Encontro Cultural 2019🔥👏",
-    "tags": ["breaking", "1vs1", "comunidade"]
-  },
-  {
-    "id": "2019-breaking-quadra-acao",
-    "year": 2019,
-    "type": "image",
-    "title": "Breaking em Ação no Centro da Roda — 2019",
-    "alt": "Registro de movimento técnico de Breaking no piso da quadra durante o 3º Encontro Cultural de Ouro Branco",
-    "image": "../../assets/media/2019/breaking1.webp",
-    "source": "instagram",
-    "date": "2019-06-11",
-    "tags": ["breaking", "1vs1"]
-  },
-  {
-    "id": "2019-batalha-roda-terceira-edicao",
-    "year": 2019,
-    "type": "image",
-    "title": "Roda Principal do 3º Encontro Cultural — 2019",
-    "alt": "Registro de batalha no centro da roda cercada pela comunidade durante a 3ª Edição do Encontro Cultural de Ouro Branco - Alagoas",
-    "image": "../../assets/media/2019/principal1.webp",
-    "source": "instagram",
-    "date": "2019-06-11",
-    "tags": ["breaking", "cypher"]
+    "tags": [
+      "breaking",
+      "1vs1",
+      "comunidade"
+    ]
   },
   {
     "id": "2019-identidade-nordeste-ecob",
@@ -268,14 +219,16 @@
     "type": "image",
     "title": "Brasão Oficial Nordeste — Encontro Cultural de Ouro Branco - Alagoas (2019)",
     "alt": "Arte oficial do brasão Encontro Cultural OB sobre textura de solo rachado do sertão com assinatura Nordeste criada por JRproductions",
-    "image": "../../assets/media/2019/principal2.jpg",
+    "image": "../../assets/media/2019/03.jpg",
     "source": "instagram",
     "shortcode": "ByfY-owB9oY",
     "instagramUrl": "https://www.instagram.com/p/ByfY-owB9oY/",
     "date": "2019-06-09",
     "caption": "Nordeste — Encontro Cultural de Ouro Branco - Alagoas💥\n\n#Logo #ByJRproductions",
     "credits": "Arte por JRproductions",
-    "tags": ["identidade"]
+    "tags": [
+      "identidade"
+    ]
   },
   {
     "id": "2019-vid-cypher-oficial",
@@ -283,15 +236,18 @@
     "type": "video",
     "title": "Cypher de Breaking — 3º Encontro Cultural",
     "alt": "Vídeo de cypher de Breaking com powermove no centro da quadra durante o 3º Encontro Cultural registrado por Jhonw Oficial",
-    "videoSrc": "/media/2019/cypher.mp4",
-    "posterImage": "../../assets/media/2019/principal1.webp",
+    "videoSrc": "/media/2019/12.mp4",
+    "posterImage": "../../assets/media/2019/14.jpg",
     "source": "instagram",
     "shortcode": "Byp_W6EBn_O",
     "instagramUrl": "https://www.instagram.com/p/Byp_W6EBn_O/",
     "date": "2019-06-13",
     "caption": "Cypher💥\n\n#3EncontroCultural \n#Bboys #Breaking \nVídeo By Jhonw Oficial 👏💥",
     "credits": "Vídeo por Jhonw Oficial",
-    "tags": ["breaking", "cypher"],
+    "tags": [
+      "breaking",
+      "cypher"
+    ],
     "featured": true
   },
   {
@@ -300,11 +256,14 @@
     "type": "video",
     "title": "Batalha Breaking 1vs1 2019 — Registro 1",
     "alt": "Vídeo de batalha Breaking 1vs1 com powermoves e footwork no centro da roda do 3º Encontro Cultural 2019",
-    "videoSrc": "/media/2019/breaking1vs1.mp4",
-    "posterImage": "../../assets/media/2019/breaking.jpg",
+    "videoSrc": "/media/2019/03.mp4",
+    "posterImage": "../../assets/media/2019/01.jpg",
     "source": "instagram",
     "date": "2019-05-17",
-    "tags": ["breaking", "1vs1"],
+    "tags": [
+      "breaking",
+      "1vs1"
+    ],
     "featured": true
   },
   {
@@ -313,12 +272,15 @@
     "type": "video",
     "title": "Batalha Breaking 1vs1 2019 — Registro 2",
     "alt": "Vídeo de entrada individual em batalha Breaking 1vs1 no ginásio de Ouro Branco durante o 3º Encontro Cultural de Ouro Branco - Alagoas (2019)",
-    "videoSrc": "/media/2019/breaking1vs1-1.mp4",
-    "posterImage": "../../assets/media/2019/breaking1.webp",
+    "videoSrc": "/media/2019/01.mp4",
+    "posterImage": "../../assets/media/2019/01.jpg",
     "source": "instagram",
     "date": "2019-06-09",
     "credits": "Edição por JRproductions",
-    "tags": ["breaking", "1vs1"]
+    "tags": [
+      "breaking",
+      "1vs1"
+    ]
   },
   {
     "id": "2019-vid-breaking-1vs1-03",
@@ -326,11 +288,14 @@
     "type": "video",
     "title": "Batalha Breaking 1vs1 2019 — Registro 3",
     "alt": "Vídeo de confronto Breaking 1vs1 destacando musicalidade e estilo próprio no 3º Encontro Cultural 2019",
-    "videoSrc": "/media/2019/breaking1vs1-2.mp4",
-    "posterImage": "../../assets/media/2019/breaking.jpg",
+    "videoSrc": "/media/2019/02.mp4",
+    "posterImage": "../../assets/media/2019/01.jpg",
     "source": "instagram",
     "date": "2019-06-11",
-    "tags": ["breaking", "1vs1"]
+    "tags": [
+      "breaking",
+      "1vs1"
+    ]
   },
   {
     "id": "2019-vid-breaking-2vs2-01",
@@ -338,11 +303,14 @@
     "type": "video",
     "title": "Batalha Breaking 2vs2 2019 — Registro 1",
     "alt": "Vídeo das batalhas de Breaking 2vs2 no 3º Encontro Cultural de Ouro Branco com crews do Nordeste",
-    "videoSrc": "/media/2019/breaking2vs2.mp4",
-    "posterImage": "../../assets/media/2019/principal.jpg",
+    "videoSrc": "/media/2019/11.mp4",
+    "posterImage": "../../assets/media/2019/02.jpg",
     "source": "instagram",
     "date": "2019-04-14",
-    "tags": ["breaking", "2vs2"],
+    "tags": [
+      "breaking",
+      "2vs2"
+    ],
     "featured": true
   },
   {
@@ -351,11 +319,14 @@
     "type": "video",
     "title": "Batalha Breaking 2vs2 2019 — Registro 2",
     "alt": "Vídeo de entrada de dupla na chave Breaking 2vs2 do 3º Encontro Cultural em Ouro Branco - AL",
-    "videoSrc": "/media/2019/breaking2vs2-1.mp4",
-    "posterImage": "../../assets/media/2019/principal1.webp",
+    "videoSrc": "/media/2019/04.mp4",
+    "posterImage": "../../assets/media/2019/14.jpg",
     "source": "instagram",
     "date": "2019-06-11",
-    "tags": ["breaking", "2vs2"]
+    "tags": [
+      "breaking",
+      "2vs2"
+    ]
   },
   {
     "id": "2019-vid-breaking-2vs2-03",
@@ -363,11 +334,14 @@
     "type": "video",
     "title": "Batalha Breaking 2vs2 2019 — Registro 3",
     "alt": "Vídeo de round de Breaking 2vs2 com rotinas sincronizadas e freezes na quadra de Ouro Branco em 2019",
-    "videoSrc": "/media/2019/breaking2vs2-2.mp4",
-    "posterImage": "../../assets/media/2019/breaking1.webp",
+    "videoSrc": "/media/2019/05.mp4",
+    "posterImage": "../../assets/media/2019/01.jpg",
     "source": "instagram",
     "date": "2019-06-11",
-    "tags": ["breaking", "2vs2"]
+    "tags": [
+      "breaking",
+      "2vs2"
+    ]
   },
   {
     "id": "2019-vid-breaking-2vs2-04",
@@ -375,11 +349,14 @@
     "type": "video",
     "title": "Batalha Breaking 2vs2 2019 — Registro 4",
     "alt": "Vídeo de batalha de duplas Breaking 2vs2 reunindo representantes de Alagoas e Sergipe no 3º Encontro Cultural de Ouro Branco - Alagoas",
-    "videoSrc": "/media/2019/breaking2vs2-3.mp4",
-    "posterImage": "../../assets/media/2019/principal.jpg",
+    "videoSrc": "/media/2019/06.mp4",
+    "posterImage": "../../assets/media/2019/02.jpg",
     "source": "instagram",
     "date": "2019-06-11",
-    "tags": ["breaking", "2vs2"]
+    "tags": [
+      "breaking",
+      "2vs2"
+    ]
   },
   {
     "id": "2019-vid-breaking-2vs2-05",
@@ -387,11 +364,14 @@
     "type": "video",
     "title": "Batalha Breaking 2vs2 2019 — Registro 5",
     "alt": "Vídeo de sequência de footwork e powermoves durante as disputas 2vs2 da 3ª Edição em 2019",
-    "videoSrc": "/media/2019/breaking2vs2-4.mp4",
-    "posterImage": "../../assets/media/2019/principal1.webp",
+    "videoSrc": "/media/2019/07.mp4",
+    "posterImage": "../../assets/media/2019/14.jpg",
     "source": "instagram",
     "date": "2019-06-11",
-    "tags": ["breaking", "2vs2"]
+    "tags": [
+      "breaking",
+      "2vs2"
+    ]
   },
   {
     "id": "2019-vid-breaking-2vs2-06",
@@ -399,11 +379,14 @@
     "type": "video",
     "title": "Batalha Breaking 2vs2 2019 — Registro 6",
     "alt": "Vídeo de recap das batalhas Breaking 2vs2 no ginásio durante o 3º Encontro Cultural de Ouro Branco - Alagoas (2019)",
-    "videoSrc": "/media/2019/breaking2vs2-5.mp4",
-    "posterImage": "../../assets/media/2019/breaking.jpg",
+    "videoSrc": "/media/2019/08.mp4",
+    "posterImage": "../../assets/media/2019/01.jpg",
     "source": "instagram",
     "date": "2019-06-12",
-    "tags": ["breaking", "2vs2"]
+    "tags": [
+      "breaking",
+      "2vs2"
+    ]
   },
   {
     "id": "2019-vid-breaking-2vs2-07",
@@ -411,11 +394,14 @@
     "type": "video",
     "title": "Batalha Breaking 2vs2 2019 — Registro 7",
     "alt": "Vídeo de session e resposta de dupla na categoria Breaking 2vs2 da 3ª Edição em Ouro Branco - AL",
-    "videoSrc": "/media/2019/breaking2vs2-6.mp4",
-    "posterImage": "../../assets/media/2019/breaking1.webp",
+    "videoSrc": "/media/2019/09.mp4",
+    "posterImage": "../../assets/media/2019/01.jpg",
     "source": "instagram",
     "date": "2019-06-12",
-    "tags": ["breaking", "2vs2"]
+    "tags": [
+      "breaking",
+      "2vs2"
+    ]
   },
   {
     "id": "2019-vid-breaking-2vs2-08",
@@ -423,11 +409,14 @@
     "type": "video",
     "title": "Batalha Breaking 2vs2 2019 — Registro 8",
     "alt": "Vídeo de destaque das finais de Breaking 2vs2 na quadra coberta do 3º Encontro Cultural 2019",
-    "videoSrc": "/media/2019/breaking2vs2-7.mp4",
-    "posterImage": "../../assets/media/2019/principal.jpg",
+    "videoSrc": "/media/2019/10.mp4",
+    "posterImage": "../../assets/media/2019/02.jpg",
     "source": "instagram",
     "date": "2019-06-12",
-    "tags": ["breaking", "2vs2"]
+    "tags": [
+      "breaking",
+      "2vs2"
+    ]
   },
   {
     "id": "2018-freestep-premiados-quadra",
@@ -435,10 +424,15 @@
     "type": "image",
     "title": "Premiados da 2ª Edição na Quadra — Free Step & Breaking",
     "alt": "Grupo de jovens participantes e premiados com troféus na quadra do 2º Encontro Cultural de Ouro Branco em janeiro de 2018",
-    "image": "../../assets/media/2018/freestep1.jpg",
+    "image": "../../assets/media/2018/05.jpg",
     "source": "local",
     "date": "2018-01-20",
-    "tags": ["free-step", "breaking", "comunidade", "kids"],
+    "tags": [
+      "free-step",
+      "breaking",
+      "comunidade",
+      "kids"
+    ],
     "featured": true
   },
   {
@@ -447,13 +441,16 @@
     "type": "image",
     "title": "Premiação Free Step — 2ª Edição 2018",
     "alt": "Dois participantes celebrando com seus troféus junto à parede azul do ginásio no 2º Encontro Cultural 2018",
-    "image": "../../assets/media/2018/freestep.jpg",
+    "image": "../../assets/media/2018/04.jpg",
     "source": "instagram",
     "shortcode": "Bswk9aohddB",
     "instagramUrl": "https://www.instagram.com/p/Bswk9aohddB/",
     "date": "2019-01-18",
     "caption": "2°Encontro Cultural 2k18 🔥🔥🔥🔥🔥🔥🔥🔥🔥",
-    "tags": ["free-step", "comunidade"]
+    "tags": [
+      "free-step",
+      "comunidade"
+    ]
   },
   {
     "id": "2018-breaking-batalha-01",
@@ -461,10 +458,13 @@
     "type": "image",
     "title": "Breaking e Batalha Kids na Quadra — 2018",
     "alt": "Freeze invertido no centro da roda cercado pela comunidade durante o 2º Encontro Cultural de Ouro Branco em 2018",
-    "image": "../../assets/media/2018/breaking.jpg",
+    "image": "../../assets/media/2018/01.jpg",
     "source": "instagram",
     "date": "2018-01-20",
-    "tags": ["breaking", "kids"]
+    "tags": [
+      "breaking",
+      "kids"
+    ]
   },
   {
     "id": "2018-breaking-batalha-02",
@@ -472,10 +472,13 @@
     "type": "image",
     "title": "Breaking 1vs1 em Ação — 2ª Edição 2018",
     "alt": "Entrada de batalha Breaking 1vs1 no piso da quadra durante a 2ª Edição do Encontro Cultural de Ouro Branco - Alagoas",
-    "image": "../../assets/media/2018/breaking1.jpg",
+    "image": "../../assets/media/2018/02.jpg",
     "source": "instagram",
     "date": "2018-01-20",
-    "tags": ["breaking", "1vs1"]
+    "tags": [
+      "breaking",
+      "1vs1"
+    ]
   },
   {
     "id": "2018-breaking-campeoes-1vs1",
@@ -483,13 +486,16 @@
     "type": "image",
     "title": "B-Boys Campeões 1vs1 — 2ª Edição 2018",
     "alt": "Quatro B-Boys campeões da categoria 1vs1 segurando seus troféus na quadra coberta do 2º Encontro Cultural 2018",
-    "image": "../../assets/media/2018/breaking2.jpg",
+    "image": "../../assets/media/2018/03.jpg",
     "source": "instagram",
     "shortcode": "Bs_f8fZBSez",
     "instagramUrl": "https://www.instagram.com/p/Bs_f8fZBSez/",
     "date": "2019-01-23",
     "caption": "Bboys 1vs1 Campeões 2018💪🔥 #winner's #Bboys1vs1 \n2°Encontro Cultural 2018(Lembranças)",
-    "tags": ["breaking", "1vs1"]
+    "tags": [
+      "breaking",
+      "1vs1"
+    ]
   },
   {
     "id": "2018-vid-battle-breaking-1vs1-01",
@@ -497,14 +503,18 @@
     "type": "video",
     "title": "Batalha Breaking 1vs1 & Kids 2018 — Registro 1",
     "alt": "Vídeo de batalha de Breaking e Batalha Kids com freeze invertido no centro da roda do 2º Encontro Cultural 2018",
-    "videoSrc": "/media/2018/battle-breaking-1vs1.mp4",
-    "posterImage": "../../assets/media/2018/breaking.jpg",
+    "videoSrc": "/media/2018/02.mp4",
+    "posterImage": "../../assets/media/2018/01.jpg",
     "source": "instagram",
     "shortcode": "B0eZHB0hN1U",
     "instagramUrl": "https://www.instagram.com/p/B0eZHB0hN1U/",
     "date": "2019-07-28",
     "caption": "BATALHAS KIDS 2018🔥\n\n#EC18 #lembrança \n#BboyDenTricks \nVídeos de 2018/2° Encontro Cultural!!!!",
-    "tags": ["breaking", "1vs1", "kids"],
+    "tags": [
+      "breaking",
+      "1vs1",
+      "kids"
+    ],
     "featured": true
   },
   {
@@ -513,26 +523,17 @@
     "type": "video",
     "title": "Vencedor Breaking 1vs1 2018 — @joaoelmir",
     "alt": "Vídeo de @joaoelmir vencendo a batalha de Breaking 1vs1 no 2º Encontro Cultural de Ouro Branco em 2018",
-    "videoSrc": "/media/2018/battle-breaking-1vs1-1.mp4",
-    "posterImage": "../../assets/media/2018/breaking1.jpg",
+    "videoSrc": "/media/2018/01.mp4",
+    "posterImage": "../../assets/media/2018/02.jpg",
     "source": "instagram",
     "shortcode": "B0gWBBchvwF",
     "instagramUrl": "https://www.instagram.com/p/B0gWBBchvwF/",
     "date": "2019-07-29",
     "caption": "EC-18 (Lembranças)💥\n@joaoelmir 🇧🇷✅ #1vs1 #2018 #Winner \n2°Encontro Cultural OB 💥👏👏👏♥️",
-    "tags": ["breaking", "1vs1"],
-    "featured": true
-  },
-  {
-    "id": "2017-evento-quadra-coberta-01",
-    "year": 2017,
-    "type": "image",
-    "title": "Turma Reunida na Quadra Coberta — 1º Encontro Cultural de Ouro Branco - Alagoas (2017)",
-    "alt": "Jovens da cena Hip Hop reunidos dentro da quadra coberta durante o 1º Encontro Cultural de Ouro Branco em 2017",
-    "image": "../../assets/media/2017/evento.jpg",
-    "source": "local",
-    "date": "2017-08-19",
-    "tags": ["comunidade", "breaking", "cypher"],
+    "tags": [
+      "breaking",
+      "1vs1"
+    ],
     "featured": true
   },
   {
@@ -541,21 +542,14 @@
     "type": "image",
     "title": "Encontro na Quadra Coberta — Registro 2",
     "alt": "Participantes sentados e em pé no centro da quadra celebrando o primeiro encontro de cultura de rua de agosto de 2017",
-    "image": "../../assets/media/2017/evento1.jpg",
+    "image": "../../assets/media/2017/01.jpg",
     "source": "local",
     "date": "2017-08-19",
-    "tags": ["comunidade", "breaking", "cypher"]
-  },
-  {
-    "id": "2017-evento-piso-quadra",
-    "year": 2017,
-    "type": "image",
-    "title": "Foto Coletiva no Piso da Quadra — 2017",
-    "alt": "Registro coletivo da juventude ourobranquense sobre o piso da quadra após as rodas abertas do 1º Encontro Cultural de Ouro Branco - Alagoas",
-    "image": "../../assets/media/2017/evento2.jpg",
-    "source": "local",
-    "date": "2017-08-19",
-    "tags": ["comunidade", "cypher"]
+    "tags": [
+      "comunidade",
+      "breaking",
+      "cypher"
+    ]
   },
   {
     "id": "2017-principal-selo-familia",
@@ -563,13 +557,16 @@
     "type": "image",
     "title": "Selo Família Encontro Cultural OB — 2017",
     "alt": "Selo redondo Encontro Cultural OB aplicado sobre a foto histórica da turma de 2017 na quadra em Ouro Branco - AL",
-    "image": "../../assets/media/2017/principal.jpg",
+    "image": "../../assets/media/2017/11.jpg",
     "source": "instagram",
     "shortcode": "BweiwrdhyhR",
     "instagramUrl": "https://www.instagram.com/p/BweiwrdhyhR/",
     "date": "2019-04-20",
     "caption": "Família ❤👏 EC 2k19🇧🇷🌵 Ouro Branco Alagoas 🌵",
-    "tags": ["identidade", "comunidade"]
+    "tags": [
+      "identidade",
+      "comunidade"
+    ]
   },
   {
     "id": "2017-todos-turma-primeiro-encontro",
@@ -577,13 +574,16 @@
     "type": "image",
     "title": "Turma Completa do 1º Encontro Cultural 2017",
     "alt": "Foto histórica da turma completa reunida na quadra coberta durante o 1º Encontro Cultural de Ouro Branco em 2017",
-    "image": "../../assets/media/2017/todos.jpg",
+    "image": "../../assets/media/2017/12.jpg",
     "source": "instagram",
     "shortcode": "BswiTSbBgsZ",
     "instagramUrl": "https://www.instagram.com/p/BswiTSbBgsZ/",
     "date": "2019-01-18",
     "caption": "2017 Ano Chave para O Início desta grande História✓\n\nTurma 1°Encontro Cultural 2017✓",
-    "tags": ["comunidade", "breaking"],
+    "tags": [
+      "comunidade",
+      "breaking"
+    ],
     "featured": true
   },
   {
@@ -592,10 +592,14 @@
     "type": "image",
     "title": "Ouro Free Dancers — Estreia 2017",
     "alt": "Integrantes da Ouro Free Dancers nos bastidores do 1º Encontro Cultural de Ouro Branco em agosto de 2017",
-    "image": "../../assets/media/2017/ourofreedancers.jpg",
+    "image": "../../assets/media/2017/10.jpg",
     "source": "local",
     "date": "2017-08-19",
-    "tags": ["free-step", "bastidores", "comunidade"]
+    "tags": [
+      "free-step",
+      "bastidores",
+      "comunidade"
+    ]
   },
   {
     "id": "2017-organizacao-estreia-01",
@@ -603,12 +607,15 @@
     "type": "image",
     "title": "Organização da 1ª Edição — Registro 1",
     "alt": "Registro dos participantes e organizadores celebrando a realização do 1º Encontro Cultural de Ouro Branco em 2017",
-    "image": "../../assets/media/2017/organizacao.jpg",
+    "image": "../../assets/media/2017/02.jpg",
     "source": "instagram",
     "shortcode": "Bswijg4hLCL",
     "instagramUrl": "https://www.instagram.com/p/Bswijg4hLCL/",
     "date": "2019-01-18",
-    "tags": ["comunidade", "bastidores"]
+    "tags": [
+      "comunidade",
+      "bastidores"
+    ]
   },
   {
     "id": "2017-organizacao-estreia-02",
@@ -616,12 +623,15 @@
     "type": "image",
     "title": "Organização da 1ª Edição — Registro 2",
     "alt": "Jovens da primeira formação do Encontro Cultural de Ouro Branco reunidos no registro de memória da turma de 2017",
-    "image": "../../assets/media/2017/organizacao1.jpg",
+    "image": "../../assets/media/2017/03.jpg",
     "source": "instagram",
     "shortcode": "Bswi4tUB2zR",
     "instagramUrl": "https://www.instagram.com/p/Bswi4tUB2zR/",
     "date": "2019-01-18",
-    "tags": ["comunidade", "bastidores"]
+    "tags": [
+      "comunidade",
+      "bastidores"
+    ]
   },
   {
     "id": "2017-organizacao-divulgacao",
@@ -629,12 +639,15 @@
     "type": "image",
     "title": "Bastidores da Divulgação Comunitária — 2017",
     "alt": "Registro espontâneo dos bastidores da divulgação comunitária do 1º Encontro Cultural pelas ruas de Ouro Branco - AL",
-    "image": "../../assets/media/2017/organizacao2.jpg",
+    "image": "../../assets/media/2017/04.jpg",
     "source": "instagram",
     "shortcode": "BswiyE9hreV",
     "instagramUrl": "https://www.instagram.com/p/BswiyE9hreV/",
     "date": "2019-01-18",
-    "tags": ["bastidores", "comunidade"]
+    "tags": [
+      "bastidores",
+      "comunidade"
+    ]
   },
   {
     "id": "2017-organizacao-ginasio-01",
@@ -642,21 +655,13 @@
     "type": "image",
     "title": "Chegada da Galera no Ginásio — 2017 (1)",
     "alt": "Grupo de jovens reunidos na área externa do ginásio durante os preparativos do 1º Encontro Cultural de Ouro Branco - Alagoas",
-    "image": "../../assets/media/2017/organizacao3.jpg",
+    "image": "../../assets/media/2017/05.jpg",
     "source": "local",
     "date": "2017-08-17",
-    "tags": ["comunidade", "bastidores"]
-  },
-  {
-    "id": "2017-organizacao-ginasio-02",
-    "year": 2017,
-    "type": "image",
-    "title": "Chegada da Galera no Ginásio — 2017 (2)",
-    "alt": "Selfie coletiva da turma de dança de rua do lado de fora do ginásio de Ouro Branco em agosto de 2017",
-    "image": "../../assets/media/2017/organizacao4.jpg",
-    "source": "local",
-    "date": "2017-08-17",
-    "tags": ["comunidade", "bastidores"]
+    "tags": [
+      "comunidade",
+      "bastidores"
+    ]
   },
   {
     "id": "2017-organizacao-cena-local-01",
@@ -664,10 +669,14 @@
     "type": "image",
     "title": "Reunião da Cena Local e Free Step — 2017 (1)",
     "alt": "Participantes da primeira edição do Encontro Cultural de Ouro Branco - Alagoas posando em plano aberto junto à fachada do ginásio",
-    "image": "../../assets/media/2017/organizacao5.jpg",
+    "image": "../../assets/media/2017/06.jpg",
     "source": "local",
     "date": "2017-08-17",
-    "tags": ["free-step", "comunidade", "bastidores"]
+    "tags": [
+      "free-step",
+      "comunidade",
+      "bastidores"
+    ]
   },
   {
     "id": "2017-organizacao-cena-local-02",
@@ -675,10 +684,13 @@
     "type": "image",
     "title": "Reunião da Cena Local — 2017 (2)",
     "alt": "Jovens da cena urbana de Ouro Branco reunidos no encontro preparatório de agosto de 2017",
-    "image": "../../assets/media/2017/organizacao6.jpg",
+    "image": "../../assets/media/2017/07.jpg",
     "source": "local",
     "date": "2017-08-17",
-    "tags": ["comunidade", "bastidores"]
+    "tags": [
+      "comunidade",
+      "bastidores"
+    ]
   },
   {
     "id": "2017-organizacao-entrada-ginasio",
@@ -686,21 +698,13 @@
     "type": "image",
     "title": "Retrato da Turma na Entrada do Ginásio — 2017",
     "alt": "Registro vertical da galera de Ouro Branco reunida na entrada do ginásio antes das rodas da 1ª Edição",
-    "image": "../../assets/media/2017/organizacao7.jpg",
+    "image": "../../assets/media/2017/08.jpg",
     "source": "local",
     "date": "2017-08-17",
-    "tags": ["comunidade", "bastidores"]
-  },
-  {
-    "id": "2017-organizacao-encerramento-01",
-    "year": 2017,
-    "type": "image",
-    "title": "Encerramento da Sessão em Quadra — 2017 (1)",
-    "alt": "Dançarinos reunidos no fim da tarde na quadra poliesportiva encerrando a primeira edição do Encontro Cultural",
-    "image": "../../assets/media/2017/organizacao8.jpg",
-    "source": "local",
-    "date": "2017-08-19",
-    "tags": ["comunidade", "cypher"]
+    "tags": [
+      "comunidade",
+      "bastidores"
+    ]
   },
   {
     "id": "2017-organizacao-encerramento-02",
@@ -708,10 +712,13 @@
     "type": "image",
     "title": "Encerramento da Sessão em Quadra — 2017 (2)",
     "alt": "Último registro coletivo da tarde de 19 de agosto de 2017 marcando o encerramento do 1º Encontro Cultural de Ouro Branco",
-    "image": "../../assets/media/2017/organizacao9.jpg",
+    "image": "../../assets/media/2017/09.jpg",
     "source": "local",
     "date": "2017-08-19",
-    "tags": ["comunidade", "cypher"]
+    "tags": [
+      "comunidade",
+      "cypher"
+    ]
   },
   {
     "id": "2018-cartaz-oficial-segunda-edicao",
@@ -726,7 +733,11 @@
     "date": "2018-08",
     "caption": "Cartaz oficial de divulgação da 2ª Edição com programação gratuita das 9h às 17h e apoio do comércio local.",
     "credits": "Acervo Encontro Cultural de Ouro Branco - Alagoas (Instagram @encontro_cultural_ob)",
-    "tags": ["identidade", "breaking", "free-step"],
+    "tags": [
+      "identidade",
+      "breaking",
+      "free-step"
+    ],
     "featured": true
   },
   {
@@ -742,7 +753,11 @@
     "date": "2019-02-03",
     "caption": "Cartaz oficial de divulgação da 3ª Edição (03/02/2019), com entrada gratuita das 9h às 17h.",
     "credits": "Acervo Encontro Cultural de Ouro Branco - Alagoas (Instagram @encontro_cultural_ob)",
-    "tags": ["identidade", "breaking", "free-step"],
+    "tags": [
+      "identidade",
+      "breaking",
+      "free-step"
+    ],
     "featured": true
   },
   {
@@ -758,7 +773,11 @@
     "date": "2020-01-04",
     "caption": "Cartaz oficial da 4ª Edição com inscrições gratuitas e apoio da Prefeitura Municipal de Ouro Branco.",
     "credits": "Acervo Encontro Cultural de Ouro Branco - Alagoas (Instagram @encontro_cultural_ob)",
-    "tags": ["identidade", "breaking", "comunidade"],
+    "tags": [
+      "identidade",
+      "breaking",
+      "comunidade"
+    ],
     "featured": true
   },
   {
@@ -774,7 +793,11 @@
     "date": "2020-01-04",
     "caption": "Programação oficial da 4ª Edição: cypher de abertura, showcases, workshops, DJ Pytter, batalhas e cypher de MC's.",
     "credits": "Acervo Encontro Cultural de Ouro Branco - Alagoas (Instagram @encontro_cultural_ob)",
-    "tags": ["identidade", "bastidores", "comunidade"]
+    "tags": [
+      "identidade",
+      "bastidores",
+      "comunidade"
+    ]
   },
   {
     "id": "2020-acervo-premiacao-producao",
@@ -782,27 +805,16 @@
     "type": "image",
     "title": "Premiação e Produção — 4ª Edição (2020)",
     "alt": "Registro da premiação e equipe de produção reunida na quadra durante o 4º Encontro Cultural de Ouro Branco em 2020",
-    "image": "../../assets/media/2020/breaking.jpg",
+    "image": "../../assets/media/2020/04.jpg",
     "source": "instagram",
     "shortcode": "B677_G5BRBp",
     "instagramUrl": "https://www.instagram.com/p/B677_G5BRBp/",
     "date": "2020-01-04",
     "credits": "Acervo Encontro Cultural de Ouro Branco - Alagoas (Instagram @encontro_cultural_ob)",
-    "tags": ["comunidade", "bastidores"]
-  },
-  {
-    "id": "2020-acervo-equipe-familia",
-    "year": 2020,
-    "type": "image",
-    "title": "Equipe e Família Encontro Cultural de Ouro Branco - Alagoas — 4ª Edição (2020)",
-    "alt": "Integrantes da organização, dançarinos e apoiadores posando juntos na quadra durante o 4º Encontro Cultural de Ouro Branco - Alagoas",
-    "image": "../../assets/media/2020/organizacao6.jpg",
-    "source": "instagram",
-    "shortcode": "B6782IghSYh",
-    "instagramUrl": "https://www.instagram.com/p/B6782IghSYh/",
-    "date": "2020-01-04",
-    "credits": "Acervo Encontro Cultural de Ouro Branco - Alagoas (Instagram @encontro_cultural_ob)",
-    "tags": ["comunidade", "bastidores"]
+    "tags": [
+      "comunidade",
+      "bastidores"
+    ]
   },
   {
     "id": "2020-acervo-dj-pytter-quadra",
@@ -810,13 +822,16 @@
     "type": "image",
     "title": "DJ Pytter no Comando das Pick-ups — 4ª Edição",
     "alt": "DJ Pytter comandando a discotecagem ao vivo na Quadra Poliesportiva durante as batalhas do 4º Encontro Cultural de Ouro Branco - Alagoas em 2020",
-    "image": "../../assets/media/2020/dj-1.jpg",
+    "image": "../../assets/media/2020/10.jpg",
     "source": "instagram",
     "shortcode": "B679b7DB5N-",
     "instagramUrl": "https://www.instagram.com/p/B679b7DB5N-/",
     "date": "2020-01-04",
     "credits": "Acervo Encontro Cultural de Ouro Branco - Alagoas (Instagram @encontro_cultural_ob)",
-    "tags": ["cypher", "comunidade"],
+    "tags": [
+      "cypher",
+      "comunidade"
+    ],
     "featured": true
   },
   {
@@ -825,13 +840,16 @@
     "type": "image",
     "title": "Bboy Borracha — 2º Lugar Breaking 1vs1 (2020)",
     "alt": "Bboy Borracha celebrando o 2º lugar na batalha de Breaking 1vs1 durante a 4ª Edição do Encontro Cultural de Ouro Branco - Alagoas",
-    "image": "../../assets/media/2020/breaking1vs1.jpg",
+    "image": "../../assets/media/2020/05.jpg",
     "source": "instagram",
     "shortcode": "B685gH7huuU",
     "instagramUrl": "https://www.instagram.com/p/B685gH7huuU/",
     "date": "2020-01-04",
     "credits": "Acervo Encontro Cultural de Ouro Branco - Alagoas (Instagram @encontro_cultural_ob)",
-    "tags": ["breaking", "1vs1"]
+    "tags": [
+      "breaking",
+      "1vs1"
+    ]
   },
   {
     "id": "2020-acervo-workshops-quadra",
@@ -839,13 +857,16 @@
     "type": "image",
     "title": "Workshops e Dança na Quadra — Manhã do 4º Encontro Cultural de Ouro Branco - Alagoas",
     "alt": "Participantes reunidos durante os workshops e vivências de dança na manhã do 4º Encontro Cultural de Ouro Branco",
-    "image": "../../assets/media/2020/allstyle-1.jpg",
+    "image": "../../assets/media/2020/01.jpg",
     "source": "instagram",
     "shortcode": "B6850-yhjW0",
     "instagramUrl": "https://www.instagram.com/p/B6850-yhjW0/",
     "date": "2020-01-04",
     "credits": "Acervo Encontro Cultural de Ouro Branco - Alagoas (Instagram @encontro_cultural_ob)",
-    "tags": ["breaking", "comunidade"],
+    "tags": [
+      "breaking",
+      "comunidade"
+    ],
     "featured": true
   },
   {
@@ -854,13 +875,16 @@
     "type": "image",
     "title": "Produção e Público na Quadra — 4ª Edição",
     "alt": "Equipe de produção e público acompanhando as apresentações culturais no 4º Encontro Cultural de Ouro Branco",
-    "image": "../../assets/media/2020/rap-1.jpg",
+    "image": "../../assets/media/2020/16.jpg",
     "source": "instagram",
     "shortcode": "B686MMKBvTT",
     "instagramUrl": "https://www.instagram.com/p/B686MMKBvTT/",
     "date": "2020-01-04",
     "credits": "Acervo Encontro Cultural de Ouro Branco - Alagoas (Instagram @encontro_cultural_ob)",
-    "tags": ["comunidade", "bastidores"]
+    "tags": [
+      "comunidade",
+      "bastidores"
+    ]
   },
   {
     "id": "2020-acervo-breaking-acao",
@@ -868,13 +892,17 @@
     "type": "image",
     "title": "Breaking em Ação nas Batalhas — 4ª Edição",
     "alt": "B-Boy executando movimento de Breaking no centro da roda durante a tarde de batalhas do 4º Encontro Cultural de Ouro Branco - Alagoas",
-    "image": "../../assets/media/2020/breaking-1.jpg",
+    "image": "../../assets/media/2020/03.jpg",
     "source": "instagram",
     "shortcode": "B6-odJrB8m9",
     "instagramUrl": "https://www.instagram.com/p/B6-odJrB8m9/",
     "date": "2020-01-04",
     "credits": "Acervo Encontro Cultural de Ouro Branco - Alagoas (Instagram @encontro_cultural_ob)",
-    "tags": ["breaking", "1vs1", "2vs2"],
+    "tags": [
+      "breaking",
+      "1vs1",
+      "2vs2"
+    ],
     "featured": true
   },
   {
@@ -883,12 +911,1169 @@
     "type": "image",
     "title": "Interação e Irmandade na Quadra — 4ª Edição",
     "alt": "Momento de interação entre dançarinos e público na quadra durante o 4º Encontro Cultural de Ouro Branco em 2020",
-    "image": "../../assets/media/2020/allstyle.jpg",
+    "image": "../../assets/media/2020/02.jpg",
     "source": "instagram",
     "shortcode": "B6-orwLhbv8",
     "instagramUrl": "https://www.instagram.com/p/B6-orwLhbv8/",
     "date": "2020-01-04",
     "credits": "Acervo Encontro Cultural de Ouro Branco - Alagoas (Instagram @encontro_cultural_ob)",
-    "tags": ["comunidade", "cypher"]
+    "tags": [
+      "comunidade",
+      "cypher"
+    ]
+  },
+  {
+    "id": "2020-foto-20",
+    "year": 2020,
+    "type": "image",
+    "title": "Registro 20 — 4ª Edição (2020)",
+    "alt": "Registro fotográfico 23 do 4º Encontro Cultural de Ouro Branco - Alagoas realizado em janeiro de 2020",
+    "image": "../../assets/media/2020/20.jpg",
+    "source": "instagram",
+    "shortcode": "B6-odJrB8m9",
+    "instagramUrl": "https://www.instagram.com/p/B6-odJrB8m9/?img_index=2",
+    "date": "2020-01-04",
+    "credits": "Acervo Encontro Cultural de Ouro Branco - Alagoas (Instagram @encontro_cultural_ob)",
+    "tags": [
+      "comunidade"
+    ]
+  },
+  {
+    "id": "2020-foto-21",
+    "year": 2020,
+    "type": "image",
+    "title": "Registro 21 — 4ª Edição (2020)",
+    "alt": "Registro fotográfico 24 do 4º Encontro Cultural de Ouro Branco - Alagoas realizado em janeiro de 2020",
+    "image": "../../assets/media/2020/21.jpg",
+    "source": "instagram",
+    "shortcode": "B6-odJrB8m9",
+    "instagramUrl": "https://www.instagram.com/p/B6-odJrB8m9/?img_index=3",
+    "date": "2020-01-04",
+    "credits": "Acervo Encontro Cultural de Ouro Branco - Alagoas (Instagram @encontro_cultural_ob)",
+    "tags": [
+      "comunidade"
+    ]
+  },
+  {
+    "id": "2020-foto-22",
+    "year": 2020,
+    "type": "image",
+    "title": "Registro 22 — 4ª Edição (2020)",
+    "alt": "Registro fotográfico 25 do 4º Encontro Cultural de Ouro Branco - Alagoas realizado em janeiro de 2020",
+    "image": "../../assets/media/2020/22.jpg",
+    "source": "instagram",
+    "shortcode": "B6-odJrB8m9",
+    "instagramUrl": "https://www.instagram.com/p/B6-odJrB8m9/?img_index=4",
+    "date": "2020-01-04",
+    "credits": "Acervo Encontro Cultural de Ouro Branco - Alagoas (Instagram @encontro_cultural_ob)",
+    "tags": [
+      "comunidade"
+    ]
+  },
+  {
+    "id": "2020-foto-23",
+    "year": 2020,
+    "type": "image",
+    "title": "Registro 23 — 4ª Edição (2020)",
+    "alt": "Registro fotográfico 26 do 4º Encontro Cultural de Ouro Branco - Alagoas realizado em janeiro de 2020",
+    "image": "../../assets/media/2020/23.jpg",
+    "source": "instagram",
+    "shortcode": "B6-odJrB8m9",
+    "instagramUrl": "https://www.instagram.com/p/B6-odJrB8m9/?img_index=5",
+    "date": "2020-01-04",
+    "credits": "Acervo Encontro Cultural de Ouro Branco - Alagoas (Instagram @encontro_cultural_ob)",
+    "tags": [
+      "comunidade"
+    ]
+  },
+  {
+    "id": "2020-foto-24",
+    "year": 2020,
+    "type": "image",
+    "title": "Registro 24 — 4ª Edição (2020)",
+    "alt": "Registro fotográfico 27 do 4º Encontro Cultural de Ouro Branco - Alagoas realizado em janeiro de 2020",
+    "image": "../../assets/media/2020/24.jpg",
+    "source": "instagram",
+    "shortcode": "B6-odJrB8m9",
+    "instagramUrl": "https://www.instagram.com/p/B6-odJrB8m9/?img_index=6",
+    "date": "2020-01-04",
+    "credits": "Acervo Encontro Cultural de Ouro Branco - Alagoas (Instagram @encontro_cultural_ob)",
+    "tags": [
+      "comunidade"
+    ]
+  },
+  {
+    "id": "2020-foto-25",
+    "year": 2020,
+    "type": "image",
+    "title": "Registro 25 — 4ª Edição (2020)",
+    "alt": "Registro fotográfico 28 do 4º Encontro Cultural de Ouro Branco - Alagoas realizado em janeiro de 2020",
+    "image": "../../assets/media/2020/25.jpg",
+    "source": "instagram",
+    "shortcode": "B6-odJrB8m9",
+    "instagramUrl": "https://www.instagram.com/p/B6-odJrB8m9/?img_index=7",
+    "date": "2020-01-04",
+    "credits": "Acervo Encontro Cultural de Ouro Branco - Alagoas (Instagram @encontro_cultural_ob)",
+    "tags": [
+      "comunidade"
+    ]
+  },
+  {
+    "id": "2020-foto-26",
+    "year": 2020,
+    "type": "image",
+    "title": "Registro 26 — 4ª Edição (2020)",
+    "alt": "Registro fotográfico 29 do 4º Encontro Cultural de Ouro Branco - Alagoas realizado em janeiro de 2020",
+    "image": "../../assets/media/2020/26.jpg",
+    "source": "instagram",
+    "shortcode": "B6-odJrB8m9",
+    "instagramUrl": "https://www.instagram.com/p/B6-odJrB8m9/?img_index=8",
+    "date": "2020-01-04",
+    "credits": "Acervo Encontro Cultural de Ouro Branco - Alagoas (Instagram @encontro_cultural_ob)",
+    "tags": [
+      "comunidade"
+    ]
+  },
+  {
+    "id": "2020-foto-27",
+    "year": 2020,
+    "type": "image",
+    "title": "Registro 27 — 4ª Edição (2020)",
+    "alt": "Registro fotográfico 30 do 4º Encontro Cultural de Ouro Branco - Alagoas realizado em janeiro de 2020",
+    "image": "../../assets/media/2020/27.jpg",
+    "source": "instagram",
+    "shortcode": "B6-odJrB8m9",
+    "instagramUrl": "https://www.instagram.com/p/B6-odJrB8m9/?img_index=9",
+    "date": "2020-01-04",
+    "credits": "Acervo Encontro Cultural de Ouro Branco - Alagoas (Instagram @encontro_cultural_ob)",
+    "tags": [
+      "comunidade"
+    ]
+  },
+  {
+    "id": "2020-foto-28",
+    "year": 2020,
+    "type": "image",
+    "title": "Registro 28 — 4ª Edição (2020)",
+    "alt": "Registro fotográfico 31 do 4º Encontro Cultural de Ouro Branco - Alagoas realizado em janeiro de 2020",
+    "image": "../../assets/media/2020/28.jpg",
+    "source": "instagram",
+    "shortcode": "B6-odJrB8m9",
+    "instagramUrl": "https://www.instagram.com/p/B6-odJrB8m9/?img_index=10",
+    "date": "2020-01-04",
+    "credits": "Acervo Encontro Cultural de Ouro Branco - Alagoas (Instagram @encontro_cultural_ob)",
+    "tags": [
+      "comunidade"
+    ]
+  },
+  {
+    "id": "2020-foto-29",
+    "year": 2020,
+    "type": "image",
+    "title": "Registro 29 — 4ª Edição (2020)",
+    "alt": "Registro fotográfico 32 do 4º Encontro Cultural de Ouro Branco - Alagoas realizado em janeiro de 2020",
+    "image": "../../assets/media/2020/29.jpg",
+    "source": "instagram",
+    "shortcode": "B6-orwLhbv8",
+    "instagramUrl": "https://www.instagram.com/p/B6-orwLhbv8/?img_index=2",
+    "date": "2020-01-04",
+    "credits": "Acervo Encontro Cultural de Ouro Branco - Alagoas (Instagram @encontro_cultural_ob)",
+    "tags": [
+      "comunidade"
+    ]
+  },
+  {
+    "id": "2020-foto-30",
+    "year": 2020,
+    "type": "image",
+    "title": "Registro 30 — 4ª Edição (2020)",
+    "alt": "Registro fotográfico 33 do 4º Encontro Cultural de Ouro Branco - Alagoas realizado em janeiro de 2020",
+    "image": "../../assets/media/2020/30.jpg",
+    "source": "instagram",
+    "shortcode": "B6-orwLhbv8",
+    "instagramUrl": "https://www.instagram.com/p/B6-orwLhbv8/?img_index=3",
+    "date": "2020-01-04",
+    "credits": "Acervo Encontro Cultural de Ouro Branco - Alagoas (Instagram @encontro_cultural_ob)",
+    "tags": [
+      "comunidade"
+    ]
+  },
+  {
+    "id": "2020-foto-31",
+    "year": 2020,
+    "type": "image",
+    "title": "Registro 31 — 4ª Edição (2020)",
+    "alt": "Registro fotográfico 34 do 4º Encontro Cultural de Ouro Branco - Alagoas realizado em janeiro de 2020",
+    "image": "../../assets/media/2020/31.jpg",
+    "source": "instagram",
+    "shortcode": "B6-orwLhbv8",
+    "instagramUrl": "https://www.instagram.com/p/B6-orwLhbv8/?img_index=4",
+    "date": "2020-01-04",
+    "credits": "Acervo Encontro Cultural de Ouro Branco - Alagoas (Instagram @encontro_cultural_ob)",
+    "tags": [
+      "comunidade"
+    ]
+  },
+  {
+    "id": "2020-foto-32",
+    "year": 2020,
+    "type": "image",
+    "title": "Registro 32 — 4ª Edição (2020)",
+    "alt": "Registro fotográfico 35 do 4º Encontro Cultural de Ouro Branco - Alagoas realizado em janeiro de 2020",
+    "image": "../../assets/media/2020/32.jpg",
+    "source": "instagram",
+    "shortcode": "B6-orwLhbv8",
+    "instagramUrl": "https://www.instagram.com/p/B6-orwLhbv8/?img_index=5",
+    "date": "2020-01-04",
+    "credits": "Acervo Encontro Cultural de Ouro Branco - Alagoas (Instagram @encontro_cultural_ob)",
+    "tags": [
+      "comunidade"
+    ]
+  },
+  {
+    "id": "2020-foto-33",
+    "year": 2020,
+    "type": "image",
+    "title": "Registro 33 — 4ª Edição (2020)",
+    "alt": "Registro fotográfico 36 do 4º Encontro Cultural de Ouro Branco - Alagoas realizado em janeiro de 2020",
+    "image": "../../assets/media/2020/33.jpg",
+    "source": "instagram",
+    "shortcode": "B6-orwLhbv8",
+    "instagramUrl": "https://www.instagram.com/p/B6-orwLhbv8/?img_index=6",
+    "date": "2020-01-04",
+    "credits": "Acervo Encontro Cultural de Ouro Branco - Alagoas (Instagram @encontro_cultural_ob)",
+    "tags": [
+      "comunidade"
+    ]
+  },
+  {
+    "id": "2020-foto-34",
+    "year": 2020,
+    "type": "image",
+    "title": "Registro 34 — 4ª Edição (2020)",
+    "alt": "Registro fotográfico 37 do 4º Encontro Cultural de Ouro Branco - Alagoas realizado em janeiro de 2020",
+    "image": "../../assets/media/2020/34.jpg",
+    "source": "instagram",
+    "shortcode": "B6-orwLhbv8",
+    "instagramUrl": "https://www.instagram.com/p/B6-orwLhbv8/?img_index=7",
+    "date": "2020-01-04",
+    "credits": "Acervo Encontro Cultural de Ouro Branco - Alagoas (Instagram @encontro_cultural_ob)",
+    "tags": [
+      "comunidade"
+    ]
+  },
+  {
+    "id": "2020-foto-35",
+    "year": 2020,
+    "type": "image",
+    "title": "Registro 35 — 4ª Edição (2020)",
+    "alt": "Registro fotográfico 38 do 4º Encontro Cultural de Ouro Branco - Alagoas realizado em janeiro de 2020",
+    "image": "../../assets/media/2020/35.jpg",
+    "source": "instagram",
+    "shortcode": "B6-orwLhbv8",
+    "instagramUrl": "https://www.instagram.com/p/B6-orwLhbv8/?img_index=8",
+    "date": "2020-01-04",
+    "credits": "Acervo Encontro Cultural de Ouro Branco - Alagoas (Instagram @encontro_cultural_ob)",
+    "tags": [
+      "comunidade"
+    ]
+  },
+  {
+    "id": "2020-foto-36",
+    "year": 2020,
+    "type": "image",
+    "title": "Registro 36 — 4ª Edição (2020)",
+    "alt": "Registro fotográfico 39 do 4º Encontro Cultural de Ouro Branco - Alagoas realizado em janeiro de 2020",
+    "image": "../../assets/media/2020/36.jpg",
+    "source": "instagram",
+    "shortcode": "B6-orwLhbv8",
+    "instagramUrl": "https://www.instagram.com/p/B6-orwLhbv8/?img_index=9",
+    "date": "2020-01-04",
+    "credits": "Acervo Encontro Cultural de Ouro Branco - Alagoas (Instagram @encontro_cultural_ob)",
+    "tags": [
+      "comunidade"
+    ]
+  },
+  {
+    "id": "2020-foto-37",
+    "year": 2020,
+    "type": "image",
+    "title": "Registro 37 — 4ª Edição (2020)",
+    "alt": "Registro fotográfico 40 do 4º Encontro Cultural de Ouro Branco - Alagoas realizado em janeiro de 2020",
+    "image": "../../assets/media/2020/37.jpg",
+    "source": "instagram",
+    "shortcode": "B677_G5BRBp",
+    "instagramUrl": "https://www.instagram.com/p/B677_G5BRBp/?img_index=2",
+    "date": "2020-01-04",
+    "credits": "Acervo Encontro Cultural de Ouro Branco - Alagoas (Instagram @encontro_cultural_ob)",
+    "tags": [
+      "comunidade"
+    ]
+  },
+  {
+    "id": "2020-foto-38",
+    "year": 2020,
+    "type": "image",
+    "title": "Registro 38 — 4ª Edição (2020)",
+    "alt": "Registro fotográfico 41 do 4º Encontro Cultural de Ouro Branco - Alagoas realizado em janeiro de 2020",
+    "image": "../../assets/media/2020/38.jpg",
+    "source": "instagram",
+    "shortcode": "B677_G5BRBp",
+    "instagramUrl": "https://www.instagram.com/p/B677_G5BRBp/?img_index=3",
+    "date": "2020-01-04",
+    "credits": "Acervo Encontro Cultural de Ouro Branco - Alagoas (Instagram @encontro_cultural_ob)",
+    "tags": [
+      "comunidade"
+    ]
+  },
+  {
+    "id": "2020-foto-39",
+    "year": 2020,
+    "type": "image",
+    "title": "Registro 39 — 4ª Edição (2020)",
+    "alt": "Registro fotográfico 42 do 4º Encontro Cultural de Ouro Branco - Alagoas realizado em janeiro de 2020",
+    "image": "../../assets/media/2020/39.jpg",
+    "source": "instagram",
+    "shortcode": "B677_G5BRBp",
+    "instagramUrl": "https://www.instagram.com/p/B677_G5BRBp/?img_index=4",
+    "date": "2020-01-04",
+    "credits": "Acervo Encontro Cultural de Ouro Branco - Alagoas (Instagram @encontro_cultural_ob)",
+    "tags": [
+      "comunidade"
+    ]
+  },
+  {
+    "id": "2020-foto-40",
+    "year": 2020,
+    "type": "image",
+    "title": "Registro 40 — 4ª Edição (2020)",
+    "alt": "Registro fotográfico 43 do 4º Encontro Cultural de Ouro Branco - Alagoas realizado em janeiro de 2020",
+    "image": "../../assets/media/2020/40.jpg",
+    "source": "instagram",
+    "shortcode": "B677_G5BRBp",
+    "instagramUrl": "https://www.instagram.com/p/B677_G5BRBp/?img_index=5",
+    "date": "2020-01-04",
+    "credits": "Acervo Encontro Cultural de Ouro Branco - Alagoas (Instagram @encontro_cultural_ob)",
+    "tags": [
+      "comunidade"
+    ]
+  },
+  {
+    "id": "2020-foto-41",
+    "year": 2020,
+    "type": "image",
+    "title": "Registro 41 — 4ª Edição (2020)",
+    "alt": "Registro fotográfico 44 do 4º Encontro Cultural de Ouro Branco - Alagoas realizado em janeiro de 2020",
+    "image": "../../assets/media/2020/41.jpg",
+    "source": "instagram",
+    "shortcode": "B677_G5BRBp",
+    "instagramUrl": "https://www.instagram.com/p/B677_G5BRBp/?img_index=6",
+    "date": "2020-01-04",
+    "credits": "Acervo Encontro Cultural de Ouro Branco - Alagoas (Instagram @encontro_cultural_ob)",
+    "tags": [
+      "comunidade"
+    ]
+  },
+  {
+    "id": "2020-foto-42",
+    "year": 2020,
+    "type": "image",
+    "title": "Registro 42 — 4ª Edição (2020)",
+    "alt": "Registro fotográfico 45 do 4º Encontro Cultural de Ouro Branco - Alagoas realizado em janeiro de 2020",
+    "image": "../../assets/media/2020/42.jpg",
+    "source": "instagram",
+    "shortcode": "B677_G5BRBp",
+    "instagramUrl": "https://www.instagram.com/p/B677_G5BRBp/?img_index=7",
+    "date": "2020-01-04",
+    "credits": "Acervo Encontro Cultural de Ouro Branco - Alagoas (Instagram @encontro_cultural_ob)",
+    "tags": [
+      "comunidade"
+    ]
+  },
+  {
+    "id": "2020-foto-43",
+    "year": 2020,
+    "type": "image",
+    "title": "Registro 43 — 4ª Edição (2020)",
+    "alt": "Registro fotográfico 46 do 4º Encontro Cultural de Ouro Branco - Alagoas realizado em janeiro de 2020",
+    "image": "../../assets/media/2020/43.jpg",
+    "source": "instagram",
+    "shortcode": "B677ZCqhVrm",
+    "instagramUrl": "https://www.instagram.com/p/B677ZCqhVrm/",
+    "date": "2020-01-04",
+    "credits": "Acervo Encontro Cultural de Ouro Branco - Alagoas (Instagram @encontro_cultural_ob)",
+    "tags": [
+      "comunidade"
+    ]
+  },
+  {
+    "id": "2020-foto-44",
+    "year": 2020,
+    "type": "image",
+    "title": "Registro 44 — 4ª Edição (2020)",
+    "alt": "Registro fotográfico 47 do 4º Encontro Cultural de Ouro Branco - Alagoas realizado em janeiro de 2020",
+    "image": "../../assets/media/2020/44.jpg",
+    "source": "instagram",
+    "shortcode": "B678j2Kha-f",
+    "instagramUrl": "https://www.instagram.com/p/B678j2Kha-f/?img_index=2",
+    "date": "2020-01-04",
+    "credits": "Acervo Encontro Cultural de Ouro Branco - Alagoas (Instagram @encontro_cultural_ob)",
+    "tags": [
+      "comunidade"
+    ]
+  },
+  {
+    "id": "2020-foto-45",
+    "year": 2020,
+    "type": "image",
+    "title": "Registro 45 — 4ª Edição (2020)",
+    "alt": "Registro fotográfico 48 do 4º Encontro Cultural de Ouro Branco - Alagoas realizado em janeiro de 2020",
+    "image": "../../assets/media/2020/45.jpg",
+    "source": "instagram",
+    "shortcode": "B678j2Kha-f",
+    "instagramUrl": "https://www.instagram.com/p/B678j2Kha-f/?img_index=4",
+    "date": "2020-01-04",
+    "credits": "Acervo Encontro Cultural de Ouro Branco - Alagoas (Instagram @encontro_cultural_ob)",
+    "tags": [
+      "comunidade"
+    ]
+  },
+  {
+    "id": "2020-foto-46",
+    "year": 2020,
+    "type": "image",
+    "title": "Registro 46 — 4ª Edição (2020)",
+    "alt": "Registro fotográfico 49 do 4º Encontro Cultural de Ouro Branco - Alagoas realizado em janeiro de 2020",
+    "image": "../../assets/media/2020/46.jpg",
+    "source": "instagram",
+    "shortcode": "B678j2Kha-f",
+    "instagramUrl": "https://www.instagram.com/p/B678j2Kha-f/?img_index=5",
+    "date": "2020-01-04",
+    "credits": "Acervo Encontro Cultural de Ouro Branco - Alagoas (Instagram @encontro_cultural_ob)",
+    "tags": [
+      "comunidade"
+    ]
+  },
+  {
+    "id": "2020-foto-47",
+    "year": 2020,
+    "type": "image",
+    "title": "Registro 47 — 4ª Edição (2020)",
+    "alt": "Registro fotográfico 50 do 4º Encontro Cultural de Ouro Branco - Alagoas realizado em janeiro de 2020",
+    "image": "../../assets/media/2020/47.jpg",
+    "source": "instagram",
+    "shortcode": "B678j2Kha-f",
+    "instagramUrl": "https://www.instagram.com/p/B678j2Kha-f/?img_index=6",
+    "date": "2020-01-04",
+    "credits": "Acervo Encontro Cultural de Ouro Branco - Alagoas (Instagram @encontro_cultural_ob)",
+    "tags": [
+      "comunidade"
+    ]
+  },
+  {
+    "id": "2020-foto-48",
+    "year": 2020,
+    "type": "image",
+    "title": "Registro 48 — 4ª Edição (2020)",
+    "alt": "Registro fotográfico 51 do 4º Encontro Cultural de Ouro Branco - Alagoas realizado em janeiro de 2020",
+    "image": "../../assets/media/2020/48.jpg",
+    "source": "instagram",
+    "shortcode": "B678WE0hEDk",
+    "instagramUrl": "https://www.instagram.com/p/B678WE0hEDk/",
+    "date": "2020-01-04",
+    "credits": "Acervo Encontro Cultural de Ouro Branco - Alagoas (Instagram @encontro_cultural_ob)",
+    "tags": [
+      "comunidade"
+    ]
+  },
+  {
+    "id": "2020-foto-49",
+    "year": 2020,
+    "type": "image",
+    "title": "Registro 49 — 4ª Edição (2020)",
+    "alt": "Registro fotográfico 52 do 4º Encontro Cultural de Ouro Branco - Alagoas realizado em janeiro de 2020",
+    "image": "../../assets/media/2020/49.jpg",
+    "source": "instagram",
+    "shortcode": "B685gH7huuU",
+    "instagramUrl": "https://www.instagram.com/p/B685gH7huuU/?img_index=2",
+    "date": "2020-01-04",
+    "credits": "Acervo Encontro Cultural de Ouro Branco - Alagoas (Instagram @encontro_cultural_ob)",
+    "tags": [
+      "comunidade"
+    ]
+  },
+  {
+    "id": "2020-foto-50",
+    "year": 2020,
+    "type": "image",
+    "title": "Registro 50 — 4ª Edição (2020)",
+    "alt": "Registro fotográfico 53 do 4º Encontro Cultural de Ouro Branco - Alagoas realizado em janeiro de 2020",
+    "image": "../../assets/media/2020/50.jpg",
+    "source": "instagram",
+    "shortcode": "B685gH7huuU",
+    "instagramUrl": "https://www.instagram.com/p/B685gH7huuU/?img_index=3",
+    "date": "2020-01-04",
+    "credits": "Acervo Encontro Cultural de Ouro Branco - Alagoas (Instagram @encontro_cultural_ob)",
+    "tags": [
+      "comunidade"
+    ]
+  },
+  {
+    "id": "2020-foto-51",
+    "year": 2020,
+    "type": "image",
+    "title": "Registro 51 — 4ª Edição (2020)",
+    "alt": "Registro fotográfico 54 do 4º Encontro Cultural de Ouro Branco - Alagoas realizado em janeiro de 2020",
+    "image": "../../assets/media/2020/51.jpg",
+    "source": "instagram",
+    "shortcode": "B685gH7huuU",
+    "instagramUrl": "https://www.instagram.com/p/B685gH7huuU/?img_index=4",
+    "date": "2020-01-04",
+    "credits": "Acervo Encontro Cultural de Ouro Branco - Alagoas (Instagram @encontro_cultural_ob)",
+    "tags": [
+      "comunidade"
+    ]
+  },
+  {
+    "id": "2020-foto-52",
+    "year": 2020,
+    "type": "image",
+    "title": "Registro 52 — 4ª Edição (2020)",
+    "alt": "Registro fotográfico 55 do 4º Encontro Cultural de Ouro Branco - Alagoas realizado em janeiro de 2020",
+    "image": "../../assets/media/2020/52.jpg",
+    "source": "instagram",
+    "shortcode": "B685gH7huuU",
+    "instagramUrl": "https://www.instagram.com/p/B685gH7huuU/?img_index=5",
+    "date": "2020-01-04",
+    "credits": "Acervo Encontro Cultural de Ouro Branco - Alagoas (Instagram @encontro_cultural_ob)",
+    "tags": [
+      "comunidade"
+    ]
+  },
+  {
+    "id": "2020-foto-53",
+    "year": 2020,
+    "type": "image",
+    "title": "Registro 53 — 4ª Edição (2020)",
+    "alt": "Registro fotográfico 56 do 4º Encontro Cultural de Ouro Branco - Alagoas realizado em janeiro de 2020",
+    "image": "../../assets/media/2020/53.jpg",
+    "source": "instagram",
+    "shortcode": "B685gH7huuU",
+    "instagramUrl": "https://www.instagram.com/p/B685gH7huuU/?img_index=6",
+    "date": "2020-01-04",
+    "credits": "Acervo Encontro Cultural de Ouro Branco - Alagoas (Instagram @encontro_cultural_ob)",
+    "tags": [
+      "comunidade"
+    ]
+  },
+  {
+    "id": "2020-foto-54",
+    "year": 2020,
+    "type": "image",
+    "title": "Registro 54 — 4ª Edição (2020)",
+    "alt": "Registro fotográfico 57 do 4º Encontro Cultural de Ouro Branco - Alagoas realizado em janeiro de 2020",
+    "image": "../../assets/media/2020/54.jpg",
+    "source": "instagram",
+    "shortcode": "B685gH7huuU",
+    "instagramUrl": "https://www.instagram.com/p/B685gH7huuU/?img_index=7",
+    "date": "2020-01-04",
+    "credits": "Acervo Encontro Cultural de Ouro Branco - Alagoas (Instagram @encontro_cultural_ob)",
+    "tags": [
+      "comunidade"
+    ]
+  },
+  {
+    "id": "2020-foto-55",
+    "year": 2020,
+    "type": "image",
+    "title": "Registro 55 — 4ª Edição (2020)",
+    "alt": "Registro fotográfico 58 do 4º Encontro Cultural de Ouro Branco - Alagoas realizado em janeiro de 2020",
+    "image": "../../assets/media/2020/55.jpg",
+    "source": "instagram",
+    "shortcode": "B685gH7huuU",
+    "instagramUrl": "https://www.instagram.com/p/B685gH7huuU/?img_index=8",
+    "date": "2020-01-04",
+    "credits": "Acervo Encontro Cultural de Ouro Branco - Alagoas (Instagram @encontro_cultural_ob)",
+    "tags": [
+      "comunidade"
+    ]
+  },
+  {
+    "id": "2020-foto-56",
+    "year": 2020,
+    "type": "image",
+    "title": "Registro 56 — 4ª Edição (2020)",
+    "alt": "Registro fotográfico 59 do 4º Encontro Cultural de Ouro Branco - Alagoas realizado em janeiro de 2020",
+    "image": "../../assets/media/2020/56.jpg",
+    "source": "instagram",
+    "shortcode": "B685gH7huuU",
+    "instagramUrl": "https://www.instagram.com/p/B685gH7huuU/?img_index=9",
+    "date": "2020-01-04",
+    "credits": "Acervo Encontro Cultural de Ouro Branco - Alagoas (Instagram @encontro_cultural_ob)",
+    "tags": [
+      "comunidade"
+    ]
+  },
+  {
+    "id": "2020-foto-57",
+    "year": 2020,
+    "type": "image",
+    "title": "Registro 57 — 4ª Edição (2020)",
+    "alt": "Registro fotográfico 60 do 4º Encontro Cultural de Ouro Branco - Alagoas realizado em janeiro de 2020",
+    "image": "../../assets/media/2020/57.jpg",
+    "source": "instagram",
+    "shortcode": "B685gH7huuU",
+    "instagramUrl": "https://www.instagram.com/p/B685gH7huuU/?img_index=10",
+    "date": "2020-01-04",
+    "credits": "Acervo Encontro Cultural de Ouro Branco - Alagoas (Instagram @encontro_cultural_ob)",
+    "tags": [
+      "comunidade"
+    ]
+  },
+  {
+    "id": "2020-foto-58",
+    "year": 2020,
+    "type": "image",
+    "title": "Registro 58 — 4ª Edição (2020)",
+    "alt": "Registro fotográfico 61 do 4º Encontro Cultural de Ouro Branco - Alagoas realizado em janeiro de 2020",
+    "image": "../../assets/media/2020/58.jpg",
+    "source": "instagram",
+    "shortcode": "B686BtdBm4k",
+    "instagramUrl": "https://www.instagram.com/p/B686BtdBm4k/?img_index=1",
+    "date": "2020-01-04",
+    "credits": "Acervo Encontro Cultural de Ouro Branco - Alagoas (Instagram @encontro_cultural_ob)",
+    "tags": [
+      "comunidade"
+    ]
+  },
+  {
+    "id": "2020-foto-59",
+    "year": 2020,
+    "type": "image",
+    "title": "Registro 59 — 4ª Edição (2020)",
+    "alt": "Registro fotográfico 62 do 4º Encontro Cultural de Ouro Branco - Alagoas realizado em janeiro de 2020",
+    "image": "../../assets/media/2020/59.jpg",
+    "source": "instagram",
+    "shortcode": "B686BtdBm4k",
+    "instagramUrl": "https://www.instagram.com/p/B686BtdBm4k/?img_index=2",
+    "date": "2020-01-04",
+    "credits": "Acervo Encontro Cultural de Ouro Branco - Alagoas (Instagram @encontro_cultural_ob)",
+    "tags": [
+      "comunidade"
+    ]
+  },
+  {
+    "id": "2020-foto-60",
+    "year": 2020,
+    "type": "image",
+    "title": "Registro 60 — 4ª Edição (2020)",
+    "alt": "Registro fotográfico 63 do 4º Encontro Cultural de Ouro Branco - Alagoas realizado em janeiro de 2020",
+    "image": "../../assets/media/2020/60.jpg",
+    "source": "instagram",
+    "shortcode": "B686BtdBm4k",
+    "instagramUrl": "https://www.instagram.com/p/B686BtdBm4k/?img_index=3",
+    "date": "2020-01-04",
+    "credits": "Acervo Encontro Cultural de Ouro Branco - Alagoas (Instagram @encontro_cultural_ob)",
+    "tags": [
+      "comunidade"
+    ]
+  },
+  {
+    "id": "2020-foto-61",
+    "year": 2020,
+    "type": "image",
+    "title": "Registro 61 — 4ª Edição (2020)",
+    "alt": "Registro fotográfico 64 do 4º Encontro Cultural de Ouro Branco - Alagoas realizado em janeiro de 2020",
+    "image": "../../assets/media/2020/61.jpg",
+    "source": "instagram",
+    "shortcode": "B686BtdBm4k",
+    "instagramUrl": "https://www.instagram.com/p/B686BtdBm4k/?img_index=4",
+    "date": "2020-01-04",
+    "credits": "Acervo Encontro Cultural de Ouro Branco - Alagoas (Instagram @encontro_cultural_ob)",
+    "tags": [
+      "comunidade"
+    ]
+  },
+  {
+    "id": "2020-foto-62",
+    "year": 2020,
+    "type": "image",
+    "title": "Registro 62 — 4ª Edição (2020)",
+    "alt": "Registro fotográfico 65 do 4º Encontro Cultural de Ouro Branco - Alagoas realizado em janeiro de 2020",
+    "image": "../../assets/media/2020/62.jpg",
+    "source": "instagram",
+    "shortcode": "B686BtdBm4k",
+    "instagramUrl": "https://www.instagram.com/p/B686BtdBm4k/?img_index=5",
+    "date": "2020-01-04",
+    "credits": "Acervo Encontro Cultural de Ouro Branco - Alagoas (Instagram @encontro_cultural_ob)",
+    "tags": [
+      "comunidade"
+    ]
+  },
+  {
+    "id": "2020-foto-63",
+    "year": 2020,
+    "type": "image",
+    "title": "Registro 63 — 4ª Edição (2020)",
+    "alt": "Registro fotográfico 66 do 4º Encontro Cultural de Ouro Branco - Alagoas realizado em janeiro de 2020",
+    "image": "../../assets/media/2020/63.jpg",
+    "source": "instagram",
+    "shortcode": "B686MMKBvTT",
+    "instagramUrl": "https://www.instagram.com/p/B686MMKBvTT/?img_index=2",
+    "date": "2020-01-04",
+    "credits": "Acervo Encontro Cultural de Ouro Branco - Alagoas (Instagram @encontro_cultural_ob)",
+    "tags": [
+      "comunidade"
+    ]
+  },
+  {
+    "id": "2020-foto-64",
+    "year": 2020,
+    "type": "image",
+    "title": "Registro 64 — 4ª Edição (2020)",
+    "alt": "Registro fotográfico 67 do 4º Encontro Cultural de Ouro Branco - Alagoas realizado em janeiro de 2020",
+    "image": "../../assets/media/2020/64.jpg",
+    "source": "instagram",
+    "shortcode": "B686MMKBvTT",
+    "instagramUrl": "https://www.instagram.com/p/B686MMKBvTT/?img_index=3",
+    "date": "2020-01-04",
+    "credits": "Acervo Encontro Cultural de Ouro Branco - Alagoas (Instagram @encontro_cultural_ob)",
+    "tags": [
+      "comunidade"
+    ]
+  },
+  {
+    "id": "2020-foto-65",
+    "year": 2020,
+    "type": "image",
+    "title": "Registro 65 — 4ª Edição (2020)",
+    "alt": "Registro fotográfico 68 do 4º Encontro Cultural de Ouro Branco - Alagoas realizado em janeiro de 2020",
+    "image": "../../assets/media/2020/65.jpg",
+    "source": "instagram",
+    "shortcode": "B686MMKBvTT",
+    "instagramUrl": "https://www.instagram.com/p/B686MMKBvTT/?img_index=4",
+    "date": "2020-01-04",
+    "credits": "Acervo Encontro Cultural de Ouro Branco - Alagoas (Instagram @encontro_cultural_ob)",
+    "tags": [
+      "comunidade"
+    ]
+  },
+  {
+    "id": "2020-foto-66",
+    "year": 2020,
+    "type": "image",
+    "title": "Registro 66 — 4ª Edição (2020)",
+    "alt": "Registro fotográfico 69 do 4º Encontro Cultural de Ouro Branco - Alagoas realizado em janeiro de 2020",
+    "image": "../../assets/media/2020/66.jpg",
+    "source": "instagram",
+    "shortcode": "B686MMKBvTT",
+    "instagramUrl": "https://www.instagram.com/p/B686MMKBvTT/?img_index=5",
+    "date": "2020-01-04",
+    "credits": "Acervo Encontro Cultural de Ouro Branco - Alagoas (Instagram @encontro_cultural_ob)",
+    "tags": [
+      "comunidade"
+    ]
+  },
+  {
+    "id": "2020-foto-67",
+    "year": 2020,
+    "type": "image",
+    "title": "Registro 67 — 4ª Edição (2020)",
+    "alt": "Registro fotográfico 70 do 4º Encontro Cultural de Ouro Branco - Alagoas realizado em janeiro de 2020",
+    "image": "../../assets/media/2020/67.jpg",
+    "source": "instagram",
+    "shortcode": "B686MMKBvTT",
+    "instagramUrl": "https://www.instagram.com/p/B686MMKBvTT/?img_index=6",
+    "date": "2020-01-04",
+    "credits": "Acervo Encontro Cultural de Ouro Branco - Alagoas (Instagram @encontro_cultural_ob)",
+    "tags": [
+      "comunidade"
+    ]
+  },
+  {
+    "id": "2020-foto-68",
+    "year": 2020,
+    "type": "image",
+    "title": "Registro 68 — 4ª Edição (2020)",
+    "alt": "Registro fotográfico 71 do 4º Encontro Cultural de Ouro Branco - Alagoas realizado em janeiro de 2020",
+    "image": "../../assets/media/2020/68.jpg",
+    "source": "instagram",
+    "shortcode": "B686MMKBvTT",
+    "instagramUrl": "https://www.instagram.com/p/B686MMKBvTT/?img_index=7",
+    "date": "2020-01-04",
+    "credits": "Acervo Encontro Cultural de Ouro Branco - Alagoas (Instagram @encontro_cultural_ob)",
+    "tags": [
+      "comunidade"
+    ]
+  },
+  {
+    "id": "2020-foto-69",
+    "year": 2020,
+    "type": "image",
+    "title": "Registro 69 — 4ª Edição (2020)",
+    "alt": "Registro fotográfico 72 do 4º Encontro Cultural de Ouro Branco - Alagoas realizado em janeiro de 2020",
+    "image": "../../assets/media/2020/69.jpg",
+    "source": "instagram",
+    "shortcode": "B686MMKBvTT",
+    "instagramUrl": "https://www.instagram.com/p/B686MMKBvTT/?img_index=8",
+    "date": "2020-01-04",
+    "credits": "Acervo Encontro Cultural de Ouro Branco - Alagoas (Instagram @encontro_cultural_ob)",
+    "tags": [
+      "comunidade"
+    ]
+  },
+  {
+    "id": "2020-vid-01-workshop",
+    "year": 2020,
+    "type": "video",
+    "title": "Workshop — 4ª Edição (2020)",
+    "alt": "Registro em vídeo de workshop de dança na manhã do 4º Encontro Cultural de Ouro Branco - Alagoas (2020)",
+    "videoSrc": "/media/2020/01.mp4",
+    "posterImage": "../../assets/media/2020/posters/01.jpg",
+    "source": "instagram",
+    "shortcode": "B7KlF9LhHFP",
+    "instagramUrl": "https://www.instagram.com/p/B7KlF9LhHFP/",
+    "date": "2020-01-04",
+    "credits": "Acervo Encontro Cultural de Ouro Branco - Alagoas (Instagram @encontro_cultural_ob)",
+    "tags": [
+      "comunidade",
+      "breaking"
+    ]
+  },
+  {
+    "id": "2020-vid-02-jurado",
+    "year": 2020,
+    "type": "video",
+    "title": "Apresentação de Jurado — 4ª Edição (2020)",
+    "alt": "Registro em vídeo de entrada de jurado durante o 4º Encontro Cultural de Ouro Branco - Alagoas (2020)",
+    "videoSrc": "/media/2020/02.mp4",
+    "posterImage": "../../assets/media/2020/posters/02.jpg",
+    "source": "instagram",
+    "shortcode": "B7FBkosBFh5",
+    "instagramUrl": "https://www.instagram.com/p/B7FBkosBFh5/",
+    "date": "2020-01-04",
+    "credits": "Acervo Encontro Cultural de Ouro Branco - Alagoas (Instagram @encontro_cultural_ob)",
+    "tags": [
+      "breaking",
+      "cypher"
+    ]
+  },
+  {
+    "id": "2020-vid-03-breaking-1vs1",
+    "year": 2020,
+    "type": "video",
+    "title": "Breaking 1vs1 — Batalha 1 (2020)",
+    "alt": "Vídeo de batalha de Breaking 1vs1 na Quadra Poliesportiva durante o 4º Encontro Cultural de Ouro Branco - Alagoas (2020)",
+    "videoSrc": "/media/2020/03.mp4",
+    "posterImage": "../../assets/media/2020/posters/03.jpg",
+    "source": "instagram",
+    "shortcode": "B7Kgss1hCWH",
+    "instagramUrl": "https://www.instagram.com/p/B7Kgss1hCWH/",
+    "date": "2020-01-04",
+    "credits": "Acervo Encontro Cultural de Ouro Branco - Alagoas (Instagram @encontro_cultural_ob)",
+    "tags": [
+      "breaking",
+      "1vs1"
+    ]
+  },
+  {
+    "id": "2020-vid-04-breaking-1vs1",
+    "year": 2020,
+    "type": "video",
+    "title": "Breaking 1vs1 — Batalha 2 (2020)",
+    "alt": "Segundo registro em vídeo das disputas de Breaking 1vs1 no 4º Encontro Cultural de Ouro Branco - Alagoas (2020)",
+    "videoSrc": "/media/2020/04.mp4",
+    "posterImage": "../../assets/media/2020/posters/04.jpg",
+    "source": "instagram",
+    "shortcode": "B6_Ym49hWEE",
+    "instagramUrl": "https://www.instagram.com/p/B6_Ym49hWEE/",
+    "date": "2020-01-04",
+    "credits": "Acervo Encontro Cultural de Ouro Branco - Alagoas (Instagram @encontro_cultural_ob)",
+    "tags": [
+      "breaking",
+      "1vs1"
+    ]
+  },
+  {
+    "id": "2020-vid-05-breaking-2vs2",
+    "year": 2020,
+    "type": "video",
+    "title": "Breaking 2vs2 — Batalha 1 (2020)",
+    "alt": "Vídeo de batalha em duplas Breaking 2vs2 durante o 4º Encontro Cultural de Ouro Branco - Alagoas (2020)",
+    "videoSrc": "/media/2020/05.mp4",
+    "posterImage": "../../assets/media/2020/posters/05.jpg",
+    "source": "instagram",
+    "shortcode": "B7Kitm6B0eK",
+    "instagramUrl": "https://www.instagram.com/p/B7Kitm6B0eK/",
+    "date": "2020-01-04",
+    "credits": "Acervo Encontro Cultural de Ouro Branco - Alagoas (Instagram @encontro_cultural_ob)",
+    "tags": [
+      "breaking",
+      "2vs2"
+    ]
+  },
+  {
+    "id": "2020-vid-06-breaking-2vs2",
+    "year": 2020,
+    "type": "video",
+    "title": "Breaking 2vs2 — Batalha 2 (2020)",
+    "alt": "Segundo registro em vídeo das batalhas de Breaking 2vs2 no 4º Encontro Cultural de Ouro Branco - Alagoas (2020)",
+    "videoSrc": "/media/2020/06.mp4",
+    "posterImage": "../../assets/media/2020/posters/06.jpg",
+    "source": "instagram",
+    "shortcode": "B7Kkk91h-Uc",
+    "instagramUrl": "https://www.instagram.com/p/B7Kkk91h-Uc/",
+    "date": "2020-01-04",
+    "credits": "Acervo Encontro Cultural de Ouro Branco - Alagoas (Instagram @encontro_cultural_ob)",
+    "tags": [
+      "breaking",
+      "2vs2"
+    ]
+  },
+  {
+    "id": "2020-vid-07-breaking-2vs2",
+    "year": 2020,
+    "type": "video",
+    "title": "Breaking 2vs2 — Batalha 3 (2020)",
+    "alt": "Terceiro registro em vídeo das batalhas de Breaking 2vs2 no 4º Encontro Cultural de Ouro Branco - Alagoas (2020)",
+    "videoSrc": "/media/2020/07.mp4",
+    "posterImage": "../../assets/media/2020/posters/07.jpg",
+    "source": "instagram",
+    "shortcode": "B7FAlyFhCJj",
+    "instagramUrl": "https://www.instagram.com/p/B7FAlyFhCJj/",
+    "date": "2020-01-04",
+    "credits": "Acervo Encontro Cultural de Ouro Branco - Alagoas (Instagram @encontro_cultural_ob)",
+    "tags": [
+      "breaking",
+      "2vs2"
+    ]
+  },
+  {
+    "id": "2020-vid-08-breaking-2vs2",
+    "year": 2020,
+    "type": "video",
+    "title": "Breaking 2vs2 — Batalha 4 (2020)",
+    "alt": "Quarto registro em vídeo das batalhas de Breaking 2vs2 no 4º Encontro Cultural de Ouro Branco - Alagoas (2020)",
+    "videoSrc": "/media/2020/08.mp4",
+    "posterImage": "../../assets/media/2020/posters/08.jpg",
+    "source": "instagram",
+    "shortcode": "B7KjNlMhSDx",
+    "instagramUrl": "https://www.instagram.com/p/B7KjNlMhSDx/",
+    "date": "2020-01-04",
+    "credits": "Acervo Encontro Cultural de Ouro Branco - Alagoas (Instagram @encontro_cultural_ob)",
+    "tags": [
+      "breaking",
+      "2vs2"
+    ]
+  },
+  {
+    "id": "2020-vid-09-rap",
+    "year": 2020,
+    "type": "video",
+    "title": "Rap — 4ª Edição (2020)",
+    "alt": "Registro em vídeo de apresentação de Rap e rimas no 4º Encontro Cultural de Ouro Branco - Alagoas (2020)",
+    "videoSrc": "/media/2020/09.mp4",
+    "posterImage": "../../assets/media/2020/posters/09.jpg",
+    "source": "instagram",
+    "shortcode": "B6GjBMaB8IZ",
+    "instagramUrl": "https://www.instagram.com/p/B6GjBMaB8IZ/",
+    "date": "2020-01-04",
+    "credits": "Acervo Encontro Cultural de Ouro Branco - Alagoas (Instagram @encontro_cultural_ob)",
+    "tags": [
+      "cypher",
+      "comunidade"
+    ]
+  },
+  {
+    "id": "2019-breaking-2vs2-campeoes",
+    "year": 2019,
+    "type": "image",
+    "title": "B-Boys Campeões 2vs2 — 3ª Edição 2019",
+    "alt": "B-Boys campeões da batalha 2vs2 posando com premiação no 3º Encontro Cultural de Ouro Branco em 2019",
+    "caption": "Bboys Campeões 2vs2 👏 @bboy_ciel @BboyBeat @mestrevh",
+    "image": "../../assets/media/2019/04.jpg",
+    "instagramUrl": "https://www.instagram.com/p/Btd6LKOB-CP/",
+    "source": "instagram",
+    "tags": [
+      "breaking",
+      "2vs2"
+    ]
+  },
+  {
+    "id": "2019-freestep-campeao-deeh",
+    "year": 2019,
+    "type": "image",
+    "title": "Campeão 1º Lugar Free Step — 3ª Edição 2019",
+    "alt": "Devanio Soares (Deeh Soares) com premiação de 1º lugar no Free Step durante a 3ª Edição em 2019",
+    "caption": "Campeão 1°Lugar FreeStep ! 🔥👏👏👏👏 @deehsoaresofc_",
+    "image": "../../assets/media/2019/05.jpg",
+    "instagramUrl": "https://www.instagram.com/p/Btd6sQQha0p/",
+    "source": "instagram",
+    "tags": [
+      "free-step"
+    ]
+  },
+  {
+    "id": "2019-premio-1vs1-freestep-mestre-vh",
+    "year": 2019,
+    "type": "image",
+    "title": "Pódio Breaking 1vs1 e Free Step — 3ª Edição 2019",
+    "alt": "Mestre VH recebendo premiação de 3º lugar no Breaking 1vs1 e 2º lugar no Free Step na 3ª Edição em 2019",
+    "caption": "Campeão 3°Lugar Bboy 1vs1 e 2°Lugar FreeStep 🔥👏👏 @mestrevh",
+    "image": "../../assets/media/2019/06.jpg",
+    "instagramUrl": "https://www.instagram.com/p/Btd67CihE7R/",
+    "source": "instagram",
+    "tags": [
+      "breaking",
+      "1vs1",
+      "free-step"
+    ]
+  },
+  {
+    "id": "2019-retrato-bboy-ciel",
+    "year": 2019,
+    "type": "image",
+    "title": "B-Boy Ciel na Quadra — 3ª Edição 2019",
+    "alt": "B-Boy Ciel posando na Quadra Poliesportiva durante o 3º Encontro Cultural de Ouro Branco em 2019",
+    "caption": "3º Encontro Cultural de Ouro Branco (2019) — @bboy_ciel",
+    "image": "../../assets/media/2019/07.jpg",
+    "instagramUrl": "https://www.instagram.com/p/Btd7E3bhq50/",
+    "source": "instagram",
+    "tags": [
+      "breaking",
+      "comunidade"
+    ]
+  },
+  {
+    "id": "2019-retrato-bboy-jeferson",
+    "year": 2019,
+    "type": "image",
+    "title": "B-Boy Jeferson na Quadra — 3ª Edição 2019",
+    "alt": "B-Boy Jeferson registrado na Quadra Poliesportiva durante a 3ª Edição em 2019",
+    "caption": "3º Encontro Cultural de Ouro Branco (2019) — @BboyJerferson",
+    "image": "../../assets/media/2019/08.jpg",
+    "instagramUrl": "https://www.instagram.com/p/Btd7Ln3hY48/",
+    "source": "instagram",
+    "tags": [
+      "breaking",
+      "comunidade"
+    ]
+  },
+  {
+    "id": "2019-retrato-jhonw",
+    "year": 2019,
+    "type": "image",
+    "title": "Participante na Quadra — 3ª Edição 2019",
+    "alt": "Registro descontraído de participante (#Jhonw) durante o 3º Encontro Cultural de Ouro Branco em 2019",
+    "caption": "3º Encontro Cultural de Ouro Branco (2019) — #Jhonw",
+    "image": "../../assets/media/2019/09.jpg",
+    "instagramUrl": "https://www.instagram.com/p/Btd7Vr8BYwF/",
+    "source": "instagram",
+    "tags": [
+      "comunidade"
+    ]
+  },
+  {
+    "id": "2019-registro-quadra-01",
+    "year": 2019,
+    "type": "image",
+    "title": "Comunidade na Quadra — 3ª Edição 2019",
+    "alt": "Registro da comunidade reunida na Quadra Poliesportiva durante a 3ª Edição em 2019",
+    "caption": "3º Encontro Cultural de Ouro Branco (2019) 👏👏👏👏",
+    "image": "../../assets/media/2019/10.jpg",
+    "instagramUrl": "https://www.instagram.com/p/Btd7a_mhS2A/",
+    "source": "instagram",
+    "tags": [
+      "comunidade"
+    ]
+  },
+  {
+    "id": "2019-rap-vencedora-cypher-mylla",
+    "year": 2019,
+    "type": "image",
+    "title": "Vencedora da Cypher de MC's — 3ª Edição 2019",
+    "alt": "Mylla Aprígio posando com troféu comemorativo como vencedora da Cypher de MC's na 3ª Edição em 2019",
+    "caption": "Vencedora da Cypher de Mc's 3°Encontro Cultural 2019 🔥👏🇧🇷 @mylla__aprigio",
+    "image": "../../assets/media/2019/11.jpg",
+    "instagramUrl": "https://www.instagram.com/p/Btd7lofBEBe/",
+    "source": "instagram",
+    "tags": [
+      "cypher",
+      "comunidade"
+    ]
+  },
+  {
+    "id": "2019-breaking-2vs2-vice-bfc",
+    "year": 2019,
+    "type": "image",
+    "title": "Break Foster Crew (2º Lugar 2vs2) — 3ª Edição 2019",
+    "alt": "Dupla da Break Foster Crew (BFC) recebendo premiação de 2º lugar nas batalhas 2vs2 da 3ª Edição em 2019",
+    "caption": "BFC 2°Lugar Batalhas 2vs2 🔥👏 @break_foster_crew_ofice @luis_break_foster",
+    "image": "../../assets/media/2019/12.jpg",
+    "instagramUrl": "https://www.instagram.com/p/Btd7viHhikB/",
+    "source": "instagram",
+    "tags": [
+      "breaking",
+      "2vs2"
+    ]
+  },
+  {
+    "id": "2019-registro-quadra-02",
+    "year": 2019,
+    "type": "image",
+    "title": "Público e Dançarinos na Quadra — 3ª Edição 2019",
+    "alt": "Participantes e público celebrando na Quadra Poliesportiva durante o 3º Encontro Cultural em 2019",
+    "caption": "3º Encontro Cultural de Ouro Branco (2019) 👏🇧🇷",
+    "image": "../../assets/media/2019/13.jpg",
+    "instagramUrl": "https://www.instagram.com/p/Btd74biBo23/",
+    "source": "instagram",
+    "tags": [
+      "comunidade"
+    ]
+  },
+  {
+    "id": "2019-breaking-1vs1-campeoes-clif-cobra",
+    "year": 2019,
+    "type": "image",
+    "title": "1º e 2º Lugar Breaking 1vs1 — 3ª Edição 2019",
+    "alt": "B-Boy Clif (1º lugar) e B-Boy Cobra (2º lugar) posando juntos após a final do Breaking 1vs1 em 2019",
+    "caption": "1° e 2° Lugar Bboys 1vs1 👏🇧🇷🔥 @BboyClif @BboyCobra",
+    "image": "../../assets/media/2019/14.jpg",
+    "instagramUrl": "https://www.instagram.com/p/Btd8c_uhhAT/",
+    "source": "instagram",
+    "tags": [
+      "breaking",
+      "1vs1"
+    ]
+  },
+  {
+    "id": "2019-retrato-clif-joedson",
+    "year": 2019,
+    "type": "image",
+    "title": "B-Boy Clif e B-Boy Joedson — 3ª Edição 2019",
+    "alt": "B-Boy Clif e B-Boy Joedson posando juntos na Quadra Poliesportiva durante a 3ª Edição em 2019",
+    "caption": "3º Encontro Cultural de Ouro Branco (2019) — @BboyClif e B-Boy Joedson",
+    "image": "../../assets/media/2019/15.jpg",
+    "instagramUrl": "https://www.instagram.com/p/Btd8oXABWCD/",
+    "source": "instagram",
+    "tags": [
+      "breaking",
+      "comunidade"
+    ]
+  },
+  {
+    "id": "2018-breaking-1vs1-batalha-06",
+    "year": 2018,
+    "type": "image",
+    "title": "Batalhas de B-Boys 1vs1 — 2ª Edição 2018",
+    "alt": "Registro das batalhas de B-Boys 1vs1 na Quadra Poliesportiva durante o 2º Encontro Cultural em 2018",
+    "caption": "Batalhas de Bboys ✓ 1vs1 2°Encontro Cultural 2018✓",
+    "image": "../../assets/media/2018/06.jpg",
+    "instagramUrl": "https://www.instagram.com/p/Bswk3bjB1ft/",
+    "source": "instagram",
+    "tags": [
+      "breaking",
+      "1vs1"
+    ]
   }
 ]

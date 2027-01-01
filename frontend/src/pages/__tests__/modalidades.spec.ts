@@ -11,8 +11,8 @@ const publicRedirectsPath = path.resolve(__dirname, '../../../public/_redirects'
 
 const EXPECTED_MODALITY_SLUGS = ['breaking-1vs1', 'breaking-2vs2'] as const;
 
-describe('SPEC 20 & SPEC 21 — T2: /modalidades Enxuta (Breaking 1vs1 e Breaking 2vs2) sem Código da Roda', () => {
-  it('renderiza /modalidades com 1 <h1>, apenas Breaking 1vs1 e Breaking 2vs2 e ZERO Código da Roda', async () => {
+describe('SPEC 20, SPEC 21 & SPEC 27 — T2: /modalidades Simplificada (Hero 3 Linhas + Regras, Jurados e Campeões)', () => {
+  it('renderiza /modalidades com <h1> em 3 linhas, botões de navegação, Regras, Jurados (Em breve...) e Campeões sem Critérios de Avaliação nem Código da Roda', async () => {
     const { getAllByRole, getByRole, document, html, cleanup } =
       await renderAstro(ModalidadesPage, {
         request: new Request('https://encontroculturalob.com.br/modalidades'),
@@ -33,6 +33,15 @@ describe('SPEC 20 & SPEC 21 — T2: /modalidades Enxuta (Breaking 1vs1 e Breakin
       expect(h1s).toHaveLength(1);
       expect(h1s[0].id).toBe('modalidades-hero-heading');
 
+      const h1Lines = Array.from(h1s[0].querySelectorAll('span'));
+      expect(h1Lines).toHaveLength(3);
+      expect(h1Lines[0].textContent?.trim()).toBe('MODALIDADES');
+      expect(h1Lines[0].className).toContain('text-algodao');
+      expect(h1Lines[1].textContent?.trim()).toBe('ENCONTRO CULTURAL');
+      expect(h1Lines[1].className).toContain('text-ouro');
+      expect(h1Lines[2].textContent?.trim()).toBe('OURO BRANCO - ALAGOAS');
+      expect(h1Lines[2].className).toContain('text-ouro');
+
       // Navegação rápida apenas para as 2 modalidades
       const quickNav = main.querySelector('nav');
       expect(quickNav).not.toBeNull();
@@ -43,7 +52,7 @@ describe('SPEC 20 & SPEC 21 — T2: /modalidades Enxuta (Breaking 1vs1 e Breakin
       }
       expect(quickNav?.querySelector('a[href="#codigo-da-roda"]')).toBeNull();
 
-      // Apenas 2 artigos de modalidade
+      // Apenas 2 artigos de modalidade com Regras, Jurados e Campeões
       const battlesSection = main.querySelector('section#batalhas-e-dancas');
       expect(battlesSection).not.toBeNull();
       const battleArticles = Array.from(
@@ -62,11 +71,35 @@ describe('SPEC 20 & SPEC 21 — T2: /modalidades Enxuta (Breaking 1vs1 e Breakin
         } else {
           expect(img?.getAttribute('loading')).toBe('lazy');
         }
-        expect(card.textContent).toMatch(/Regras Objetivas/i);
-        expect(card.textContent).toMatch(/Crit[eé]rios de Avalia[cç][aã]o/i);
+        const headings = Array.from(card.querySelectorAll('h4')).map((h) =>
+          h.textContent?.trim()
+        );
+        expect(headings).toEqual(['Regras', 'Jurados', 'Campeões']);
+        const text = card.textContent ?? '';
+        expect(text).toContain('Em breve...');
+        expect(text).toContain('2 entradas alternadas');
+        expect(text).toMatch(/Respeitar o advers[aá]rio/i);
+        expect(text).toMatch(/desclassifica[cç][aã]o/i);
+        expect(text).toMatch(/cypher/i);
+        expect(text).toContain(
+          'Coloque seu nome na história do Encontro Cultural de Ouro Branco - Alagoas'
+        );
       });
 
-      // Sem Código da Roda nem modalidades removidas
+      const card1vs1 = battleArticles[0];
+      expect(card1vs1.textContent).toContain('João Elmir');
+      expect(card1vs1.textContent).toContain('Bboy Clif');
+      expect(card1vs1.textContent).toContain('Bboy RafaBreak');
+
+      const card2vs2 = battleArticles[1];
+      expect(card2vs2.textContent).toMatch(/2 B-Boys ou B-Girls/i);
+      expect(card2vs2.textContent).toContain('Bboy Ciel & Bboy Jeferson');
+      expect(card2vs2.textContent).toContain(
+        'Bboy Caranguejo & Bboy Dinoloko (Aílon Silva)'
+      );
+
+      // Sem Critérios de Avaliação, Código da Roda nem modalidades removidas
+      expect(html).not.toMatch(/Crit[eé]rios de Avalia[cç][aã]o/i);
       expect(main.querySelector('#codigo-da-roda')).toBeNull();
       expect(html).not.toMatch(/c[oó]digo da roda|codigo-da-roda/i);
       expect(main.querySelector('#cultura-e-conhecimento')).toBeNull();

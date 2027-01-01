@@ -42,6 +42,7 @@ describe('SPEC 10 & SPEC 20 — T4: HistoryTimeline.astro (4 Edições sem Próx
       ]);
 
       expect(container.textContent).not.toMatch(/Pr[oó]xima Edi[cç][aã]o/i);
+      expect(container.textContent).not.toMatch(/Cap[ií]tulo\s+0\d/i);
       expect(container.querySelector('a[href="/historia/proxima-edicao"]')).toBeNull();
 
       const expectedYears = [2017, 2018, 2019, 2020];
@@ -58,7 +59,7 @@ describe('SPEC 10 & SPEC 20 — T4: HistoryTimeline.astro (4 Edições sem Próx
         expect(statusNote).toBeNull();
 
         const chapterLink = within(itemEl).getByRole('link', {
-          name: new RegExp(`Explorar capítulo de ${year}`, 'i'),
+          name: new RegExp(`Ver edi[cç][aã]o de ${year}`, 'i'),
         });
         expect(chapterLink.getAttribute('href')).toBe(`/historia/${year}`);
         expect(chapterLink.className).toContain('min-h-12');

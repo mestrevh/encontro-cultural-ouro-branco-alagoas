@@ -51,6 +51,10 @@
 | **21** | [21-home-patrocinadores-marquee-e-sobre-simples.md](./21-home-patrocinadores-marquee-e-sobre-simples.md) | Onda 8 — Home Patrocinadores Marquee & /sobre Simples | `SPEC 20` | `feature/spec-20-reestruturacao-editorial-5a-edicao` | `Concluída` |
 | **22** | [22-limpeza-header-home-apoiadores-footer.md](./22-limpeza-header-home-apoiadores-footer.md) | Onda 8 — Limpeza de Header, Título/Favicon, Hero, Apoiadores, Acesso e Footer | `SPEC 20`, `SPEC 21` | `feature/spec-22-limpeza-header-home-apoiadores-footer` | `Concluída` |
 | **23** | [23-paleta-de-cores-por-edicao.md](./23-paleta-de-cores-por-edicao.md) | Onda 8 — Paletas de Cores Armazenadas por Edição Histórica | `SPEC 02`, `SPEC 14`–`17`, `SPEC 22` | `feature/spec-22-limpeza-header-home-apoiadores-footer` | `Concluída` |
+| **24** | [24-acervo-2020-numeracao-e-historia-fluida.md](./24-acervo-2020-numeracao-e-historia-fluida.md) | Onda 8 — Acervo 2020 (Fotos & Vídeos), Numeração Padronizada e História Fluida | `SPEC 04`, `SPEC 14`–`17`, `SPEC 22`, `SPEC 23` | `feature/spec-24-acervo-2020-historia-fluida` | `Concluída` |
+| **25** | [25-historia-padronizacao-fluida-2018-2020.md](./25-historia-padronizacao-fluida-2018-2020.md) | Onda 8 — Padronização Fluida das Páginas Históricas 2018–2020 no Molde de 2017 | `SPEC 14`–`17`, `SPEC 24` | `feature/spec-24-acervo-2020-historia-fluida` | `Concluída` |
+| **26** | [26-historia-5a-edicao-blueprint-futuro.md](./26-historia-5a-edicao-blueprint-futuro.md) | Onda 9 — Blueprint Futuro da 5ª Edição (Não Pública) | `SPEC 25` | `—` | `Planejada (Pós-Evento — Não Pública)` |
+| **27** | [27-modalidades-simplificadas-regras-jurados-campeoes.md](./27-modalidades-simplificadas-regras-jurados-campeoes.md) | Onda 8 — Simplificação da Página `/modalidades` (Hero 3 Linhas + Regras, Jurados e Campeões) | `SPEC 19`, `SPEC 20`, `SPEC 21` | `feature/spec-24-acervo-2020-historia-fluida` | `Concluída` |
 
 ---
 

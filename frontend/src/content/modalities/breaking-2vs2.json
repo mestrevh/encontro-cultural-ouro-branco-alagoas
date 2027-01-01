@@ -7,18 +7,17 @@
   "editionYearsLabel": "2 edições • 2019–2020",
   "order": 2,
   "featuredInHome": true,
-  "tagline": "Sintonia de dupla, rotinas combinadas e estratégia de crew no centro da roda.",
-  "description": "Categoria que consagrou disputas memoráveis em 2019 (Bboy Ciel & Bboy Jeferson) e 2020 (Bboy Caranguejo & Bboy Dinoloko / Aílon Silva) em Ouro Branco - AL, reunindo duplas da mesma crew ou conexões entre cidades do Nordeste.",
+  "description": "Disputa em duplas no centro da roda: sintonia, estratégia e energia coletiva no breakbeat.",
   "rules": [
-    "Cada dupla realiza entradas alternadas podendo incluir comandos e rotinas sincronizadas entre os dois integrantes.",
-    "Respeito rigoroso ao espaço da dupla adversária durante a entrada no piso.",
-    "Em caso de empate técnico na avaliação, realiza-se um round extra decisivo (tie-break)."
+    "Precisa de 2 B-Boys ou B-Girls por dupla",
+    "2 entradas alternadas",
+    "Respeitar o adversário — briga gera desclassificação",
+    "Se houver muitos competidores, a classificação será decidida na cypher"
   ],
-  "judgingCriteria": [
-    "Conexão, química de dupla e execução de rotinas",
-    "Equilíbrio técnico entre os dois integrantes",
-    "Musicalidade coletiva e impacto das transições",
-    "Fundação de Breaking e criatividade estratégica"
+  "judges": [],
+  "champions": [
+    { "year": 2019, "name": "Bboy Ciel & Bboy Jeferson" },
+    { "year": 2020, "name": "Bboy Caranguejo & Bboy Dinoloko (Aílon Silva)" }
   ],
-  "coverImage": "../../assets/media/2020/breaking2vs2.jpg"
+  "coverImage": "../../assets/media/2020/24.jpg"
 }

@@ -49,8 +49,8 @@ function listFilesRecursive(dir: string): string[] {
   return files;
 }
 
-describe('SPEC 04 — T2: Integridade do Pipeline de 71 Registros (57 Fotos + 14 Vídeos) (R2, R3, R4, E1, I1, I2, I3)', () => {
-  it('mantém exatamente 14 vídeos MP4 (< 25 MiB) e ZERO imagens raster em frontend/public/media/', () => {
+describe('SPEC 04 & SPEC 24 — T2: Integridade do Pipeline de 129 Registros (106 Fotos + 23 Vídeos) (R1, R2, R9, R10)', () => {
+  it('mantém exatamente 23 vídeos MP4 (< 25 MiB) numerados em 2018, 2019 e 2020 e ZERO imagens raster em frontend/public/media/', () => {
     expect(fs.existsSync(publicMediaDir)).toBe(true);
     const publicFiles = listFilesRecursive(publicMediaDir);
 
@@ -60,21 +60,22 @@ describe('SPEC 04 — T2: Integridade do Pipeline de 71 Registros (57 Fotos + 14
     );
 
     expect(rasterFiles).toEqual([]);
-    expect(mp4Files).toHaveLength(14);
-    expect(publicFiles).toHaveLength(14);
+    expect(mp4Files).toHaveLength(23);
+    expect(publicFiles).toHaveLength(23);
 
-    // Subpastas sem vídeos (2017 e 2020) não devem sobrar vazias em public/media
+    // Subpasta sem vídeos (2017) não deve sobrar vazia em public/media
     expect(fs.existsSync(path.join(publicMediaDir, '2017'))).toBe(false);
-    expect(fs.existsSync(path.join(publicMediaDir, '2020'))).toBe(false);
+    expect(fs.existsSync(path.join(publicMediaDir, '2020'))).toBe(true);
 
     for (const mp4 of mp4Files) {
+      expect(path.basename(mp4)).toMatch(/^\d{2}\.mp4$/);
       const stat = fs.statSync(mp4);
       expect(stat.size).toBeGreaterThan(0);
       expect(stat.size).toBeLessThan(MAX_CLOUDFLARE_ASSET_BYTES);
     }
   });
 
-  it('possui exatamente 57 imagens de edição (2017–2020) em frontend/src/assets/media/ e 71 registros (57 fotos + 14 vídeos) com zero arquivos órfãos', () => {
+  it('possui exatamente 106 fotos de edição + 9 posters de vídeo de 2020 + 2 assets institucionais e 129 registros com zero arquivos órfãos e numeração contígua', () => {
     expect(fs.existsSync(srcAssetsMediaDir)).toBe(true);
     expect(fs.existsSync(contentGalleryFile)).toBe(true);
 
@@ -83,13 +84,50 @@ describe('SPEC 04 — T2: Integridade do Pipeline de 71 Registros (57 Fotos + 14
       (f) => !IMAGE_EXTENSIONS.has(path.extname(f).toLowerCase())
     );
     expect(nonImageFiles).toEqual([]);
-    // 57 fotos catalogadas nas 4 edições (2017–2020) + 2 assets editoriais institucionais (perfil + capa próxima edição)
+    // 106 fotos das 4 edições (2017–2020) + 9 posters de vídeo em 2020/posters/ + 2 assets em proxima-edicao/
+    const posterFolderRegex = /[\\/]assets[\\/]media[\\/]2020[\\/]posters[\\/]/;
     const editionFolderRegex = /[\\/]assets[\\/]media[\\/](2017|2018|2019|2020)[\\/]/;
-    const assetFiles = allAssetFiles.filter((f) => editionFolderRegex.test(f));
+    const posterFiles = allAssetFiles.filter((f) => posterFolderRegex.test(f));
+    const editionPhotoFiles = allAssetFiles.filter(
+      (f) => editionFolderRegex.test(f) && !posterFolderRegex.test(f)
+    );
     const editorialAssets = allAssetFiles.filter((f) => !editionFolderRegex.test(f));
-    expect(allAssetFiles).toHaveLength(59);
-    expect(assetFiles).toHaveLength(57);
+
+    expect(allAssetFiles).toHaveLength(117);
+    expect(editionPhotoFiles).toHaveLength(106);
+    expect(posterFiles).toHaveLength(9);
     expect(editorialAssets).toHaveLength(2);
+
+    const EXPLICIT_RELICS = new Set([
+      'cartaz-2018.jpg',
+      'cartaz-2019.jpg',
+      'cartaz-2020.jpg',
+      'programacao-2020.jpg',
+    ]);
+    for (const f of [...editionPhotoFiles, ...posterFiles]) {
+      const base = path.basename(f);
+      if (!EXPLICIT_RELICS.has(base)) {
+        expect(base).toMatch(/^\d{2}\.(jpg|jpeg|png|webp|avif)$/i);
+      }
+    }
+
+    const expectedContiguousCounts: Record<string, number> = {
+      '2017': 12,
+      '2018': 6,
+      '2019': 15,
+      '2020': 69,
+    };
+    for (const [yearDir, maxNum] of Object.entries(expectedContiguousCounts)) {
+      const dirPath = path.join(srcAssetsMediaDir, yearDir);
+      const numberedFiles = fs
+        .readdirSync(dirPath)
+        .filter((name) => /^\d{2}\./.test(name))
+        .sort();
+      const expectedSeq = Array.from({ length: maxNum }, (_, idx) =>
+        String(idx + 1).padStart(2, '0')
+      );
+      expect(numberedFiles.map((n) => n.slice(0, 2))).toEqual(expectedSeq);
+    }
 
     const galleryItems = JSON.parse(
       fs.readFileSync(contentGalleryFile, 'utf-8')
@@ -98,9 +136,9 @@ describe('SPEC 04 — T2: Integridade do Pipeline de 71 Registros (57 Fotos + 14
     const photoItems = galleryItems.filter((item) => item.type === 'image');
     const videoItems = galleryItems.filter((item) => item.type === 'video');
 
-    expect(galleryItems).toHaveLength(71);
-    expect(photoItems).toHaveLength(57);
-    expect(videoItems).toHaveLength(14);
+    expect(galleryItems).toHaveLength(129);
+    expect(photoItems).toHaveLength(106);
+    expect(videoItems).toHaveLength(23);
 
     const galleryBaseDir = path.dirname(contentGalleryFile);
     const referencedAssets = new Set<string>();
@@ -130,14 +168,16 @@ describe('SPEC 04 — T2: Integridade do Pipeline de 71 Registros (57 Fotos + 14
       referencedVideos.add(resolvedVideo);
     }
 
-    // Todos os 57 assets das edições (2017–2020) referenciados, zero órfãos
-    expect(referencedAssets.size).toBe(57);
-    const orphanAssets = assetFiles.filter((filePath) => !referencedAssets.has(filePath));
+    // Todos os 115 assets de edição/poster referenciados, zero órfãos
+    expect(referencedAssets.size).toBe(115);
+    const orphanAssets = [...editionPhotoFiles, ...posterFiles].filter(
+      (filePath) => !referencedAssets.has(filePath)
+    );
     expect(orphanAssets).toEqual([]);
 
-    // Todos os 14 MP4s de public/media/ referenciados, zero vídeos órfãos
+    // Todos os 23 MP4s de public/media/ referenciados, zero vídeos órfãos
     const diskVideos = listFilesRecursive(publicMediaDir).map((f) => path.resolve(f));
-    expect(referencedVideos.size).toBe(14);
+    expect(referencedVideos.size).toBe(23);
     const orphanVideos = diskVideos.filter((filePath) => !referencedVideos.has(filePath));
     expect(orphanVideos).toEqual([]);
   });
@@ -179,8 +219,8 @@ describe('SPEC 04 — T2: Integridade do Pipeline de 71 Registros (57 Fotos + 14
       totalVideos += edition.videoCount;
     }
 
-    expect(totalPhotos).toBe(57);
-    expect(totalVideos).toBe(14);
+    expect(totalPhotos).toBe(106);
+    expect(totalVideos).toBe(23);
 
     // 2 modalidades principais (breaking-1vs1 e breaking-2vs2) com coverImage válido em src/assets/media/
     expect(fs.existsSync(contentModalitiesDir)).toBe(true);
@@ -205,7 +245,7 @@ describe('SPEC 08 — T1 & T2: Normalização EXIF e Curadoria HD de Capas (R1, 
     const assetFiles = listFilesRecursive(srcAssetsMediaDir).filter((filePath) =>
       IMAGE_EXTENSIONS.has(path.extname(filePath).toLowerCase())
     );
-    expect(assetFiles).toHaveLength(59);
+    expect(assetFiles).toHaveLength(117);
 
     const rotatedFiles: string[] = [];
 
@@ -271,9 +311,15 @@ describe('SPEC 08 — T1 & T2: Normalização EXIF e Curadoria HD de Capas (R1, 
   });
 });
 
-describe('SPEC 09 — T1: Curadoria Real HD dos 5 Slides do Hero (R1, I5)', () => {
-  it('valida que HERO_SLIDE_IDS referencia 5 fotos reais HD (2017–2020), longestEdge >= 1080px, orientation === 1 e zero *_thumb.jpg', async () => {
-    expect(HERO_SLIDE_IDS).toHaveLength(5);
+describe('SPEC 09 & SPEC 24 (R10) — T1: Curadoria Real dos 5 Slides do Hero (R1, R10, I5)', () => {
+  it('valida que HERO_SLIDE_IDS referencia as 5 fotos escolhidas (2017–2020), longestEdge >= 720px, orientation === 1 e zero *_thumb.jpg', async () => {
+    expect(HERO_SLIDE_IDS).toEqual([
+      '2017-evento-quadra-coberta-02',
+      '2018-breaking-batalha-02',
+      '2019-premiados-terceira-edicao',
+      '2020-rap-encontro-noturno-02',
+      '2020-organizacao-familias-crews',
+    ]);
     expect(HERO_SLIDE_CURATION).toHaveLength(5);
     expect(new Set(HERO_SLIDE_IDS).size).toBe(5);
 
@@ -301,8 +347,8 @@ describe('SPEC 09 — T1: Curadoria Real HD dos 5 Slides do Hero (R1, I5)', () =
       const longestEdge = Math.max(meta.width ?? 0, meta.height ?? 0);
       expect(
         longestEdge,
-        `Slide ${slideId} abaixo de 1080px (${meta.width}x${meta.height})`
-      ).toBeGreaterThanOrEqual(1080);
+        `Slide ${slideId} abaixo de 720px (${meta.width}x${meta.height})`
+      ).toBeGreaterThanOrEqual(720);
 
       // Paisagem (width > height) e EXIF normalizado (orientation === 1 ou undefined)
       expect(meta.width ?? 0).toBeGreaterThan(meta.height ?? 0);

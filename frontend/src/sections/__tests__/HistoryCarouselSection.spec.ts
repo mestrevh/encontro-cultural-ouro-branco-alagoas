@@ -8,8 +8,8 @@ async function getRealHeroGallery() {
   return (await getCollection('gallery')).map((entry) => entry.data);
 }
 
-describe('SPEC 09 & SPEC 20 — T4: HistoryCarouselSection (Carrossel na página História)', () => {
-  it('renderiza região WAI-ARIA carousel com 5 slides HD reais (2017–2020), LCP no slide 0, controles >= 48px e contador 01 / 05', async () => {
+describe('SPEC 09, SPEC 20 & SPEC 24 — T4: HistoryCarouselSection (Carrossel limpo na página História)', () => {
+  it('renderiza região WAI-ARIA carousel com 5 slides HD reais (2017–2020), LCP no slide 0, letras com contorno, zero controles sobrepostos e anos abaixo do carrossel', async () => {
     const gallery = await getRealHeroGallery();
     const heroSlides = resolveHeroSlides(gallery);
     expect(heroSlides).toHaveLength(5);
@@ -28,6 +28,11 @@ describe('SPEC 09 & SPEC 20 — T4: HistoryCarouselSection (Carrossel na página
       const h1s = getAllByRole('heading', { level: 1 });
       expect(h1s).toHaveLength(1);
       expect(h1s[0].textContent).toMatch(/Hist[oó]ria/i);
+      expect(h1s[0].className).toContain('hero-title-outline');
+
+      const descParagraph = container.querySelector('p.hero-copy-outline');
+      expect(descParagraph).not.toBeNull();
+      expect(descParagraph?.textContent).toMatch(/Quatro edi[cç][oõ]es/i);
 
       const carouselRegion = getByRole('region', {
         name: /Fotos históricas do Encontro Cultural de Ouro Branco/i,
@@ -72,38 +77,28 @@ describe('SPEC 09 & SPEC 20 — T4: HistoryCarouselSection (Carrossel na página
         }
       });
 
-      const counter = carouselRegion.querySelector('[data-carousel-counter]');
-      expect(counter?.textContent?.trim()).toBe('01 / 05');
+      // Zero controles (pausa, anterior, próxima, 01/05, legenda ou seletor de pontos)
+      expect(carouselRegion.querySelector('[data-carousel-controls]')).toBeNull();
+      expect(carouselRegion.querySelector('[data-carousel-counter]')).toBeNull();
+      expect(carouselRegion.querySelector('[data-carousel-toggle]')).toBeNull();
+      expect(carouselRegion.querySelector('[data-carousel-prev]')).toBeNull();
+      expect(carouselRegion.querySelector('[data-carousel-next]')).toBeNull();
+      expect(carouselRegion.querySelectorAll('[data-carousel-dot]')).toHaveLength(0);
+      expect(container.querySelectorAll('button')).toHaveLength(0);
 
-      const toggleBtn = getByRole('button', {
-        name: /Pausar apresentação automática de fotos/i,
+      // Navegação para os 4 anos históricos posicionada fora e abaixo do carrossel
+      const yearsNav = getByRole('navigation', {
+        name: /Acessar edições por ano/i,
       });
-      const prevBtn = getByRole('button', { name: /Foto anterior/i });
-      const nextBtn = getByRole('button', { name: /Próxima foto/i });
-      const dotsGroup = getByRole('group', {
-        name: /Selecionar foto do carrossel/i,
-      });
-      const dots = Array.from(
-        dotsGroup.querySelectorAll<HTMLButtonElement>('[data-carousel-dot]')
+      expect(carouselRegion.contains(yearsNav)).toBe(false);
+      expect(Boolean(carouselRegion.compareDocumentPosition(yearsNav) & 4)).toBe(
+        true
       );
 
-      expect(toggleBtn.getAttribute('aria-pressed')).toBe('false');
-      expect(dots).toHaveLength(5);
-      expect(dots[0].getAttribute('aria-current')).toBe('true');
-
-      const allButtons = Array.from(container.querySelectorAll('button'));
-      expect(allButtons).toHaveLength(8);
-      for (const btn of allButtons) {
-        expect(btn.getAttribute('type')).toBe('button');
-        expect(btn.hasAttribute('data-hero-carousel-control')).toBe(true);
-        expect(btn.className).toContain('min-h-12');
-        expect(btn.className).toContain('min-w-12');
-      }
-
-      // Navegação para os 4 anos históricos (sem Próxima Edição)
       for (const yr of [2017, 2018, 2019, 2020]) {
-        const yrLink = container.querySelector(`a[href="/historia/${yr}"]`);
+        const yrLink = yearsNav.querySelector(`a[href="/historia/${yr}"]`);
         expect(yrLink).not.toBeNull();
+        expect(yrLink?.className).toContain('min-h-12');
       }
       expect(container.querySelector('a[href="/historia/proxima-edicao"]')).toBeNull();
       expect(container.textContent).not.toMatch(/Pr[oó]xima Edi[cç][aã]o/i);
@@ -119,11 +114,11 @@ describe('SPEC 09 & SPEC 20 — T4: HistoryCarouselSection (Carrossel na página
   it('resolveHeroSlides faz fallback seguro quando faltam IDs curados na galeria', async () => {
     const gallery = await getRealHeroGallery();
     const partialGallery = gallery.filter(
-      (item) => item.id !== '2018-freestep-premiados-quadra'
+      (item) => item.id !== '2018-breaking-batalha-02'
     );
     const partialSlides = resolveHeroSlides(partialGallery);
     expect(partialSlides).toHaveLength(4);
-    expect(partialSlides[0].id).toBe('2020-rap-celebracao-noturna');
+    expect(partialSlides[0].id).toBe('2017-evento-quadra-coberta-02');
 
     expect(resolveHeroSlides([])).toEqual([]);
   });
