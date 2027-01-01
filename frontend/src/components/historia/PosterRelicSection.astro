@@ -1,7 +1,6 @@
 ---
 import type { ImageMetadata } from 'astro';
 import { Picture, getImage } from 'astro:assets';
-import Badge from '@/components/ui/Badge.astro';
 import SectionWrapper from '@/components/ui/SectionWrapper.astro';
 import {
   IMAGE_PRESETS,
@@ -101,15 +100,6 @@ const preparedPosters = await Promise.all(
       <p class="max-w-3xl text-sm leading-relaxed text-algodao/90 sm:text-base">
         {intro}
       </p>
-      {
-        metaBadges.length > 0 && (
-          <div class="flex flex-wrap gap-2 pt-2">
-            {metaBadges.map((badge) => (
-              <Badge tone="neutro">{badge}</Badge>
-            ))}
-          </div>
-        )
-      }
     </div>
 
     <div class="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start lg:gap-8">

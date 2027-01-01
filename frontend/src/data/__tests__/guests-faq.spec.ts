@@ -22,9 +22,18 @@ describe('SPEC 04 — T5: Modalidades Reais, Destaques do Acervo e FAQs (R8)', (
     const names = modalities.map((m) => m.name).sort();
     expect(names).toEqual(['Breaking 1vs1', 'Breaking 2vs2']);
 
+    const bySlug = new Map(modalities.map((m) => [m.slug, m]));
+    expect(bySlug.get('breaking-1vs1')?.coverImage).toBe(
+      '../../assets/media/2020/26.jpg'
+    );
+    expect(bySlug.get('breaking-2vs2')?.coverImage).toBe(
+      '../../assets/media/2020/24.jpg'
+    );
+
     for (const modality of modalities) {
       expect(modality.rules.length).toBeGreaterThanOrEqual(3);
-      expect(modality.judgingCriteria.length).toBeGreaterThanOrEqual(3);
+      expect(Array.isArray(modality.judges)).toBe(true);
+      expect(modality.champions.length).toBeGreaterThanOrEqual(2);
     }
   });
 

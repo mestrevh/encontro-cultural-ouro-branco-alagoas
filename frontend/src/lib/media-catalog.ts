@@ -70,14 +70,14 @@ const cleanUrlSchema = z
 export const assetImagePathSchema = z
   .string()
   .regex(
-    /^\.\.\/\.\.\/assets\/media\/(2017|2018|2019|2020)\/[A-Za-z0-9._-]+\.(jpg|jpeg|png|webp|avif)$/i,
+    /^\.\.\/\.\.\/assets\/media\/(2017|2018|2019|2020)\/(?:posters\/)?[A-Za-z0-9._-]+\.(jpg|jpeg|png|webp|avif)$/i,
     'Caminho de imagem deve apontar para ../../assets/media/<ano>/<arquivo>.'
   );
 
 export const publicVideoSrcSchema = z
   .string()
   .regex(
-    /^\/media\/(2018|2019)\/[A-Za-z0-9._-]+\.mp4$/,
+    /^\/media\/(2018|2019|2020)\/[A-Za-z0-9._-]+\.mp4$/,
     'videoSrc deve apontar para /media/<ano>/<arquivo>.mp4.'
   );
 
@@ -203,10 +203,26 @@ export function createModalitySchema<TImage extends z.ZodTypeAny>(imageField: TI
     editionYearsLabel: cleanTextSchema(4).optional(),
     order: z.number().int().min(1).default(99),
     featuredInHome: z.boolean().default(false),
-    tagline: cleanTextSchema(10),
+    tagline: cleanTextSchema(10).optional(),
     description: cleanTextSchema(20),
     rules: z.array(cleanTextSchema(10)).min(3),
-    judgingCriteria: z.array(cleanTextSchema(5)).min(3),
+    judgingCriteria: z.array(cleanTextSchema(5)).optional(),
+    judges: z
+      .array(
+        z.object({
+          name: cleanTextSchema(2),
+          style: cleanTextSchema(2),
+        })
+      )
+      .default([]),
+    champions: z
+      .array(
+        z.object({
+          year: editionYearSchema,
+          name: cleanTextSchema(2),
+        })
+      )
+      .default([]),
     coverImage: imageField,
   });
 }

@@ -600,4 +600,52 @@ describe('SPEC 09 — T3: Controlador Vanilla TS hero-carousel.ts (R4, R5, E2, E
     expect(fixture.status.getAttribute('aria-live')).toBe('polite');
     expect(fixture.status.textContent).toBe(lastManualAnnouncement);
   });
+
+  it('funciona em modo minimalista sem controles, sem botões, sem contador e sem dots, avançando automaticamente a cada 4500ms (SPEC 24 R8)', () => {
+    const slidesHtml = SLIDE_CAPTIONS.map((caption, index) => {
+      const isFirst = index === 0;
+      return `
+        <div
+          role="group"
+          aria-roledescription="slide"
+          aria-label="Foto ${index + 1} de ${SLIDE_CAPTIONS.length}"
+          data-carousel-slide="${index}"
+          data-active="${isFirst ? 'true' : 'false'}"
+          data-slide-caption="${caption}"
+          ${isFirst ? '' : 'hidden inert aria-hidden="true"'}
+          class="absolute inset-0 transition-opacity duration-700 ease-out motion-reduce:transition-none ${isFirst ? 'z-[1] opacity-100' : 'z-0 opacity-0'}"
+        >
+          <img alt="Slide ${index + 1}" />
+        </div>
+      `;
+    }).join('');
+
+    document.body.innerHTML = `
+      <div
+        data-hero-carousel
+        data-autoplay-ms="4500"
+        role="region"
+        aria-roledescription="carousel"
+        aria-label="Fotos históricas do Encontro Cultural de Ouro Branco"
+      >
+        <p data-carousel-status aria-live="polite" aria-atomic="true" class="sr-only"></p>
+        <div>${slidesHtml}</div>
+      </div>
+    `;
+
+    const root = document.querySelector<HTMLElement>('[data-hero-carousel]')!;
+    const slides = Array.from(root.querySelectorAll<HTMLElement>('[data-carousel-slide]'));
+    const controller = initHeroCarousel(root);
+
+    expect(controller.isAutoplayActive()).toBe(true);
+    expect(slides[0].getAttribute('data-active')).toBe('true');
+
+    vi.advanceTimersByTime(4500);
+    expect(slides[1].getAttribute('data-active')).toBe('true');
+    expect(slides[0].getAttribute('data-active')).toBe('false');
+
+    vi.advanceTimersByTime(4500);
+    expect(slides[2].getAttribute('data-active')).toBe('true');
+    expect(slides[1].getAttribute('data-active')).toBe('false');
+  });
 });

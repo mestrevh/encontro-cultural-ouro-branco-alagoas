@@ -3,7 +3,7 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { renderAstro } from '@/test/render-astro';
 import { SPONSOR_SLOTS, type SponsorMarqueeItem } from '@/data/sponsors';
-import emblemImg from '@/assets/media/perfil-instagram.jpg';
+import emblemImg from '@/assets/media/proxima-edicao/perfil-instagram.jpg';
 import SponsorsMarqueeSection from '../SponsorsMarqueeSection.astro';
 
 const sectionSourcePath = path.resolve(
