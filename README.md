@@ -57,8 +57,8 @@ Uma auditoria técnica registrada em `.gemini/docs/spec/brainstorm-referencias.m
 | --- | --- |
 | **Especificações SDD (`.gemini/docs/spec/`)** | 30 Specs documentadas (`SPEC 01`–`SPEC 30`, sendo `SPEC 26` reservada como blueprint pós-evento) |
 | **Governança de Agente (`.gemini/`)** | 5 Rules obrigatórias e 8 Skills especializadas |
-| **Histórico de Prompts (`.gemini/prompts/`)** | 103 arquivos de prompt versionados (sequência `1.md` a `111.md`) |
-| **Versionamento Git / GitHub** | 134+ commits no histórico de `develop` e 33+ Pull Requests integrados entre feature branches, `develop` e `main` |
+| **Histórico de Prompts (`.gemini/prompts/`)** | 107 arquivos de prompt versionados (sequência `1.md` a `112.md`) |
+| **Versionamento Git / GitHub** | 136+ commits no histórico de `develop` e 34+ Pull Requests integrados entre feature branches, `develop` e `main` |
 | **Páginas Estáticas Geradas (`/dist`)** | 10 rotas HTML (`/`, `/programacao`, `/modalidades`, `/sobre`, `/historia`, `/historia/2017`–`2020`, `/404`) + `sitemap-index.xml` |
 | **Arquitetura Frontend (`frontend/src/`)** | 20 componentes `.astro`, 4 seções da Home e 13 módulos utilitários TypeScript (`src/lib/`) |
 | **Acervo Real Catalogado (`gallery.json`)** | 129 itens validados por schema Zod (106 fotografias + 23 vídeos MP4 em `public/media/`, totalizando 108,47 MB de vídeo sob demanda) |
