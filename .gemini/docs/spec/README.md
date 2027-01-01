@@ -57,6 +57,7 @@
 | **27** | [27-modalidades-simplificadas-regras-jurados-campeoes.md](./27-modalidades-simplificadas-regras-jurados-campeoes.md) | Onda 8 — Simplificação da Página `/modalidades` (Hero 3 Linhas + Regras, Jurados e Campeões) | `SPEC 19`, `SPEC 20`, `SPEC 21` | `feature/spec-24-acervo-2020-historia-fluida` | `Concluída` |
 | **28** | [28-patrocinadores-e-apoiadores-pix.md](./28-patrocinadores-e-apoiadores-pix.md) | Onda 8 — Patrocinadores (Logo + Nome) e Apoiadores via Pix (Fita Amarela) | `SPEC 21`, `SPEC 22` | `feature/spec-28-patrocinadores-e-apoiadores-pix` | `Concluída` |
 | **29** | [29-pix-qr-10-reais-e-premiacao-modalidades.md](./29-pix-qr-10-reais-e-premiacao-modalidades.md) | Onda 8 — Pix QR Code R$ 10,00 na Home & Premiação em /modalidades | `SPEC 27`, `SPEC 28` | `feature/spec-29-pix-qr-10-reais-e-premiacao` | `Concluída` |
+| **30** | [30-fita-apoiadores-sem-duplicata-e-readme-final.md](./30-fita-apoiadores-sem-duplicata-e-readme-final.md) | Onda 8 — Fita de Apoiadores Sem Duplicata, Entrada Link/Nome e README Final | `SPEC 28`, `SPEC 29` | `feature/spec-30-fita-apoiadores-e-readme` | `Concluída` |
 
 ---
 

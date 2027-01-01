@@ -6,33 +6,32 @@ import {
   PIX_CONFIG,
   SPONSOR_SLOTS,
   SUPPORTERS_PIX,
+  normalizeSupporterItem,
   type SponsorMarqueeItem,
+  type SupporterEntry,
   type SupporterItem,
 } from '@/data/sponsors';
 import { buildPixPayload, buildPixQrSvg } from '@/lib/pix';
 
 export interface Props {
   sponsors?: readonly SponsorMarqueeItem[];
-  supporters?: readonly SupporterItem[];
+  supporters?: readonly SupporterEntry[];
 }
 
 const { sponsors = SPONSOR_SLOTS, supporters = SUPPORTERS_PIX } = Astro.props;
 
-const hasRealSupporters = supporters.length > 0;
+const normalizedSupporters = supporters
+  .map(normalizeSupporterItem)
+  .filter((item) => item.handle.length > 0);
+
+const hasRealSupporters = normalizedSupporters.length > 0;
 const ribbonItems: readonly SupporterItem[] = hasRealSupporters
-  ? supporters
+  ? normalizedSupporters
   : [
       { id: 'convite-1', handle: 'SEU @ AQUI VIA PIX' },
       { id: 'convite-2', handle: 'APOIE A 5ª EDIÇÃO' },
       {
         id: 'convite-3',
-        handle: '@encontro_cultural_ob',
-        href: SITE_METADATA.instagramUrl,
-      },
-      { id: 'convite-4', handle: 'SEU @ AQUI VIA PIX' },
-      { id: 'convite-5', handle: 'APOIE A 5ª EDIÇÃO' },
-      {
-        id: 'convite-6',
         handle: '@encontro_cultural_ob',
         href: SITE_METADATA.instagramUrl,
       },
@@ -188,54 +187,38 @@ const pixQr = buildPixQrSvg(pixPayload10);
 
         <div
           data-supporters-ribbon=""
-          class="relative w-full overflow-hidden rounded-md bg-ouro py-3 text-tinta"
+          class="@container relative w-full overflow-hidden rounded-md bg-ouro py-3 text-tinta"
           role="region"
           aria-label="Fita de apoiadores via Pix do Encontro Cultural de Ouro Branco - Alagoas"
         >
-          <div class="flex w-full overflow-hidden">
-            <ul class="ecob-marquee-track animate-marquee-slow flex shrink-0 list-none items-center gap-6 pr-6">
-              {
-                ribbonItems.map((supporter) => (
-                  <li class="flex shrink-0 items-center gap-6">
-                    {supporter.href ? (
-                      <a
-                        href={supporter.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="font-mono text-sm font-extrabold tracking-wider text-tinta uppercase underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tinta sm:text-base"
-                      >
-                        {supporter.handle}
-                        <span class="sr-only"> (abre em nova aba)</span>
-                      </a>
-                    ) : (
-                      <span class="font-mono text-sm font-extrabold tracking-wider text-tinta uppercase sm:text-base">
-                        {supporter.handle}
-                      </span>
-                    )}
-                    <span aria-hidden="true" class="font-black text-tinta/60">
-                      •
-                    </span>
-                  </li>
-                ))
-              }
-            </ul>
-
-            <div
-              aria-hidden="true"
-              class="ecob-marquee-track animate-marquee-slow flex shrink-0 items-center gap-6 pr-6"
-            >
-              {
-                ribbonItems.map((supporter) => (
-                  <div class="flex shrink-0 items-center gap-6">
+          <ul class="ecob-marquee-track ecob-ribbon-track animate-ribbon-sweep flex w-max list-none items-center gap-6 px-6">
+            {
+              ribbonItems.map((supporter, index) => (
+                <li class="flex shrink-0 items-center gap-6">
+                  {supporter.href ? (
+                    <a
+                      href={supporter.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="font-mono text-sm font-extrabold tracking-wider text-tinta uppercase underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tinta sm:text-base"
+                    >
+                      {supporter.handle}
+                      <span class="sr-only"> (abre em nova aba)</span>
+                    </a>
+                  ) : (
                     <span class="font-mono text-sm font-extrabold tracking-wider text-tinta uppercase sm:text-base">
                       {supporter.handle}
                     </span>
-                    <span class="font-black text-tinta/60">•</span>
-                  </div>
-                ))
-              }
-            </div>
-          </div>
+                  )}
+                  {index < ribbonItems.length - 1 && (
+                    <span aria-hidden="true" class="font-black text-tinta/60">
+                      •
+                    </span>
+                  )}
+                </li>
+              ))
+            }
+          </ul>
         </div>
 
         <div
