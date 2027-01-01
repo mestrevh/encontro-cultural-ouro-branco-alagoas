@@ -55,6 +55,7 @@
 | **25** | [25-historia-padronizacao-fluida-2018-2020.md](./25-historia-padronizacao-fluida-2018-2020.md) | Onda 8 — Padronização Fluida das Páginas Históricas 2018–2020 no Molde de 2017 | `SPEC 14`–`17`, `SPEC 24` | `feature/spec-24-acervo-2020-historia-fluida` | `Concluída` |
 | **26** | [26-historia-5a-edicao-blueprint-futuro.md](./26-historia-5a-edicao-blueprint-futuro.md) | Onda 9 — Blueprint Futuro da 5ª Edição (Não Pública) | `SPEC 25` | `—` | `Planejada (Pós-Evento — Não Pública)` |
 | **27** | [27-modalidades-simplificadas-regras-jurados-campeoes.md](./27-modalidades-simplificadas-regras-jurados-campeoes.md) | Onda 8 — Simplificação da Página `/modalidades` (Hero 3 Linhas + Regras, Jurados e Campeões) | `SPEC 19`, `SPEC 20`, `SPEC 21` | `feature/spec-24-acervo-2020-historia-fluida` | `Concluída` |
+| **28** | [28-patrocinadores-e-apoiadores-pix.md](./28-patrocinadores-e-apoiadores-pix.md) | Onda 8 — Patrocinadores (Logo + Nome) e Apoiadores via Pix (Fita Amarela) | `SPEC 21`, `SPEC 22` | `feature/spec-28-patrocinadores-e-apoiadores-pix` | `Concluída` |
 
 ---
 

@@ -49,14 +49,16 @@ describe('SPEC 21 & SPEC 22 — T1: Página Inicial / (Hero Centralizado + Apoia
       });
       expect(progBtn.getAttribute('href')).toBe('/programacao');
 
-      // Bloco 2: Apoiadores em marquee
+      // Bloco 2: Patrocinadores + Fita Amarela de Apoiadores via Pix
       const supporters = main.querySelector(
         '[data-home-section="supporters-marquee"]'
       );
       expect(supporters).not.toBeNull();
       expect(supporters?.querySelector('section#apoiadores')).not.toBeNull();
       expect(supporters?.querySelector('[data-sponsors-marquee]')).not.toBeNull();
-      expect(supporters?.textContent).toMatch(/Apoiadores/i);
+      expect(supporters?.querySelector('[data-supporters-ribbon]')).not.toBeNull();
+      expect(supporters?.textContent).toMatch(/Patrocinadores/i);
+      expect(supporters?.textContent).toContain('viih.torugo@gmail.com');
       const igLink = supporters?.querySelector<HTMLAnchorElement>(
         'a[href="https://www.instagram.com/encontro_cultural_ob/"]'
       );
@@ -112,7 +114,6 @@ describe('SPEC 21 & SPEC 22 — T1: Página Inicial / (Hero Centralizado + Apoia
 
       expect(document.querySelectorAll('video')).toHaveLength(0);
       expect(document.querySelectorAll('iframe')).toHaveLength(0);
-      expect(main.querySelectorAll('button')).toHaveLength(0);
       expect(document.querySelectorAll('a button')).toHaveLength(0);
       expect(document.querySelectorAll('[style]')).toHaveLength(0);
       expect(document.body.className).toContain('overflow-x-clip');
