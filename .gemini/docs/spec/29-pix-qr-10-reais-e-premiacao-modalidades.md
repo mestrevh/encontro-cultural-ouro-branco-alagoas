@@ -47,7 +47,7 @@ I5: `cd frontend && npm run test` (100% verde) e `cd frontend && npm run build` 
 
 ## Plano TDD & Critérios de Aceite
 - [x] **T1 (Ref: R1, I4):** `frontend/src/lib/__tests__/pix.spec.ts` valida payload Pix de R$ 10,00 (`5303986540510.00`) e geração da matriz/SVG QR (`buildPixQrSvg()` com *quiet zone*, caminho SVG válido e finder patterns 7x7).
-- [x] **T2 (Ref: R1, E1, I1–I3):** `frontend/src/sections/__tests__/SponsorsMarqueeSection.spec.ts` e `frontend/src/pages/__tests__/index.spec.ts` validam QR Code de R$ 10,00, botão único Pix Copia e Cola R$ 10,00 (`min-h-12`), ausência dos controles antigos de chave/múltiplos valores, aviso de comprovante para o Instagram oficial e comportamento de cópia para clipboard.
+- [x] **T2 (Ref: R1, E1, I1–I3):** `frontend/src/sections/__tests__/SponsorsMarqueeSection.spec.ts` e `frontend/src/pages/__tests__/index.spec.ts` validam QR Code de R$ 10,00, botão único Pix Copia e Cola R$ 10,00 (`min-h-12`), ausência dos controles antigos de chave/múltiplos valores, aviso de comprovante para o Instagram oficial, comportamento de cópia para clipboard e independência do teste de fita vazia (`supporters: []`) ao cadastrar `@` reais em `SUPPORTERS_PIX`.
 - [x] **T3 (Ref: R2, E2, I1, I2):** `frontend/src/data/__tests__/guests-faq.spec.ts`, `frontend/src/data/__tests__/schemas.spec.ts` e `frontend/src/pages/__tests__/modalidades.spec.ts` validam `prizes` no schema/JSONs e a renderização de `Premiação` (`Em breve...`) no mesmo padrão de `Jurados`.
 - [x] **Gate de Build:** `cd frontend && npm run test` (100% verde) e `cd frontend && npm run build` (0 erros).
 

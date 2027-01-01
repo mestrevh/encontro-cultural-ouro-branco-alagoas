@@ -18,10 +18,10 @@ const sectionSourcePath = path.resolve(
 );
 
 describe('SPEC 28 & SPEC 29 — T2: SponsorsMarqueeSection (Patrocinadores + Fita Amarela + Pix R$ 10,00 QR Code)', () => {
-  it('renderiza Patrocinadores, fita amarela e área Pix simplificada em R$ 10,00 com QR Code, botão Copia e Cola e aviso do Instagram', async () => {
+  it('renderiza Patrocinadores, fita amarela em estado vazio e área Pix simplificada em R$ 10,00 com QR Code, botão Copia e Cola e aviso do Instagram', async () => {
     const { getByRole, queryByRole, container, html, cleanup } =
       await renderAstro(SponsorsMarqueeSection, {
-        props: { sponsors: SPONSOR_SLOTS, supporters: SUPPORTERS_PIX },
+        props: { sponsors: SPONSOR_SLOTS, supporters: [] },
       });
 
     try {
@@ -49,7 +49,7 @@ describe('SPEC 28 & SPEC 29 — T2: SponsorsMarqueeSection (Patrocinadores + Fit
       expect(marquee?.textContent).toContain('Sua logo aqui');
       expect(marquee?.textContent).toContain('Apoio Master');
 
-      // Fita Amarela de Apoiadores
+      // Fita Amarela de Apoiadores (convite quando supporters está vazio)
       const ribbon = container.querySelector('[data-supporters-ribbon]');
       expect(ribbon).not.toBeNull();
       expect(ribbon?.className).toContain('bg-ouro');
@@ -149,6 +149,37 @@ describe('SPEC 28 & SPEC 29 — T2: SponsorsMarqueeSection (Patrocinadores + Fit
       );
       expect(supporterLink).not.toBeNull();
       expect(supporterLink?.textContent).toContain('@bboyjuniorgs_');
+    } finally {
+      await cleanup();
+    }
+  });
+
+  it('renderiza corretamente a lista real SUPPORTERS_PIX de sponsors.ts (vazia ou com @ cadastrados)', async () => {
+    const { container, cleanup } = await renderAstro(SponsorsMarqueeSection, {
+      props: { sponsors: SPONSOR_SLOTS, supporters: SUPPORTERS_PIX },
+    });
+
+    try {
+      const ribbon = container.querySelector('[data-supporters-ribbon]');
+      expect(ribbon).not.toBeNull();
+
+      if (SUPPORTERS_PIX.length === 0) {
+        expect(ribbon?.textContent).toMatch(/PIX/i);
+        expect(ribbon?.textContent).toMatch(/@encontro_cultural_ob/i);
+      } else {
+        for (const supporter of SUPPORTERS_PIX) {
+          expect(supporter.handle.startsWith('@')).toBe(true);
+          expect(ribbon?.textContent).toContain(supporter.handle);
+          if (supporter.href) {
+            const link = ribbon?.querySelector<HTMLAnchorElement>(
+              `a[href="${supporter.href}"]`
+            );
+            expect(link).not.toBeNull();
+            expect(link?.getAttribute('target')).toBe('_blank');
+            expect(link?.getAttribute('rel')).toContain('noopener');
+          }
+        }
+      }
     } finally {
       await cleanup();
     }
