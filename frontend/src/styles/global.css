@@ -31,6 +31,7 @@
   --animate-slide-up: slide-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   --animate-marquee: ecob-marquee 24s linear infinite;
   --animate-marquee-slow: ecob-marquee 40s linear infinite;
+  --animate-ribbon-sweep: ecob-ribbon-sweep 14s linear infinite;
 }
 
 @keyframes fade-in {
@@ -56,6 +57,15 @@
 @keyframes ecob-marquee {
   from {
     transform: translateX(0);
+  }
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes ecob-ribbon-sweep {
+  from {
+    transform: translateX(100cqw);
   }
   to {
     transform: translateX(-100%);
@@ -197,6 +207,12 @@ html[data-edition-theme="2020"] {
 
   .ecob-marquee-duplicate {
     display: none;
+  }
+
+  .ecob-ribbon-track {
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
   }
 
   .ecob-badge-pulse {

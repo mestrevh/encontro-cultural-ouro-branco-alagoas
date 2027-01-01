@@ -2,13 +2,50 @@
 import { Picture } from 'astro:assets';
 import SectionWrapper from '@/components/ui/SectionWrapper.astro';
 import { SITE_METADATA } from '@/data/site';
-import { SPONSOR_SLOTS, type SponsorMarqueeItem } from '@/data/sponsors';
+import {
+  PIX_CONFIG,
+  SPONSOR_SLOTS,
+  SUPPORTERS_PIX,
+  normalizeSupporterItem,
+  type SponsorMarqueeItem,
+  type SupporterEntry,
+  type SupporterItem,
+} from '@/data/sponsors';
+import { buildPixPayload, buildPixQrSvg } from '@/lib/pix';
 
 export interface Props {
   sponsors?: readonly SponsorMarqueeItem[];
+  supporters?: readonly SupporterEntry[];
 }
 
-const { sponsors = SPONSOR_SLOTS } = Astro.props;
+const { sponsors = SPONSOR_SLOTS, supporters = SUPPORTERS_PIX } = Astro.props;
+
+const normalizedSupporters = supporters
+  .map(normalizeSupporterItem)
+  .filter((item) => item.handle.length > 0);
+
+const hasRealSupporters = normalizedSupporters.length > 0;
+const ribbonItems: readonly SupporterItem[] = hasRealSupporters
+  ? normalizedSupporters
+  : [
+      { id: 'convite-1', handle: 'SEU @ AQUI VIA PIX' },
+      { id: 'convite-2', handle: 'APOIE A 5ª EDIÇÃO' },
+      {
+        id: 'convite-3',
+        handle: '@encontro_cultural_ob',
+        href: SITE_METADATA.instagramUrl,
+      },
+    ];
+
+const pixPayload10 = buildPixPayload({
+  key: PIX_CONFIG.key,
+  merchantName: PIX_CONFIG.merchantName,
+  merchantCity: PIX_CONFIG.merchantCity,
+  description: PIX_CONFIG.description,
+  amount: PIX_CONFIG.fixedAmount,
+});
+
+const pixQr = buildPixQrSvg(pixPayload10);
 ---
 
 <div data-home-section="supporters-marquee">
@@ -16,147 +53,243 @@ const { sponsors = SPONSOR_SLOTS } = Astro.props;
     id="apoiadores"
     surface="pedra"
     bordered
-    ariaLabelledby="apoiadores-heading"
+    ariaLabelledby="patrocinadores-heading"
   >
-    <div class="flex flex-col gap-6 lg:gap-8">
-      <h2
-        id="apoiadores-heading"
-        class="text-center font-display text-4xl leading-[0.94] font-black tracking-tight text-algodao uppercase sm:text-5xl"
-      >
-        Apoiadores
-      </h2>
+    <div class="flex flex-col gap-8 lg:gap-10">
+      <div class="flex flex-col gap-5">
+        <h2
+          id="patrocinadores-heading"
+          class="text-center font-display text-4xl leading-[0.94] font-black tracking-tight text-algodao uppercase sm:text-5xl"
+        >
+          Patrocinadores
+        </h2>
 
-      <div
-        data-sponsors-marquee=""
-        class="relative w-full overflow-hidden py-2"
-        role="region"
-        aria-label="Espaços e logos de apoiadores do Encontro Cultural de Ouro Branco - Alagoas"
-      >
-        <div class="flex w-full overflow-hidden">
-          <ul
-            class="ecob-marquee-track ecob-marquee-primary animate-marquee-slow flex shrink-0 list-none items-stretch gap-4 pr-4 sm:gap-6 sm:pr-6"
-          >
-            {
-              sponsors.map((sponsor) => (
-                <li class="flex w-48 shrink-0 flex-col items-center justify-center gap-2.5 rounded-md border border-dashed border-ouro/45 bg-asfalto px-4 py-5 text-center sm:w-56">
-                  {sponsor.logo ? (
-                    <div class="flex h-16 w-full items-center justify-center overflow-hidden">
-                      <Picture
-                        src={sponsor.logo}
-                        formats={['webp']}
-                        widths={[120, 240]}
-                        quality={88}
-                        sizes="120px"
-                        alt={sponsor.logoAlt ?? `Logo ${sponsor.name}`}
-                        loading="lazy"
-                        decoding="async"
-                        class="max-h-16 w-auto object-contain"
-                      />
-                    </div>
-                  ) : (
-                    <div
-                      aria-hidden="true"
-                      class="flex h-12 w-12 items-center justify-center rounded-full border border-ouro/40 bg-pedra text-ouro"
-                    >
-                      <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        width="20"
-                        height="20"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="2"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
+        <div
+          data-sponsors-marquee=""
+          class="relative w-full overflow-hidden py-2"
+          role="region"
+          aria-label="Espaços e logos de patrocinadores do Encontro Cultural de Ouro Branco - Alagoas"
+        >
+          <div class="flex w-full overflow-hidden">
+            <ul
+              class="ecob-marquee-track ecob-marquee-primary animate-marquee-slow flex shrink-0 list-none items-stretch gap-4 pr-4 sm:gap-6 sm:pr-6"
+            >
+              {
+                sponsors.map((sponsor) => (
+                  <li class="flex w-48 shrink-0 flex-col items-center justify-center gap-2.5 rounded-md border border-dashed border-ouro/45 bg-asfalto px-4 py-5 text-center sm:w-56">
+                    {sponsor.logo ? (
+                      <div class="flex h-16 w-full items-center justify-center overflow-hidden">
+                        <Picture
+                          src={sponsor.logo}
+                          formats={['webp']}
+                          widths={[120, 240]}
+                          quality={88}
+                          sizes="120px"
+                          alt={sponsor.logoAlt ?? `Logo ${sponsor.name}`}
+                          loading="lazy"
+                          decoding="async"
+                          class="max-h-16 w-auto object-contain"
+                        />
+                      </div>
+                    ) : (
+                      <div
+                        aria-hidden="true"
+                        class="flex h-12 w-12 items-center justify-center rounded-full border border-ouro/40 bg-pedra text-ouro"
                       >
-                        <rect width="18" height="18" x="3" y="3" rx="2" />
-                        <circle cx="9" cy="9" r="2" />
-                        <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" />
-                      </svg>
-                    </div>
-                  )}
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          width="20"
+                          height="20"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        >
+                          <rect width="18" height="18" x="3" y="3" rx="2" />
+                          <circle cx="9" cy="9" r="2" />
+                          <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" />
+                        </svg>
+                      </div>
+                    )}
 
-                  <span class="font-display text-xl leading-none font-black tracking-tight text-algodao uppercase">
-                    {sponsor.name}
-                  </span>
-                  <span class="font-mono text-xs font-bold tracking-wider text-ouro uppercase">
-                    {sponsor.slotLabel}
-                  </span>
-                </li>
-              ))
-            }
-          </ul>
+                    <span class="font-display text-xl leading-none font-black tracking-tight text-algodao uppercase">
+                      {sponsor.name}
+                    </span>
+                    <span class="font-mono text-xs font-bold tracking-wider text-ouro uppercase">
+                      {sponsor.slotLabel}
+                    </span>
+                  </li>
+                ))
+              }
+            </ul>
 
-          <div
-            aria-hidden="true"
-            class="ecob-marquee-track ecob-marquee-duplicate animate-marquee-slow flex shrink-0 items-stretch gap-4 pr-4 sm:gap-6 sm:pr-6"
-          >
-            {
-              sponsors.map((sponsor) => (
-                <div class="flex w-48 shrink-0 flex-col items-center justify-center gap-2.5 rounded-md border border-dashed border-ouro/45 bg-asfalto px-4 py-5 text-center sm:w-56">
-                  {sponsor.logo ? (
-                    <div class="flex h-16 w-full items-center justify-center overflow-hidden">
-                      <Picture
-                        src={sponsor.logo}
-                        formats={['webp']}
-                        widths={[120, 240]}
-                        quality={88}
-                        sizes="120px"
-                        alt=""
-                        loading="lazy"
-                        decoding="async"
-                        class="max-h-16 w-auto object-contain"
-                      />
-                    </div>
-                  ) : (
-                    <div class="flex h-12 w-12 items-center justify-center rounded-full border border-ouro/40 bg-pedra text-ouro">
-                      <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        width="20"
-                        height="20"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="2"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                      >
-                        <rect width="18" height="18" x="3" y="3" rx="2" />
-                        <circle cx="9" cy="9" r="2" />
-                        <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" />
-                      </svg>
-                    </div>
-                  )}
+            <div
+              aria-hidden="true"
+              class="ecob-marquee-track ecob-marquee-duplicate animate-marquee-slow flex shrink-0 items-stretch gap-4 pr-4 sm:gap-6 sm:pr-6"
+            >
+              {
+                sponsors.map((sponsor) => (
+                  <div class="flex w-48 shrink-0 flex-col items-center justify-center gap-2.5 rounded-md border border-dashed border-ouro/45 bg-asfalto px-4 py-5 text-center sm:w-56">
+                    {sponsor.logo ? (
+                      <div class="flex h-16 w-full items-center justify-center overflow-hidden">
+                        <Picture
+                          src={sponsor.logo}
+                          formats={['webp']}
+                          widths={[120, 240]}
+                          quality={88}
+                          sizes="120px"
+                          alt=""
+                          loading="lazy"
+                          decoding="async"
+                          class="max-h-16 w-auto object-contain"
+                        />
+                      </div>
+                    ) : (
+                      <div class="flex h-12 w-12 items-center justify-center rounded-full border border-ouro/40 bg-pedra text-ouro">
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          width="20"
+                          height="20"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        >
+                          <rect width="18" height="18" x="3" y="3" rx="2" />
+                          <circle cx="9" cy="9" r="2" />
+                          <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" />
+                        </svg>
+                      </div>
+                    )}
 
-                  <span class="font-display text-xl leading-none font-black tracking-tight text-algodao uppercase">
-                    {sponsor.name}
-                  </span>
-                  <span class="font-mono text-xs font-bold tracking-wider text-ouro uppercase">
-                    {sponsor.slotLabel}
-                  </span>
-                </div>
-              ))
-            }
+                    <span class="font-display text-xl leading-none font-black tracking-tight text-algodao uppercase">
+                      {sponsor.name}
+                    </span>
+                    <span class="font-mono text-xs font-bold tracking-wider text-ouro uppercase">
+                      {sponsor.slotLabel}
+                    </span>
+                  </div>
+                ))
+              }
+            </div>
           </div>
         </div>
       </div>
 
-      {
-        SITE_METADATA.instagramUrl && (
-          <div class="flex justify-center">
-            <a
-              href={SITE_METADATA.instagramUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-md border border-ouro bg-ouro px-6 py-3 font-sans text-sm font-bold tracking-wide text-tinta transition-colors hover:bg-ouro/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro sm:w-auto"
-            >
-              <span>Apoiar no @encontro_cultural_ob</span>
-              <span aria-hidden="true">↗</span>
-              <span class="sr-only"> (abre em nova aba)</span>
-            </a>
+      <div class="flex flex-col gap-5">
+        <h3 class="text-center font-display text-3xl leading-none font-black tracking-tight text-ouro uppercase sm:text-4xl">
+          Apoiadores via Pix
+        </h3>
+
+        <div
+          data-supporters-ribbon=""
+          class="@container relative w-full overflow-hidden rounded-md bg-ouro py-3 text-tinta"
+          role="region"
+          aria-label="Fita de apoiadores via Pix do Encontro Cultural de Ouro Branco - Alagoas"
+        >
+          <ul class="ecob-marquee-track ecob-ribbon-track animate-ribbon-sweep flex w-max list-none items-center gap-6 px-6">
+            {
+              ribbonItems.map((supporter, index) => (
+                <li class="flex shrink-0 items-center gap-6">
+                  {supporter.href ? (
+                    <a
+                      href={supporter.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="font-mono text-sm font-extrabold tracking-wider text-tinta uppercase underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tinta sm:text-base"
+                    >
+                      {supporter.handle}
+                      <span class="sr-only"> (abre em nova aba)</span>
+                    </a>
+                  ) : (
+                    <span class="font-mono text-sm font-extrabold tracking-wider text-tinta uppercase sm:text-base">
+                      {supporter.handle}
+                    </span>
+                  )}
+                  {index < ribbonItems.length - 1 && (
+                    <span aria-hidden="true" class="font-black text-tinta/60">
+                      •
+                    </span>
+                  )}
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+
+        <div
+          data-pix-support=""
+          data-pix-payload={pixPayload10}
+          class="mx-auto flex w-full max-w-md flex-col items-center gap-4 rounded-md border border-ouro/35 bg-asfalto p-5 text-center sm:p-6"
+        >
+          <div class="flex flex-col gap-1">
+            <span class="font-mono text-xs font-bold tracking-widest text-ouro uppercase">
+              Apoio via Pix
+            </span>
+            <p class="font-display text-3xl leading-none font-black tracking-tight text-algodao uppercase">
+              R$ 10,00
+            </p>
           </div>
-        )
-      }
+
+          <div class="rounded-md bg-algodao p-3 shadow-sm">
+            <svg
+              viewBox={pixQr.viewBox}
+              role="img"
+              aria-label="QR Code Pix no valor de R$ 10,00 para apoiar o Encontro Cultural de Ouro Branco - Alagoas"
+              class="h-44 w-44 text-tinta sm:h-48 sm:w-48"
+              shape-rendering="crispEdges"
+            >
+              <path d={pixQr.path} fill="currentColor" />
+            </svg>
+          </div>
+
+          <button
+            type="button"
+            data-copy-pix-code=""
+            class="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-md border border-ouro bg-ouro px-5 py-3 font-sans text-sm font-bold tracking-wide text-tinta transition-colors hover:bg-ouro/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro"
+          >
+            Copiar Pix Copia e Cola (R$ 10,00)
+          </button>
+
+          <p
+            data-pix-feedback=""
+            role="status"
+            aria-live="polite"
+            class="min-h-5 font-mono text-xs font-bold break-all text-ouro"
+          />
+
+          {
+            SITE_METADATA.instagramUrl && (
+              <p class="font-sans text-xs leading-relaxed text-poeira sm:text-sm">
+                <strong class="text-algodao">Aviso:</strong> após o pagamento,
+                envie o comprovante e seu @ para o Instagram do Encontro
+                Cultural (
+                <a
+                  href={SITE_METADATA.instagramUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="font-bold text-ouro underline underline-offset-4 hover:text-algodao focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro"
+                >
+                  @encontro_cultural_ob
+                  <span class="sr-only"> (abre em nova aba)</span>
+                </a>
+                ) para entrar na fita amarela.
+              </p>
+            )
+          }
+        </div>
+      </div>
     </div>
   </SectionWrapper>
 </div>
+
+<script>
+  import { initPixSupport, registerPixSupportLifecycle } from '@/lib/pix-copy';
+
+  registerPixSupportLifecycle();
+  initPixSupport();
+</script>

@@ -215,6 +215,7 @@ export function createModalitySchema<TImage extends z.ZodTypeAny>(imageField: TI
         })
       )
       .default([]),
+    prizes: z.array(cleanTextSchema(2)).default([]),
     champions: z
       .array(
         z.object({
