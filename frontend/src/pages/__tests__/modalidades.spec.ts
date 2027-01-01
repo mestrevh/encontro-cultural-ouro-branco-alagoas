@@ -80,19 +80,20 @@ describe('SPEC 20, SPEC 21 & SPEC 27 — T2: /modalidades Simplificada (Hero 3 L
         expect(text).toContain('2 entradas alternadas');
         expect(text).toMatch(/Respeitar o advers[aá]rio/i);
         expect(text).toMatch(/desclassifica[cç][aã]o/i);
-        expect(text).toMatch(/cypher/i);
         expect(text).toContain(
           'Coloque seu nome na história do Encontro Cultural de Ouro Branco - Alagoas'
         );
       });
 
       const card1vs1 = battleArticles[0];
+      expect(card1vs1.textContent).toMatch(/cypher/i);
       expect(card1vs1.textContent).toContain('João Elmir');
       expect(card1vs1.textContent).toContain('Bboy Clif');
       expect(card1vs1.textContent).toContain('Bboy RafaBreak');
 
       const card2vs2 = battleArticles[1];
       expect(card2vs2.textContent).toMatch(/2 B-Boys ou B-Girls/i);
+      expect(card2vs2.textContent).not.toMatch(/cypher/i);
       expect(card2vs2.textContent).toContain('Bboy Ciel & Bboy Jeferson');
       expect(card2vs2.textContent).toContain(
         'Bboy Caranguejo & Bboy Dinoloko (Aílon Silva)'
