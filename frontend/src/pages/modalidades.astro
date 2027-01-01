@@ -2,8 +2,6 @@
 import { getCollection } from 'astro:content';
 import { Picture, getImage } from 'astro:assets';
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import Badge from '@/components/ui/Badge.astro';
-import Button from '@/components/ui/Button.astro';
 import SectionWrapper from '@/components/ui/SectionWrapper.astro';
 import { SITE_METADATA } from '@/data/site';
 import {
@@ -28,7 +26,7 @@ const optimizedOg = leadModality?.coverImage
 
 const pageTitle = `Modalidades | ${SITE_METADATA.name} - ${SITE_METADATA.state}`;
 const pageDescription =
-  'Conheça as duas modalidades principais do Encontro Cultural de Ouro Branco - AL: Breaking 1vs1 e Breaking 2vs2, com regras objetivas e critérios de avaliação.';
+  'Modalidades do Encontro Cultural de Ouro Branco - Alagoas: Breaking 1vs1 e Breaking 2vs2, com regras, jurados e campeões históricos.';
 ---
 
 <BaseLayout
@@ -45,36 +43,27 @@ const pageDescription =
   <SectionWrapper
     surface="asfalto"
     ariaLabelledby="modalidades-hero-heading"
-    class="pt-8 pb-10 sm:pt-12 sm:pb-12"
+    class="pt-10 pb-10 sm:pt-14 sm:pb-12"
   >
-    <div class="flex flex-col gap-6">
-      <div class="flex flex-wrap items-center gap-2.5">
-        <Badge tone="ouro">Batalhas Principais</Badge>
-        <Badge tone="neutro">Breaking 1vs1 &amp; Breaking 2vs2</Badge>
-      </div>
-
-      <div class="max-w-3xl space-y-3">
-        <h1
-          id="modalidades-hero-heading"
-          class="font-display text-5xl leading-[0.92] font-black tracking-tight text-balance text-algodao uppercase sm:text-6xl lg:text-7xl"
-        >
-          Modalidades do <span class="text-ouro">Encontro Cultural de Ouro Branco - Alagoas</span>
-        </h1>
-        <p class="text-base leading-relaxed text-poeira sm:text-lg">
-          As duas disputas centrais do encontro em Ouro Branco - AL: Breaking
-          1vs1 e Breaking 2vs2.
-        </p>
-      </div>
+    <div class="flex flex-col items-center gap-6 text-center">
+      <h1
+        id="modalidades-hero-heading"
+        class="font-display text-5xl leading-[0.94] font-black tracking-tight uppercase sm:text-6xl lg:text-7xl"
+      >
+        <span class="block text-algodao">MODALIDADES</span>{' '}
+        <span class="block text-ouro">ENCONTRO CULTURAL</span>{' '}
+        <span class="block text-ouro">OURO BRANCO - ALAGOAS</span>
+      </h1>
 
       <nav
         aria-label="Navegação rápida das modalidades"
-        class="flex flex-wrap items-center gap-2 border-t border-grafite pt-5"
+        class="flex flex-wrap items-center justify-center gap-3 pt-2"
       >
         {
           modalities.map((modality) => (
             <a
               href={`#${modality.slug}`}
-              class="inline-flex min-h-12 items-center justify-center rounded-sm border border-grafite bg-pedra px-4 py-2 font-mono text-xs font-bold tracking-wider whitespace-nowrap text-algodao uppercase transition-colors hover:border-ouro hover:text-ouro focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro"
+              class="inline-flex min-h-12 items-center justify-center rounded-sm border border-ouro/60 bg-pedra px-5 py-2.5 font-mono text-xs font-bold tracking-wider whitespace-nowrap text-algodao uppercase transition-colors hover:border-ouro hover:bg-ouro hover:text-tinta focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro"
             >
               {modality.name}
             </a>
@@ -142,33 +131,22 @@ const pageDescription =
                     isReversedOnDesktop ? 'lg:order-1' : 'lg:order-2',
                   ]}
                 >
-                  <div class="space-y-3">
-                    <div class="flex flex-wrap items-center gap-2.5">
-                      <Badge tone="ouro">{modality.format}</Badge>
-                      {modality.editionYearsLabel && (
-                        <Badge tone="neutro">{modality.editionYearsLabel}</Badge>
-                      )}
-                    </div>
-
+                  <div class="space-y-2.5">
                     <h3 class="font-display text-4xl leading-[0.94] font-black tracking-tight text-algodao uppercase sm:text-5xl">
                       {modality.name}
                     </h3>
 
-                    <p class="font-sans text-base font-semibold text-ouro">
-                      {modality.tagline}
-                    </p>
-
-                    <p class="text-sm leading-relaxed text-poeira sm:text-base">
+                    <p class="text-sm leading-relaxed text-algodao/90 sm:text-base">
                       {modality.description}
                     </p>
                   </div>
 
-                  <div class="grid grid-cols-1 gap-6 border-t border-grafite pt-5 sm:grid-cols-2">
-                    <div class="space-y-2.5">
+                  <div class="flex flex-col gap-5 border-t border-grafite pt-5">
+                    <section class="space-y-2">
                       <h4 class="font-mono text-xs font-bold tracking-widest text-ouro uppercase">
-                        Regras Objetivas
+                        Regras
                       </h4>
-                      <ul class="space-y-2 text-sm leading-relaxed text-algodao/90">
+                      <ul class="space-y-1.5 text-sm leading-relaxed text-algodao/90">
                         {modality.rules.map((rule) => (
                           <li class="flex items-start gap-2.5">
                             <span
@@ -179,24 +157,46 @@ const pageDescription =
                           </li>
                         ))}
                       </ul>
-                    </div>
+                    </section>
 
-                    <div class="space-y-2.5 sm:border-l sm:border-grafite sm:pl-6">
-                      <h4 class="font-mono text-xs font-bold tracking-widest text-terracota uppercase">
-                        Critérios de Avaliação
+                    <section class="space-y-2 border-t border-grafite/70 pt-4">
+                      <h4 class="font-mono text-xs font-bold tracking-widest text-ouro uppercase">
+                        Jurados
                       </h4>
-                      <ul class="space-y-2 text-sm leading-relaxed text-algodao/90">
-                        {modality.judgingCriteria.map((criterion) => (
-                          <li class="flex items-start gap-2.5">
-                            <span
-                              aria-hidden="true"
-                              class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-terracota"
-                            />
-                            <span>{criterion}</span>
+                      {modality.judges.length > 0 ? (
+                        <ul class="space-y-1.5 text-sm leading-relaxed text-algodao/90">
+                          {modality.judges.map((judge) => (
+                            <li>
+                              <strong class="text-algodao">{judge.name}:</strong>{' '}
+                              {judge.style}
+                            </li>
+                          ))}
+                        </ul>
+                      ) : (
+                        <p class="font-mono text-sm font-semibold text-poeira">
+                          Em breve...
+                        </p>
+                      )}
+                    </section>
+
+                    <section class="space-y-2.5 border-t border-grafite/70 pt-4">
+                      <h4 class="font-mono text-xs font-bold tracking-widest text-ouro uppercase">
+                        Campeões
+                      </h4>
+                      <ul class="space-y-1.5 text-sm leading-relaxed text-algodao/90">
+                        {modality.champions.map((champion) => (
+                          <li class="flex items-baseline gap-2.5">
+                            <span class="font-mono text-xs font-bold tracking-wider text-algodao">
+                              {champion.year}
+                            </span>
+                            <span>{champion.name}</span>
                           </li>
                         ))}
                       </ul>
-                    </div>
+                      <p class="pt-1 font-sans text-sm font-bold text-ouro">
+                        Coloque seu nome na história do Encontro Cultural de Ouro Branco - Alagoas
+                      </p>
+                    </section>
                   </div>
                 </div>
               </div>
@@ -204,25 +204,6 @@ const pageDescription =
           );
         })
       }
-    </div>
-
-    <div class="mt-10 flex flex-col gap-3 border-t border-grafite pt-8 sm:flex-row">
-      <Button
-        variant="primary"
-        size="lg"
-        href="/programacao"
-        class="w-full sm:w-auto"
-      >
-        Ver programação
-      </Button>
-      <Button
-        variant="secondary"
-        size="lg"
-        href="/historia"
-        class="w-full sm:w-auto"
-      >
-        Ver história (2017–2020)
-      </Button>
     </div>
   </SectionWrapper>
 </BaseLayout>

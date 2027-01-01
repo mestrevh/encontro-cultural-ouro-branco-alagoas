@@ -7,18 +7,17 @@
   "editionYearsLabel": "4 edições • 2017–2020",
   "order": 1,
   "featuredInHome": true,
-  "tagline": "Um contra um no chão da quadra: musicalidade, fundação e resposta na hora.",
-  "description": "A frente mais presente da história do Encontro Cultural de Ouro Branco - Alagoas — desde a estreia em 2017 e em batalhas oficiais em 2018 (João Elmir), 2019 (Bboy Clif) e 2020 (Bboy RafaBreak) — coloca B-Boys e B-Girls frente a frente no centro da roda em sintonia direta com o breakbeat.",
+  "description": "Disputa individual no centro da roda: um B-Boy ou B-Girl contra o outro, round a round no breakbeat.",
   "rules": [
-    "Filtro classificatório em roda ou cypher aberta definindo a chave eliminatória.",
-    "Entradas alternadas entre os competidores, respeitando o tempo de cada round sem interferência física.",
-    "Finais disputadas em múltiplos rounds até a decisão unânime ou majoritária da bancada."
+    "2 entradas alternadas",
+    "Respeitar o adversário — briga gera desclassificação",
+    "Se houver muitos competidores, a classificação será decidida na cypher"
   ],
-  "judgingCriteria": [
-    "Fundação e vocabulário (toprock, go-down, footwork e freezes)",
-    "Musicalidade e leitura das viradas do breakbeat",
-    "Originalidade, estilo próprio e resposta ao oponente",
-    "Execução limpa, controle corporal e presença de roda"
+  "judges": [],
+  "champions": [
+    { "year": 2018, "name": "João Elmir" },
+    { "year": 2019, "name": "Bboy Clif" },
+    { "year": 2020, "name": "Bboy RafaBreak" }
   ],
   "coverImage": "../../assets/media/2019/01.jpg"
 }
