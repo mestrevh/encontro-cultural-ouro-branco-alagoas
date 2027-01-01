@@ -4,13 +4,12 @@ import SectionWrapper from '@/components/ui/SectionWrapper.astro';
 import { SITE_METADATA } from '@/data/site';
 import {
   PIX_CONFIG,
-  PIX_SUGGESTED_AMOUNTS,
   SPONSOR_SLOTS,
   SUPPORTERS_PIX,
   type SponsorMarqueeItem,
   type SupporterItem,
 } from '@/data/sponsors';
-import { buildPixPayload } from '@/lib/pix';
+import { buildPixPayload, buildPixQrSvg } from '@/lib/pix';
 
 export interface Props {
   sponsors?: readonly SponsorMarqueeItem[];
@@ -39,18 +38,15 @@ const ribbonItems: readonly SupporterItem[] = hasRealSupporters
       },
     ];
 
-const pixPayloadsByAmount = PIX_SUGGESTED_AMOUNTS.map((item) => ({
-  ...item,
-  payload: buildPixPayload({
-    key: PIX_CONFIG.key,
-    merchantName: PIX_CONFIG.merchantName,
-    merchantCity: PIX_CONFIG.merchantCity,
-    description: PIX_CONFIG.description,
-    amount: item.value > 0 ? item.value : undefined,
-  }),
-}));
+const pixPayload10 = buildPixPayload({
+  key: PIX_CONFIG.key,
+  merchantName: PIX_CONFIG.merchantName,
+  merchantCity: PIX_CONFIG.merchantCity,
+  description: PIX_CONFIG.description,
+  amount: PIX_CONFIG.fixedAmount,
+});
 
-const defaultPixPayload = pixPayloadsByAmount[0]?.payload ?? '';
+const pixQr = buildPixQrSvg(pixPayload10);
 ---
 
 <div data-home-section="supporters-marquee">
@@ -244,73 +240,51 @@ const defaultPixPayload = pixPayloadsByAmount[0]?.payload ?? '';
 
         <div
           data-pix-support=""
-          data-pix-key={PIX_CONFIG.key}
-          data-pix-payload={defaultPixPayload}
-          class="mx-auto flex w-full max-w-2xl flex-col gap-4 rounded-md border border-ouro/35 bg-asfalto p-5 text-center sm:p-6"
+          data-pix-payload={pixPayload10}
+          class="mx-auto flex w-full max-w-md flex-col items-center gap-4 rounded-md border border-ouro/35 bg-asfalto p-5 text-center sm:p-6"
         >
           <div class="flex flex-col gap-1">
             <span class="font-mono text-xs font-bold tracking-widest text-ouro uppercase">
-              Chave Pix ({PIX_CONFIG.keyType})
+              Apoio via Pix
             </span>
-            <p class="font-mono text-base font-bold break-all text-algodao sm:text-lg">
-              {PIX_CONFIG.key}
+            <p class="font-display text-3xl leading-none font-black tracking-tight text-algodao uppercase">
+              R$ 10,00
             </p>
           </div>
 
-          <div
-            class="flex flex-wrap items-center justify-center gap-2"
-            role="group"
-            aria-label="Escolher valor sugerido para Pix Copia e Cola"
+          <div class="rounded-md bg-algodao p-3 shadow-sm">
+            <svg
+              viewBox={pixQr.viewBox}
+              role="img"
+              aria-label="QR Code Pix no valor de R$ 10,00 para apoiar o Encontro Cultural de Ouro Branco - Alagoas"
+              class="h-44 w-44 text-tinta sm:h-48 sm:w-48"
+              shape-rendering="crispEdges"
+            >
+              <path d={pixQr.path} fill="currentColor" />
+            </svg>
+          </div>
+
+          <button
+            type="button"
+            data-copy-pix-code=""
+            class="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-md border border-ouro bg-ouro px-5 py-3 font-sans text-sm font-bold tracking-wide text-tinta transition-colors hover:bg-ouro/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro"
           >
-            {
-              pixPayloadsByAmount.map((option, idx) => (
-                <button
-                  type="button"
-                  data-pix-amount-btn=""
-                  data-pix-payload={option.payload}
-                  aria-pressed={idx === 0 ? 'true' : 'false'}
-                  class:list={[
-                    'min-h-12 rounded-md border px-4 py-2 font-mono text-xs font-bold tracking-wider uppercase transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro',
-                    idx === 0
-                      ? 'border-ouro bg-ouro text-tinta'
-                      : 'border-poeira/60 bg-pedra text-algodao hover:border-ouro/60',
-                  ]}
-                >
-                  {option.label}
-                </button>
-              ))
-            }
-          </div>
-
-          <div class="flex flex-col justify-center gap-3 sm:flex-row">
-            <button
-              type="button"
-              data-copy-pix-key=""
-              class="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-md border border-ouro bg-ouro px-5 py-3 font-sans text-sm font-bold tracking-wide text-tinta transition-colors hover:bg-ouro/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro sm:w-auto"
-            >
-              Copiar chave Pix
-            </button>
-
-            <button
-              type="button"
-              data-copy-pix-code=""
-              class="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-md border border-ouro/60 bg-pedra px-5 py-3 font-sans text-sm font-bold tracking-wide text-algodao transition-colors hover:border-ouro hover:text-ouro focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ouro sm:w-auto"
-            >
-              Copiar Pix Copia e Cola
-            </button>
-          </div>
+            Copiar Pix Copia e Cola (R$ 10,00)
+          </button>
 
           <p
             data-pix-feedback=""
             role="status"
             aria-live="polite"
-            class="min-h-5 font-mono text-xs font-bold text-ouro"
+            class="min-h-5 font-mono text-xs font-bold break-all text-ouro"
           />
 
           {
             SITE_METADATA.instagramUrl && (
-              <p class="font-sans text-xs leading-relaxed text-cinza sm:text-sm">
-                Fez o Pix ou quer patrocinar? Envie o comprovante e seu @ no{' '}
+              <p class="font-sans text-xs leading-relaxed text-poeira sm:text-sm">
+                <strong class="text-algodao">Aviso:</strong> após o pagamento,
+                envie o comprovante e seu @ para o Instagram do Encontro
+                Cultural (
                 <a
                   href={SITE_METADATA.instagramUrl}
                   target="_blank"
@@ -319,8 +293,8 @@ const defaultPixPayload = pixPayloadsByAmount[0]?.payload ?? '';
                 >
                   @encontro_cultural_ob
                   <span class="sr-only"> (abre em nova aba)</span>
-                </a>{' '}
-                para entrar na fita amarela.
+                </a>
+                ) para entrar na fita amarela.
               </p>
             )
           }
@@ -331,56 +305,8 @@ const defaultPixPayload = pixPayloadsByAmount[0]?.payload ?? '';
 </div>
 
 <script>
-  function initPixSupport() {
-    const root = document.querySelector<HTMLElement>('[data-pix-support]');
-    if (!root || root.dataset.pixBound === 'true') return;
-    root.dataset.pixBound = 'true';
+  import { initPixSupport, registerPixSupportLifecycle } from '@/lib/pix-copy';
 
-    const pixKey = root.dataset.pixKey ?? '';
-    let activePayload = root.dataset.pixPayload ?? '';
-    const feedback = root.querySelector<HTMLElement>('[data-pix-feedback]');
-    const amountButtons = Array.from(
-      root.querySelectorAll<HTMLButtonElement>('[data-pix-amount-btn]')
-    );
-    const copyKeyBtn = root.querySelector<HTMLButtonElement>('[data-copy-pix-key]');
-    const copyCodeBtn = root.querySelector<HTMLButtonElement>('[data-copy-pix-code]');
-
-    async function copyText(text: string, successMessage: string) {
-      if (!text) return;
-      try {
-        await navigator.clipboard.writeText(text);
-        if (feedback) feedback.textContent = successMessage;
-      } catch {
-        if (feedback) {
-          feedback.textContent = `Copie manualmente: ${pixKey}`;
-        }
-      }
-    }
-
-    for (const btn of amountButtons) {
-      btn.addEventListener('click', () => {
-        activePayload = btn.dataset.pixPayload ?? activePayload;
-        for (const other of amountButtons) {
-          const selected = other === btn;
-          other.setAttribute('aria-pressed', selected ? 'true' : 'false');
-          other.classList.toggle('border-ouro', selected);
-          other.classList.toggle('bg-ouro', selected);
-          other.classList.toggle('text-tinta', selected);
-          other.classList.toggle('border-poeira/60', !selected);
-          other.classList.toggle('bg-pedra', !selected);
-          other.classList.toggle('text-algodao', !selected);
-        }
-      });
-    }
-
-    copyKeyBtn?.addEventListener('click', () => {
-      void copyText(pixKey, 'Chave Pix copiada!');
-    });
-
-    copyCodeBtn?.addEventListener('click', () => {
-      void copyText(activePayload, 'Código Pix Copia e Cola copiado!');
-    });
-  }
-
+  registerPixSupportLifecycle();
   initPixSupport();
 </script>

@@ -49,7 +49,7 @@ describe('SPEC 21 & SPEC 22 — T1: Página Inicial / (Hero Centralizado + Apoia
       });
       expect(progBtn.getAttribute('href')).toBe('/programacao');
 
-      // Bloco 2: Patrocinadores + Fita Amarela de Apoiadores via Pix
+      // Bloco 2: Patrocinadores + Fita Amarela de Apoiadores via Pix (R$ 10,00)
       const supporters = main.querySelector(
         '[data-home-section="supporters-marquee"]'
       );
@@ -58,7 +58,24 @@ describe('SPEC 21 & SPEC 22 — T1: Página Inicial / (Hero Centralizado + Apoia
       expect(supporters?.querySelector('[data-sponsors-marquee]')).not.toBeNull();
       expect(supporters?.querySelector('[data-supporters-ribbon]')).not.toBeNull();
       expect(supporters?.textContent).toMatch(/Patrocinadores/i);
-      expect(supporters?.textContent).toContain('viih.torugo@gmail.com');
+
+      const pixBox = supporters?.querySelector('[data-pix-support]');
+      expect(pixBox).not.toBeNull();
+      const pixPayload = pixBox?.getAttribute('data-pix-payload') ?? '';
+      expect(pixPayload).toContain('viih.torugo@gmail.com');
+      expect(pixPayload).toContain('5303986540510.00');
+      expect(pixBox?.textContent).toContain('R$ 10,00');
+      expect(pixBox?.textContent).not.toMatch(/Chave Pix/i);
+      expect(pixBox?.textContent).toMatch(/comprovante/i);
+      const qrSvg = within(pixBox as HTMLElement).getByRole('img', {
+        name: /QR Code Pix.*R\$\s*10,00/i,
+      });
+      expect(qrSvg.querySelector('path')).not.toBeNull();
+      const copyPixBtn = within(pixBox as HTMLElement).getByRole('button', {
+        name: /Copiar Pix.*R\$\s*10,00/i,
+      });
+      expect(copyPixBtn.className).toContain('min-h-12');
+
       const igLink = supporters?.querySelector<HTMLAnchorElement>(
         'a[href="https://www.instagram.com/encontro_cultural_ob/"]'
       );

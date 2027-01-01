@@ -33,6 +33,7 @@ describe('SPEC 04 — T5: Modalidades Reais, Destaques do Acervo e FAQs (R8)', (
     for (const modality of modalities) {
       expect(modality.rules.length).toBeGreaterThanOrEqual(3);
       expect(Array.isArray(modality.judges)).toBe(true);
+      expect(Array.isArray(modality.prizes)).toBe(true);
       expect(modality.champions.length).toBeGreaterThanOrEqual(2);
     }
   });

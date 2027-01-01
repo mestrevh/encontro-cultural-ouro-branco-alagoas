@@ -26,7 +26,7 @@ const optimizedOg = leadModality?.coverImage
 
 const pageTitle = `Modalidades | ${SITE_METADATA.name} - ${SITE_METADATA.state}`;
 const pageDescription =
-  'Modalidades do Encontro Cultural de Ouro Branco - Alagoas: Breaking 1vs1 e Breaking 2vs2, com regras, jurados e campeões históricos.';
+  'Modalidades do Encontro Cultural de Ouro Branco - Alagoas: Breaking 1vs1 e Breaking 2vs2, com regras, jurados, premiação e campeões históricos.';
 ---
 
 <BaseLayout
@@ -169,6 +169,29 @@ const pageDescription =
                             <li>
                               <strong class="text-algodao">{judge.name}:</strong>{' '}
                               {judge.style}
+                            </li>
+                          ))}
+                        </ul>
+                      ) : (
+                        <p class="font-mono text-sm font-semibold text-poeira">
+                          Em breve...
+                        </p>
+                      )}
+                    </section>
+
+                    <section class="space-y-2 border-t border-grafite/70 pt-4">
+                      <h4 class="font-mono text-xs font-bold tracking-widest text-ouro uppercase">
+                        Premiação
+                      </h4>
+                      {modality.prizes.length > 0 ? (
+                        <ul class="space-y-1.5 text-sm leading-relaxed text-algodao/90">
+                          {modality.prizes.map((prize) => (
+                            <li class="flex items-start gap-2.5">
+                              <span
+                                aria-hidden="true"
+                                class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-ouro"
+                              />
+                              <span>{prize}</span>
                             </li>
                           ))}
                         </ul>

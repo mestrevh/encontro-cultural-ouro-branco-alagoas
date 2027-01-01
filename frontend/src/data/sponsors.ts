@@ -17,18 +17,11 @@ export interface SupporterItem {
 
 export const PIX_CONFIG = {
   key: 'viih.torugo@gmail.com',
-  keyType: 'E-mail',
   merchantName: 'ENCONTRO CULTURAL OB',
   merchantCity: 'OURO BRANCO',
   description: 'Apoio 5a Edicao',
+  fixedAmount: 10,
 } as const;
-
-export const PIX_SUGGESTED_AMOUNTS = [
-  { label: 'Livre', value: 0 },
-  { label: 'R$ 10', value: 10 },
-  { label: 'R$ 20', value: 20 },
-  { label: 'R$ 50', value: 50 },
-] as const;
 
 export const SPONSOR_SLOTS: readonly SponsorMarqueeItem[] = [
   {

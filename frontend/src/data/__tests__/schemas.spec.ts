@@ -109,6 +109,7 @@ describe('SPEC 04 — T3: Validação Zod de Content Collections & Verdade Cultu
     ]);
     expect(sorted.every((m) => m.category === 'battle')).toBe(true);
     expect(sorted.every((m) => m.featuredInHome)).toBe(true);
+    expect(sorted.every((m) => Array.isArray(m.prizes))).toBe(true);
   });
 
   it('rejeita vídeo sem posterImage, foto sem image, alt curto ou nome cru de arquivo, ano inválido e conteúdo fictício', () => {
