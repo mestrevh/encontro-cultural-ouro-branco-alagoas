@@ -46,6 +46,7 @@ Simplificar a página `/modalidades` removendo badges, textos longos e o bloco g
     - `2vs2`: `Precisa de 2 B-Boys ou B-Girls por dupla` + as mesmas 3 regras.
   - **Jurados:** exibe `Em breve...` quando vazio, ou `{name}: {style}` quando preenchido.
   - **Campeões:** lista os campeões reais (`2018` João Elmir, `2019` Bboy Clif, `2020` Bboy RafaBreak; `2019` Bboy Ciel & Bboy Jeferson, `2020` Bboy Caranguejo & Bboy Dinoloko (Aílon Silva)) com o ano em branco (`text-algodao`), encerrando com `Coloque seu nome na história do Encontro Cultural de Ouro Branco - Alagoas`.
+- **Capas oficiais:** `breaking-1vs1` utiliza `2020/26.jpg` (*Registro 26 — 4ª Edição (2020)*, `1080x716`); `breaking-2vs2` utiliza `2020/24.jpg` (*Registro 24 — 4ª Edição (2020)*, `1080x716`).
 
 ---
 
