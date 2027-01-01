@@ -120,6 +120,9 @@ describe('SPEC 02 — T1: Design Tokens "Sertão Encontra a Rua", Fontes & Reduc
     expect(reducedMotionSection).toMatch(
       /animation-play-state\s*:\s*paused|animation\s*:\s*none/
     );
+    expect(css).toContain('@keyframes ecob-ribbon-sweep');
+    expect(css).toContain('--animate-ribbon-sweep');
+    expect(reducedMotionSection).toContain('.ecob-ribbon-track');
   });
 
   it('garante zero cores hex hardcoded e zero atributos style inline nos componentes UI .astro (I1, I2)', () => {

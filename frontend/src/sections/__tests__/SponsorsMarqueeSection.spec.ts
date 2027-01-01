@@ -6,8 +6,9 @@ import {
   PIX_CONFIG,
   SPONSOR_SLOTS,
   SUPPORTERS_PIX,
+  normalizeSupporterItem,
   type SponsorMarqueeItem,
-  type SupporterItem,
+  type SupporterEntry,
 } from '@/data/sponsors';
 import emblemImg from '@/assets/media/proxima-edicao/perfil-instagram.jpg';
 import SponsorsMarqueeSection from '../SponsorsMarqueeSection.astro';
@@ -17,8 +18,8 @@ const sectionSourcePath = path.resolve(
   '../SponsorsMarqueeSection.astro'
 );
 
-describe('SPEC 28 & SPEC 29 — T2: SponsorsMarqueeSection (Patrocinadores + Fita Amarela + Pix R$ 10,00 QR Code)', () => {
-  it('renderiza Patrocinadores, fita amarela em estado vazio e área Pix simplificada em R$ 10,00 com QR Code, botão Copia e Cola e aviso do Instagram', async () => {
+describe('SPEC 28, SPEC 29 & SPEC 30 — T2: SponsorsMarqueeSection (Patrocinadores + Fita Sem Duplicata + Pix R$ 10,00)', () => {
+  it('renderiza Patrocinadores, fita amarela em estado vazio sem duplicar e área Pix R$ 10,00 com QR Code e aviso do Instagram', async () => {
     const { getByRole, queryByRole, container, html, cleanup } =
       await renderAstro(SponsorsMarqueeSection, {
         props: { sponsors: SPONSOR_SLOTS, supporters: [] },
@@ -49,11 +50,15 @@ describe('SPEC 28 & SPEC 29 — T2: SponsorsMarqueeSection (Patrocinadores + Fit
       expect(marquee?.textContent).toContain('Sua logo aqui');
       expect(marquee?.textContent).toContain('Apoio Master');
 
-      // Fita Amarela de Apoiadores (convite quando supporters está vazio)
+      // Fita Amarela de Apoiadores (trilha única, velocidade rápida, sem cópia duplicada)
       const ribbon = container.querySelector('[data-supporters-ribbon]');
       expect(ribbon).not.toBeNull();
       expect(ribbon?.className).toContain('bg-ouro');
       expect(ribbon?.className).toContain('text-tinta');
+      expect(ribbon?.className).toContain('@container');
+      expect(ribbon?.querySelectorAll('.ecob-ribbon-track')).toHaveLength(1);
+      expect(ribbon?.querySelector('.animate-ribbon-sweep')).not.toBeNull();
+      expect(ribbon?.querySelector('[aria-hidden="true"] .ecob-marquee-track')).toBeNull();
       expect(ribbon?.textContent).toMatch(/PIX/i);
       expect(ribbon?.textContent).toMatch(/@encontro_cultural_ob/i);
 
@@ -67,7 +72,7 @@ describe('SPEC 28 & SPEC 29 — T2: SponsorsMarqueeSection (Patrocinadores + Fit
       expect(pixPayload).toContain('5303986540510.00');
       expect(pixSupport?.textContent).toContain('R$ 10,00');
 
-      // Sem controles antigos (sem chave explícita, sem seletor de valores, sem botão "Copiar chave Pix")
+      // Sem controles antigos
       expect(pixSupport?.textContent).not.toMatch(/Chave Pix/i);
       expect(pixSupport?.textContent).not.toContain(PIX_CONFIG.key);
       expect(
@@ -113,7 +118,7 @@ describe('SPEC 28 & SPEC 29 — T2: SponsorsMarqueeSection (Patrocinadores + Fit
     }
   });
 
-  it('renderiza @ dos apoiadores cadastrados na fita amarela e <img> otimizada para patrocinador com logo', async () => {
+  it('renderiza strings diretas (link vira @ clicável e nome sem link vira texto simples) sem duplicar nomes', async () => {
     const withLogo: readonly SponsorMarqueeItem[] = [
       {
         id: 'parceiro-oficial',
@@ -123,12 +128,9 @@ describe('SPEC 28 & SPEC 29 — T2: SponsorsMarqueeSection (Patrocinadores + Fit
         logoAlt: 'Logo Parceiro Oficial',
       },
     ];
-    const supporters: readonly SupporterItem[] = [
-      {
-        id: 'apoiador-1',
-        handle: '@bboyjuniorgs_',
-        href: 'https://www.instagram.com/bboyjuniorgs_/',
-      },
+    const supporters: readonly SupporterEntry[] = [
+      'https://www.instagram.com/mestrevh/',
+      'Maria Silva',
     ];
 
     const { container, cleanup } = await renderAstro(SponsorsMarqueeSection, {
@@ -144,17 +146,24 @@ describe('SPEC 28 & SPEC 29 — T2: SponsorsMarqueeSection (Patrocinadores + Fit
       expect(img?.getAttribute('decoding')).toBe('async');
 
       const ribbon = container.querySelector('[data-supporters-ribbon]');
+      const ribbonText = ribbon?.textContent ?? '';
+      expect(ribbonText.match(/@mestrevh/g)).toHaveLength(1);
+      expect(ribbonText.match(/Maria Silva/g)).toHaveLength(1);
+
       const supporterLink = ribbon?.querySelector<HTMLAnchorElement>(
-        'a[href="https://www.instagram.com/bboyjuniorgs_/"]'
+        'a[href="https://www.instagram.com/mestrevh/"]'
       );
       expect(supporterLink).not.toBeNull();
-      expect(supporterLink?.textContent).toContain('@bboyjuniorgs_');
+      expect(supporterLink?.textContent).toContain('@mestrevh');
+
+      const links = ribbon?.querySelectorAll('a') ?? [];
+      expect(links).toHaveLength(1);
     } finally {
       await cleanup();
     }
   });
 
-  it('renderiza corretamente a lista real SUPPORTERS_PIX de sponsors.ts (vazia ou com @ cadastrados)', async () => {
+  it('renderiza corretamente a lista real SUPPORTERS_PIX de sponsors.ts sem duplicações', async () => {
     const { container, cleanup } = await renderAstro(SponsorsMarqueeSection, {
       props: { sponsors: SPONSOR_SLOTS, supporters: SUPPORTERS_PIX },
     });
@@ -162,14 +171,17 @@ describe('SPEC 28 & SPEC 29 — T2: SponsorsMarqueeSection (Patrocinadores + Fit
     try {
       const ribbon = container.querySelector('[data-supporters-ribbon]');
       expect(ribbon).not.toBeNull();
+      const normalized = SUPPORTERS_PIX.map(normalizeSupporterItem);
 
-      if (SUPPORTERS_PIX.length === 0) {
+      if (normalized.length === 0) {
         expect(ribbon?.textContent).toMatch(/PIX/i);
         expect(ribbon?.textContent).toMatch(/@encontro_cultural_ob/i);
       } else {
-        for (const supporter of SUPPORTERS_PIX) {
-          expect(supporter.handle.startsWith('@')).toBe(true);
-          expect(ribbon?.textContent).toContain(supporter.handle);
+        for (const supporter of normalized) {
+          const matches = ribbon?.textContent?.match(
+            new RegExp(supporter.handle.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'g')
+          );
+          expect(matches).toHaveLength(1);
           if (supporter.href) {
             const link = ribbon?.querySelector<HTMLAnchorElement>(
               `a[href="${supporter.href}"]`

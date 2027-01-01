@@ -15,6 +15,53 @@ export interface SupporterItem {
   readonly href?: string;
 }
 
+export type SupporterEntry = string | SupporterItem;
+
+function slugifySupporterId(value: string): string {
+  const slug = value
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+  return slug || 'apoiador';
+}
+
+export function normalizeSupporterItem(entry: SupporterEntry): SupporterItem {
+  if (typeof entry !== 'string') {
+    return {
+      id: entry.id || slugifySupporterId(entry.handle),
+      handle: entry.handle.trim(),
+      ...(entry.href ? { href: entry.href.trim() } : {}),
+    };
+  }
+
+  const trimmed = entry.trim();
+  if (/^https?:\/\//i.test(trimmed)) {
+    try {
+      const parsed = new URL(trimmed);
+      const firstSegment = parsed.pathname.split('/').filter(Boolean)[0] ?? '';
+      const cleanSegment = firstSegment.replace(/^@+/, '');
+      const handle = cleanSegment
+        ? `@${cleanSegment}`
+        : parsed.hostname.replace(/^www\./i, '');
+
+      return {
+        id: slugifySupporterId(cleanSegment || handle),
+        handle,
+        href: parsed.toString(),
+      };
+    } catch {
+      // Fallback para texto simples se a URL estiver malformada
+    }
+  }
+
+  return {
+    id: slugifySupporterId(trimmed),
+    handle: trimmed,
+  };
+}
+
 export const PIX_CONFIG = {
   key: 'viih.torugo@gmail.com',
   merchantName: 'ENCONTRO CULTURAL OB',
@@ -58,7 +105,9 @@ export const SPONSOR_SLOTS: readonly SponsorMarqueeItem[] = [
 
 /**
  * Lista real de apoiadores via Pix exibidos na fita amarela.
- * Adicione novos registros reais no formato:
- * { id: 'slug', handle: '@usuario', href: 'https://www.instagram.com/usuario/' }
+ * Basta colocar o link do Instagram (ex.: 'https://www.instagram.com/mestrevh/')
+ * ou apenas o nome se não tiver link (ex.: 'Maria Silva').
  */
-export const SUPPORTERS_PIX: readonly SupporterItem[] = [];
+export const SUPPORTERS_PIX: readonly SupporterEntry[] = [
+  'https://www.instagram.com/mestrevh/',
+];
