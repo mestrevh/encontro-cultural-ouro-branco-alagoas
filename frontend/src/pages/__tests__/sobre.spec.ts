@@ -21,9 +21,10 @@ describe('SPEC 21 & SPEC 22 — T3: Página /sobre Simplificada com Organizadore
 
       const h1s = getAllByRole('heading', { level: 1 });
       expect(h1s).toHaveLength(1);
-      expect(h1s[0].textContent).toMatch(
-        /Sobre o Encontro Cultural de Ouro Branco - Alagoas/i
-      );
+      const h1Lines = Array.from(h1s[0].querySelectorAll('span'));
+      expect(h1Lines).toHaveLength(2);
+      expect(h1Lines[0].textContent?.trim()).toBe('Encontro Cultural');
+      expect(h1Lines[1].textContent?.trim()).toBe('Ouro Branco - Alagoas');
 
       // Layout centralizado sem logo <img> e sem @encontro_cultural_ob no corpo
       expect(main.querySelector('.text-center')).not.toBeNull();
@@ -65,23 +66,17 @@ describe('SPEC 21 & SPEC 22 — T3: Página /sobre Simplificada com Organizadore
       expect(emailLink.className).toContain('min-h-12');
       expect(emailLink.querySelector('svg')).not.toBeNull();
 
-      // Texto institucional mesclado em um único parágrafo sem repetir Ouro Branco - AL
+      // Texto institucional em um único parágrafo iniciando por "Nasceu em 2017..."
       const paragraphs = main.querySelectorAll('p');
       expect(paragraphs).toHaveLength(1);
-      const paragraphText = paragraphs[0].textContent ?? '';
-      expect(paragraphText).toMatch(
-        /Encontro Cultural de Ouro Branco\s*-\s*AL/i
-      );
-      expect(paragraphText).toContain('2017');
+      const paragraphText = (paragraphs[0].textContent ?? '').trim();
+      expect(paragraphText).toMatch(/^Nasceu em\s+2017/i);
       expect(paragraphText).toMatch(/Breaking/i);
       expect(paragraphText).toMatch(/Cultura Hip Hop/i);
       expect(paragraphText).toMatch(/Sertão Alagoano/i);
       expect(paragraphText).toMatch(/B-Boys/i);
       expect(paragraphText).toMatch(/B-Girls/i);
       expect(paragraphText).toMatch(/5ª Edição\s*—\s*Batalha de Ouro/i);
-      expect(
-        paragraphText.match(/Ouro Branco\s*-\s*AL/gi) ?? []
-      ).toHaveLength(1);
 
       // Sem botões redundantes para 5ª Edição ou História no corpo de /sobre
       expect(main.querySelector('a[href="/"]')).toBeNull();
